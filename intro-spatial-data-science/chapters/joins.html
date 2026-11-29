@@ -80,10 +80,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c0f8fdcabbb5dbef018c81b5181a8397.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-dc9f5fc0f996687a6857ae5a69d42718.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ffc0ba6e154e821110dfdee1f1cdc141.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -1042,6 +1042,7 @@ globalThis.qwebrCreateInteractiveElement = function (qwebrCounter, qwebrOptions)
   resetButton.type = 'button';
   resetButton.id = 'qwebr-button-reset-' + qwebrCounter;
   resetButton.title = 'Start over';
+  resetButton.setAttribute('aria-label', 'Start over: reset this code');
   resetButton.innerHTML = '<i class="fa-solid fa-arrows-rotate"></i>';
 
   // Create Copy button
@@ -1050,6 +1051,7 @@ globalThis.qwebrCreateInteractiveElement = function (qwebrCounter, qwebrOptions)
   copyButton.type = 'button';
   copyButton.id = 'qwebr-button-copy-' + qwebrCounter;
   copyButton.title = 'Copy code';
+  copyButton.setAttribute('aria-label', 'Copy code');
   copyButton.innerHTML = '<i class="fa-regular fa-copy"></i>';
 
   // Append buttons to the rightButtonsDiv
@@ -1070,7 +1072,8 @@ globalThis.qwebrCreateInteractiveElement = function (qwebrCounter, qwebrOptions)
   var outputCodeAreaDiv = document.createElement('div');
   outputCodeAreaDiv.id = 'qwebr-output-code-area-' + qwebrCounter;
   outputCodeAreaDiv.className = 'qwebr-output-code-area';
-  outputCodeAreaDiv.setAttribute('aria-live', 'assertive');
+  // GEOG 215: polite, so long output doesn't cut off the screen reader.
+  outputCodeAreaDiv.setAttribute('aria-live', 'polite');
 
   // Create pre element inside output code area
   var preElement = document.createElement('pre');
@@ -1118,7 +1121,8 @@ globalThis.qwebrCreateNonInteractiveOutputElement = function(qwebrCounter, qwebr
   var outputCodeAreaDiv = document.createElement('div');
   outputCodeAreaDiv.id = 'qwebr-output-code-area-' + qwebrCounter;
   outputCodeAreaDiv.className = 'qwebr-output-code-area';
-  outputCodeAreaDiv.setAttribute('aria-live', 'assertive');
+  // GEOG 215: polite, so long output doesn't cut off the screen reader.
+  outputCodeAreaDiv.setAttribute('aria-live', 'polite');
 
   // Create pre element inside output code area
   var preElement = document.createElement('pre');
@@ -1582,6 +1586,12 @@ globalThis.qwebrComputeEngine = async function(
                     canvas.style.height = options["out-height"];
                 }
 
+                // GEOG 215: a text alternative for the plot, from the cell's
+                // `#| fig-alt:` line (WCAG 1.1.1).
+                const alt = String(options["fig-alt"] || "").replace(/^["']|["']$/g, "");
+                canvas.setAttribute("role", "img");
+                canvas.setAttribute("aria-label", alt || "Plot drawn by the R code above.");
+
                 // Apply styling
                 canvas.style.display = "block";
                 canvas.style.margin = "auto";
@@ -1700,6 +1710,7 @@ globalThis.qwebrExecuteCode = async function (
 <link rel="stylesheet" href="../assets/reader-settings.css">
 <link rel="stylesheet" href="../assets/welcome.css">
 <link rel="stylesheet" href="../assets/reading-time.css">
+<link rel="stylesheet" href="../assets/a11y.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -2234,7 +2245,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
       hideCursorInOverviewRuler: true,  // Remove cursor indictor in right hand side scroll bar
       readOnly: qwebrOptions['read-only'] ?? false,
       quickSuggestions: qwebrOptions['editor-quick-suggestions'] ?? false,
-      wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off")
+      wordWrap: (qwebrOptions['editor-word-wrap'] == 'true' ? "on" : "off"),
+      // GEOG 215: name the editor and say how to leave it (WCAG 2.1.2).
+      ariaLabel: "R code editor. Tab adds spaces; press Escape and then Tab to leave the editor. Shift+Enter runs the code."
+    });
+
+    // GEOG 215: Tab normally indents, which traps keyboard users in the
+    // editor. Straight after Escape, Tab (or Shift+Tab) moves focus out to the
+    // next (or previous) control on the page instead.
+    let qwebrEscaped = false;
+    editor.onKeyDown((e) => {
+      if (e.keyCode === monaco.KeyCode.Escape) { qwebrEscaped = true; return; }
+      const wasEscaped = qwebrEscaped;
+      qwebrEscaped = false;
+      if (e.keyCode !== monaco.KeyCode.Tab || !wasEscaped) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const focusable = Array.from(document.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter((n) => !editorDiv.contains(n) && n.offsetParent !== null);
+      const after = (n) => editorDiv.compareDocumentPosition(n) & Node.DOCUMENT_POSITION_FOLLOWING;
+      const target = e.shiftKey
+        ? focusable.filter((n) => !after(n)).pop()
+        : focusable.find((n) => after(n));
+      if (target) target.focus();
     });
 
     // Store the official counter ID to be used in keyboard shortcuts
@@ -2661,7 +2695,7 @@ Table&nbsp;15.2: Four kinds of spatial join. The arrow points from the source la
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;"></th>
+<th style="text-align: left;">Spatial relationship</th>
 <th style="text-align: left;"><strong>Simple</strong>: attach one matching record</th>
 <th style="text-align: left;"><strong>Summarized</strong>: aggregate all matches</th>
 </tr>
@@ -2873,16 +2907,47 @@ update_total_correct = function() {
   }
 }
 
-/* webex-solution button toggling function */
+/* webex-solution button toggling function. The hint itself is in a
+   wrapper that is really hidden (not just cut off by the box's height), so
+   screen readers and the Tab key skip it until it's opened. */
 b_func = function() {
   console.log("webex: toggle hide");
 
   var cl = this.parentElement.classList;
-  if (cl.contains('open')) {
-    cl.remove("open");
-  } else {
-    cl.add("open");
-  }
+  var body = this.parentElement.querySelector(".webex-solution-body");
+  var open = !cl.contains('open');
+  cl.toggle("open", open);
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+  if (body) body.hidden = !open;
+}
+
+/* ---- Accessibility additions (GEOG 215) ----------------------------------
+   Each question's drop-down or text box is named by its question text, and
+   right/wrong is also said in words, in a live region next to the box, so
+   screen readers hear it. */
+webex_question_text = function(control) {
+  var holder = control.closest("li, p") || control.parentElement;
+  var copy = holder.cloneNode(true);
+  copy.querySelectorAll("select, input, .webex-icon, .webex-sr").forEach(function(n) { n.remove(); });
+  var text = copy.textContent.replace(/\s+/g, " ").trim();
+  var list = control.closest("ol");
+  var item = control.closest("li");
+  var num = "";
+  if (list && item) num = "Question " + (Array.prototype.indexOf.call(list.children, item) + 1) + ": ";
+  return (num + text).slice(0, 240);
+}
+
+webex_say = function(control, text) {
+  var icon = control.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var sr = icon.querySelector(".webex-sr");
+  if (sr) sr.textContent = text;
+}
+
+webex_feedback = function(control) {
+  if (control.classList.contains("webex-correct")) return "Correct";
+  if (control.classList.contains("webex-incorrect")) return "Not quite, try again";
+  return "";
 }
 
 /* check answers */
@@ -2943,6 +3008,10 @@ solveme_func = function(e) {
     }
   }
 
+  // Say right or wrong once the answer is entered (Enter, Tab away), not on
+  // every keystroke.
+  webex_say(this, e && e.type === "change" ? webex_feedback(this) : "");
+
   update_total_correct();
 }
 
@@ -2960,6 +3029,7 @@ select_func = function(e) {
   } else if (this.value != "blank") {
     cl.add("webex-incorrect");
   }
+  webex_say(this, webex_feedback(this));
 
   update_total_correct();
 }
@@ -2995,6 +3065,18 @@ window.onload = function() {
 
   for (var i = 0; i < buttons.length; i++) {
     if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      var sol = buttons[i].parentElement;
+      var body = document.createElement("div");
+      body.className = "webex-solution-body";
+      body.id = "webex-solution-" + i;
+      body.hidden = true;
+      Array.prototype.slice.call(sol.childNodes).forEach(function(n) {
+        if (n !== buttons[i]) body.appendChild(n);
+      });
+      sol.appendChild(body);
+      buttons[i].type = "button";
+      buttons[i].setAttribute("aria-expanded", "false");
+      buttons[i].setAttribute("aria-controls", body.id);
       buttons[i].onclick = b_func;
     }
   }
@@ -3012,6 +3094,7 @@ window.onload = function() {
 
     let spn = document.createElement("span");
     spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
     check_sections[i].appendChild(spn);
   }
 
@@ -3041,7 +3124,8 @@ window.onload = function() {
     solveme[i].onkeyup = solveme_func;
     solveme[i].onchange = solveme_func;
 
-    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    solveme[i].setAttribute("aria-label", webex_question_text(solveme[i]) + " Type your answer.");
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr sds-sr-only' role='status'></span></span>")
   }
 
   /* set up radiogroups */
@@ -3054,7 +3138,10 @@ window.onload = function() {
   var selects = document.getElementsByClassName("webex-select");
   for (var i = 0; i < selects.length; i++) {
     selects[i].onchange = select_func;
-    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    selects[i].setAttribute("aria-label", webex_question_text(selects[i]) + " Choose an answer.");
+    var blank = selects[i].querySelector('option[value="blank"]');
+    if (blank && !blank.textContent) blank.textContent = "Choose an answer";
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr sds-sr-only' role='status'></span></span>")
   }
 
   update_total_correct();
@@ -3200,6 +3287,50 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Accessibility helpers for every page (see assets/a11y.css):
+  - wraps each wide table in a box that scrolls sideways on its own, so the
+    page itself doesn't (WCAG 1.4.10 Reflow). A box that actually scrolls can
+    be focused, so keyboard users can scroll it with the arrow keys.
+-->
+<script>
+(function () {
+  "use strict";
+  function wrapTables() {
+    document.querySelectorAll("#quarto-document-content table").forEach(function (t) {
+      if (t.closest(".sds-table-scroll, .grade-bundles, .sds-quiz, .qwebr-output-code-area")) return;
+      var box = document.createElement("div");
+      box.className = "sds-table-scroll";
+      t.parentNode.insertBefore(box, t);
+      box.appendChild(t);
+    });
+    refresh();
+  }
+  // Only boxes that really overflow get a Tab stop and a name.
+  function refresh() {
+    document.querySelectorAll(".sds-table-scroll").forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls) {
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        var cap = box.querySelector("caption");
+        var fig = box.closest("figure");
+        var figcap = fig && fig.querySelector("figcaption");
+        var name = (cap && cap.textContent) || (figcap && figcap.textContent) || "Table";
+        box.setAttribute("aria-label", name.trim().slice(0, 120) + " (scrolls sideways)");
+      } else {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wrapTables);
+  else wrapTables();
+  var timer = null;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(refresh, 200); });
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
