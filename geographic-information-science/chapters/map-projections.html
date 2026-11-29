@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-58aeb932f9769ef5b136914697361c15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -503,7 +503,7 @@ Figure&nbsp;4.1: From the Earth to a map. Each layer is built on the one below. 
 <p>There is a catch, and it is the main idea of this chapter: <strong>every flat map distorts the Earth</strong>. You cannot flatten an orange peel without stretching or tearing it, and you cannot flatten the Earth without distorting shape, area, distance, or direction. Choosing a projection means choosing which errors you can live with. By the end of this chapter you will know how to make that choice for your own GIS work.</p>
 <section id="sec-what" class="level2" data-number="4.1">
 <h2 data-number="4.1" class="anchored" data-anchor-id="sec-what"><span class="header-section-number">4.1</span> What is a map projection?</h2>
-<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">map projection</span></strong> is a set of equations that converts <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> on the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> into <em>x, y</em> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinates</span> on a flat plane. Every projected map, every web map, and every measurement of distance or area in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> depends on one.</p>
+<p>A <strong><span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">map projection</span></strong> is a set of equations that converts <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> on the <span class="glossary-term" data-def="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> into <em>x, y</em> <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> on a flat plane. Every projected map, every web map, and every measurement of distance or area in a <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> depends on one.</p>
 <p>The classic way to picture a projection is with light. Put a light bulb inside a transparent globe, hold a screen against it, and the light casts the coastlines and the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-graticule" data-term="graticule">graticule</span> onto the screen (<a href="#fig-light" class="quarto-xref">Figure&nbsp;<span>4.2</span></a>). Where the screen touches the globe, the image is exact. Farther away, the shadows stretch, and evenly spaced points on the globe spread farther and farther apart on the screen.</p>
 <div id="fig-light" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A cross-section of a globe as a pale blue circle, with a yellow light source at its center. A thick navy line, the map plane, touches the top of the circle. Orange rays run from the light through evenly spaced green dots on the upper half of the circle to red dots on the map plane. Near the top, where the plane touches the globe, labeled point of tangency, no distortion, the red dots are close to the green ones. Toward the edges the red dots spread farther and farther apart, labeled spread farther apart on the map.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -534,7 +534,7 @@ Figure&nbsp;4.2: The light-bulb picture of a projection. A light at the globe’
 <h2 data-number="4.2" class="anchored" data-anchor-id="sec-distortion"><span class="header-section-number">4.2</span> Every projection distorts something</h2>
 <section id="four-properties" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="four-properties"><span class="header-section-number">4.2.1</span> Four properties</h3>
-<p>A map can preserve four properties of the globe, each one named for the kind of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span> that keeps it:</p>
+<p>A map can preserve four properties of the globe, each one named for the kind of <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span> that keeps it:</p>
 <ul>
 <li><strong>Shape.</strong> A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal" data-term="conformal">conformal</span></strong> projection keeps local angles true, so small shapes look right. A tiny circle on the globe is still a circle on the map, though it may be larger or smaller.</li>
 <li><strong>Area.</strong> An <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area</span></strong> (or <em>equivalent</em>) projection keeps relative size true. A county twice as large as another on the ground is twice as large on the map.</li>
@@ -553,7 +553,7 @@ Figure&nbsp;4.2: The light-bulb picture of a projection. A light at the globe’
 <img src="../images/map-projections/four-projections.png" class="img-fluid figure-img" alt="Four world maps with red circles or ellipses spaced every 30 degrees. Mercator, conformal: a rectangular map where the circles stay round but grow much larger toward the top and bottom; caption, circles stay round, but grow toward the poles. Mollweide, equal-area: an oval map where every shape covers the same area, but those near the edges are squashed into thin tilted ellipses; caption, every circle covers the same area, but they stretch. Azimuthal equidistant: a round map centered on a yellow star at Chapel Hill, where the shapes near the center are round and those near the edge of the circle are stretched into long crescents; caption, distances from Chapel Hill, at the center, are true. Robinson, compromise: an oval-ish map with flat top and bottom, where the shapes grow and flatten moderately toward the poles; caption, nothing exact, every error is kept moderate.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-four-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: Four projections of the same world, with identical circles (each 500 km across on the ground) drawn every 30°. On the conformal <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mercator" data-term="Mercator">Mercator</span> they stay round but grow toward the poles. On the equal-area Mollweide they keep their area but stretch. On an azimuthal equidistant map centered on Chapel Hill, distances from the center are true. On the Robinson compromise, no property is exact.
+Figure&nbsp;4.3: Four projections of the same world, with identical circles (each 500 km across on the ground) drawn every 30°. On the conformal <span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span> they stay round but grow toward the poles. On the equal-area Mollweide they keep their area but stretch. On an azimuthal equidistant map centered on Chapel Hill, distances from the center are true. On the Robinson compromise, no property is exact.
 </figcaption>
 </figure>
 </div>
@@ -561,7 +561,7 @@ Figure&nbsp;4.3: Four projections of the same world, with identical circles (eac
 <section id="mercator-and-reality" class="level3" data-number="4.2.3">
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="mercator-and-reality"><span class="header-section-number">4.2.3</span> Mercator and reality</h3>
 <p>The most famous map projection is the one Gerardus Mercator, a Flemish mapmaker, published in 1569 for sailors. On a <strong>Mercator</strong> map, a line of constant compass bearing, called a <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rhumb-line" data-term="rhumb line">rhumb line</span></em>, is a straight line. A navigator could draw a straight line from port to port, read its angle, and steer that compass course the whole way. The Mercator is conformal, so small shapes and angles are right, which is what made it so useful at sea.</p>
-<p>The price is area. To keep shapes right while the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-meridian" data-term="meridian">meridians</span> stay <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parallel" data-term="parallel">parallel</span>, Mercator stretches the map north and south as much as it stretches east and west, and that stretch grows with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span>. On a Mercator map, the scale at any latitude is the <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-secant" data-term="secant">secant</span></em> of the latitude (1 ÷ cos), and areas are enlarged by the square of that. At 60° north or south, a place looks <strong>four times</strong> larger than it is. Near the poles, the enlargement goes to infinity, which is why Mercator maps are always cut off before the poles.</p>
+<p>The price is area. To keep shapes right while the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-meridian" data-term="meridian">meridians</span> stay <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parallel" data-term="parallel">parallel</span>, Mercator stretches the map north and south as much as it stretches east and west, and that stretch grows with <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span>. On a Mercator map, the scale at any latitude is the <em><span class="glossary-term" data-def="gloss-secant" data-term="secant">secant</span></em> of the latitude (1 ÷ cos), and areas are enlarged by the square of that. At 60° north or south, a place looks <strong>four times</strong> larger than it is. Near the poles, the enlargement goes to infinity, which is why Mercator maps are always cut off before the poles.</p>
 <p>The classic example is Greenland and Africa (<a href="#fig-greenland" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>). On a Mercator map they look about the same size. In fact, Africa, about 30 million km², is roughly <strong>14 times</strong> larger than Greenland, about 2.2 million km². Countries near the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, like Brazil, Indonesia, and the Democratic Republic of the Congo, barely change size; countries far from it, like Canada, Russia, and Greenland, swell.</p>
 <div id="fig-greenland" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two maps of the Atlantic side of the world, from Greenland to southern Africa. Left, On a Mercator map: blue Greenland at the top is huge, nearly as tall as Africa below it, which is green. A small dashed red outline of Greenland at its true size sits inside central Africa, covering only a narrow strip. Right, At true size, equal-area: Greenland at the top is a small blue shape, and green Africa is very large. The same dashed red outline of Greenland sits in the middle of Africa, small compared with the continent.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -590,7 +590,7 @@ Figure&nbsp;4.4: Greenland (blue) and Africa (green) on a Mercator map (left) an
 </section>
 <section id="web-mercator-for-display-not-measurement" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="web-mercator-for-display-not-measurement"><span class="header-section-number">4.2.4</span> Web Mercator: for display, not measurement</h3>
-<p>Look at almost any web map, such as Google Maps, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>, Bing Maps, or an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-basemap" data-term="basemap">basemap</span>, and you are looking at <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span></strong>, code <strong>EPSG:3857</strong>. It treats the Earth as a sphere while using <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> latitude and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span>, which makes the math fast. Its great strength is that the whole world fits in a square, which can be cut into square <strong>tiles</strong> at every zoom level: one tile at zoom 0, four at zoom 1, sixteen at zoom 2, and so on (<a href="#fig-tiles" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>). Your browser only downloads the tiles you are looking at, which is why web maps scroll and zoom so smoothly.</p>
+<p>Look at almost any web map, such as Google Maps, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>, Bing Maps, or an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-basemap" data-term="basemap">basemap</span>, and you are looking at <strong><span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span></strong>, code <strong>EPSG:3857</strong>. It treats the Earth as a sphere while using <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> latitude and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span>, which makes the math fast. Its great strength is that the whole world fits in a square, which can be cut into square <strong>tiles</strong> at every zoom level: one tile at zoom 0, four at zoom 1, sixteen at zoom 2, and so on (<a href="#fig-tiles" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>). Your browser only downloads the tiles you are looking at, which is why web maps scroll and zoom so smoothly.</p>
 <div id="fig-tiles" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square world maps on the Mercator projection, side by side. Zoom 0, 1 tile: one square. Zoom 1, 4 tiles: the same map divided into a 2 by 2 grid. Zoom 2, 16 tiles: a 4 by 4 grid.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -612,18 +612,18 @@ Figure&nbsp;4.5: Web Mercator divides the world into square tiles. Each zoom lev
 <li>comparing regions at different latitudes, and</li>
 <li>anything near the poles.</li>
 </ul>
-<p>If you collect data from a web map, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproject" data-term="reproject">reproject</span> it to an equal-area or a local projection, such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span>, before you calculate areas or distances.</p>
+<p>If you collect data from a web map, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproject" data-term="reproject">reproject</span> it to an equal-area or a local projection, such as <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> or <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span>, before you calculate areas or distances.</p>
 </section>
 </section>
 <section id="sec-made" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="sec-made"><span class="header-section-number">4.3</span> How projections are made</h2>
 <section id="three-developable-surfaces" class="level3" data-number="4.3.1">
 <h3 data-number="4.3.1" class="anchored" data-anchor-id="three-developable-surfaces"><span class="header-section-number">4.3.1</span> Three developable surfaces</h3>
-<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-developable-surface" data-term="developable surface">developable surface</span></strong> is a shape that can be unrolled flat without stretching or tearing. Three are used for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">map projections</span>: the plane, the cylinder, and the cone (<a href="#fig-surfaces" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>).</p>
+<p>A <strong><span class="glossary-term" data-def="gloss-developable-surface" data-term="developable surface">developable surface</span></strong> is a shape that can be unrolled flat without stretching or tearing. Three are used for <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">map projections</span>: the plane, the cylinder, and the cone (<a href="#fig-surfaces" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>).</p>
 <ul>
-<li><strong>Planar</strong> (or <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuthal" data-term="azimuthal">azimuthal</span></strong>): a flat plane touches the globe at one point. Distortion grows in rings around that point, so planar projections suit the polar regions, or maps centered on one place.</li>
-<li><strong>Cylindrical</strong>: a cylinder wraps the globe. In its normal position it touches the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, which suits the tropics, or a world map. Turned on its side, as in the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-transverse-mercator" data-term="Transverse Mercator">Transverse Mercator</span> below, it suits regions that run north to south.</li>
-<li><strong>Conic</strong>: a cone sits over one hemisphere like a hat and touches it along a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parallel" data-term="parallel">parallel</span>. Conic projections suit mid-latitude regions that run east to west, such as the contiguous United States.</li>
+<li><strong>Planar</strong> (or <strong><span class="glossary-term" data-def="gloss-azimuthal" data-term="azimuthal">azimuthal</span></strong>): a flat plane touches the globe at one point. Distortion grows in rings around that point, so planar projections suit the polar regions, or maps centered on one place.</li>
+<li><strong>Cylindrical</strong>: a cylinder wraps the globe. In its normal position it touches the <span class="glossary-term" data-def="gloss-equator" data-term="equator">equator</span>, which suits the tropics, or a world map. Turned on its side, as in the <span class="glossary-term" data-def="gloss-transverse-mercator" data-term="Transverse Mercator">Transverse Mercator</span> below, it suits regions that run north to south.</li>
+<li><strong>Conic</strong>: a cone sits over one hemisphere like a hat and touches it along a <span class="glossary-term" data-def="gloss-parallel" data-term="parallel">parallel</span>. Conic projections suit mid-latitude regions that run east to west, such as the contiguous United States.</li>
 </ul>
 <div id="fig-surfaces" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top row, three sketches. Planar, azimuthal: a flat sheet touching the top of a globe at one red point, labeled touches at one point. Cylindrical: a cylinder wrapped around a globe, touching it along a red line at the equator, labeled touches along the equator. Conic: a cone sitting on top of a globe like a hat, touching it along a red circle, labeled touches along a parallel. Below, labeled unrolled flat, each surface becomes a map: a round map of the Northern Hemisphere centered on the North Pole; a rectangular world map with a square grid; and a fan-shaped world map with curved parallels and meridians that meet at a point at the top.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -631,7 +631,7 @@ Figure&nbsp;4.5: Web Mercator divides the world into square tiles. Each zoom lev
 <img src="../images/map-projections/developable-surfaces.png" class="img-fluid figure-img" alt="Top row, three sketches. Planar, azimuthal: a flat sheet touching the top of a globe at one red point, labeled touches at one point. Cylindrical: a cylinder wrapped around a globe, touching it along a red line at the equator, labeled touches along the equator. Conic: a cone sitting on top of a globe like a hat, touching it along a red circle, labeled touches along a parallel. Below, labeled unrolled flat, each surface becomes a map: a round map of the Northern Hemisphere centered on the North Pole; a rectangular world map with a square grid; and a fan-shaped world map with curved parallels and meridians that meet at a point at the top.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-surfaces-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.6: The three developable surfaces (top) and the maps they make when unrolled flat (bottom): a polar azimuthal map, a cylindrical (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mercator" data-term="Mercator">Mercator</span>) map, and a conic (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span>) map.
+Figure&nbsp;4.6: The three developable surfaces (top) and the maps they make when unrolled flat (bottom): a polar azimuthal map, a cylindrical (<span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span>) map, and a conic (<span class="glossary-term" data-def="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span>) map.
 </figcaption>
 </figure>
 </div>
@@ -641,10 +641,10 @@ Figure&nbsp;4.6: The three developable surfaces (top) and the maps they make whe
 <h3 data-number="4.3.2" class="anchored" data-anchor-id="tangent-and-secant"><span class="header-section-number">4.3.2</span> Tangent and secant</h3>
 <p>A projection surface can touch the globe in one place or cut through it (<a href="#fig-secant" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>).</p>
 <ul>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tangent" data-term="tangent">tangent</span></strong> surface touches the Earth along one line, or at one point for a planar projection.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-secant" data-term="secant">secant</span></strong> surface cuts through the Earth along two lines, or along a circle for a planar projection.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-tangent" data-term="tangent">tangent</span></strong> surface touches the Earth along one line, or at one point for a planar projection.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-secant" data-term="secant">secant</span></strong> surface cuts through the Earth along two lines, or along a circle for a planar projection.</li>
 </ul>
-<p>Where the surface meets the Earth, scale is exact. These are the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-standard-line" data-term="standard line">standard lines</span></strong> (or a standard point). When standard lines follow parallels of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span>, as on a conic projection, they are called <strong>standard parallels</strong>. The ratio of distance on the map to distance on the ground, compared with the map’s stated scale, is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span></strong>: exactly 1 on a standard line, less than 1 where the map shrinks the Earth, and more than 1 where it stretches it.</p>
+<p>Where the surface meets the Earth, scale is exact. These are the <strong><span class="glossary-term" data-def="gloss-standard-line" data-term="standard line">standard lines</span></strong> (or a standard point). When standard lines follow parallels of <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span>, as on a conic projection, they are called <strong>standard parallels</strong>. The ratio of distance on the map to distance on the ground, compared with the map’s stated scale, is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span></strong>: exactly 1 on a standard line, less than 1 where the map shrinks the Earth, and more than 1 where it stretches it.</p>
 <div id="fig-secant" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two cross-sections. Left, Tangent, touches at one place: an arc of the Earth's surface with an orange line, the map surface, touching it at one red point at the top, labeled standard point or line, scale is exact. Right, Secant, cuts through in two places: the orange map surface line cuts through the arc at two red points, labeled standard lines, scale is exact. Between them, two green points A and B on the arc are projected down to green squares a and b on the line, which are closer together. Outside the right standard line, two purple points D and E on the arc project out to purple squares d and e on the line, which are farther apart. Text reads: between the standard lines, ab is shorter than AB; outside them, de is longer than DE.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-secant-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -663,7 +663,7 @@ Figure&nbsp;4.7: Tangent (left) and secant (right) projection surfaces in cross-
 <div id="tbl-properties" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-properties-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;4.1: Projections are named for the property they preserve. No projection can be both <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal" data-term="conformal">conformal</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area</span>.
+Table&nbsp;4.1: Projections are named for the property they preserve. No projection can be both <span class="glossary-term" data-def="gloss-conformal" data-term="conformal">conformal</span> and <span class="glossary-term" data-def="gloss-equal-area" data-term="equal-area">equal-area</span>.
 </figcaption>
 <div aria-describedby="tbl-properties-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -696,7 +696,7 @@ Table&nbsp;4.1: Projections are named for the property they preserve. No project
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Distance from one or two points</td>
-<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equidistant" data-term="equidistant">Equidistant</span></td>
+<td style="text-align: left;"><span class="glossary-term" data-def="gloss-equidistant" data-term="equidistant">Equidistant</span></td>
 <td style="text-align: left;">Azimuthal Equidistant, Equidistant Conic</td>
 <td style="text-align: left;">Distances from a city or an airport</td>
 </tr>
@@ -708,7 +708,7 @@ Table&nbsp;4.1: Projections are named for the property they preserve. No project
 </tr>
 <tr class="odd">
 <td style="text-align: left;">None exactly; all errors moderate</td>
-<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-compromise-projection" data-term="compromise projection">Compromise</span></td>
+<td style="text-align: left;"><span class="glossary-term" data-def="gloss-compromise-projection" data-term="compromise projection">Compromise</span></td>
 <td style="text-align: left;">Robinson, Winkel Tripel</td>
 <td style="text-align: left;">World maps for general reference</td>
 </tr>
@@ -717,7 +717,7 @@ Table&nbsp;4.1: Projections are named for the property they preserve. No project
 </div>
 </figure>
 </div>
-<p>On a <strong>gnomonic</strong> projection, every great circle (Chapter 3) is a straight line. Navigators once used gnomonic charts to plot the shortest route between two ports, then copied it onto a Mercator chart as a series of short <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rhumb-line" data-term="rhumb line">rhumb lines</span> they could actually steer.</p>
+<p>On a <strong>gnomonic</strong> projection, every great circle (Chapter 3) is a straight line. Navigators once used gnomonic charts to plot the shortest route between two ports, then copied it onto a Mercator chart as a series of short <span class="glossary-term" data-def="gloss-rhumb-line" data-term="rhumb line">rhumb lines</span> they could actually steer.</p>
 <div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -737,12 +737,12 @@ Table&nbsp;4.1: Projections are named for the property they preserve. No project
 <h2 data-number="4.4" class="anchored" data-anchor-id="sec-us"><span class="header-section-number">4.4</span> Projections for the United States</h2>
 <section id="lambert-conformal-conic" class="level3" data-number="4.4.1">
 <h3 data-number="4.4.1" class="anchored" data-anchor-id="lambert-conformal-conic"><span class="header-section-number">4.4.1</span> Lambert Conformal Conic</h3>
-<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span></strong> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span>, published by Johann Heinrich Lambert in 1772, uses a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-secant" data-term="secant">secant</span> cone that cuts the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> along two <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-standard-line" data-term="standard line">standard parallels</span>. Scale is exact on both, slightly too small between them, and too large outside them. For the contiguous United States, standard parallels at 33° N and 45° N keep the scale error within about 1 percent across most of the country (<a href="#fig-scale-error" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>, left).</p>
-<p>On the map, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-meridian" data-term="meridian">meridians</span> are straight lines that converge toward a point beyond the pole, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parallel" data-term="parallel">parallels</span> are arcs of circles centered on that point, which gives the map its fan shape. Because it is <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal" data-term="conformal">conformal</span>, Lambert Conformal Conic keeps local angles and shapes. That is why it is used for U.S. aeronautical charts, where pilots need true angles, and for the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> zones of states that are wider east to west than north to south, like North Carolina and Tennessee.</p>
+<p>The <strong><span class="glossary-term" data-def="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span></strong> <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span>, published by Johann Heinrich Lambert in 1772, uses a <span class="glossary-term" data-def="gloss-secant" data-term="secant">secant</span> cone that cuts the <span class="glossary-term" data-def="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> along two <span class="glossary-term" data-def="gloss-standard-line" data-term="standard line">standard parallels</span>. Scale is exact on both, slightly too small between them, and too large outside them. For the contiguous United States, standard parallels at 33° N and 45° N keep the scale error within about 1 percent across most of the country (<a href="#fig-scale-error" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>, left).</p>
+<p>On the map, <span class="glossary-term" data-def="gloss-meridian" data-term="meridian">meridians</span> are straight lines that converge toward a point beyond the pole, and <span class="glossary-term" data-def="gloss-parallel" data-term="parallel">parallels</span> are arcs of circles centered on that point, which gives the map its fan shape. Because it is <span class="glossary-term" data-def="gloss-conformal" data-term="conformal">conformal</span>, Lambert Conformal Conic keeps local angles and shapes. That is why it is used for U.S. aeronautical charts, where pilots need true angles, and for the <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> zones of states that are wider east to west than north to south, like North Carolina and Tennessee.</p>
 </section>
 <section id="transverse-mercator" class="level3" data-number="4.4.2">
 <h3 data-number="4.4.2" class="anchored" data-anchor-id="transverse-mercator"><span class="header-section-number">4.4.2</span> Transverse Mercator</h3>
-<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-transverse-mercator" data-term="Transverse Mercator">Transverse Mercator</span></strong> is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mercator" data-term="Mercator">Mercator</span> turned 90°. Instead of touching the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, the cylinder touches the Earth along a chosen <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-central-meridian" data-term="central meridian">central meridian</span></em>. Scale is true along that meridian, or along two lines parallel to it in the secant version, and error grows east and west of it (<a href="#fig-scale-error" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>, right). Like the Mercator, it is conformal.</p>
+<p>The <strong><span class="glossary-term" data-def="gloss-transverse-mercator" data-term="Transverse Mercator">Transverse Mercator</span></strong> is the <span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span> turned 90°. Instead of touching the <span class="glossary-term" data-def="gloss-equator" data-term="equator">equator</span>, the cylinder touches the Earth along a chosen <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-central-meridian" data-term="central meridian">central meridian</span></em>. Scale is true along that meridian, or along two lines parallel to it in the secant version, and error grows east and west of it (<a href="#fig-scale-error" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>, right). Like the Mercator, it is conformal.</p>
 <div id="fig-scale-error" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two maps of the contiguous United States shaded by scale error. Left, Lambert Conformal Conic, standard parallels at 33 and 45 degrees north: curved contour lines run east to west across the country. A blue band through the middle, from Kansas to Virginia, is about minus 0.5 percent. Lines marked 0 percent run across the northern and southern parts of the country. Beyond them the shading turns red, reaching plus 1 percent along the Canadian border and plus 3 percent at the southern tip of Texas and Florida. Right, Transverse Mercator, central meridian 96 degrees west, two lines of true scale: straight contour lines run north to south. A blue band through the Great Plains is about minus 0.5 to minus 1 percent, between two lines marked 0 percent. The error grows to plus 1 percent and then plus 3 percent and more toward both coasts, which are shaded deep red.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-scale-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -753,11 +753,11 @@ Figure&nbsp;4.8: Scale error across the contiguous United States on a Lambert Co
 </figcaption>
 </figure>
 </div>
-<p>A single Transverse Mercator for the whole country would be too distorted at the coasts. But in a narrow strip along its central meridian it is very accurate. So it is used in narrow zones: the State Plane zones of north–south states such as Illinois and Vermont, and the sixty zones of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span>.</p>
+<p>A single Transverse Mercator for the whole country would be too distorted at the coasts. But in a narrow strip along its central meridian it is very accurate. So it is used in narrow zones: the State Plane zones of north–south states such as Illinois and Vermont, and the sixty zones of <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span>.</p>
 </section>
 <section id="universal-transverse-mercator-utm" class="level3" data-number="4.4.3">
 <h3 data-number="4.4.3" class="anchored" data-anchor-id="universal-transverse-mercator-utm"><span class="header-section-number">4.4.3</span> Universal Transverse Mercator (UTM)</h3>
-<p>The <strong>Universal Transverse Mercator (UTM)</strong> system divides the world, from 80° S to 84° N, into <strong>60 zones</strong>, each <strong>6° of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span></strong> wide. The zones are numbered eastward from 180° longitude, so zone 1 runs from 180° W to 174° W. The contiguous United States falls in zones 10 to 19 (<a href="#fig-utm" class="quarto-xref">Figure&nbsp;<span>4.9</span></a>). Each zone has a north and a south half, such as 17N and 17S, on either side of the equator.</p>
+<p>The <strong>Universal Transverse Mercator (UTM)</strong> system divides the world, from 80° S to 84° N, into <strong>60 zones</strong>, each <strong>6° of <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span></strong> wide. The zones are numbered eastward from 180° longitude, so zone 1 runs from 180° W to 174° W. The contiguous United States falls in zones 10 to 19 (<a href="#fig-utm" class="quarto-xref">Figure&nbsp;<span>4.9</span></a>). Each zone has a north and a south half, such as 17N and 17S, on either side of the equator.</p>
 <div id="fig-utm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A map of the contiguous United States on an equal-area projection, with ten slanted navy lines running north to south dividing it into zones numbered 10 to 19 from west to east. A dashed red line runs down the middle of each zone. North Carolina is shaded green and straddles the line between zones 17 and 18.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-utm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -770,8 +770,8 @@ Figure&nbsp;4.9: UTM zones 10 to 19 across the contiguous United States. Each zo
 </div>
 <p>Each zone is its own secant Transverse Mercator projection:</p>
 <ul>
-<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span> on the central meridian is 0.9996</strong>, so the two lines of true scale sit about 180 km on either side of it, and the error stays below about 1 part in 1,000 across the zone.</li>
-<li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">Coordinates</span> are in <strong>meters</strong>: an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-easting" data-term="easting">easting</span> and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-northing" data-term="northing">northing</span>.</li>
+<li>The <strong><span class="glossary-term" data-def="gloss-scale-factor" data-term="scale factor">scale factor</span> on the central meridian is 0.9996</strong>, so the two lines of true scale sit about 180 km on either side of it, and the error stays below about 1 part in 1,000 across the zone.</li>
+<li><span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">Coordinates</span> are in <strong>meters</strong>: an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-easting" data-term="easting">easting</span> and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-northing" data-term="northing">northing</span>.</li>
 <li>The central meridian is given a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-easting" data-term="false easting">false easting</span> of 500,000 m</strong>, so every easting in the zone is positive. In the Northern Hemisphere, northings are measured from the equator; in the Southern Hemisphere, the equator is given a false northing of 10,000,000 m, so southern northings stay positive too.</li>
 </ul>
 <p>A UTM coordinate needs its zone to make sense. Chapel Hill is at about 676,000 m E, 3,976,000 m N in zone 17N. The same numbers in zone 18N would land about 540 km farther east, in the Atlantic Ocean, because each zone measures its eastings from its own central meridian.</p>
@@ -795,7 +795,7 @@ Figure&nbsp;4.10: North Carolina’s coordinate system zones. The dashed line at
 <li>States that are wide east to west, like Tennessee, use Lambert Conformal Conic; states that are long north to south, like Illinois, use Transverse Mercator. The Alaska panhandle uses an oblique Mercator.</li>
 <li>Zones are kept small enough that scale error stays at <strong>1 part in 10,000 or better</strong>: no more than 1 meter in 10 kilometers.</li>
 </ul>
-<p><strong>North Carolina has a single State Plane zone</strong>, a Lambert Conformal Conic with standard parallels at 34° 20′ N and 36° 10′ N (<a href="#fig-nc-zones" class="quarto-xref">Figure&nbsp;<span>4.10</span></a>). In a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> you will usually meet it as <strong>EPSG:32119</strong>, NAD83 / North Carolina in meters, or <strong>EPSG:2264</strong>, the same projection in U.S. survey feet. They are the same projection with different units, so always check which units a dataset uses. Most North Carolina state and county data, including NC OneMap’s, is in State Plane feet.</p>
+<p><strong>North Carolina has a single State Plane zone</strong>, a Lambert Conformal Conic with standard parallels at 34° 20′ N and 36° 10′ N (<a href="#fig-nc-zones" class="quarto-xref">Figure&nbsp;<span>4.10</span></a>). In a <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> you will usually meet it as <strong>EPSG:32119</strong>, NAD83 / North Carolina in meters, or <strong>EPSG:2264</strong>, the same projection in U.S. survey feet. They are the same projection with different units, so always check which units a dataset uses. Most North Carolina state and county data, including NC OneMap’s, is in State Plane feet.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -819,13 +819,13 @@ For Dare County alone, UTM zone 18N or NC State Plane both work well; zone 17N w
 </section>
 <section id="sec-crs" class="level2" data-number="4.5">
 <h2 data-number="4.5" class="anchored" data-anchor-id="sec-crs"><span class="header-section-number">4.5</span> Coordinate reference systems and EPSG codes</h2>
-<p>In software, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span> never travels alone. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference system</span> (CRS)</strong> bundles a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodetic-datum" data-term="geodetic datum">datum</span>, a projection with its parameters (the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-standard-line" data-term="standard line">standard parallels</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-central-meridian" data-term="central meridian">central meridian</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-easting" data-term="false easting">false easting</span>, and so on), and the units.</p>
+<p>In software, a <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span> never travels alone. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference system</span> (CRS)</strong> bundles a <span class="glossary-term" data-def="gloss-geodetic-datum" data-term="geodetic datum">datum</span>, a projection with its parameters (the <span class="glossary-term" data-def="gloss-standard-line" data-term="standard line">standard parallels</span>, <span class="glossary-term" data-def="gloss-central-meridian" data-term="central meridian">central meridian</span>, <span class="glossary-term" data-def="gloss-scale-factor" data-term="scale factor">scale factor</span>, <span class="glossary-term" data-def="gloss-false-easting" data-term="false easting">false easting</span>, and so on), and the units.</p>
 <p>There are two kinds of CRS:</p>
 <ul>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span></strong> gives positions in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span>, in <strong>degrees</strong>, on a datum (Chapter 3).</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span></strong> gives positions in <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span>, in <strong>degrees</strong>, on a datum (Chapter 3).</li>
 <li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span></strong> gives positions in <em>x</em> and <em>y</em>, in <strong>linear units</strong> such as meters or feet, on a projection built on a datum.</li>
 </ul>
-<p>Since there are thousands of coordinate reference systems, each is given a short numeric code. The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-epsg-code" data-term="EPSG code">EPSG</span></strong> registry, started by the European Petroleum Survey Group and now maintained by the International Association of Oil and Gas Producers (IOGP), lists them all, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-postgis" data-term="PostGIS">PostGIS</span>, and most web tools use its codes (<a href="#tbl-epsg" class="quarto-xref">Table&nbsp;<span>4.2</span></a>).</p>
+<p>Since there are thousands of coordinate reference systems, each is given a short numeric code. The <strong><span class="glossary-term" data-def="gloss-epsg-code" data-term="EPSG code">EPSG</span></strong> registry, started by the European Petroleum Survey Group and now maintained by the International Association of Oil and Gas Producers (IOGP), lists them all, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-postgis" data-term="PostGIS">PostGIS</span>, and most web tools use its codes (<a href="#tbl-epsg" class="quarto-xref">Table&nbsp;<span>4.2</span></a>).</p>
 <div id="tbl-epsg" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-epsg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -850,25 +850,25 @@ Table&nbsp;4.2: EPSG codes you will meet most often in North Carolina.
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">4326</td>
-<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS 84</span></td>
+<td style="text-align: left;"><span class="glossary-term" data-def="gloss-wgs84" data-term="WGS84">WGS 84</span></td>
 <td style="text-align: left;">Geographic: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gps" data-term="GPS">GPS</span> and web data</td>
 <td style="text-align: left;">Degrees</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">4269</td>
-<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nad83" data-term="NAD83">NAD83</span></td>
+<td style="text-align: left;"><span class="glossary-term" data-def="gloss-nad83" data-term="NAD83">NAD83</span></td>
 <td style="text-align: left;">Geographic: U.S. federal data</td>
 <td style="text-align: left;">Degrees</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">3857</td>
-<td style="text-align: left;">WGS 84 / <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-mercator" data-term="Web Mercator">Pseudo-Mercator</span></td>
+<td style="text-align: left;">WGS 84 / <span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">Pseudo-Mercator</span></td>
 <td style="text-align: left;">Projected: web maps</td>
 <td style="text-align: left;">Meters</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">26917</td>
-<td style="text-align: left;">NAD83 / <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 17N</td>
+<td style="text-align: left;">NAD83 / <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 17N</td>
 <td style="text-align: left;">Projected: NC west of 78° W</td>
 <td style="text-align: left;">Meters</td>
 </tr>
@@ -881,7 +881,7 @@ Table&nbsp;4.2: EPSG codes you will meet most often in North Carolina.
 <tr class="even">
 <td style="text-align: left;">32119</td>
 <td style="text-align: left;">NAD83 / North Carolina</td>
-<td style="text-align: left;">Projected: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">NC State Plane</span></td>
+<td style="text-align: left;">Projected: <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">NC State Plane</span></td>
 <td style="text-align: left;">Meters</td>
 </tr>
 <tr class="odd">
@@ -892,8 +892,8 @@ Table&nbsp;4.2: EPSG codes you will meet most often in North Carolina.
 </tr>
 <tr class="even">
 <td style="text-align: left;">5070</td>
-<td style="text-align: left;">NAD83 / <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-albers-equal-area-conic" data-term="Albers Equal-Area Conic">Conus Albers</span></td>
-<td style="text-align: left;">Projected: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area</span>, contiguous U.S.</td>
+<td style="text-align: left;">NAD83 / <span class="glossary-term" data-def="gloss-albers-equal-area-conic" data-term="Albers Equal-Area Conic">Conus Albers</span></td>
+<td style="text-align: left;">Projected: <span class="glossary-term" data-def="gloss-equal-area" data-term="equal-area">equal-area</span>, contiguous U.S.</td>
 <td style="text-align: left;">Meters</td>
 </tr>
 </tbody>
@@ -903,39 +903,39 @@ Table&nbsp;4.2: EPSG codes you will meet most often in North Carolina.
 </div>
 <p>Two rules follow from this table:</p>
 <ol type="1">
-<li><strong>Never measure distance or area in a geographic CRS.</strong> A degree of longitude is 111 km at the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span> and 90 km in Chapel Hill (Chapter 3), so “square degrees” mean nothing on the ground. Measure in a projected CRS in meters or feet.</li>
+<li><strong>Never measure distance or area in a geographic CRS.</strong> A degree of longitude is 111 km at the <span class="glossary-term" data-def="gloss-equator" data-term="equator">equator</span> and 90 km in Chapel Hill (Chapter 3), so “square degrees” mean nothing on the ground. Measure in a projected CRS in meters or feet.</li>
 <li><strong>Never measure in Web Mercator (3857).</strong> It uses meters, but its meters are stretched, by about 24 percent in each direction at Chapel Hill’s latitude and more farther north.</li>
 </ol>
-<p>When <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span> won’t line up, the first thing to check is whether each one has the correct CRS defined.</p>
+<p>When <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> won’t line up, the first thing to check is whether each one has the correct CRS defined.</p>
 </section>
 <section id="sec-choosing" class="level2" data-number="4.6">
 <h2 data-number="4.6" class="anchored" data-anchor-id="sec-choosing"><span class="header-section-number">4.6</span> Choosing a projection</h2>
-<p>So what is the best <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span>? There is no single answer. The best projection depends on two questions: <strong>where is your study area</strong>, and <strong>what will you measure?</strong></p>
+<p>So what is the best <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span>? There is no single answer. The best projection depends on two questions: <strong>where is your study area</strong>, and <strong>what will you measure?</strong></p>
 <p><strong>1. Pick a projection designed for your area.</strong> A local system keeps distortion smallest.</p>
 <ul>
-<li>Working in eastern North Carolina, east of 78° W? <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 18N.</li>
-<li>Working in Chapel Hill, or across North Carolina? <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">North Carolina State Plane</span>.</li>
-<li>Working across North America or the contiguous United States? A North American <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span>, or an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-albers-equal-area-conic" data-term="Albers Equal-Area Conic">Albers Equal-Area Conic</span> if you are comparing areas.</li>
+<li>Working in eastern North Carolina, east of 78° W? <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 18N.</li>
+<li>Working in Chapel Hill, or across North Carolina? <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">North Carolina State Plane</span>.</li>
+<li>Working across North America or the contiguous United States? A North American <span class="glossary-term" data-def="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span>, or an <span class="glossary-term" data-def="gloss-albers-equal-area-conic" data-term="Albers Equal-Area Conic">Albers Equal-Area Conic</span> if you are comparing areas.</li>
 </ul>
 <p><strong>2. Pick a projection that preserves the properties you need, where you need them.</strong></p>
 <ul>
-<li>Measuring area, or mapping density? Choose <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area</span></strong>.</li>
-<li>Measuring distance from a point? Choose <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equidistant" data-term="equidistant">equidistant</span></strong>, such as an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuthal" data-term="azimuthal">azimuthal</span> equidistant centered on that point.</li>
+<li>Measuring area, or mapping density? Choose <strong><span class="glossary-term" data-def="gloss-equal-area" data-term="equal-area">equal-area</span></strong>.</li>
+<li>Measuring distance from a point? Choose <strong><span class="glossary-term" data-def="gloss-equidistant" data-term="equidistant">equidistant</span></strong>, such as an <span class="glossary-term" data-def="gloss-azimuthal" data-term="azimuthal">azimuthal</span> equidistant centered on that point.</li>
 <li>Measuring direction from a starting point? Choose <strong>azimuthal</strong>, centered on that point.</li>
-<li>Need shapes and angles to look right? Choose <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal" data-term="conformal">conformal</span></strong>. A conformal projection does not preserve area, so it is not a substitute for equal-area when you measure area.</li>
+<li>Need shapes and angles to look right? Choose <strong><span class="glossary-term" data-def="gloss-conformal" data-term="conformal">conformal</span></strong>. A conformal projection does not preserve area, so it is not a substitute for equal-area when you measure area.</li>
 </ul>
 <p><strong>3. Using elevation data? Pick a projection whose horizontal units match your elevation units.</strong> Slope and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-hillshade" data-term="hillshade">hillshade</span> calculations divide a change in height by a distance across the ground. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">digital elevation model</span> with heights in feet on a projection in meters produces slopes that are off by a factor of about 3.3, the number of feet in a meter.</p>
 <p>For a small study area, such as a county or a city, any good local projection works, and the differences among them are smaller than the errors in most data. The bigger your study area, the more the choice matters.</p>
 </section>
 <section id="sec-software" class="level2" data-number="4.7">
 <h2 data-number="4.7" class="anchored" data-anchor-id="sec-software"><span class="header-section-number">4.7</span> Projections in QGIS and ArcGIS Pro</h2>
-<p>Both programs <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproject" data-term="reproject">reproject</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span> <strong>on the fly</strong>: each layer keeps its own <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span>, and the software converts it to the map’s CRS as it draws. In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, the project’s CRS is shown in the lower-right corner of the window; click it to change it. In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the map’s CRS is set in the map’s Properties, on the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">Coordinate Systems</span> tab. By default, both programs take the CRS of the first layer you add.</p>
+<p>Both programs <span class="glossary-term" data-def="gloss-reproject" data-term="reproject">reproject</span> <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> <strong>on the fly</strong>: each layer keeps its own <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span>, and the software converts it to the map’s CRS as it draws. In <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, the project’s CRS is shown in the lower-right corner of the window; click it to change it. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the map’s CRS is set in the map’s Properties, on the <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">Coordinate Systems</span> tab. By default, both programs take the CRS of the first layer you add.</p>
 <p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-on-the-fly-reprojection" data-term="on-the-fly reprojection">On-the-fly reprojection</span> is convenient, but it can hide problems. Two tasks are easy to confuse:</p>
 <ul>
-<li><strong>Defining</strong> a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span> tells the software what CRS a layer is <em>already</em> in, when that information is missing or wrong, for example when a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-shapefile" data-term="shapefile">shapefile</span> has lost its <code>.prj</code> file (Chapter 2). The coordinates don’t change. In QGIS this is <strong>Assign Projection</strong> (or setting the CRS in Layer Properties); in ArcGIS Pro it is the <strong>Define Projection</strong> tool.</li>
+<li><strong>Defining</strong> a <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span> tells the software what CRS a layer is <em>already</em> in, when that information is missing or wrong, for example when a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-shapefile" data-term="shapefile">shapefile</span> has lost its <code>.prj</code> file (Chapter 2). The coordinates don’t change. In QGIS this is <strong>Assign Projection</strong> (or setting the CRS in Layer Properties); in ArcGIS Pro it is the <strong>Define Projection</strong> tool.</li>
 <li><strong>Projecting</strong> (or reprojecting) a layer converts its coordinates into a new CRS and saves a new layer. In QGIS this is <strong>Reproject Layer</strong>; in ArcGIS Pro it is the <strong>Project</strong> tool, or <strong>Project <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">Raster</span></strong> for rasters.</li>
 </ul>
-<p>Defining the wrong CRS is a classic mistake. A layer in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> that is wrongly defined as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> feet is read as a few feet from the projection’s origin, so it shows up as a tiny speck far from where it belongs; in a world map, one wrongly defined in meters appears near 0° latitude and 0° longitude, in the ocean off West Africa. A layer in State Plane feet wrongly defined as degrees may not appear at all, because its numbers, in the millions, are far outside the range of latitude and longitude. If a layer shows up in the wrong place, check its defined CRS first. Project a layer, rather than relying on on-the-fly reprojection, before you measure lengths or areas, run <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay-analysis" data-term="overlay analysis">overlay</span> tools, or share the data.</p>
+<p>Defining the wrong CRS is a classic mistake. A layer in <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> that is wrongly defined as <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> feet is read as a few feet from the projection’s origin, so it shows up as a tiny speck far from where it belongs; in a world map, one wrongly defined in meters appears near 0° latitude and 0° longitude, in the ocean off West Africa. A layer in State Plane feet wrongly defined as degrees may not appear at all, because its numbers, in the millions, are far outside the range of latitude and longitude. If a layer shows up in the wrong place, check its defined CRS first. Project a layer, rather than relying on on-the-fly reprojection, before you measure lengths or areas, run <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay-analysis" data-term="overlay analysis">overlay</span> tools, or share the data.</p>
 </section>
 <section id="check-your-understanding" class="level2" data-number="4.8">
 <h2 data-number="4.8" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">4.8</span> Check your understanding</h2>
@@ -959,28 +959,28 @@ Show hint for question 4
 <section id="summary" class="level2" data-number="4.9">
 <h2 data-number="4.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.9</span> Summary</h2>
 <ul>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">map projection</span></strong> is a set of equations that converts <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> into flat <em>x, y</em> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinates</span>. It sits on top of an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodetic-datum" data-term="geodetic datum">datum</span>.</li>
-<li><strong>Every flat map distorts</strong> shape, area, distance, or direction. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal" data-term="conformal">Conformal</span></strong> projections keep local shapes, <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area</span></strong> projections keep area, <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equidistant" data-term="equidistant">equidistant</span></strong> projections keep distance from one or two points, and <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuthal" data-term="azimuthal">azimuthal</span></strong> projections keep direction from a center. No projection is both conformal and equal-area. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s indicatrix</span></strong> shows the distortion.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mercator" data-term="Mercator">Mercator</span></strong> is conformal and great for navigation, but it enlarges areas toward the poles: four times at 60°. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span></strong> (EPSG:3857), the projection of web maps, is for display, not measurement.</li>
-<li>Projections are built on three <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-developable-surface" data-term="developable surface">developable surfaces</span></strong>: the plane, the cylinder, and the cone. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tangent" data-term="tangent">tangent</span></strong> surface touches the Earth; a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-secant" data-term="secant">secant</span></strong> surface cuts it, spreading the error. Scale is exact on <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-standard-line" data-term="standard line">standard lines</span></strong>, and error grows away from them.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span></strong> suits mid-latitude regions that run east to west; <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-transverse-mercator" data-term="Transverse Mercator">Transverse Mercator</span></strong> suits regions that run north to south.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span></strong> divides the world into 60 zones, 6° wide, each a secant Transverse Mercator in meters. North Carolina spans zones 17N and 18N, split at 78° W.</li>
-<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane Coordinate System</span></strong> has about 120 zones, with error held to 1 part in 10,000. North Carolina’s single zone is a Lambert Conformal Conic, EPSG:32119 in meters or 2264 in feet.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference system</span></strong> bundles a datum, a projection, and units, and is identified by an <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-epsg-code" data-term="EPSG code">EPSG code</span></strong>. <strong>Geographic</strong> systems are in degrees; <strong>projected</strong> systems are in meters or feet. Never measure in degrees or in Web Mercator.</li>
-<li>Choose a projection designed for your area and one that preserves what you will measure. <strong>Define</strong> a projection to fix missing CRS information; <strong>project</strong> a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> to convert its coordinates.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">map projection</span></strong> is a set of equations that converts <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> into flat <em>x, y</em> <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span>. It sits on top of an <span class="glossary-term" data-def="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> and a <span class="glossary-term" data-def="gloss-geodetic-datum" data-term="geodetic datum">datum</span>.</li>
+<li><strong>Every flat map distorts</strong> shape, area, distance, or direction. <strong><span class="glossary-term" data-def="gloss-conformal" data-term="conformal">Conformal</span></strong> projections keep local shapes, <strong><span class="glossary-term" data-def="gloss-equal-area" data-term="equal-area">equal-area</span></strong> projections keep area, <strong><span class="glossary-term" data-def="gloss-equidistant" data-term="equidistant">equidistant</span></strong> projections keep distance from one or two points, and <strong><span class="glossary-term" data-def="gloss-azimuthal" data-term="azimuthal">azimuthal</span></strong> projections keep direction from a center. No projection is both conformal and equal-area. <strong><span class="glossary-term" data-def="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s indicatrix</span></strong> shows the distortion.</li>
+<li><strong><span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span></strong> is conformal and great for navigation, but it enlarges areas toward the poles: four times at 60°. <strong><span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span></strong> (EPSG:3857), the projection of web maps, is for display, not measurement.</li>
+<li>Projections are built on three <strong><span class="glossary-term" data-def="gloss-developable-surface" data-term="developable surface">developable surfaces</span></strong>: the plane, the cylinder, and the cone. A <strong><span class="glossary-term" data-def="gloss-tangent" data-term="tangent">tangent</span></strong> surface touches the Earth; a <strong><span class="glossary-term" data-def="gloss-secant" data-term="secant">secant</span></strong> surface cuts it, spreading the error. Scale is exact on <strong><span class="glossary-term" data-def="gloss-standard-line" data-term="standard line">standard lines</span></strong>, and error grows away from them.</li>
+<li><strong><span class="glossary-term" data-def="gloss-lambert-conformal-conic" data-term="Lambert Conformal Conic">Lambert Conformal Conic</span></strong> suits mid-latitude regions that run east to west; <strong><span class="glossary-term" data-def="gloss-transverse-mercator" data-term="Transverse Mercator">Transverse Mercator</span></strong> suits regions that run north to south.</li>
+<li><strong><span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span></strong> divides the world into 60 zones, 6° wide, each a secant Transverse Mercator in meters. North Carolina spans zones 17N and 18N, split at 78° W.</li>
+<li>The <strong><span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane Coordinate System</span></strong> has about 120 zones, with error held to 1 part in 10,000. North Carolina’s single zone is a Lambert Conformal Conic, EPSG:32119 in meters or 2264 in feet.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference system</span></strong> bundles a datum, a projection, and units, and is identified by an <strong><span class="glossary-term" data-def="gloss-epsg-code" data-term="EPSG code">EPSG code</span></strong>. <strong>Geographic</strong> systems are in degrees; <strong>projected</strong> systems are in meters or feet. Never measure in degrees or in Web Mercator.</li>
+<li>Choose a projection designed for your area and one that preserves what you will measure. <strong>Define</strong> a projection to fix missing CRS information; <strong>project</strong> a <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> to convert its coordinates.</li>
 </ul>
 </section>
 <section id="exercises" class="level2" data-number="4.10">
 <h2 data-number="4.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.10</span> Exercises</h2>
 <ol type="1">
-<li><strong>Tissot at home.</strong> Open <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, add a world countries <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> (Natural Earth works well), and change the project <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span> to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mercator" data-term="Mercator">Mercator</span>, Mollweide, Robinson, and an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuthal" data-term="azimuthal">azimuthal</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equidistant" data-term="equidistant">equidistant</span> centered on Chapel Hill. Describe how Greenland, Antarctica, and Africa change on each.</li>
-<li><strong>True size.</strong> Use The True Size Of… (<a href="https://www.thetruesize.com" class="uri">https://www.thetruesize.com</a>) to drag North Carolina, Texas, and Greenland to the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span> and to the Arctic. Describe what happens and explain why, using the word <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal" data-term="conformal">conformal</span></em>.</li>
-<li><strong>Measure an area three ways.</strong> In QGIS or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, calculate the area of North Carolina’s counties in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-mercator" data-term="Web Mercator">EPSG:3857</span>, EPSG:32119, and EPSG:5070. Which answers agree? Which is far off, and by about how much? Why?</li>
-<li><strong>Find the zone.</strong> Which <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone are each of these in: Asheville, Wilmington, Denver, Seattle, and your hometown? (Zone number = the whole number part of (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> + 180) ÷ 6, plus 1.)</li>
-<li><strong>Read a CRS.</strong> Look up EPSG:32119 at <a href="https://epsg.io/32119" class="uri">https://epsg.io/32119</a>. Find its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodetic-datum" data-term="geodetic datum">datum</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-standard-line" data-term="standard line">standard parallels</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> of origin, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-central-meridian" data-term="central meridian">central meridian</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-easting" data-term="false easting">false easting</span>, and units.</li>
+<li><strong>Tissot at home.</strong> Open <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, add a world countries <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> (Natural Earth works well), and change the project <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span> to <span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span>, Mollweide, Robinson, and an <span class="glossary-term" data-def="gloss-azimuthal" data-term="azimuthal">azimuthal</span> <span class="glossary-term" data-def="gloss-equidistant" data-term="equidistant">equidistant</span> centered on Chapel Hill. Describe how Greenland, Antarctica, and Africa change on each.</li>
+<li><strong>True size.</strong> Use The True Size Of… (<a href="https://www.thetruesize.com" class="uri">https://www.thetruesize.com</a>) to drag North Carolina, Texas, and Greenland to the <span class="glossary-term" data-def="gloss-equator" data-term="equator">equator</span> and to the Arctic. Describe what happens and explain why, using the word <em><span class="glossary-term" data-def="gloss-conformal" data-term="conformal">conformal</span></em>.</li>
+<li><strong>Measure an area three ways.</strong> In QGIS or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, calculate the area of North Carolina’s counties in <span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">EPSG:3857</span>, EPSG:32119, and EPSG:5070. Which answers agree? Which is far off, and by about how much? Why?</li>
+<li><strong>Find the zone.</strong> Which <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone are each of these in: Asheville, Wilmington, Denver, Seattle, and your hometown? (Zone number = the whole number part of (<span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> + 180) ÷ 6, plus 1.)</li>
+<li><strong>Read a CRS.</strong> Look up EPSG:32119 at <a href="https://epsg.io/32119" class="uri">https://epsg.io/32119</a>. Find its <span class="glossary-term" data-def="gloss-geodetic-datum" data-term="geodetic datum">datum</span>, <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span>, <span class="glossary-term" data-def="gloss-standard-line" data-term="standard line">standard parallels</span>, <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> of origin, <span class="glossary-term" data-def="gloss-central-meridian" data-term="central meridian">central meridian</span>, <span class="glossary-term" data-def="gloss-false-easting" data-term="false easting">false easting</span>, and units.</li>
 <li><strong>Choose a projection.</strong> For each project, choose a projection or CRS and explain why: (a) the area of every wetland in Orange County, NC; (b) a map of flight distances from RDU airport; (c) a world map of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">population density</span>; (d) a map of the Arctic Ocean’s sea ice; (e) a statewide map of North Carolina for a highway department.</li>
 <li><strong>Wrong CRS.</strong> A classmate’s layer of North Carolina schools shows up as a tiny cluster in the ocean off West Africa, near 0° latitude and 0° longitude. What has gone wrong, and how would you fix it?</li>
-<li><strong>Units and slope.</strong> You have a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">digital elevation model</span> with elevations in feet, in a projection in meters. What will happen to a slope calculation? How would you fix it?</li>
+<li><strong>Units and slope.</strong> You have a <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">digital elevation model</span> with elevations in feet, in a projection in meters. What will happen to a slope calculation? How would you fix it?</li>
 </ol>
 </section>
 <section id="further-reading-and-online-resources" class="level2" data-number="4.11">
@@ -988,12 +988,12 @@ Show hint for question 4
 <section id="books-and-open-textbooks" class="level3" data-number="4.11.1">
 <h3 data-number="4.11.1" class="anchored" data-anchor-id="books-and-open-textbooks"><span class="header-section-number">4.11.1</span> Books and open textbooks</h3>
 <ul>
-<li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals: A First Text on Geographic Information Systems</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. Chapter 3, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesy" data-term="geodesy">Geodesy</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">Projections</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">Coordinate Systems</span>,” covers <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-developable-surface" data-term="developable surface">developable surfaces</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> in depth.</li>
-<li><em>Understanding GIS through Sustainable Development Goals</em>, by Paul Holloway <span class="citation" data-cites="holloway2023">(Holloway 2023)</span>. Its chapter on coordinate systems and projections includes worked examples in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</li>
+<li><em><span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals: A First Text on Geographic Information Systems</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. Chapter 3, “<span class="glossary-term" data-def="gloss-geodesy" data-term="geodesy">Geodesy</span>, <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">Projections</span>, and <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">Coordinate Systems</span>,” covers <span class="glossary-term" data-def="gloss-developable-surface" data-term="developable surface">developable surfaces</span>, <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span>, and <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> in depth.</li>
+<li><em>Understanding GIS through Sustainable Development Goals</em>, by Paul Holloway <span class="citation" data-cites="holloway2023">(Holloway 2023)</span>. Its chapter on coordinate systems and projections includes worked examples in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</li>
 <li><em>Map Projections: A Working Manual</em>, by John P. Snyder <span class="citation" data-cites="snyder1987">(Snyder 1987)</span>, USGS Professional Paper 1395. The standard reference for the mathematics and use of dozens of projections: <a href="https://pubs.usgs.gov/publication/pp1395" class="uri">https://pubs.usgs.gov/publication/pp1395</a>.</li>
 <li><em>Flattening the Earth: Two Thousand Years of Map Projections</em>, by John P. Snyder (University of Chicago Press, 1993), the history of map projections.</li>
 <li><em>How to Lie with Maps</em>, by Mark Monmonier (3rd ed., University of Chicago Press, 2018). Its chapter on projections shows how a projection can shape a message.</li>
-<li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rhumb-line" data-term="rhumb line">Rhumb Lines</span> and Map Wars: A Social History of the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mercator" data-term="Mercator">Mercator Projection</span></em>, by Mark Monmonier (University of Chicago Press, 2004), on the Mercator and the Peters debate.</li>
+<li><em><span class="glossary-term" data-def="gloss-rhumb-line" data-term="rhumb line">Rhumb Lines</span> and Map Wars: A Social History of the <span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator Projection</span></em>, by Mark Monmonier (University of Chicago Press, 2004), on the Mercator and the Peters debate.</li>
 <li><em>The Nature of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data" data-term="spatial data">Geographic Information</span></em>, by David DiBiase and colleagues at Penn State. Chapter 2 covers plane coordinate systems, UTM, and State Plane: <a href="https://www.e-education.psu.edu/natureofgeoinfo/c2.html" class="uri">https://www.e-education.psu.edu/natureofgeoinfo/c2.html</a>.</li>
 <li><em>Intro to GIS and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">Spatial Analysis</span></em>, by Manuel Gimond. The chapter “Coordinate Systems” includes a gallery of projections: <a href="https://mgimond.github.io/Spatial/chp09_0.html" class="uri">https://mgimond.github.io/Spatial/chp09_0.html</a>.</li>
 <li><em>Essentials of Geographic Information Systems</em>, by Jonathan Campbell and Michael Shin. Chapter 2 covers map projections: <a href="https://open.umn.edu/opentextbooks/textbooks/67" class="uri">https://open.umn.edu/opentextbooks/textbooks/67</a>.</li>
@@ -1019,7 +1019,7 @@ Show hint for question 4
 <li>The True Size Of…, drag countries around a Mercator map to see their real size: <a href="https://www.thetruesize.com" class="uri">https://www.thetruesize.com</a>.</li>
 <li>Neil Kaye’s animated “Mercator projection vs.&nbsp;the true size of each country,” widely shared since 2019. Search for “Neil Kaye true size Mercator.”</li>
 <li>Engaging Data, “Mercator Puzzle Redux,” a game of placing countries at their true size: <a href="https://engaging-data.com/country-sizes-mercator/" class="uri">https://engaging-data.com/country-sizes-mercator/</a>.</li>
-<li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span> Wiki, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span>” and “Slippy map tilenames,” on how web map tiles work: <a href="https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames" class="uri">https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames</a>.</li>
+<li><span class="glossary-term" data-def="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span> Wiki, “<span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span>” and “Slippy map tilenames,” on how web map tiles work: <a href="https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames" class="uri">https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames</a>.</li>
 <li><em>The Guardian</em>, “Boston public schools map switch aims to amend 500 years of distortion” (March 2017), on the switch to Gall-Peters.</li>
 <li><em>The West Wing</em>, season 2, “Somebody’s Going to Emergency, Somebody’s Going to Jail” (2001), the famous scene in which cartographers argue for the Gall-Peters projection.</li>
 </ul>
@@ -1029,8 +1029,8 @@ Show hint for question 4
 <ul>
 <li>NGS, State Plane Coordinate System of 2022 (SPCS2022) and the State Plane zones of 1983: <a href="https://geodesy.noaa.gov/SPCS/" class="uri">https://geodesy.noaa.gov/SPCS/</a>.</li>
 <li>NGS, <em>State Plane Coordinate System of 1983</em>, NOAA Manual NOS NGS 5, by James Stem: <a href="https://geodesy.noaa.gov/library/pdfs/NOAA_Manual_NOS_NGS_0005.pdf" class="uri">https://geodesy.noaa.gov/library/pdfs/NOAA_Manual_NOS_NGS_0005.pdf</a>.</li>
-<li>epsg.io, a searchable list of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference systems</span>; for example, North Carolina State Plane in meters: <a href="https://epsg.io/32119" class="uri">https://epsg.io/32119</a>.</li>
-<li>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-epsg-code" data-term="EPSG code">EPSG</span> Geodetic Parameter Dataset, the official registry: <a href="https://epsg.org" class="uri">https://epsg.org</a>.</li>
+<li>epsg.io, a searchable list of <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference systems</span>; for example, North Carolina State Plane in meters: <a href="https://epsg.io/32119" class="uri">https://epsg.io/32119</a>.</li>
+<li>The <span class="glossary-term" data-def="gloss-epsg-code" data-term="EPSG code">EPSG</span> Geodetic Parameter Dataset, the official registry: <a href="https://epsg.org" class="uri">https://epsg.org</a>.</li>
 <li>Spatial Reference, another searchable list of coordinate systems with their definitions in many formats: <a href="https://spatialreference.org" class="uri">https://spatialreference.org</a>.</li>
 </ul>
 </section>
@@ -1039,7 +1039,7 @@ Show hint for question 4
 <ul>
 <li>QGIS User Guide, “Working with Projections”: <a href="https://docs.qgis.org/latest/en/docs/user_manual/working_with_projections/working_with_projections.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/working_with_projections/working_with_projections.html</a>.</li>
 <li>QGIS, <em>A Gentle Introduction to GIS</em>, “Coordinate Reference Systems”: <a href="https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/coordinate_reference_systems.html" class="uri">https://docs.qgis.org/latest/en/docs/gentle_gis_introduction/coordinate_reference_systems.html</a>.</li>
-<li>QGIS Training Manual, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproject" data-term="reproject">Reprojecting</span> and Transforming Data”: <a href="https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/reproject_transform.html" class="uri">https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/reproject_transform.html</a>.</li>
+<li>QGIS Training Manual, “<span class="glossary-term" data-def="gloss-reproject" data-term="reproject">Reprojecting</span> and Transforming Data”: <a href="https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/reproject_transform.html" class="uri">https://docs.qgis.org/latest/en/docs/training_manual/vector_analysis/reproject_transform.html</a>.</li>
 <li>ArcGIS Pro, “Define Projection” and “Project” tools: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/define-projection.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/define-projection.htm</a> and <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/project.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/project.htm</a>.</li>
 <li>ArcGIS Pro, “Specify a coordinate system for a map”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/properties/specify-a-coordinate-system.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/mapping/properties/specify-a-coordinate-system.htm</a>.</li>
 <li>Learn ArcGIS, “Choose the right projection”: <a href="https://learn.arcgis.com/en/projects/choose-the-right-projection/" class="uri">https://learn.arcgis.com/en/projects/choose-the-right-projection/</a>.</li>
@@ -1196,6 +1196,36 @@ free of charge. QGIS and GRASS GIS are open source.</span>
 
 </main> <!-- /main -->
 <script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
 
 /* update total correct if #webex-total_correct exists */
 update_total_correct = function() {
@@ -1283,6 +1313,11 @@ solveme_func = function(e) {
     }
   }
 
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
   update_total_correct();
 }
 
@@ -1300,6 +1335,8 @@ select_func = function(e) {
   } else if (this.value != "blank") {
     cl.add("webex-incorrect");
   }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
 
   update_total_correct();
 }
@@ -1365,6 +1402,10 @@ window.onload = function() {
     solveme[i].setAttribute("autocapitalize", "off");
     solveme[i].setAttribute("spellcheck", "false");
     solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
 
     /* adjust answer for ignorecase or nospaces */
     var cl = solveme[i].classList;
@@ -1381,7 +1422,7 @@ window.onload = function() {
     solveme[i].onkeyup = solveme_func;
     solveme[i].onchange = solveme_func;
 
-    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   /* set up radiogroups */
@@ -1394,7 +1435,11 @@ window.onload = function() {
   var selects = document.getElementsByClassName("webex-select");
   for (var i = 0; i < selects.length; i++) {
     selects[i].onchange = select_func;
-    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   update_total_correct();
@@ -1540,6 +1585,71 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

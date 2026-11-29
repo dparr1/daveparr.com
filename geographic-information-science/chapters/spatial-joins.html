@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-58aeb932f9769ef5b136914697361c15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -509,7 +509,7 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="7.1" class="anchored" data-anchor-id="sec-spatial-join"><span class="header-section-number">7.1</span> What is a spatial join?</h2>
 <section id="location-instead-of-a-key" class="level3" data-number="7.1.1">
 <h3 data-number="7.1.1" class="anchored" data-anchor-id="location-instead-of-a-key"><span class="header-section-number">7.1.1</span> Location instead of a key</h3>
-<p>An <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute</span> join matches records whose <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key fields</span> hold the same value (<a href="#fig-attribute-vs-spatial" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, left). A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> matches features whose geometries have a spatial relationship (<a href="#fig-attribute-vs-spatial" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, right). Instead of asking “does this <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fips-code" data-term="FIPS code">FIPS code</span> equal that one?”, the software asks “does this point fall inside that <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span>?” or “which of these airports is closest to this city?”</p>
+<p>An <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attribute</span> join matches records whose <span class="glossary-term" data-def="gloss-key" data-term="key">key fields</span> hold the same value (<a href="#fig-attribute-vs-spatial" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, left). A <strong><span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> matches features whose geometries have a spatial relationship (<a href="#fig-attribute-vs-spatial" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, right). Instead of asking “does this <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fips-code" data-term="FIPS code">FIPS code</span> equal that one?”, the software asks “does this point fall inside that <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygon</span>?” or “which of these airports is closest to this city?”</p>
 <div id="fig-attribute-vs-spatial" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left, two small tables of North Carolina counties and populations linked by arrows between matching FIPS codes in different row orders. Right, four colored polygons named Alder, Birch, Cedar, and Dogwood, with red cross symbols for EMS calls scattered inside them.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-attribute-vs-spatial-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -522,20 +522,20 @@ Figure&nbsp;7.1: Left: an attribute join matches rows by a shared key. Right: a 
 </div>
 <p>Everything else about a join stays the same:</p>
 <ul>
-<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination layer</span></strong> (ArcGIS calls it the target features) is the one whose features you keep, and to which fields are added.</li>
+<li>The <strong><span class="glossary-term" data-def="gloss-destination-table" data-term="destination table">destination layer</span></strong> (ArcGIS calls it the target features) is the one whose features you keep, and to which fields are added.</li>
 <li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-source-table" data-term="source table">source layer</span></strong> (the join features) supplies the fields.</li>
 <li>The output is one table: every field of the destination layer, followed by the fields of the matching source feature. Destination features with no match are kept, with NULL in the new fields, unless you ask for matched features only.</li>
 </ul>
-<p>Unlike an attribute join in the <em>Joins</em> tab, a spatial join usually writes a <strong>new <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span></strong>. Your original layers are not changed.</p>
+<p>Unlike an attribute join in the <em>Joins</em> tab, a spatial join usually writes a <strong>new <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span></strong>. Your original layers are not changed.</p>
 </section>
 <section id="spatial-relationships" class="level3" data-number="7.1.2">
 <h3 data-number="7.1.2" class="anchored" data-anchor-id="spatial-relationships"><span class="header-section-number">7.1.2</span> Spatial relationships</h3>
 <p>Every spatial join needs a rule for deciding which source features match a destination feature. The rules come in two families:</p>
 <ul>
 <li><strong>Inside</strong> relationships test containment or overlap: a point inside a polygon, a line crossing a polygon, a polygon within another polygon. In this chapter we call a join that uses them an <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inside-join" data-term="inside join">inside join</span></strong>.</li>
-<li><strong>Distance</strong> relationships test proximity: the closest feature, or every feature within a set distance. A join that uses them is a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span></strong>.</li>
+<li><strong>Distance</strong> relationships test proximity: the closest feature, or every feature within a set distance. A join that uses them is a <strong><span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span></strong>.</li>
 </ul>
-<p>The software calls these rules <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">spatial predicates</span></strong> (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>’s <em>geometric predicates</em>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <em>match options</em>). The names you will see in the tool dialogs are:</p>
+<p>The software calls these rules <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">spatial predicates</span></strong> (<span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>’s <em>geometric predicates</em>, <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <em>match options</em>). The names you will see in the tool dialogs are:</p>
 <div id="tbl-predicates" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-predicates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -619,10 +619,10 @@ Table&nbsp;7.1: Spatial predicates in QGIS and ArcGIS Pro.
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-four-kinds"><span class="header-section-number">7.2</span> Four kinds of spatial join</h2>
 <section id="simple-or-summarized-inside-or-distance" class="level3" data-number="7.2.1">
 <h3 data-number="7.2.1" class="anchored" data-anchor-id="simple-or-summarized-inside-or-distance"><span class="header-section-number">7.2.1</span> Simple or summarized, inside or distance</h3>
-<p>Every <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span> can be described with two choices (<a href="#fig-four-kinds" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>):</p>
+<p>Every <span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial join</span> can be described with two choices (<a href="#fig-four-kinds" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>):</p>
 <ul>
 <li><strong>Inside or distance:</strong> is the relationship containment or proximity?</li>
-<li><strong>Simple or summarized:</strong> does each destination feature receive the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attributes</span> of <em>one</em> source feature, or a <em>summary</em> of many?</li>
+<li><strong>Simple or summarized:</strong> does each destination feature receive the <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attributes</span> of <em>one</em> source feature, or a <em>summary</em> of many?</li>
 </ul>
 <div id="fig-four-kinds" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four map panels. Top left, simple inside join: schools colored by the county they fall in. Top right, summarized inside join: counties shaded by their count of schools, labeled Alder 3, Birch 5, Cedar 2, Dogwood 4. Bottom left, simple distance join: each hotel linked by a dashed line to its nearest attraction, labeled with the distance. Bottom right, summarized distance join: each attraction linked to its nearest hotel, with the hotels labeled 2, 4, and 3 attractions.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -630,22 +630,22 @@ Table&nbsp;7.1: Spatial predicates in QGIS and ArcGIS Pro.
 <img src="../images/spatial-joins/four-kinds.png" class="img-fluid figure-img" alt="Four map panels. Top left, simple inside join: schools colored by the county they fall in. Top right, summarized inside join: counties shaded by their count of schools, labeled Alder 3, Birch 5, Cedar 2, Dogwood 4. Bottom left, simple distance join: each hotel linked by a dashed line to its nearest attraction, labeled with the distance. Bottom right, summarized distance join: each attraction linked to its nearest hotel, with the hotels labeled 2, 4, and 3 attractions.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-four-kinds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7.2: The four kinds of spatial join. In each panel, the destination is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> the question asks about. The counties, hotels, and attractions are made up.
+Figure&nbsp;7.2: The four kinds of spatial join. In each panel, the destination is the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> the question asks about. The counties, hotels, and attractions are made up.
 </figcaption>
 </figure>
 </div>
 <p>Reading the four panels:</p>
 <ul>
-<li><strong>Simple <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inside-join" data-term="inside join">inside join</span></strong> (top left). <em>Which county is each school in?</em> The schools are the destination; the counties are the source. Each school gets the name and attributes of the one county that contains it.</li>
+<li><strong>Simple <span class="glossary-term" data-def="gloss-inside-join" data-term="inside join">inside join</span></strong> (top left). <em>Which county is each school in?</em> The schools are the destination; the counties are the source. Each school gets the name and attributes of the one county that contains it.</li>
 <li><strong>Summarized inside join</strong> (top right). <em>How many schools are in each county?</em> Now the counties are the destination and the schools are the source. Each county gets a count of the schools inside it.</li>
-<li><strong>Simple <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span></strong> (bottom left). <em>Which attraction is closest to each hotel, and how far away is it?</em> Each hotel gets the attributes of its nearest attraction, plus a field holding the distance.</li>
+<li><strong>Simple <span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span></strong> (bottom left). <em>Which attraction is closest to each hotel, and how far away is it?</em> Each hotel gets the attributes of its nearest attraction, plus a field holding the distance.</li>
 <li><strong>Summarized distance join</strong> (bottom right). <em>How many attractions are closest to each hotel?</em> Each attraction is assigned to its nearest hotel, and each hotel gets a count of the attractions assigned to it.</li>
 </ul>
 <p>Notice that the same two layers can answer different questions. Schools-to-counties and counties-to-schools are both inside joins; which layer is the destination depends on what one row of the answer should be.</p>
 </section>
 <section id="a-simple-distance-join-cities-and-airports" class="level3" data-number="7.2.2">
 <h3 data-number="7.2.2" class="anchored" data-anchor-id="a-simple-distance-join-cities-and-airports"><span class="header-section-number">7.2.2</span> A simple distance join: cities and airports</h3>
-<p><a href="#fig-nc-airports" class="quarto-xref">Figure&nbsp;<span>7.3</span></a> shows a simple distance join with real data. The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination layer</span> is North Carolina’s cities, and the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-source-table" data-term="source table">source layer</span> is the region’s major airports. Each city receives the code of its nearest airport and the distance to it. The cities are colored by their airport and sized by the distance.</p>
+<p><a href="#fig-nc-airports" class="quarto-xref">Figure&nbsp;<span>7.3</span></a> shows a simple distance join with real data. The <span class="glossary-term" data-def="gloss-destination-table" data-term="destination table">destination layer</span> is North Carolina’s cities, and the <span class="glossary-term" data-def="gloss-source-table" data-term="source table">source layer</span> is the region’s major airports. Each city receives the code of its nearest airport and the distance to it. The cities are colored by their airport and sized by the distance.</p>
 <div id="fig-nc-airports" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A map of North Carolina and its neighbors. Triangles mark airports at Charlotte, Raleigh-Durham, Greensboro, Wilmington, Knoxville, and Columbia. Lines connect each city to its nearest airport, colored by airport. Labels show Asheville 82 miles to Knoxville, Hickory 42 miles to Charlotte, Fayetteville 57 miles to Raleigh-Durham, and Kitty Hawk 174 miles to Raleigh-Durham.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-nc-airports-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -660,23 +660,23 @@ Figure&nbsp;7.3: A simple distance join: each North Carolina city in Natural Ear
 </section>
 <section id="an-inside-join-septic-systems-and-geology" class="level3" data-number="7.2.3">
 <h3 data-number="7.2.3" class="anchored" data-anchor-id="an-inside-join-septic-systems-and-geology"><span class="header-section-number">7.2.3</span> An inside join: septic systems and geology</h3>
-<p>A county health department wants to know the bedrock under every septic system, because septic systems on permeable rock can leak into groundwater. The destination is the septic systems (points), and the source is a geology map (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>). Each septic system falls inside exactly one geology unit, so each receives exactly one rock type. The output table is the septic table with the geology unit’s name and symbol added to each row, ready for a query such as <code>"ROCKTYPE" = 'Limestone'</code>.</p>
+<p>A county health department wants to know the bedrock under every septic system, because septic systems on permeable rock can leak into groundwater. The destination is the septic systems (points), and the source is a geology map (<span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>). Each septic system falls inside exactly one geology unit, so each receives exactly one rock type. The output table is the septic table with the geology unit’s name and symbol added to each row, ready for a query such as <code>"ROCKTYPE" = 'Limestone'</code>.</p>
 </section>
 </section>
 <section id="sec-sj-cardinality" class="level2" data-number="7.3">
 <h2 data-number="7.3" class="anchored" data-anchor-id="sec-sj-cardinality"><span class="header-section-number">7.3</span> Cardinality decides simple or summarized</h2>
 <section id="the-rule-of-joining-again" class="level3" data-number="7.3.1">
 <h3 data-number="7.3.1" class="anchored" data-anchor-id="the-rule-of-joining-again"><span class="header-section-number">7.3.1</span> The rule of joining, again</h3>
-<p>Chapter 6’s rule of joining applies to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial joins</span> too. Ask how many source features can match each destination feature:</p>
+<p>Chapter 6’s rule of joining applies to <span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial joins</span> too. Ask how many source features can match each destination feature:</p>
 <ul>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-one" data-term="one-to-one">One-to-one</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-one" data-term="many-to-one">many-to-one</span>: a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-simple-join" data-term="simple join">simple join</span>.</strong> Each septic system lies in one geology unit; many septic systems can share a unit. Each city has one nearest airport; many cities can share one. There is never more than one set of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attributes</span> to copy, so a simple join copies them directly.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">One-to-many</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-many" data-term="many-to-many">many-to-many</span>: a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-summarized-join" data-term="summarized join">summarized join</span>.</strong> Each county contains many schools. Each river flows through many counties. There is no single set of attributes to copy.</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-one" data-term="one-to-one">One-to-one</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-one" data-term="many-to-one">many-to-one</span>: a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-simple-join" data-term="simple join">simple join</span>.</strong> Each septic system lies in one geology unit; many septic systems can share a unit. Each city has one nearest airport; many cities can share one. There is never more than one set of <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attributes</span> to copy, so a simple join copies them directly.</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">One-to-many</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-many" data-term="many-to-many">many-to-many</span>: a <span class="glossary-term" data-def="gloss-summarized-join" data-term="summarized join">summarized join</span>.</strong> Each county contains many schools. Each river flows through many counties. There is no single set of attributes to copy.</li>
 </ul>
-<p>A <strong>summarized join</strong> solves the one-to-many problem by collapsing all the matches into statistics. It finds every source feature that matches each destination feature, summarizes them, and appends one row of summary values. Every summarized join reports a <strong>count</strong> of matches (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> names the field <code>Join_Count</code>). You can also ask for the <strong>sum</strong>, <strong>mean</strong>, <strong>minimum</strong>, <strong>maximum</strong>, and other statistics of any numeric field in the source. Summing an enrollment field over the schools in each county gives the number of students in each county, which answers the school district question from the start of the chapter.</p>
+<p>A <strong>summarized join</strong> solves the one-to-many problem by collapsing all the matches into statistics. It finds every source feature that matches each destination feature, summarizes them, and appends one row of summary values. Every summarized join reports a <strong>count</strong> of matches (<span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> names the field <code>Join_Count</code>). You can also ask for the <strong>sum</strong>, <strong>mean</strong>, <strong>minimum</strong>, <strong>maximum</strong>, and other statistics of any numeric field in the source. Summing an enrollment field over the schools in each county gives the number of students in each county, which answers the school district question from the start of the chapter.</p>
 </section>
 <section id="which-layer-is-the-destination" class="level3" data-number="7.3.2">
 <h3 data-number="7.3.2" class="anchored" data-anchor-id="which-layer-is-the-destination"><span class="header-section-number">7.3.2</span> Which layer is the destination?</h3>
-<p>The surest way to choose the destination is to picture the answer. <strong>What should one row of the output represent?</strong> That row is a feature of the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination layer</span>.</p>
+<p>The surest way to choose the destination is to picture the answer. <strong>What should one row of the output represent?</strong> That row is a feature of the <span class="glossary-term" data-def="gloss-destination-table" data-term="destination table">destination layer</span>.</p>
 <ul>
 <li>“Which county is each school in?” One row per school: schools are the destination.</li>
 <li>“How many schools are in each county?” One row per county: counties are the destination.</li>
@@ -693,7 +693,7 @@ Figure&nbsp;7.3: A simple distance join: each North Carolina city in Natural Ear
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A summarized <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span> counts the attractions closest to each hotel. If you drew a boundary around all the land closer to each hotel than to any other, what shape would each hotel’s area be? (Hint: look up <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span></em>, also called Voronoi polygons.)</p>
+<p>A summarized <span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span> counts the attractions closest to each hotel. If you drew a boundary around all the land closer to each hotel than to any other, what shape would each hotel’s area be? (Hint: look up <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span></em>, also called Voronoi polygons.)</p>
 </div>
 </div>
 <div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
@@ -715,7 +715,7 @@ Figure&nbsp;7.3: A simple distance join: each North Carolina city in Natural Ear
 <h2 data-number="7.4" class="anchored" data-anchor-id="sec-sj-crs"><span class="header-section-number">7.4</span> Coordinate systems and distance joins</h2>
 <section id="distances-come-out-in-the-datas-units" class="level3" data-number="7.4.1">
 <h3 data-number="7.4.1" class="anchored" data-anchor-id="distances-come-out-in-the-datas-units"><span class="header-section-number">7.4.1</span> Distances come out in the data’s units</h3>
-<p>A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span> reports distances in the <strong>units of the source data’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinate system</span></strong>. If the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span> are projected in meters, the distances are in meters. If the layers are stored in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span> (GCS), such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> (EPSG:4326) or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nad83" data-term="NAD83">NAD83</span> (EPSG:4269), the distances are in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-decimal-degrees-dd" data-term="decimal degrees (DD)">decimal degrees</span></strong>. The software does not warn you. You simply get a <code>Distance</code> field full of numbers like 0.47.</p>
+<p>A <span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span> reports distances in the <strong>units of the source data’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinate system</span></strong>. If the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> are projected in meters, the distances are in meters. If the layers are stored in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span> (GCS), such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> (EPSG:4326) or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nad83" data-term="NAD83">NAD83</span> (EPSG:4269), the distances are in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-decimal-degrees-dd" data-term="decimal degrees (DD)">decimal degrees</span></strong>. The software does not warn you. You simply get a <code>Distance</code> field full of numbers like 0.47.</p>
 <p>Degrees cannot be turned into miles or kilometers with one conversion factor. As Chapter 3 showed, a degree of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> is always about 111 km (69 miles), but a degree of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> shrinks toward the poles: about 111 km at the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, 90 km at Chapel Hill, 79 km at 45° N, and 56 km at 60° N (<a href="#fig-degree-distance" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>, left). A distance in degrees mixes two different scales.</p>
 <div id="fig-degree-distance" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left, a line chart. One degree of latitude stays near 111 km at every latitude. One degree of longitude falls from 111 km at the equator to 90 km at Chapel Hill, 79 km at 45 degrees, and 56 km at 60 degrees. Right, a hotel with attraction A 0.9 degrees east, 71 km away, and attraction B 0.8 degrees north, 89 km away. A note says that in degrees B is closer, but on the ground A is closer.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -728,7 +728,7 @@ Figure&nbsp;7.4: Left: the ground length of one degree of latitude and one degre
 </figure>
 </div>
 <p>The units are not just a labeling problem. They can change <em>which feature is nearest</em>. At 45° N, an attraction 0.9° east of a hotel is 71 km away, and one 0.8° north is 89 km away (<a href="#fig-degree-distance" class="quarto-xref">Figure&nbsp;<span>7.4</span></a>, right). In degrees, the northern attraction looks closer (0.8 &lt; 0.9). On the ground, the eastern one is closer by 18 km. A distance join run on unprojected data would match the hotel to the wrong attraction.</p>
-<p>The fix: <strong>before a distance join, project both layers into a coordinate system that preserves distance well for your study area</strong>, such as the right <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> zone (Chapter 4). The distances then come out in meters or feet, and the nearest feature is the nearest on the ground.</p>
+<p>The fix: <strong>before a distance join, project both layers into a coordinate system that preserves distance well for your study area</strong>, such as the right <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone or <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span> zone (Chapter 4). The distances then come out in meters or feet, and the nearest feature is the nearest on the ground.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -739,7 +739,7 @@ Figure&nbsp;7.4: Left: the ground length of one degree of latitude and one degre
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Some newer tools can measure distances on the ellipsoid even when the data are in a GCS. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">Spatial Join</span>, for example, has <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">match options</span> such as <em>Within a distance geodesic</em> and <em>Closest geodesic</em>. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>’s <em>Join <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">Attributes</span> by Nearest</em> does not: it measures in the layer’s own units. Unless you know what the tool does, projecting first is the safe habit.</p>
+<p>Some newer tools can measure distances on the ellipsoid even when the data are in a GCS. <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">Spatial Join</span>, for example, has <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> <span class="glossary-term" data-def="gloss-spatial-predicate" data-term="spatial predicate">match options</span> such as <em>Within a distance geodesic</em> and <em>Closest geodesic</em>. <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>’s <em>Join <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">Attributes</span> by Nearest</em> does not: it measures in the layer’s own units. Unless you know what the tool does, projecting first is the safe habit.</p>
 </div>
 </div>
 </section>
@@ -761,28 +761,28 @@ Figure&nbsp;7.4: Left: the ground length of one degree of latitude and one degre
 <h3 data-number="7.5.1" class="anchored" data-anchor-id="six-questions-to-answer-first"><span class="header-section-number">7.5.1</span> Six questions to answer first</h3>
 <p>Before opening any tool, work through these questions on paper:</p>
 <ol type="1">
-<li><strong>Sketch the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span>.</strong> What kinds of geometry are they: points, lines, or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>?</li>
+<li><strong>Sketch the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span>.</strong> What kinds of geometry are they: points, lines, or <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>?</li>
 <li><strong>What should the output look like?</strong> What does one row represent, and which fields should it have?</li>
 <li><strong>Which layer is the destination?</strong> The layer whose features you keep and add fields to: the one that one row of the output represents.</li>
 <li><strong>Inside or distance?</strong> Inside when one feature lies within, or crosses, another; distance when they don’t touch.</li>
-<li><strong>What is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cardinality" data-term="cardinality">cardinality</span>?</strong> Can a destination feature match more than one source feature?</li>
-<li><strong>Simple or summarized?</strong> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-one" data-term="one-to-one">One-to-one</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-one" data-term="many-to-one">many-to-one</span>: simple. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">One-to-many</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-many" data-term="many-to-many">many-to-many</span>: summarized, with the statistics you need.</li>
+<li><strong>What is the <span class="glossary-term" data-def="gloss-cardinality" data-term="cardinality">cardinality</span>?</strong> Can a destination feature match more than one source feature?</li>
+<li><strong>Simple or summarized?</strong> <span class="glossary-term" data-def="gloss-one-to-one" data-term="one-to-one">One-to-one</span> or <span class="glossary-term" data-def="gloss-many-to-one" data-term="many-to-one">many-to-one</span>: simple. <span class="glossary-term" data-def="gloss-one-to-many" data-term="one-to-many">One-to-many</span> or <span class="glossary-term" data-def="gloss-many-to-many" data-term="many-to-many">many-to-many</span>: summarized, with the statistics you need.</li>
 </ol>
-<p>And for a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span>, a seventh: <strong>are both layers in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span> with sensible units?</strong></p>
+<p>And for a <span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span>, a seventh: <strong>are both layers in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span> with sensible units?</strong></p>
 </section>
 <section id="spatial-joins-in-qgis" class="level3" data-number="7.5.2">
 <h3 data-number="7.5.2" class="anchored" data-anchor-id="spatial-joins-in-qgis"><span class="header-section-number">7.5.2</span> Spatial joins in QGIS</h3>
-<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> splits <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial joins</span> into separate tools, all in the Processing Toolbox and under <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">Vector</span> &gt; Data Management Tools</em>:</p>
+<p><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> splits <span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial joins</span> into separate tools, all in the Processing Toolbox and under <em><span class="glossary-term" data-def="gloss-vector" data-term="vector">Vector</span> &gt; Data Management Tools</em>:</p>
 <ul>
-<li><strong>Join <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">Attributes</span> by Location</strong> is the simple <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inside-join" data-term="inside join">inside join</span>. <em>Join to features in</em> is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination layer</span>. The <em>Features they</em> check boxes set the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">predicates</span>. <em>By comparing to</em> is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-source-table" data-term="source table">source layer</span>. The <em>Join type</em> sets the cardinality: <em>Create separate feature for each matching feature (one-to-many)</em> repeats a destination feature for every match, and <em>Take attributes of the first matching feature only (one-to-one)</em> keeps one. Check <em>Discard records which could not be joined</em> to drop unmatched features.</li>
+<li><strong>Join <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">Attributes</span> by Location</strong> is the simple <span class="glossary-term" data-def="gloss-inside-join" data-term="inside join">inside join</span>. <em>Join to features in</em> is the <span class="glossary-term" data-def="gloss-destination-table" data-term="destination table">destination layer</span>. The <em>Features they</em> check boxes set the <span class="glossary-term" data-def="gloss-spatial-predicate" data-term="spatial predicate">predicates</span>. <em>By comparing to</em> is the <span class="glossary-term" data-def="gloss-source-table" data-term="source table">source layer</span>. The <em>Join type</em> sets the cardinality: <em>Create separate feature for each matching feature (one-to-many)</em> repeats a destination feature for every match, and <em>Take attributes of the first matching feature only (one-to-one)</em> keeps one. Check <em>Discard records which could not be joined</em> to drop unmatched features.</li>
 <li><strong>Join Attributes by Location (Summary)</strong> is the summarized inside join. Choose the fields to summarize and the statistics (count, sum, mean, min, max, and others).</li>
-<li><strong>Join Attributes by Nearest</strong> is the distance join. Set the maximum number of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbors</span> (1 for the closest) and, optionally, a maximum distance. It adds fields with the distance and the neighbor’s position.</li>
-<li><strong>Count Points in Polygon</strong> is a shortcut for the most common <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-summarized-join" data-term="summarized join">summarized join</span>: it adds a count of points to each polygon.</li>
+<li><strong>Join Attributes by Nearest</strong> is the distance join. Set the maximum number of <span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbors</span> (1 for the closest) and, optionally, a maximum distance. It adds fields with the distance and the neighbor’s position.</li>
+<li><strong>Count Points in Polygon</strong> is a shortcut for the most common <span class="glossary-term" data-def="gloss-summarized-join" data-term="summarized join">summarized join</span>: it adds a count of points to each polygon.</li>
 </ul>
 </section>
 <section id="spatial-joins-in-arcgis-pro" class="level3" data-number="7.5.3">
 <h3 data-number="7.5.3" class="anchored" data-anchor-id="spatial-joins-in-arcgis-pro"><span class="header-section-number">7.5.3</span> Spatial joins in ArcGIS Pro</h3>
-<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> does every kind of spatial join with one <strong>Spatial Join</strong> tool, in the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoprocessing" data-term="geoprocessing">Geoprocessing</span> pane, or from the layer’s <em>Data</em> tab under <em>Add Spatial Join</em>. The kind of join depends on its settings:</p>
+<p><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> does every kind of spatial join with one <strong>Spatial Join</strong> tool, in the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoprocessing" data-term="geoprocessing">Geoprocessing</span> pane, or from the layer’s <em>Data</em> tab under <em>Add Spatial Join</em>. The kind of join depends on its settings:</p>
 <ul>
 <li><strong>Target features</strong> is the destination layer; <strong>Join features</strong> is the source.</li>
 <li><strong>Join operation</strong>: <em>Join one to one</em> gives one output row per target feature. When several join features match, it adds a <code>Join_Count</code> field and combines their values with the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-merge-rule" data-term="merge rule">merge rules</span></strong> in the field map (first, sum, mean, minimum, maximum, and others). <em>Join one to many</em> writes one output row for each match.</li>
@@ -853,7 +853,7 @@ Table&nbsp;7.2: Tools for each kind of spatial join, as named in QGIS 3 and ArcG
 <h3 data-number="7.5.4" class="anchored" data-anchor-id="reading-the-output"><span class="header-section-number">7.5.4</span> Reading the output</h3>
 <p>Open the attribute table of the output layer. The destination’s fields come first, then the source’s. Then check three things:</p>
 <ul>
-<li><strong>The row count.</strong> A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-simple-join" data-term="simple join">simple join</span> with every destination feature kept should have exactly as many rows as the destination layer. More rows means a one-to-many join repeated some features; fewer means unmatched features were dropped.</li>
+<li><strong>The row count.</strong> A <span class="glossary-term" data-def="gloss-simple-join" data-term="simple join">simple join</span> with every destination feature kept should have exactly as many rows as the destination layer. More rows means a one-to-many join repeated some features; fewer means unmatched features were dropped.</li>
 <li><strong>NULLs.</strong> Rows with NULL in the joined fields had no match. Is that what you expect? A point in the ocean, outside every county, has no county.</li>
 <li><strong>Distances.</strong> If there is a distance field, are the values sensible? Numbers below 1 for features kilometers apart mean the data were in degrees.</li>
 </ul>
@@ -864,7 +864,7 @@ Table&nbsp;7.2: Tools for each kind of spatial join, as named in QGIS 3 and ArcG
 <p>For each example, answer the six questions before reading the solution.</p>
 <section id="example-1-congressional-districts-with-more-than-10-earthquake-deaths" class="level3" data-number="7.6.1">
 <h3 data-number="7.6.1" class="anchored" data-anchor-id="example-1-congressional-districts-with-more-than-10-earthquake-deaths"><span class="header-section-number">7.6.1</span> Example 1: congressional districts with more than 10 earthquake deaths</h3>
-<p><em>Find every congressional district that has had more than 10 earthquake deaths.</em> You have earthquake points with a <code>DEATHS</code> field, and congressional district <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>.</p>
+<p><em>Find every congressional district that has had more than 10 earthquake deaths.</em> You have earthquake points with a <code>DEATHS</code> field, and congressional district <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -881,9 +881,9 @@ Table&nbsp;7.2: Tools for each kind of spatial join, as named in QGIS 3 and ArcG
 <li><strong>Output:</strong> one row per district, with total deaths.</li>
 <li><strong>Destination:</strong> congressional districts. <strong>Source:</strong> earthquakes.</li>
 <li><strong>Relationship:</strong> inside (points in polygons).</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cardinality" data-term="cardinality">Cardinality</span>:</strong> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">one-to-many</span>; a district can contain many earthquakes.</li>
+<li><strong><span class="glossary-term" data-def="gloss-cardinality" data-term="cardinality">Cardinality</span>:</strong> <span class="glossary-term" data-def="gloss-one-to-many" data-term="one-to-many">one-to-many</span>; a district can contain many earthquakes.</li>
 <li><strong>Join:</strong> summarized, with the <strong>sum</strong> of <code>DEATHS</code>.</li>
-<li>Then select the districts with an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute</span> query (Chapter 5), such as <code>"DEATHS_sum" &gt; 10</code> (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> names the summed field this way).</li>
+<li>Then select the districts with an <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attribute</span> query (Chapter 5), such as <code>"DEATHS_sum" &gt; 10</code> (<span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> names the summed field this way).</li>
 </ul>
 </div>
 </div>
@@ -934,9 +934,9 @@ Table&nbsp;7.2: Tools for each kind of spatial join, as named in QGIS 3 and ArcG
 <li><strong>Output:</strong> one row per city, with its nearest volcano and the distance.</li>
 <li><strong>Destination:</strong> cities. <strong>Source:</strong> volcanoes.</li>
 <li><strong>Relationship:</strong> distance (closest feature).</li>
-<li><strong>Cardinality:</strong> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-one" data-term="many-to-one">many-to-one</span>; each city has one closest volcano, though many cities can share it.</li>
-<li><strong>Join:</strong> simple <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span>.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">Coordinate system</span>:</strong> project both <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span> first, using an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equidistant" data-term="equidistant">equidistant</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area projection</span> for the whole country (such as USA Contiguous <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-albers-equal-area-conic" data-term="Albers Equal-Area Conic">Albers</span>, EPSG:5070) so that the distances are in meters, not degrees. Better still, use a tool that measures <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic distances</span>.</li>
+<li><strong>Cardinality:</strong> <span class="glossary-term" data-def="gloss-many-to-one" data-term="many-to-one">many-to-one</span>; each city has one closest volcano, though many cities can share it.</li>
+<li><strong>Join:</strong> simple <span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span>.</li>
+<li><strong><span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">Coordinate system</span>:</strong> project both <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> first, using an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equidistant" data-term="equidistant">equidistant</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area projection</span> for the whole country (such as USA Contiguous <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-albers-equal-area-conic" data-term="Albers Equal-Area Conic">Albers</span>, EPSG:5070) so that the distances are in meters, not degrees. Better still, use a tool that measures <span class="glossary-term" data-def="gloss-geodesic-distance" data-term="geodesic distance">geodesic distances</span>.</li>
 </ul>
 </div>
 </div>
@@ -965,23 +965,23 @@ Show hint for question 7
 <section id="summary" class="level2" data-number="7.8">
 <h2 data-number="7.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">7.8</span> Summary</h2>
 <ul>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> attaches the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attributes</span> of a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-source-table" data-term="source table">source layer</span></strong> to a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination layer</span></strong> by location, when the two share no <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key field</span>.</li>
-<li>An <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inside-join" data-term="inside join">inside join</span></strong> matches features that contain, lie within, or intersect each other. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-join" data-term="distance join">distance join</span></strong> matches the closest feature, or every feature within a set distance, and can record the distance.</li>
-<li>The rules are called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">spatial predicates</span></strong>: intersects, contains, within, touches, overlaps, crosses, equals, disjoint, within a distance, and closest.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-simple-join" data-term="simple join">simple join</span></strong> copies one source feature’s attributes to each destination feature. Use it for <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-one" data-term="one-to-one">one-to-one</span></strong> and <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-one" data-term="many-to-one">many-to-one</span></strong> relationships.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-summarized-join" data-term="summarized join">summarized join</span></strong> counts and summarizes all the matching source features. Use it for <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">one-to-many</span></strong> and <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-many" data-term="many-to-many">many-to-many</span></strong> relationships. It always adds a count, and can add sums, means, minimums, and maximums.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> attaches the <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attributes</span> of a <strong><span class="glossary-term" data-def="gloss-source-table" data-term="source table">source layer</span></strong> to a <strong><span class="glossary-term" data-def="gloss-destination-table" data-term="destination table">destination layer</span></strong> by location, when the two share no <span class="glossary-term" data-def="gloss-key" data-term="key">key field</span>.</li>
+<li>An <strong><span class="glossary-term" data-def="gloss-inside-join" data-term="inside join">inside join</span></strong> matches features that contain, lie within, or intersect each other. A <strong><span class="glossary-term" data-def="gloss-distance-join" data-term="distance join">distance join</span></strong> matches the closest feature, or every feature within a set distance, and can record the distance.</li>
+<li>The rules are called <strong><span class="glossary-term" data-def="gloss-spatial-predicate" data-term="spatial predicate">spatial predicates</span></strong>: intersects, contains, within, touches, overlaps, crosses, equals, disjoint, within a distance, and closest.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-simple-join" data-term="simple join">simple join</span></strong> copies one source feature’s attributes to each destination feature. Use it for <strong><span class="glossary-term" data-def="gloss-one-to-one" data-term="one-to-one">one-to-one</span></strong> and <strong><span class="glossary-term" data-def="gloss-many-to-one" data-term="many-to-one">many-to-one</span></strong> relationships.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-summarized-join" data-term="summarized join">summarized join</span></strong> counts and summarizes all the matching source features. Use it for <strong><span class="glossary-term" data-def="gloss-one-to-many" data-term="one-to-many">one-to-many</span></strong> and <strong><span class="glossary-term" data-def="gloss-many-to-many" data-term="many-to-many">many-to-many</span></strong> relationships. It always adds a count, and can add sums, means, minimums, and maximums.</li>
 <li>Choose the destination layer by asking what <strong>one row of the output</strong> should represent.</li>
-<li>A distance join reports distances in the stored units of the data. <strong>Project the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span></strong> before a distance join; projecting the map on the fly changes the display, not the data.</li>
-<li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> has a tool for each kind of join; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s Spatial Join tool does them all through its settings. Check the output’s row count, NULLs, and distances.</li>
+<li>A distance join reports distances in the stored units of the data. <strong>Project the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span></strong> before a distance join; projecting the map on the fly changes the display, not the data.</li>
+<li><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> has a tool for each kind of join; <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s Spatial Join tool does them all through its settings. Check the output’s row count, NULLs, and distances.</li>
 </ul>
 </section>
 <section id="exercises" class="level2" data-number="7.9">
 <h2 data-number="7.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">7.9</span> Exercises</h2>
 <ol type="1">
-<li><strong>Name the join.</strong> For each question, name the destination and source <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span>, the relationship, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cardinality" data-term="cardinality">cardinality</span>, and the kind of join: (a) Which watershed is each well in? (b) How many fast-food restaurants are within 1 km of each school? (c) What is the total length of streams in each county? (d) Which fire station is closest to each house? (e) How many houses does each fire station serve as the closest station?</li>
-<li><strong>Count points in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>.</strong> Download Natural Earth’s populated places and country boundaries. In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, count the populated places in each country, and sum their <code>pop_max</code>. Which country has the most places? Does that match the country with the largest summed population?</li>
-<li><strong>Simple <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inside-join" data-term="inside join">inside join</span>.</strong> Join the countries to the populated places, so that each place gets its country’s name and continent. How many places fall in no country, and why?</li>
-<li><strong>Degrees versus meters.</strong> Using Natural Earth’s populated places and airports, run <em>Join <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">Attributes</span> by Nearest</em> on the layers as downloaded (EPSG:4326). Then project both into a suitable <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected CRS</span> for your study area and run it again. Compare the distance fields. Did any place get a different nearest airport?</li>
+<li><strong>Name the join.</strong> For each question, name the destination and source <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span>, the relationship, the <span class="glossary-term" data-def="gloss-cardinality" data-term="cardinality">cardinality</span>, and the kind of join: (a) Which watershed is each well in? (b) How many fast-food restaurants are within 1 km of each school? (c) What is the total length of streams in each county? (d) Which fire station is closest to each house? (e) How many houses does each fire station serve as the closest station?</li>
+<li><strong>Count points in <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>.</strong> Download Natural Earth’s populated places and country boundaries. In <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, count the populated places in each country, and sum their <code>pop_max</code>. Which country has the most places? Does that match the country with the largest summed population?</li>
+<li><strong>Simple <span class="glossary-term" data-def="gloss-inside-join" data-term="inside join">inside join</span>.</strong> Join the countries to the populated places, so that each place gets its country’s name and continent. How many places fall in no country, and why?</li>
+<li><strong>Degrees versus meters.</strong> Using Natural Earth’s populated places and airports, run <em>Join <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">Attributes</span> by Nearest</em> on the layers as downloaded (EPSG:4326). Then project both into a suitable <span class="glossary-term" data-def="gloss-projected-coordinate-system" data-term="projected coordinate system">projected CRS</span> for your study area and run it again. Compare the distance fields. Did any place get a different nearest airport?</li>
 <li><strong>Within a distance.</strong> Using North Carolina road and crash data from NC OneMap or NCDOT, count the crashes within 30 meters of each road segment. Which segments have the most? What would change with a 100-meter radius?</li>
 <li><strong>Plan before you click.</strong> Work through the six questions for the earthquake, river, and volcano examples in <a href="#sec-sj-examples" class="quarto-xref"><span>Section 7.6</span></a>, then run one of them with data from the USGS and Natural Earth.</li>
 </ol>
@@ -991,9 +991,9 @@ Show hint for question 7
 <section id="books-and-open-textbooks" class="level3" data-number="7.10.1">
 <h3 data-number="7.10.1" class="anchored" data-anchor-id="books-and-open-textbooks"><span class="header-section-number">7.10.1</span> Books and open textbooks</h3>
 <ul>
-<li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals: A First Text on Geographic Information Systems</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. Chapter 9, “Basic Spatial Analyses,” covers spatial selection and joins.</li>
-<li><em>Understanding GIS through Sustainable Development Goals</em>, by Paul Holloway <span class="citation" data-cites="holloway2023">(Holloway 2023)</span>. Includes <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial joins</span> in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</li>
-<li><em>Intro to GIS and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">Spatial Analysis</span></em>, by Manuel Gimond, the chapter on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span> operations: <a href="https://mgimond.github.io/Spatial/" class="uri">https://mgimond.github.io/Spatial/</a>.</li>
+<li><em><span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals: A First Text on Geographic Information Systems</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. Chapter 9, “Basic Spatial Analyses,” covers spatial selection and joins.</li>
+<li><em>Understanding GIS through Sustainable Development Goals</em>, by Paul Holloway <span class="citation" data-cites="holloway2023">(Holloway 2023)</span>. Includes <span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial joins</span> in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</li>
+<li><em>Intro to GIS and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">Spatial Analysis</span></em>, by Manuel Gimond, the chapter on <span class="glossary-term" data-def="gloss-vector" data-term="vector">vector</span> operations: <a href="https://mgimond.github.io/Spatial/" class="uri">https://mgimond.github.io/Spatial/</a>.</li>
 <li><em>The Nature of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data" data-term="spatial data">Geographic Information</span></em>, by David DiBiase and colleagues at Penn State: <a href="https://www.e-education.psu.edu/natureofgeoinfo/" class="uri">https://www.e-education.psu.edu/natureofgeoinfo/</a>.</li>
 <li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-postgis" data-term="PostGIS">PostGIS</span> in Action</em>, by Regina Obe and Leo Hsu (3rd ed., Manning, 2021), on spatial joins in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sql" data-term="SQL">SQL</span> with <code>ST_Intersects</code>, <code>ST_Contains</code>, and <code>ST_DWithin</code>.</li>
 </ul>
@@ -1001,25 +1001,25 @@ Show hint for question 7
 <section id="spatial-joins-in-qgis-1" class="level3" data-number="7.10.2">
 <h3 data-number="7.10.2" class="anchored" data-anchor-id="spatial-joins-in-qgis-1"><span class="header-section-number">7.10.2</span> Spatial joins in QGIS</h3>
 <ul>
-<li>QGIS User Guide, “Vector general” algorithms, including Join <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">Attributes</span> by Location, Join Attributes by Location (Summary), and Join Attributes by Nearest: <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html</a>.</li>
-<li>QGIS User Guide, “Vector analysis” algorithms, including Count Points in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">Polygon</span>: <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html</a>.</li>
+<li>QGIS User Guide, “Vector general” algorithms, including Join <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">Attributes</span> by Location, Join Attributes by Location (Summary), and Join Attributes by Nearest: <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectorgeneral.html</a>.</li>
+<li>QGIS User Guide, “Vector analysis” algorithms, including Count Points in <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">Polygon</span>: <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/vectoranalysis.html</a>.</li>
 <li>QGIS Tutorials and Tips, “Performing Spatial Joins,” by Ujaval Gandhi: <a href="https://www.qgistutorials.com/en/docs/3/performing_spatial_joins.html" class="uri">https://www.qgistutorials.com/en/docs/3/performing_spatial_joins.html</a>.</li>
-<li>QGIS Tutorials and Tips, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor" data-term="nearest neighbor">Nearest Neighbor</span> Analysis”: <a href="https://www.qgistutorials.com/en/docs/3/nearest_neighbor_analysis.html" class="uri">https://www.qgistutorials.com/en/docs/3/nearest_neighbor_analysis.html</a>.</li>
+<li>QGIS Tutorials and Tips, “<span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">Nearest Neighbor</span> Analysis”: <a href="https://www.qgistutorials.com/en/docs/3/nearest_neighbor_analysis.html" class="uri">https://www.qgistutorials.com/en/docs/3/nearest_neighbor_analysis.html</a>.</li>
 </ul>
 </section>
 <section id="spatial-joins-in-arcgis-pro-1" class="level3" data-number="7.10.3">
 <h3 data-number="7.10.3" class="anchored" data-anchor-id="spatial-joins-in-arcgis-pro-1"><span class="header-section-number">7.10.3</span> Spatial joins in ArcGIS Pro</h3>
 <ul>
 <li>ArcGIS Pro, “Spatial Join” tool: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/spatial-join.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/spatial-join.htm</a>.</li>
-<li>ArcGIS Pro, “Select <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">Layer</span> By Location” tool, with diagrams of every spatial relationship: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/select-layer-by-location.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/select-layer-by-location.htm</a>.</li>
-<li>ArcGIS Pro, “Summarize Within” tool, another way to run a summarized <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inside-join" data-term="inside join">inside join</span>: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/summarize-within.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/summarize-within.htm</a>.</li>
+<li>ArcGIS Pro, “Select <span class="glossary-term" data-def="gloss-layer" data-term="layer">Layer</span> By Location” tool, with diagrams of every spatial relationship: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/select-layer-by-location.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/data-management/select-layer-by-location.htm</a>.</li>
+<li>ArcGIS Pro, “Summarize Within” tool, another way to run a summarized <span class="glossary-term" data-def="gloss-inside-join" data-term="inside join">inside join</span>: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/summarize-within.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/analysis/summarize-within.htm</a>.</li>
 </ul>
 </section>
 <section id="spatial-relationships-1" class="level3" data-number="7.10.4">
 <h3 data-number="7.10.4" class="anchored" data-anchor-id="spatial-relationships-1"><span class="header-section-number">7.10.4</span> Spatial relationships</h3>
 <ul>
-<li>Wikipedia, “DE-9IM,” the model behind the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">spatial predicates</span>: <a href="https://en.wikipedia.org/wiki/DE-9IM" class="uri">https://en.wikipedia.org/wiki/DE-9IM</a>.</li>
-<li>Wikipedia, “Point in polygon,” on the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ray-casting" data-term="ray casting">ray-casting</span> test: <a href="https://en.wikipedia.org/wiki/Point_in_polygon" class="uri">https://en.wikipedia.org/wiki/Point_in_polygon</a>.</li>
+<li>Wikipedia, “DE-9IM,” the model behind the <span class="glossary-term" data-def="gloss-spatial-predicate" data-term="spatial predicate">spatial predicates</span>: <a href="https://en.wikipedia.org/wiki/DE-9IM" class="uri">https://en.wikipedia.org/wiki/DE-9IM</a>.</li>
+<li>Wikipedia, “Point in polygon,” on the <span class="glossary-term" data-def="gloss-ray-casting" data-term="ray casting">ray-casting</span> test: <a href="https://en.wikipedia.org/wiki/Point_in_polygon" class="uri">https://en.wikipedia.org/wiki/Point_in_polygon</a>.</li>
 <li>PostGIS, “Spatial Relationships,” a clear illustrated guide to the predicates: <a href="https://postgis.net/docs/using_postgis_query.html" class="uri">https://postgis.net/docs/using_postgis_query.html</a>.</li>
 <li>GeoPandas User Guide, “Merging data,” including spatial joins in Python: <a href="https://geopandas.org/en/stable/docs/user_guide/mergingdata.html" class="uri">https://geopandas.org/en/stable/docs/user_guide/mergingdata.html</a>.</li>
 <li>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span>, “Topological relationships” and “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay-analysis" data-term="overlay analysis">Overlay</span> &amp; combination operations”: <a href="https://www.ucgis.org/site/gis-t-body-of-knowledge" class="uri">https://www.ucgis.org/site/gis-t-body-of-knowledge</a>.</li>
@@ -1166,6 +1166,36 @@ and other features.</span>
 
 </main> <!-- /main -->
 <script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
 
 /* update total correct if #webex-total_correct exists */
 update_total_correct = function() {
@@ -1253,6 +1283,11 @@ solveme_func = function(e) {
     }
   }
 
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
   update_total_correct();
 }
 
@@ -1270,6 +1305,8 @@ select_func = function(e) {
   } else if (this.value != "blank") {
     cl.add("webex-incorrect");
   }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
 
   update_total_correct();
 }
@@ -1335,6 +1372,10 @@ window.onload = function() {
     solveme[i].setAttribute("autocapitalize", "off");
     solveme[i].setAttribute("spellcheck", "false");
     solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
 
     /* adjust answer for ignorecase or nospaces */
     var cl = solveme[i].classList;
@@ -1351,7 +1392,7 @@ window.onload = function() {
     solveme[i].onkeyup = solveme_func;
     solveme[i].onchange = solveme_func;
 
-    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   /* set up radiogroups */
@@ -1364,7 +1405,11 @@ window.onload = function() {
   var selects = document.getElementsByClassName("webex-select");
   for (var i = 0; i < selects.length; i++) {
     selects[i].onchange = select_func;
-    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   update_total_correct();
@@ -1510,6 +1555,71 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

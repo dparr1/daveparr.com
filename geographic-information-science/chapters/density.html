@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-58aeb932f9769ef5b136914697361c15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -514,7 +514,7 @@ window.Quarto = {
 <p>Chapter 8 mapped the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">population density</span> of North Carolina’s counties. The counties were ready-made areas to divide by. But much of the data we care about arrives as points with no area around them: crimes, trees, cases of a disease, car crashes, or 911 calls. Where are they concentrated? To answer that, we need an area to divide by, and when no area exists, we have to define one. This chapter is about how to do that: with <strong>neighborhoods</strong>, and with <strong>kernel density estimation</strong>, which turns a set of points into a smooth surface of density.</p>
 <section id="sec-density-ratio" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="sec-density-ratio"><span class="header-section-number">16.1</span> Density: things per area</h2>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">Density</span></strong> is a count divided by an area. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">Population density</span></strong> is the number of people divided by the area they live in. North Carolina had 10,439,388 people in the 2020 Census, so:</p>
+<p><strong><span class="glossary-term" data-def="gloss-density" data-term="density">Density</span></strong> is a count divided by an area. <strong><span class="glossary-term" data-def="gloss-population-density" data-term="population density">Population density</span></strong> is the number of people divided by the area they live in. North Carolina had 10,439,388 people in the 2020 Census, so:</p>
 <p><span class="math display">\[
 \text{density} = \frac{10{,}439{,}388 \text{ people}}{53{,}819 \text{ mi}^2} \approx 194 \text{ people per mi}^2
 \]</span></p>
@@ -538,13 +538,13 @@ window.Quarto = {
 <h2 data-number="16.2" class="anchored" data-anchor-id="sec-neighborhoods"><span class="header-section-number">16.2</span> Neighborhoods</h2>
 <section id="what-is-a-neighborhood" class="level3" data-number="16.2.1">
 <h3 data-number="16.2.1" class="anchored" data-anchor-id="what-is-a-neighborhood"><span class="header-section-number">16.2.1</span> What is a neighborhood?</h3>
-<p>Ask people to describe their <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood" data-term="neighborhood">neighborhood</span>, and you get three kinds of answer:</p>
+<p>Ask people to describe their <span class="glossary-term" data-def="gloss-neighborhood" data-term="neighborhood">neighborhood</span>, and you get three kinds of answer:</p>
 <ul>
 <li><strong>A distance</strong>: “everything within a 10-minute walk.”</li>
 <li><strong>Shared borders</strong>: “my street, and the streets that touch it.”</li>
-<li><strong>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbors</span></strong>: “the four houses around mine.”</li>
+<li><strong>The <span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbors</span></strong>: “the four houses around mine.”</li>
 </ul>
-<p>In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">spatial analysis</span>, a <strong>neighborhood</strong> is a zone of analysis drawn around a location, and those are the three ways to draw it: by <strong>distance</strong>, by <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-contiguity" data-term="contiguity">contiguity</span></strong>, or by a <strong>number of neighbors</strong>. We need neighborhoods because many things we map show <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-effect" data-term="neighborhood effect">neighborhood effects</span></strong>. A house’s price tracks the prices of the houses around it; dense blocks sit next to dense blocks; species cluster in suitable habitat; and a disease spreads to nearby people first.</p>
+<p>In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">spatial analysis</span>, a <strong>neighborhood</strong> is a zone of analysis drawn around a location, and those are the three ways to draw it: by <strong>distance</strong>, by <strong><span class="glossary-term" data-def="gloss-contiguity" data-term="contiguity">contiguity</span></strong>, or by a <strong>number of neighbors</strong>. We need neighborhoods because many things we map show <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-effect" data-term="neighborhood effect">neighborhood effects</span></strong>. A house’s price tracks the prices of the houses around it; dense blocks sit next to dense blocks; species cluster in suitable habitat; and a disease spreads to nearby people first.</p>
 </section>
 <section id="toblers-first-law" class="level3" data-number="16.2.2">
 <h3 data-number="16.2.2" class="anchored" data-anchor-id="toblers-first-law"><span class="header-section-number">16.2.2</span> Tobler’s first law</h3>
@@ -552,7 +552,7 @@ window.Quarto = {
 <blockquote class="blockquote">
 <p>“Everything is related to everything else, but near things are more related than distant things.” <span class="citation" data-cites="tobler1970">(Tobler 1970)</span></p>
 </blockquote>
-<p>This is <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law of geography</span></strong>. Its measurable version is <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span></strong>: values at nearby locations are more similar (<strong>positive</strong> spatial autocorrelation) or more different (<strong>negative</strong> spatial autocorrelation) than chance would predict. Most <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data" data-term="spatial data">geographic data</span> show positive spatial autocorrelation, which is what makes maps useful: if nearby places were no more alike than distant ones, a map would look like random noise.</p>
+<p>This is <strong><span class="glossary-term" data-def="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law of geography</span></strong>. Its measurable version is <strong><span class="glossary-term" data-def="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span></strong>: values at nearby locations are more similar (<strong>positive</strong> spatial autocorrelation) or more different (<strong>negative</strong> spatial autocorrelation) than chance would predict. Most <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data" data-term="spatial data">geographic data</span> show positive spatial autocorrelation, which is what makes maps useful: if nearby places were no more alike than distant ones, a map would look like random noise.</p>
 <p>The law leaves open what counts as <em>near</em>. A neighborhood definition is how we decide, so the rest of this section is about making that choice explicit. None of the three definitions is correct in general. The right one depends on the process you are studying: walking distance for access to a grocery store, shared borders for a policy that spills over from one county to the next.</p>
 <div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -594,7 +594,7 @@ Figure&nbsp;16.1: Distance neighborhoods. Every point within a radius <em>d</em>
 <p>There are two ways for polygons to touch, named for chess pieces (<a href="#fig-contiguity-grid" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>):</p>
 <ul>
 <li>In <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rook-s-case" data-term="rook’s case">rook’s case</span></strong> contiguity, neighbors share an <em>edge</em>. The rook moves only in straight lines.</li>
-<li>In <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-queen-s-case" data-term="queen’s case">queen’s case</span></strong> contiguity, neighbors share an edge <em>or a corner</em>. The queen moves straight or diagonally. Queen’s case always finds the same or more neighbors than rook’s case. It is the default in many tools, such as GeoDa.</li>
+<li>In <strong><span class="glossary-term" data-def="gloss-queen-s-case" data-term="queen’s case">queen’s case</span></strong> contiguity, neighbors share an edge <em>or a corner</em>. The queen moves straight or diagonally. Queen’s case always finds the same or more neighbors than rook’s case. It is the default in many tools, such as GeoDa.</li>
 </ul>
 <div id="fig-contiguity-grid" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two 5 by 5 grids with a yellow cell in the center. Rook's case: the four cells above, below, left, and right of it are green, 4 neighbors. Queen's case: those four plus the four diagonal cells are green, 8 neighbors.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -632,7 +632,7 @@ Figure&nbsp;16.4: k nearest neighbors with k = 1 and k = 4, for a point in the c
 </figcaption>
 </figure>
 </div>
-<p>This is both the strength and the weakness of the method. Every location gets exactly <span class="math inline">\(k\)</span> neighbors, however sparse its surroundings, so no point is left out. But an isolated point’s neighbors may be far away, and not really related to it. With distance neighborhoods, the size of the neighborhood is fixed and the number of neighbors varies; with <span class="math inline">\(k\)</span> nearest neighbors, the number is fixed and the size varies with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">density</span> of points. Larger <span class="math inline">\(k\)</span> smooths the results but blurs local detail.</p>
+<p>This is both the strength and the weakness of the method. Every location gets exactly <span class="math inline">\(k\)</span> neighbors, however sparse its surroundings, so no point is left out. But an isolated point’s neighbors may be far away, and not really related to it. With distance neighborhoods, the size of the neighborhood is fixed and the number of neighbors varies; with <span class="math inline">\(k\)</span> nearest neighbors, the number is fixed and the size varies with the <span class="glossary-term" data-def="gloss-density" data-term="density">density</span> of points. Larger <span class="math inline">\(k\)</span> smooths the results but blurs local detail.</p>
 <div id="tbl-neighborhoods" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-neighborhoods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -697,8 +697,8 @@ Table&nbsp;16.1: Three ways to define neighborhoods.
 <h2 data-number="16.3" class="anchored" data-anchor-id="sec-kde"><span class="header-section-number">16.3</span> Kernel density estimation</h2>
 <section id="from-points-to-a-surface" class="level3" data-number="16.3.1">
 <h3 data-number="16.3.1" class="anchored" data-anchor-id="from-points-to-a-surface"><span class="header-section-number">16.3.1</span> From points to a surface</h3>
-<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">Density</span> estimation almost always uses distance <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood" data-term="neighborhood">neighborhoods</span>, because density is a quantity per unit of area. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density estimation</span> (KDE)</strong> goes one step further: it lets nearer points count more than farther ones, and it produces a continuous surface, a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span></strong>, rather than one value per point.</p>
-<p>Picture a grid of cells laid over the study area (<a href="#fig-kernel-window" class="quarto-xref">Figure&nbsp;<span>16.5</span></a>). A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel" data-term="kernel">kernel</span></strong>, a window with a set radius called the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bandwidth" data-term="bandwidth">bandwidth</span></strong> or <strong>search radius</strong>, is centered on each cell in turn. At each cell, the tool:</p>
+<p><span class="glossary-term" data-def="gloss-density" data-term="density">Density</span> estimation almost always uses distance <span class="glossary-term" data-def="gloss-neighborhood" data-term="neighborhood">neighborhoods</span>, because density is a quantity per unit of area. <strong><span class="glossary-term" data-def="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density estimation</span> (KDE)</strong> goes one step further: it lets nearer points count more than farther ones, and it produces a continuous surface, a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span></strong>, rather than one value per point.</p>
+<p>Picture a grid of cells laid over the study area (<a href="#fig-kernel-window" class="quarto-xref">Figure&nbsp;<span>16.5</span></a>). A <strong><span class="glossary-term" data-def="gloss-kernel" data-term="kernel">kernel</span></strong>, a window with a set radius called the <strong><span class="glossary-term" data-def="gloss-bandwidth" data-term="bandwidth">bandwidth</span></strong> or <strong>search radius</strong>, is centered on each cell in turn. At each cell, the tool:</p>
 <ol type="1">
 <li>finds the points that fall inside the kernel;</li>
 <li>gives each one a weight, from the kernel’s shape: more for nearby points, less for distant ones;</li>
@@ -723,7 +723,7 @@ Figure&nbsp;16.5: A kernel of a set bandwidth (red circle) centered on one cell 
 <p>The kernel’s shape decides how much weight each point gets (<a href="#fig-kernel-shapes" class="quarto-xref">Figure&nbsp;<span>16.6</span></a>):</p>
 <ul>
 <li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-uniform-kernel" data-term="uniform kernel">uniform</span></strong> kernel gives every point inside the bandwidth the same weight, like a cookie cutter. It is the simplest, and gives the same result as counting points in a circle.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-quartic-kernel" data-term="quartic kernel">quartic</span></strong> kernel gives the most weight to points at the center and less and less toward the edge, reaching zero at the bandwidth. It is the default in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>.</li>
+<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-quartic-kernel" data-term="quartic kernel">quartic</span></strong> kernel gives the most weight to points at the center and less and less toward the edge, reaching zero at the bandwidth. It is the default in <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> and <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>.</li>
 <li>A <strong>Gaussian</strong> (normal) kernel is bell-shaped, and in theory never quite reaches zero.</li>
 </ul>
 <div id="fig-kernel-shapes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A line chart. The horizontal axis runs from minus bandwidth through the cell to plus bandwidth. The uniform kernel is a flat rectangle, equal weight everywhere inside the bandwidth. The quartic kernel is a smooth hump, highest at the cell and falling to zero at the bandwidth. The Gaussian kernel is a similar bell curve with thin tails beyond the bandwidth.">
@@ -759,7 +759,7 @@ Figure&nbsp;16.7: Kernel density surfaces of the same made-up incident points wi
 </section>
 <section id="cell-size-and-units" class="level3" data-number="16.3.4">
 <h3 data-number="16.3.4" class="anchored" data-anchor-id="cell-size-and-units"><span class="header-section-number">16.3.4</span> Cell size and units</h3>
-<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span></strong> of the output raster controls how fine the surface looks, but not the pattern. Smaller cells give a smoother-looking surface and a larger file. Because the cell size and the search radius are both distances, <strong>project your data first.</strong> If the data are in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span>, both are measured in degrees, whose length changes with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> (Chapter 3).</p>
+<p>The <strong><span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span></strong> of the output raster controls how fine the surface looks, but not the pattern. Smaller cells give a smoother-looking surface and a larger file. Because the cell size and the search radius are both distances, <strong>project your data first.</strong> If the data are in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span>, both are measured in degrees, whose length changes with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> (Chapter 3).</p>
 <div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -779,26 +779,26 @@ Figure&nbsp;16.7: Kernel density surfaces of the same made-up incident points wi
 <h2 data-number="16.4" class="anchored" data-anchor-id="sec-kde-gis"><span class="header-section-number">16.4</span> Kernel density in a GIS</h2>
 <section id="arcgis-pro" class="level3" data-number="16.4.1">
 <h3 data-number="16.4.1" class="anchored" data-anchor-id="arcgis-pro"><span class="header-section-number">16.4.1</span> ArcGIS Pro</h3>
-<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel Density</span></strong> tool (<em>Spatial Analyst</em> toolbox, <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">Density</span></em> toolset) needs a Spatial Analyst license.</p>
+<p>The <strong><span class="glossary-term" data-def="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel Density</span></strong> tool (<em>Spatial Analyst</em> toolbox, <em><span class="glossary-term" data-def="gloss-density" data-term="density">Density</span></em> toolset) needs a Spatial Analyst license.</p>
 <ol type="1">
-<li><strong>Project your data</strong> to a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span>, such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">NC State Plane</span> (EPSG:32119).</li>
-<li>Open <strong>Kernel Density</strong>, and set the <strong>Input point or polyline features</strong>. (It takes points or lines, not <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>.)</li>
+<li><strong>Project your data</strong> to a <span class="glossary-term" data-def="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span>, such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">NC State Plane</span> (EPSG:32119).</li>
+<li>Open <strong>Kernel Density</strong>, and set the <strong>Input point or polyline features</strong>. (It takes points or lines, not <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>.)</li>
 <li><strong>Population field</strong> (optional): a field that makes one feature count more than once, for example a point that stands for an apartment building with 12 units. Use <em>NONE</em> to count each feature once.</li>
-<li><strong>Output <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span></strong>: the size of each <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> cell, in map units.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bandwidth" data-term="bandwidth">Search radius</span></strong>: the bandwidth, in map units. If you leave it blank, the tool estimates one from the spread of the points, with a version of Silverman’s rule of thumb.</li>
+<li><strong>Output <span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span></strong>: the size of each <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> cell, in map units.</li>
+<li><strong><span class="glossary-term" data-def="gloss-bandwidth" data-term="bandwidth">Search radius</span></strong>: the bandwidth, in map units. If you leave it blank, the tool estimates one from the spread of the points, with a version of Silverman’s rule of thumb.</li>
 <li><strong>Area units</strong>: the units of the output, such as square miles.</li>
 <li>Run the tool, and symbolize the output raster with a color ramp. Compare a few search radii before you choose one.</li>
 </ol>
-<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <strong>Point Density</strong> tool is the simpler, uniform-kernel version: it counts the points in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood" data-term="neighborhood">neighborhood</span> (a circle, rectangle, ring, or wedge) around each cell and divides by its area.</p>
+<p><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <strong>Point Density</strong> tool is the simpler, uniform-kernel version: it counts the points in a <span class="glossary-term" data-def="gloss-neighborhood" data-term="neighborhood">neighborhood</span> (a circle, rectangle, ring, or wedge) around each cell and divides by its area.</p>
 </section>
 <section id="qgis" class="level3" data-number="16.4.2">
 <h3 data-number="16.4.2" class="anchored" data-anchor-id="qgis"><span class="header-section-number">16.4.2</span> QGIS</h3>
-<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-heat-map" data-term="heat map">Heatmap</span> (Kernel Density Estimation)</strong> tool is in the <em>Processing Toolbox</em>, under <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-interpolation" data-term="spatial interpolation">Interpolation</span></em>.</p>
+<p>The <strong><span class="glossary-term" data-def="gloss-heat-map" data-term="heat map">Heatmap</span> (Kernel Density Estimation)</strong> tool is in the <em>Processing Toolbox</em>, under <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-interpolation" data-term="spatial interpolation">Interpolation</span></em>.</p>
 <ol type="1">
 <li>Project the points, as above.</li>
 <li>Set the <strong>Point <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span></strong> and the <strong>Radius</strong> (the bandwidth), in map units.</li>
 <li>Set the <strong>Output raster size</strong> (pixel size).</li>
-<li>Optionally, choose a <strong>Weight from field</strong>, and a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel" data-term="kernel">Kernel</span> shape</strong> (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-quartic-kernel" data-term="quartic kernel">quartic</span> is the default; the others are triangular, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-uniform-kernel" data-term="uniform kernel">uniform</span>, triweight, and Epanechnikov).</li>
+<li>Optionally, choose a <strong>Weight from field</strong>, and a <strong><span class="glossary-term" data-def="gloss-kernel" data-term="kernel">Kernel</span> shape</strong> (<span class="glossary-term" data-def="gloss-quartic-kernel" data-term="quartic kernel">quartic</span> is the default; the others are triangular, <span class="glossary-term" data-def="gloss-uniform-kernel" data-term="uniform kernel">uniform</span>, triweight, and Epanechnikov).</li>
 <li>Run the tool, and symbolize the output with <em>Singleband pseudocolor</em>.</li>
 </ol>
 <p>For a quick look, without creating a new raster, set the layer’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-symbology" data-term="symbology">symbology</span> to the <strong>Heatmap</strong> renderer, which draws a kernel density surface on the fly.</p>
@@ -820,22 +820,22 @@ Figure&nbsp;16.7: Kernel density surfaces of the same made-up incident points wi
 <section id="summary" class="level2" data-number="16.6">
 <h2 data-number="16.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.6</span> Summary</h2>
 <ul>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">Density</span></strong> is a count divided by an area. The area you divide by, such as total or land area, changes the answer.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law</span></strong> says near things are more related than distant things. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> measures how much nearby values are alike.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood" data-term="neighborhood">neighborhood</span></strong> is a zone of analysis around a location, defined by <strong>distance</strong> (everything within <em>d</em>), <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-contiguity" data-term="contiguity">contiguity</span></strong> (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span> that touch, in <strong>rook’s</strong> or <strong>queen’s</strong> case), or <strong>number of neighbors</strong> (the <em>k</em> nearest). Match the definition to the process you are studying.</li>
-<li>Distance neighborhoods suffer from the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-edge-effect" data-term="edge effect">edge effect</span></strong> and leave isolated points without neighbors; contiguity struggles with islands and odd shapes; <em>k</em> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbors</span> may reach far away.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density estimation</span></strong> slides a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel" data-term="kernel">kernel</span></strong> across a grid, weights the points inside by their distance, and divides by the kernel’s area, producing a continuous density surface.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bandwidth" data-term="bandwidth">Bandwidth</span></strong> matters far more than kernel shape: small bandwidths show local hot spots, large ones the regional pattern. Project your data so that <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span> and bandwidth are in meters or feet.</li>
+<li><strong><span class="glossary-term" data-def="gloss-density" data-term="density">Density</span></strong> is a count divided by an area. The area you divide by, such as total or land area, changes the answer.</li>
+<li><strong><span class="glossary-term" data-def="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law</span></strong> says near things are more related than distant things. <strong><span class="glossary-term" data-def="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> measures how much nearby values are alike.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-neighborhood" data-term="neighborhood">neighborhood</span></strong> is a zone of analysis around a location, defined by <strong>distance</strong> (everything within <em>d</em>), <strong><span class="glossary-term" data-def="gloss-contiguity" data-term="contiguity">contiguity</span></strong> (<span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span> that touch, in <strong>rook’s</strong> or <strong>queen’s</strong> case), or <strong>number of neighbors</strong> (the <em>k</em> nearest). Match the definition to the process you are studying.</li>
+<li>Distance neighborhoods suffer from the <strong><span class="glossary-term" data-def="gloss-edge-effect" data-term="edge effect">edge effect</span></strong> and leave isolated points without neighbors; contiguity struggles with islands and odd shapes; <em>k</em> <span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbors</span> may reach far away.</li>
+<li><strong><span class="glossary-term" data-def="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density estimation</span></strong> slides a <strong><span class="glossary-term" data-def="gloss-kernel" data-term="kernel">kernel</span></strong> across a grid, weights the points inside by their distance, and divides by the kernel’s area, producing a continuous density surface.</li>
+<li><strong><span class="glossary-term" data-def="gloss-bandwidth" data-term="bandwidth">Bandwidth</span></strong> matters far more than kernel shape: small bandwidths show local hot spots, large ones the regional pattern. Project your data so that <span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span> and bandwidth are in meters or feet.</li>
 </ul>
 </section>
 <section id="exercises" class="level2" data-number="16.7">
 <h2 data-number="16.7" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.7</span> Exercises</h2>
 <ol type="1">
-<li><strong>Which area?</strong> Look up the population, total area, and land area of Dare County and of Orange County, North Carolina. Compute the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">density</span> of each with both areas. Why is the difference so much larger for Dare County?</li>
-<li><strong>Neighbors by hand.</strong> Draw a 4 by 4 grid of cells. How many <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rook-s-case" data-term="rook’s case">rook’s case</span> neighbors does a corner cell have? An edge cell? An interior cell? Repeat for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-queen-s-case" data-term="queen’s case">queen’s case</span>.</li>
-<li><strong>County neighbors.</strong> In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, select the counties that touch Wake County with <em>Select by Location</em> (<em>touching the boundary of</em>, Chapter 7). How many <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-first-order-neighbor" data-term="first-order neighbor">first-order neighbors</span> does it have? Which are its second-order neighbors?</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density</span>.</strong> Download a set of points for Chapel Hill or another town, such as crime incidents or traffic crashes from the town’s open data portal. Project them, and make kernel density surfaces with three search radii: 250, 750, and 2,000 feet. Describe how the hot spots change.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel" data-term="kernel">Kernels</span> and counts.</strong> Run ArcGIS Pro’s Point Density tool and its Kernel Density tool on the same points with the same radius. Where do the two surfaces differ most, and why?</li>
+<li><strong>Which area?</strong> Look up the population, total area, and land area of Dare County and of Orange County, North Carolina. Compute the <span class="glossary-term" data-def="gloss-density" data-term="density">density</span> of each with both areas. Why is the difference so much larger for Dare County?</li>
+<li><strong>Neighbors by hand.</strong> Draw a 4 by 4 grid of cells. How many <span class="glossary-term" data-def="gloss-rook-s-case" data-term="rook’s case">rook’s case</span> neighbors does a corner cell have? An edge cell? An interior cell? Repeat for <span class="glossary-term" data-def="gloss-queen-s-case" data-term="queen’s case">queen’s case</span>.</li>
+<li><strong>County neighbors.</strong> In <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, select the counties that touch Wake County with <em>Select by Location</em> (<em>touching the boundary of</em>, Chapter 7). How many <span class="glossary-term" data-def="gloss-first-order-neighbor" data-term="first-order neighbor">first-order neighbors</span> does it have? Which are its second-order neighbors?</li>
+<li><strong><span class="glossary-term" data-def="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density</span>.</strong> Download a set of points for Chapel Hill or another town, such as crime incidents or traffic crashes from the town’s open data portal. Project them, and make kernel density surfaces with three search radii: 250, 750, and 2,000 feet. Describe how the hot spots change.</li>
+<li><strong><span class="glossary-term" data-def="gloss-kernel" data-term="kernel">Kernels</span> and counts.</strong> Run ArcGIS Pro’s Point Density tool and its Kernel Density tool on the same points with the same radius. Where do the two surfaces differ most, and why?</li>
 <li><strong>Hot spots and fairness.</strong> Read about the debate over predictive policing. Write a paragraph on how a hot-spot map could reinforce existing patterns of policing, and what you would check before using one.</li>
 </ol>
 </section>
@@ -845,10 +845,10 @@ Figure&nbsp;16.7: Kernel density surfaces of the same made-up incident points wi
 <h3 data-number="16.8.1" class="anchored" data-anchor-id="books-and-articles"><span class="header-section-number">16.8.1</span> Books and articles</h3>
 <ul>
 <li>Tobler, “A Computer Movie Simulating Urban Growth in the Detroit Region” <span class="citation" data-cites="tobler1970">(Tobler 1970)</span>, the source of the first law.</li>
-<li>Silverman, <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-density" data-term="density">Density</span> Estimation for Statistics and Data Analysis</em> <span class="citation" data-cites="silverman1986">(Silverman 1986)</span>, the classic text on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">kernel density estimation</span>.</li>
-<li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data" data-term="spatial data">Geographic Information</span> Analysis</em>, by David O’Sullivan and David Unwin <span class="citation" data-cites="osullivan2010">(O’Sullivan and Unwin 2010)</span>, on point patterns, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood" data-term="neighborhood">neighborhoods</span>, and density.</li>
+<li>Silverman, <em><span class="glossary-term" data-def="gloss-density" data-term="density">Density</span> Estimation for Statistics and Data Analysis</em> <span class="citation" data-cites="silverman1986">(Silverman 1986)</span>, the classic text on <span class="glossary-term" data-def="gloss-kernel-density-estimation" data-term="kernel density estimation">kernel density estimation</span>.</li>
+<li><em><span class="glossary-term" data-def="gloss-spatial-data" data-term="spatial data">Geographic Information</span> Analysis</em>, by David O’Sullivan and David Unwin <span class="citation" data-cites="osullivan2010">(O’Sullivan and Unwin 2010)</span>, on point patterns, <span class="glossary-term" data-def="gloss-neighborhood" data-term="neighborhood">neighborhoods</span>, and density.</li>
 <li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals: A First Text on Geographic Information Systems</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>, on neighborhood operations and density.</li>
-<li><em>Intro to GIS and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">Spatial Analysis</span></em>, by Manuel Gimond, free online, with chapters on point pattern analysis and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span>: <a href="https://mgimond.github.io/Spatial/" class="uri">https://mgimond.github.io/Spatial/</a>.</li>
+<li><em>Intro to GIS and <span class="glossary-term" data-def="gloss-spatial-analysis" data-term="spatial analysis">Spatial Analysis</span></em>, by Manuel Gimond, free online, with chapters on point pattern analysis and <span class="glossary-term" data-def="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span>: <a href="https://mgimond.github.io/Spatial/" class="uri">https://mgimond.github.io/Spatial/</a>.</li>
 </ul>
 </section>
 <section id="online-resources" class="level3" data-number="16.8.2">
@@ -857,11 +857,11 @@ Figure&nbsp;16.7: Kernel density surfaces of the same made-up incident points wi
 <li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span>, “How Kernel Density works”: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-kernel-density-works.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/how-kernel-density-works.htm</a>.</li>
 <li>Esri, “Kernel Density” tool reference: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/kernel-density.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/kernel-density.htm</a>.</li>
 <li>Esri, “Point Density” tool reference: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/point-density.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/point-density.htm</a>.</li>
-<li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> User Guide, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-heat-map" data-term="heat map">Heatmap</span> (Kernel Density Estimation)”: <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/interpolation.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/interpolation.html</a>.</li>
+<li><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> User Guide, “<span class="glossary-term" data-def="gloss-heat-map" data-term="heat map">Heatmap</span> (Kernel Density Estimation)”: <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/interpolation.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/interpolation.html</a>.</li>
 <li>QGIS Tutorials, “Creating Heatmaps”: <a href="https://www.qgistutorials.com/en/docs/3/creating_heatmaps.html" class="uri">https://www.qgistutorials.com/en/docs/3/creating_heatmaps.html</a>.</li>
-<li>GeoDa, free software for exploring spatial data, neighborhoods (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights</span>), and spatial autocorrelation: <a href="https://geodacenter.github.io" class="uri">https://geodacenter.github.io</a>.</li>
+<li>GeoDa, free software for exploring spatial data, neighborhoods (<span class="glossary-term" data-def="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights</span>), and spatial autocorrelation: <a href="https://geodacenter.github.io" class="uri">https://geodacenter.github.io</a>.</li>
 <li>GeoDa workbook, “Contiguity-Based Spatial Weights”: <a href="https://geodacenter.github.io/workbook/4a_contig_weights/lab4a.html" class="uri">https://geodacenter.github.io/workbook/4a_contig_weights/lab4a.html</a>.</li>
-<li>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span>, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel" data-term="kernel">Kernels</span> and Density Estimation,” “Spatial Autocorrelation,” and “Neighborhoods”: <a href="https://www.ucgis.org/site/gis-t-body-of-knowledge" class="uri">https://www.ucgis.org/site/gis-t-body-of-knowledge</a>.</li>
+<li>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span>, “<span class="glossary-term" data-def="gloss-kernel" data-term="kernel">Kernels</span> and Density Estimation,” “Spatial Autocorrelation,” and “Neighborhoods”: <a href="https://www.ucgis.org/site/gis-t-body-of-knowledge" class="uri">https://www.ucgis.org/site/gis-t-body-of-knowledge</a>.</li>
 <li>Town of Chapel Hill open data portal, with police incident data: <a href="https://opendata.townofchapelhill.org" class="uri">https://opendata.townofchapelhill.org</a>.</li>
 <li>Penn State, <em>GEOG 586: Geographic Information Analysis</em>, on point pattern analysis and density: <a href="https://courses.ems.psu.edu/geog586/" class="uri">https://courses.ems.psu.edu/geog586/</a>.</li>
 </ul>
@@ -946,6 +946,36 @@ Consortium for Geographic Information Science (UCGIS).</span>
 
 </main> <!-- /main -->
 <script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
 
 /* update total correct if #webex-total_correct exists */
 update_total_correct = function() {
@@ -1033,6 +1063,11 @@ solveme_func = function(e) {
     }
   }
 
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
   update_total_correct();
 }
 
@@ -1050,6 +1085,8 @@ select_func = function(e) {
   } else if (this.value != "blank") {
     cl.add("webex-incorrect");
   }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
 
   update_total_correct();
 }
@@ -1115,6 +1152,10 @@ window.onload = function() {
     solveme[i].setAttribute("autocapitalize", "off");
     solveme[i].setAttribute("spellcheck", "false");
     solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
 
     /* adjust answer for ignorecase or nospaces */
     var cl = solveme[i].classList;
@@ -1131,7 +1172,7 @@ window.onload = function() {
     solveme[i].onkeyup = solveme_func;
     solveme[i].onchange = solveme_func;
 
-    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   /* set up radiogroups */
@@ -1144,7 +1185,11 @@ window.onload = function() {
   var selects = document.getElementsByClassName("webex-select");
   for (var i = 0; i < selects.length; i++) {
     selects[i].onchange = select_func;
-    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   update_total_correct();
@@ -1290,6 +1335,71 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

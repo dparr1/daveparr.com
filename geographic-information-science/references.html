@@ -66,7 +66,7 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-58aeb932f9769ef5b136914697361c15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -915,6 +915,36 @@ Relief: A Case Study of the <span>Haitian</span> Earthquake.”</span>
 
 </main> <!-- /main -->
 <script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
 
 /* update total correct if #webex-total_correct exists */
 update_total_correct = function() {
@@ -1002,6 +1032,11 @@ solveme_func = function(e) {
     }
   }
 
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
   update_total_correct();
 }
 
@@ -1019,6 +1054,8 @@ select_func = function(e) {
   } else if (this.value != "blank") {
     cl.add("webex-incorrect");
   }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
 
   update_total_correct();
 }
@@ -1084,6 +1121,10 @@ window.onload = function() {
     solveme[i].setAttribute("autocapitalize", "off");
     solveme[i].setAttribute("spellcheck", "false");
     solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
 
     /* adjust answer for ignorecase or nospaces */
     var cl = solveme[i].classList;
@@ -1100,7 +1141,7 @@ window.onload = function() {
     solveme[i].onkeyup = solveme_func;
     solveme[i].onchange = solveme_func;
 
-    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   /* set up radiogroups */
@@ -1113,7 +1154,11 @@ window.onload = function() {
   var selects = document.getElementsByClassName("webex-select");
   for (var i = 0; i < selects.length; i++) {
     selects[i].onchange = select_func;
-    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   update_total_correct();
@@ -1259,6 +1304,71 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-58aeb932f9769ef5b136914697361c15.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -497,9 +497,9 @@ ul.task-list li input[type="checkbox"] {
 <h2 data-number="17.1" class="anchored" data-anchor-id="sec-raster-basics"><span class="header-section-number">17.1</span> Raster basics</h2>
 <section id="cells-cell-size-and-extent" class="level3" data-number="17.1.1">
 <h3 data-number="17.1.1" class="anchored" data-anchor-id="cells-cell-size-and-extent"><span class="header-section-number">17.1.1</span> Cells, cell size, and extent</h3>
-<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span></strong> represents the world as a regular grid of <strong>cells</strong> (also called pixels, short for <em>picture elements</em>). Each cell holds a value, such as an elevation, a temperature, or a land-cover code. Two numbers describe the grid (<a href="#fig-raster-model" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>):</p>
+<p>A <strong><span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span></strong> represents the world as a regular grid of <strong>cells</strong> (also called pixels, short for <em>picture elements</em>). Each cell holds a value, such as an elevation, a temperature, or a land-cover code. Two numbers describe the grid (<a href="#fig-raster-model" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>):</p>
 <ul>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">Cell size</span></strong>, also called resolution, is the ground length of one side of a cell, such as 30 m or 1 km.</li>
+<li><strong><span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">Cell size</span></strong>, also called resolution, is the ground length of one side of a cell, such as 30 m or 1 km.</li>
 <li><strong>Extent</strong> is the ground area the whole grid covers, from its lower-left to its upper-right corner.</li>
 </ul>
 <div id="fig-raster-model" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A grid of 5 rows and 7 columns of green cells with numbers. A dot marks the lower-left corner, labeled x zero, y zero. An arrow under the first cell is labeled cell size, and an arrow across the top says the extent is 7 columns times the cell size. The cell in row 1, column 6 is outlined in red, with its x equal to x zero plus 6 cell sizes and its y equal to y zero plus 3 cell sizes.">
@@ -521,9 +521,9 @@ Figure&nbsp;17.1: A raster is a grid of cells. The software stores the lower-lef
 </section>
 <section id="nodata" class="level3" data-number="17.1.3">
 <h3 data-number="17.1.3" class="anchored" data-anchor-id="nodata"><span class="header-section-number">17.1.3</span> NoData</h3>
-<p>A cell is never truly empty. A cell without a measurement holds a special code, <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nodata" data-term="NoData">NoData</span></strong> (Null in some software). There are two rules for NoData:</p>
+<p>A cell is never truly empty. A cell without a measurement holds a special code, <strong><span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span></strong> (Null in some software). There are two rules for NoData:</p>
 <ol type="1">
-<li><strong>NoData in, NoData out.</strong> In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">map algebra</span>, any operation that touches a NoData cell writes NoData to the output: 5 + NoData = NoData.</li>
+<li><strong>NoData in, NoData out.</strong> In <span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">map algebra</span>, any operation that touches a NoData cell writes NoData to the output: 5 + NoData = NoData.</li>
 <li><strong>Statistics skip NoData.</strong> The mean of 2, 4, and NoData is 3, not 2.</li>
 </ol>
 <p>The difference between NoData and 0 matters. In an elevation raster, 0 means sea level; NoData means “unknown.” If missing values are stored as 0, every mean that includes them is too low, and the map is wrong.</p>
@@ -546,7 +546,7 @@ Figure&nbsp;17.1: A raster is a grid of cells. The software stores the lower-lef
 <h2 data-number="17.2" class="anchored" data-anchor-id="sec-combining-rasters"><span class="header-section-number">17.2</span> Combining rasters</h2>
 <section id="map-algebra" class="level3" data-number="17.2.1">
 <h3 data-number="17.2.1" class="anchored" data-anchor-id="map-algebra"><span class="header-section-number">17.2.1</span> Map algebra</h3>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">Map algebra</span></strong> treats <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span> as variables in an equation, and evaluates it cell by cell <span class="citation" data-cites="tomlin1990">(Tomlin 1990)</span>. In <a href="#fig-map-algebra-add" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>, each cell of raster C is the sum of the cells at the same position in A and B. The top-left cell is 1 + (−1) = 0. The bottom-right cell of B is <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nodata" data-term="NoData">NoData</span>, so the bottom-right cell of C is NoData too, whatever A holds.</p>
+<p><strong><span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">Map algebra</span></strong> treats <span class="glossary-term" data-def="gloss-raster" data-term="raster">rasters</span> as variables in an equation, and evaluates it cell by cell <span class="citation" data-cites="tomlin1990">(Tomlin 1990)</span>. In <a href="#fig-map-algebra-add" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>, each cell of raster C is the sum of the cells at the same position in A and B. The top-left cell is 1 + (−1) = 0. The bottom-right cell of B is <span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span>, so the bottom-right cell of C is NoData too, whatever A holds.</p>
 <div id="fig-map-algebra-add" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three 3 by 3 grids of numbers. Raster A plus raster B equals raster C. The top-left cells are outlined: 1 plus negative 1 equals 0. The bottom-right cell of B is N, for NoData, so the bottom-right cell of C is also N.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-map-algebra-add-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -561,7 +561,7 @@ Figure&nbsp;17.2: Map algebra: raster A plus raster B equals raster C, cell by c
 </section>
 <section id="when-the-grids-dont-line-up" class="level3" data-number="17.2.2">
 <h3 data-number="17.2.2" class="anchored" data-anchor-id="when-the-grids-dont-line-up"><span class="header-section-number">17.2.2</span> When the grids don’t line up</h3>
-<p>Map algebra assumes the rasters line up exactly: the same <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span>, the same extent, and cells in the same places. Real data rarely do (<a href="#fig-mismatch" class="quarto-xref">Figure&nbsp;<span>17.3</span></a>).</p>
+<p>Map algebra assumes the rasters line up exactly: the same <span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span>, the same extent, and cells in the same places. Real data rarely do (<a href="#fig-mismatch" class="quarto-xref">Figure&nbsp;<span>17.3</span></a>).</p>
 <ul>
 <li><strong>Mismatched cell sizes.</strong> A coarse cell sits over parts of many fine cells. Which of them should it be added to? There is no one answer.</li>
 <li><strong>Different extents.</strong> Outside the overlap, one input has no cells at all, so the output there can only be NoData.</li>
@@ -579,7 +579,7 @@ Figure&nbsp;17.3: Two problems for map algebra: mismatched cell sizes (left) and
 </section>
 <section id="resampling" class="level3" data-number="17.2.3">
 <h3 data-number="17.2.3" class="anchored" data-anchor-id="resampling"><span class="header-section-number">17.2.3</span> Resampling</h3>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resampling" data-term="resampling">Resampling</span></strong> rebuilds a raster on a new grid, so that every <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> shares one cell size and one set of cell positions. For each new cell, it decides what value the cell should get. There are three standard methods (<a href="#tbl-resampling" class="quarto-xref">Table&nbsp;<span>17.1</span></a>):</p>
+<p><strong><span class="glossary-term" data-def="gloss-resampling" data-term="resampling">Resampling</span></strong> rebuilds a raster on a new grid, so that every <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> shares one cell size and one set of cell positions. For each new cell, it decides what value the cell should get. There are three standard methods (<a href="#tbl-resampling" class="quarto-xref">Table&nbsp;<span>17.1</span></a>):</p>
 <div id="tbl-resampling" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-resampling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -634,11 +634,11 @@ Figure&nbsp;17.4: Resampling a 4 × 4 land-cover raster to a 3 × 3 grid. Neares
 </section>
 <section id="cell-size-extent-and-snap-raster" class="level3" data-number="17.2.4">
 <h3 data-number="17.2.4" class="anchored" data-anchor-id="cell-size-extent-and-snap-raster"><span class="header-section-number">17.2.4</span> Cell size, extent, and snap raster</h3>
-<p>Three settings make the grids line up before any map algebra runs. In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> they are <strong>environment settings</strong>, used by every raster tool; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> asks for them in each tool’s dialog.</p>
+<p>Three settings make the grids line up before any map algebra runs. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> they are <strong>environment settings</strong>, used by every raster tool; <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> asks for them in each tool’s dialog.</p>
 <ol type="1">
 <li><strong>Cell size.</strong> Choose one output cell size, usually the coarsest input. Resampling to finer cells adds no real detail.</li>
 <li><strong>Extent.</strong> <em>Intersection</em> keeps only the area where every input has data; <em>union</em> keeps everything, with NoData in the gaps. Intersection is the safer default.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-snap-raster" data-term="snap raster">Snap raster</span>.</strong> Even with the same cell size, two grids can be offset by part of a cell. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-snapping" data-term="snapping">Snapping</span> aligns the output’s cell edges to one input’s grid.</li>
+<li><strong><span class="glossary-term" data-def="gloss-snap-raster" data-term="snap raster">Snap raster</span>.</strong> Even with the same cell size, two grids can be offset by part of a cell. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-snapping" data-term="snapping">Snapping</span> aligns the output’s cell edges to one input’s grid.</li>
 </ol>
 <p>The output can only be as detailed as its coarsest input (<a href="#fig-cell-size" class="quarto-xref">Figure&nbsp;<span>17.5</span></a>). If you add a 30 m land-use raster to a 1 km elevation raster, the result is a blocky 1 km grid, and choosing 30 m output cells would only copy each 1 km value into a thousand smaller cells. If you need 30 m results, find a better elevation source, such as a 10 m or 30 m <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">digital elevation model</span> from USGS <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-3d-elevation-program-3dep" data-term="3D Elevation Program (3DEP)">3DEP</span>.</p>
 <div id="fig-cell-size" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three shaded terrain maps of the same area. Left: 240 by 240 cells, smooth. Middle: 30 by 30 cells, visibly blocky. Right: 6 by 6 cells, only large colored squares, with almost no recognizable terrain.">
@@ -655,11 +655,11 @@ Figure&nbsp;17.5: The same made-up terrain at three cell sizes. Each coarser ras
 </section>
 <section id="sec-raster-scope" class="level2" data-number="17.3">
 <h2 data-number="17.3" class="anchored" data-anchor-id="sec-raster-scope"><span class="header-section-number">17.3</span> The scope of raster functions</h2>
-<p><strong>Scope</strong> is the set of input cells that feed each output cell. Chapter 14 introduced local, neighborhood, and global scope; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span> add a fourth, <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-function" data-term="zonal function">zonal</span></strong> (<a href="#fig-scopes" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>):</p>
+<p><strong>Scope</strong> is the set of input cells that feed each output cell. Chapter 14 introduced local, neighborhood, and global scope; <span class="glossary-term" data-def="gloss-raster" data-term="raster">rasters</span> add a fourth, <strong><span class="glossary-term" data-def="gloss-zonal-function" data-term="zonal function">zonal</span></strong> (<a href="#fig-scopes" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>):</p>
 <ul>
 <li><strong>Local</strong> functions use only the input cell at the same location. Adding 4 to every cell is local: 10 becomes 14.</li>
 <li><strong>Neighborhood</strong> (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-focal-function" data-term="focal function">focal</span>) functions use a window of cells around each location, usually 3 × 3. The window’s result is written to its center cell, and then the window moves.</li>
-<li><strong>Zonal</strong> functions use every cell in the same zone, where zones come from a second <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span>. Each cell in zone <em>a</em> gets the mean of all cells in zone <em>a</em>.</li>
+<li><strong>Zonal</strong> functions use every cell in the same zone, where zones come from a second <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span>. Each cell in zone <em>a</em> gets the mean of all cells in zone <em>a</em>.</li>
 <li><strong>Global</strong> functions can use every cell in the raster. The global maximum is written to every cell; more useful global functions, such as distance to the nearest road, give a different answer for each cell but still need to look everywhere.</li>
 </ul>
 <div id="fig-scopes" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four panels, each with a 4 by 4 input grid and an output grid. Local: add 4 to each cell; the top-left 10 becomes 14. Neighborhood: a 3 by 3 window outlined in red has a maximum of 42, written to its center. Zonal: a zone grid with zones a, b, and c, and an output where zone a cells are 18, zone b cells are 12, and zone c cells are 6.7. Global: the whole input is outlined, and every output cell is 42.">
@@ -691,7 +691,7 @@ Figure&nbsp;17.6: The four scopes of raster functions, on the same made-up input
 <h2 data-number="17.4" class="anchored" data-anchor-id="sec-local-functions"><span class="header-section-number">17.4</span> Local functions</h2>
 <section id="mathematical-functions" class="level3" data-number="17.4.1">
 <h3 data-number="17.4.1" class="anchored" data-anchor-id="mathematical-functions"><span class="header-section-number">17.4.1</span> Mathematical functions</h3>
-<p>Mathematical functions are the most common <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">map algebra</span>. You write <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span> as letters in an <strong>expression</strong>, such as <code>A * B</code>, <code>(A * 2) / B</code>, or <code>A + B + C</code>, and the tool evaluates it cell by cell. You can also apply functions to a single raster: absolute value, exponents and logarithms, sine and cosine, rounding, square roots, and powers. In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the <strong>Raster Calculator</strong> tool evaluates expressions; in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, it is also called the Raster Calculator.</p>
+<p>Mathematical functions are the most common <span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">map algebra</span>. You write <span class="glossary-term" data-def="gloss-raster" data-term="raster">rasters</span> as letters in an <strong>expression</strong>, such as <code>A * B</code>, <code>(A * 2) / B</code>, or <code>A + B + C</code>, and the tool evaluates it cell by cell. You can also apply functions to a single raster: absolute value, exponents and logarithms, sine and cosine, rounding, square roots, and powers. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the <strong>Raster Calculator</strong> tool evaluates expressions; in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, it is also called the Raster Calculator.</p>
 <p>Watch two things. Trigonometric functions expect radians in most software, so convert slope or aspect in degrees first. And when you combine variables with different units, one can dominate. Multiplying elevation (100 to 1,000 m) by slope (0 to 31 degrees) gives a result driven mostly by elevation. <strong>Rescale</strong> both to the same range, such as 0 to 1, first (<a href="#fig-elevation-slope" class="quarto-xref">Figure&nbsp;<span>17.7</span></a>).</p>
 <div id="fig-elevation-slope" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three maps of the same area. A: elevation from 100 to 1,000 meters, highest at the top. B: slope in degrees, steepest in a band near the top. Rescaled A times rescaled B: bright only near the top, where the land is both high and steep, and dark elsewhere.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -713,7 +713,7 @@ Figure&nbsp;17.7: A binary local operation on made-up terrain: elevation (A) tim
 <img src="../images/raster/logical.png" class="img-fluid figure-img" alt="Three rows. Less than: A compared with B gives an output of 1s where A is smaller, 0s elsewhere, and N where either input is N. Equal: 1s where A and B hold the same value. ISNULL: applied to B alone, 1 in the one cell where B is NoData and 0 everywhere else.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-logical-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.8: Logical functions on made-up rasters. Less than and equal output <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nodata" data-term="NoData">NoData</span> wherever either input is NoData; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-isnull" data-term="ISNULL">ISNULL</span> never does.
+Figure&nbsp;17.8: Logical functions on made-up rasters. Less than and equal output <span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span> wherever either input is NoData; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-isnull" data-term="ISNULL">ISNULL</span> never does.
 </figcaption>
 </figure>
 </div>
@@ -724,11 +724,11 @@ Figure&nbsp;17.8: Logical functions on made-up rasters. Less than and equal outp
 <li>Find cells between two values: <code>(Slope &gt; 5) AND (Slope &lt; 15)</code>.</li>
 </ul>
 <p>For continuous data, avoid testing equality: 1.30000 and 1.30001 are not equal. Test whether the difference is small instead.</p>
-<p><strong>ISNULL</strong> is <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-unary-operation" data-term="unary operation">unary</span>: it writes 1 where a cell is NoData and 0 everywhere else. It is the one test that never outputs NoData, which makes it the tool for finding gaps. (You can’t find NoData with <code>A = NoData</code>, since any comparison with NoData gives NoData.)</p>
+<p><strong>ISNULL</strong> is <span class="glossary-term" data-def="gloss-unary-operation" data-term="unary operation">unary</span>: it writes 1 where a cell is NoData and 0 everywhere else. It is the one test that never outputs NoData, which makes it the tool for finding gaps. (You can’t find NoData with <code>A = NoData</code>, since any comparison with NoData gives NoData.)</p>
 </section>
 <section id="reclassification" class="level3" data-number="17.4.3">
 <h3 data-number="17.4.3" class="anchored" data-anchor-id="reclassification"><span class="header-section-number">17.4.3</span> Reclassification</h3>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reclassification" data-term="reclassification">Reclassification</span></strong> replaces each cell’s value with a new value from a rule you supply (<a href="#fig-reclass" class="quarto-xref">Figure&nbsp;<span>17.9</span></a>). It is local and unary, and one of the most used raster tools.</p>
+<p><strong><span class="glossary-term" data-def="gloss-reclassification" data-term="reclassification">Reclassification</span></strong> replaces each cell’s value with a new value from a rule you supply (<a href="#fig-reclass" class="quarto-xref">Figure&nbsp;<span>17.9</span></a>). It is local and unary, and one of the most used raster tools.</p>
 <ul>
 <li><strong>By table</strong>, each exact value maps to a new value. Use this for categorical data, such as converting land-cover codes to a suitability score.</li>
 <li><strong>By ranges</strong>, every value within a range maps to one new value. Use this for continuous data, such as slope.</li>
@@ -754,7 +754,7 @@ Figure&nbsp;17.9: Reclassification by table (a), for categorical land-cover code
 <img src="../images/raster/conditional.png" class="img-fluid figure-img" alt="Five 3 by 3 grids. A, then a yes/no grid for A equals 1, then B with the yes cells outlined in green, C with the no cells outlined in red, and the output. The output is negative 1, 3, 6 in the top row; negative 1, 4, 4 in the middle; and 1, 3, N in the bottom. The bottom-right came from C, which is NoData there.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-conditional-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;17.10: A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conditional-function" data-term="conditional function">conditional function</span>: Con(A == 1, B, C). Outlined cells are the ones copied to the output.
+Figure&nbsp;17.10: A <span class="glossary-term" data-def="gloss-conditional-function" data-term="conditional function">conditional function</span>: Con(A == 1, B, C). Outlined cells are the ones copied to the output.
 </figcaption>
 </figure>
 </div>
@@ -765,7 +765,7 @@ Figure&nbsp;17.10: A <span class="glossary-term" tabindex="0" role="button" aria
 <h2 data-number="17.5" class="anchored" data-anchor-id="sec-beyond-local"><span class="header-section-number">17.5</span> Beyond local</h2>
 <section id="neighborhood-functions" class="level3" data-number="17.5.1">
 <h3 data-number="17.5.1" class="anchored" data-anchor-id="neighborhood-functions"><span class="header-section-number">17.5.1</span> Neighborhood functions</h3>
-<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">neighborhood function</span></strong> computes a statistic from a window of cells and writes it to the center cell (<a href="#fig-neighborhood-stats" class="quarto-xref">Figure&nbsp;<span>17.11</span></a>). The window is usually 3 × 3, but can be larger, a circle, or an annulus. In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the tool is <strong>Focal Statistics</strong>; in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span>, it is <em>r.neighbors</em> (from GRASS).</p>
+<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">neighborhood function</span></strong> computes a statistic from a window of cells and writes it to the center cell (<a href="#fig-neighborhood-stats" class="quarto-xref">Figure&nbsp;<span>17.11</span></a>). The window is usually 3 × 3, but can be larger, a circle, or an annulus. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the tool is <strong>Focal Statistics</strong>; in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, it is <em>r.neighbors</em> (from GRASS).</p>
 <div id="fig-neighborhood-stats" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A 3 by 3 window with values 1, 2, 3 / 3, 6, 6 / 3, 9, 2, and a list: mean 35 divided by 9 equals 3.9; median 3; minimum 1; maximum 9; range 8; sum 35; majority 3, appearing 3 times; variety, 5 different values.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-neighborhood-stats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -780,7 +780,7 @@ Figure&nbsp;17.11: Statistics of one 3 × 3 window. Each result is written to th
 </section>
 <section id="the-moving-window" class="level3" data-number="17.5.2">
 <h3 data-number="17.5.2" class="anchored" data-anchor-id="the-moving-window"><span class="header-section-number">17.5.2</span> The moving window</h3>
-<p>Neighborhood functions run by sliding the window across the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> one cell at a time, left to right and top to bottom. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-majority-filter" data-term="majority filter">majority filter</span></strong> uses this to clean up classified satellite images, which often have single misclassified cells, called “salt and pepper” noise (<a href="#fig-majority-filter" class="quarto-xref">Figure&nbsp;<span>17.12</span></a>). Each cell takes the value shared by most of its neighbors; if there’s no majority, it keeps its value.</p>
+<p>Neighborhood functions run by sliding the window across the <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> one cell at a time, left to right and top to bottom. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-majority-filter" data-term="majority filter">majority filter</span></strong> uses this to clean up classified satellite images, which often have single misclassified cells, called “salt and pepper” noise (<a href="#fig-majority-filter" class="quarto-xref">Figure&nbsp;<span>17.12</span></a>). Each cell takes the value shared by most of its neighbors; if there’s no majority, it keeps its value.</p>
 <div id="fig-majority-filter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two 5 by 5 grids of crop classes: B for beans, C for corn, W for water. Left: a single corn cell, outlined in red, is surrounded by beans. Right, after the filter: that cell is beans. A beans cell between corn cells has become corn, and a water cell at the bottom has become beans.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-majority-filter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -795,7 +795,7 @@ Figure&nbsp;17.12: A majority filter using each cell’s four rook’s-case neig
 </section>
 <section id="aggregation" class="level3" data-number="17.5.3">
 <h3 data-number="17.5.3" class="anchored" data-anchor-id="aggregation"><span class="header-section-number">17.5.3</span> Aggregation</h3>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-aggregation" data-term="aggregation">Aggregation</span></strong> (rescaling to a coarser <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span>) groups blocks of cells and writes one value per block (<a href="#fig-aggregate" class="quarto-xref">Figure&nbsp;<span>17.13</span></a>). It is the cleanest way to bring a fine raster to a coarser one’s cell size. In ArcGIS Pro, the tool is <strong>Aggregate</strong>; in QGIS, set the resolution and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resampling" data-term="resampling">resampling</span> method such as <em>average</em> in the <strong>Align Rasters</strong> tool.</p>
+<p><strong><span class="glossary-term" data-def="gloss-aggregation" data-term="aggregation">Aggregation</span></strong> (rescaling to a coarser <span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span>) groups blocks of cells and writes one value per block (<a href="#fig-aggregate" class="quarto-xref">Figure&nbsp;<span>17.13</span></a>). It is the cleanest way to bring a fine raster to a coarser one’s cell size. In ArcGIS Pro, the tool is <strong>Aggregate</strong>; in QGIS, set the resolution and a <span class="glossary-term" data-def="gloss-resampling" data-term="resampling">resampling</span> method such as <em>average</em> in the <strong>Align Rasters</strong> tool.</p>
 <div id="fig-aggregate" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a 9 by 9 grid of numbers divided into nine 3 by 3 blocks; the lower-left block is all NoData. Right: the 3 by 3 result. Top row: 2, 6.1, 0.3. Middle row: 2, 9, 3. Bottom row: N, 3, 20. The top-left block and cell are outlined in red: the mean of 3, 2, 2, 3, 1, 1, 3, 2, 1 is 2.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-aggregate-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -810,7 +810,7 @@ Figure&nbsp;17.13: Aggregating a 9 × 9 raster to 3 × 3 with the mean of each 3
 </section>
 <section id="zonal-functions" class="level3" data-number="17.5.4">
 <h3 data-number="17.5.4" class="anchored" data-anchor-id="zonal-functions"><span class="header-section-number">17.5.4</span> Zonal functions</h3>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-function" data-term="zonal function">Zonal</span></strong> functions compute a statistic for every cell in a zone. Every neighborhood statistic (mean, sum, maximum, majority, and so on) can be computed by zone instead of by window. Zones can come from a raster, as in <a href="#fig-scopes" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>, or from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>, such as counties or watersheds. ArcGIS Pro’s <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-statistics" data-term="zonal statistics">Zonal Statistics</span></strong> writes the result to a raster; <strong>Zonal Statistics as Table</strong> writes one row per zone. QGIS’s <strong>Zonal statistics</strong> tool adds the results as fields in a polygon <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span>.</p>
+<p><strong><span class="glossary-term" data-def="gloss-zonal-function" data-term="zonal function">Zonal</span></strong> functions compute a statistic for every cell in a zone. Every neighborhood statistic (mean, sum, maximum, majority, and so on) can be computed by zone instead of by window. Zones can come from a raster, as in <a href="#fig-scopes" class="quarto-xref">Figure&nbsp;<span>17.6</span></a>, or from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span>, such as counties or watersheds. ArcGIS Pro’s <strong><span class="glossary-term" data-def="gloss-zonal-statistics" data-term="zonal statistics">Zonal Statistics</span></strong> writes the result to a raster; <strong>Zonal Statistics as Table</strong> writes one row per zone. QGIS’s <strong>Zonal statistics</strong> tool adds the results as fields in a polygon <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span>.</p>
 <p>When the zones are polygons, the software converts them to cells behind the scenes. A polygon smaller than a cell may get no cells at all, and drop out of the results. Use a cell size that is small relative to your smallest polygon.</p>
 </section>
 <section id="global-functions-distance" class="level3" data-number="17.5.5">
@@ -826,7 +826,7 @@ Figure&nbsp;17.14: Euclidean distance from a made-up river, with <span class="gl
 </figcaption>
 </figure>
 </div>
-<p>Distance rasters are often reclassified (into bands such as 0–100 m and 100–500 m) and combined with other layers in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-suitability-modeling" data-term="suitability modeling">suitability model</span>, the raster version of the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-buffer" data-term="buffer">buffer</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay-analysis" data-term="overlay analysis">overlay</span> workflow in Chapter 14.</p>
+<p>Distance rasters are often reclassified (into bands such as 0–100 m and 100–500 m) and combined with other layers in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-suitability-modeling" data-term="suitability modeling">suitability model</span>, the raster version of the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-buffer" data-term="buffer">buffer</span> and <span class="glossary-term" data-def="gloss-overlay-analysis" data-term="overlay analysis">overlay</span> workflow in Chapter 14.</p>
 </section>
 </section>
 <section id="check-your-understanding" class="level2" data-number="17.6">
@@ -845,24 +845,24 @@ Figure&nbsp;17.14: Euclidean distance from a made-up river, with <span class="gl
 <section id="summary" class="level2" data-number="17.7">
 <h2 data-number="17.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">17.7</span> Summary</h2>
 <ul>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span></strong> is a grid of <strong>cells</strong>. The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span></strong> and the corner of the <strong>extent</strong> locate every cell. Values can be <strong>categorical</strong> or <strong>continuous</strong>.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nodata" data-term="NoData">NoData</span></strong> means “no value.” It passes through <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">map algebra</span> (NoData in, NoData out), and statistics skip it. Don’t store missing data as 0.</li>
-<li><strong>Map algebra</strong> combines rasters cell by cell. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-unary-operation" data-term="unary operation">Unary</span></strong> operations have one input raster; <strong>binary</strong> ones have two.</li>
-<li>Before combining rasters, line up the grids: <strong>resample</strong> to one cell size (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span> for categories, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bilinear-interpolation" data-term="bilinear interpolation">bilinear</span> or cubic for surfaces), choose an <strong>extent</strong>, and set a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-snap-raster" data-term="snap raster">snap raster</span></strong>. The output is only as detailed as its coarsest input.</li>
-<li>Raster functions have four scopes: <strong>local</strong> (one cell), <strong>neighborhood</strong> (a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-moving-window" data-term="moving window">moving window</span>), <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-function" data-term="zonal function">zonal</span></strong> (all cells in a zone), and <strong>global</strong> (every cell).</li>
-<li>Local functions include <strong>math</strong>, <strong>logical</strong> (relational and Boolean), <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reclassification" data-term="reclassification">reclassification</span></strong>, and <strong>conditional</strong> (CON) functions.</li>
-<li><strong>Neighborhood</strong> functions compute statistics in a moving window, such as a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-majority-filter" data-term="majority filter">majority filter</span></strong>. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-aggregation" data-term="aggregation">Aggregation</span></strong> rescales to coarser cells. <strong>Zonal</strong> functions summarize by zone. <strong>Distance</strong> is the most common global function.</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span></strong> is a grid of <strong>cells</strong>. The <strong><span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span></strong> and the corner of the <strong>extent</strong> locate every cell. Values can be <strong>categorical</strong> or <strong>continuous</strong>.</li>
+<li><strong><span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span></strong> means “no value.” It passes through <span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">map algebra</span> (NoData in, NoData out), and statistics skip it. Don’t store missing data as 0.</li>
+<li><strong>Map algebra</strong> combines rasters cell by cell. <strong><span class="glossary-term" data-def="gloss-unary-operation" data-term="unary operation">Unary</span></strong> operations have one input raster; <strong>binary</strong> ones have two.</li>
+<li>Before combining rasters, line up the grids: <strong>resample</strong> to one cell size (<span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span> for categories, <span class="glossary-term" data-def="gloss-bilinear-interpolation" data-term="bilinear interpolation">bilinear</span> or cubic for surfaces), choose an <strong>extent</strong>, and set a <strong><span class="glossary-term" data-def="gloss-snap-raster" data-term="snap raster">snap raster</span></strong>. The output is only as detailed as its coarsest input.</li>
+<li>Raster functions have four scopes: <strong>local</strong> (one cell), <strong>neighborhood</strong> (a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-moving-window" data-term="moving window">moving window</span>), <strong><span class="glossary-term" data-def="gloss-zonal-function" data-term="zonal function">zonal</span></strong> (all cells in a zone), and <strong>global</strong> (every cell).</li>
+<li>Local functions include <strong>math</strong>, <strong>logical</strong> (relational and Boolean), <strong><span class="glossary-term" data-def="gloss-reclassification" data-term="reclassification">reclassification</span></strong>, and <strong>conditional</strong> (CON) functions.</li>
+<li><strong>Neighborhood</strong> functions compute statistics in a moving window, such as a <strong><span class="glossary-term" data-def="gloss-majority-filter" data-term="majority filter">majority filter</span></strong>. <strong><span class="glossary-term" data-def="gloss-aggregation" data-term="aggregation">Aggregation</span></strong> rescales to coarser cells. <strong>Zonal</strong> functions summarize by zone. <strong>Distance</strong> is the most common global function.</li>
 </ul>
 </section>
 <section id="exercises" class="level2" data-number="17.8">
 <h2 data-number="17.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.8</span> Exercises</h2>
 <ol type="1">
-<li><strong>Extent.</strong> A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> has 3,601 columns and 3,601 rows of 1-arc-second cells. About how far across is it in degrees? At the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, about how many kilometers?</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">Map algebra</span> by hand.</strong> For A and B in <a href="#fig-map-algebra-add" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>, compute A − B and A × B. Where does <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nodata" data-term="NoData">NoData</span> appear?</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resampling" data-term="resampling">Resampling</span>.</strong> In <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, download an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-national-land-cover-database-nlcd" data-term="National Land Cover Database (NLCD)">NLCD</span> land-cover <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> for your county from the MRLC viewer, and resample it to 300 m twice, once with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span> and once with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bilinear-interpolation" data-term="bilinear interpolation">bilinear</span>. Open the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute tables</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-histogram" data-term="histogram">histograms</span>. What happened to the classes?</li>
-<li><strong>Suitability.</strong> Using a DEM for Orange County, NC, from USGS <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-3d-elevation-program-3dep" data-term="3D Elevation Program (3DEP)">3DEP</span> or NC OneMap, compute slope, then find the cells with a slope under 10 degrees and an elevation above 150 m. Write the expression you used.</li>
+<li><strong>Extent.</strong> A <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> has 3,601 columns and 3,601 rows of 1-arc-second cells. About how far across is it in degrees? At the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, about how many kilometers?</li>
+<li><strong><span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">Map algebra</span> by hand.</strong> For A and B in <a href="#fig-map-algebra-add" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>, compute A − B and A × B. Where does <span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span> appear?</li>
+<li><strong><span class="glossary-term" data-def="gloss-resampling" data-term="resampling">Resampling</span>.</strong> In <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, download an <span class="glossary-term" data-def="gloss-national-land-cover-database-nlcd" data-term="National Land Cover Database (NLCD)">NLCD</span> land-cover <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> for your county from the MRLC viewer, and resample it to 300 m twice, once with <span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span> and once with <span class="glossary-term" data-def="gloss-bilinear-interpolation" data-term="bilinear interpolation">bilinear</span>. Open the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute tables</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-histogram" data-term="histogram">histograms</span>. What happened to the classes?</li>
+<li><strong>Suitability.</strong> Using a DEM for Orange County, NC, from USGS <span class="glossary-term" data-def="gloss-3d-elevation-program-3dep" data-term="3D Elevation Program (3DEP)">3DEP</span> or NC OneMap, compute slope, then find the cells with a slope under 10 degrees and an elevation above 150 m. Write the expression you used.</li>
 <li><strong>Fill the gaps.</strong> Write a CON expression that replaces NoData in a rainfall raster with the raster’s global mean, and leaves every other value unchanged.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-statistics" data-term="zonal statistics">Zonal statistics</span>.</strong> Compute the mean elevation of each county in North Carolina with Zonal Statistics as Table. Which county is highest, and which is lowest?</li>
+<li><strong><span class="glossary-term" data-def="gloss-zonal-statistics" data-term="zonal statistics">Zonal statistics</span>.</strong> Compute the mean elevation of each county in North Carolina with Zonal Statistics as Table. Which county is highest, and which is lowest?</li>
 </ol>
 </section>
 <section id="further-reading-and-online-resources" class="level2" data-number="17.9">
@@ -870,9 +870,9 @@ Figure&nbsp;17.14: Euclidean distance from a made-up river, with <span class="gl
 <section id="books" class="level3" data-number="17.9.1">
 <h3 data-number="17.9.1" class="anchored" data-anchor-id="books"><span class="header-section-number">17.9.1</span> Books</h3>
 <ul>
-<li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. The chapter on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> analyses covers <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">map algebra</span>, scope, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resampling" data-term="resampling">resampling</span>.</li>
-<li><em>Geographic Information Systems and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cartographic-modeling" data-term="cartographic modeling">Cartographic Modeling</span></em>, by C. Dana Tomlin <span class="citation" data-cites="tomlin1990">(Tomlin 1990)</span>, the source of map algebra and its local, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-focal-function" data-term="focal function">focal</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-function" data-term="zonal function">zonal functions</span>.</li>
-<li><em>GIS for Environmental Applications</em>, by Xuan Zhu, has clear chapters on raster analysis and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-suitability-modeling" data-term="suitability modeling">suitability modeling</span>.</li>
+<li><em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Fundamentals</em>, by Paul Bolstad <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. The chapter on <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> analyses covers <span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">map algebra</span>, scope, and <span class="glossary-term" data-def="gloss-resampling" data-term="resampling">resampling</span>.</li>
+<li><em>Geographic Information Systems and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cartographic-modeling" data-term="cartographic modeling">Cartographic Modeling</span></em>, by C. Dana Tomlin <span class="citation" data-cites="tomlin1990">(Tomlin 1990)</span>, the source of map algebra and its local, <span class="glossary-term" data-def="gloss-focal-function" data-term="focal function">focal</span>, and <span class="glossary-term" data-def="gloss-zonal-function" data-term="zonal function">zonal functions</span>.</li>
+<li><em>GIS for Environmental Applications</em>, by Xuan Zhu, has clear chapters on raster analysis and <span class="glossary-term" data-def="gloss-suitability-modeling" data-term="suitability modeling">suitability modeling</span>.</li>
 <li><em>Intro to GIS and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-analysis" data-term="spatial analysis">Spatial Analysis</span></em>, by Manuel Gimond, free online, includes chapters on raster data and map algebra: <a href="https://mgimond.github.io/Spatial/" class="uri">https://mgimond.github.io/Spatial/</a>.</li>
 </ul>
 </section>
@@ -882,24 +882,24 @@ Figure&nbsp;17.14: Euclidean distance from a made-up river, with <span class="gl
 <li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span>, “Understanding Map Algebra”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/mapalgebra/what-is-map-algebra.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/mapalgebra/what-is-map-algebra.htm</a>.</li>
 <li>Esri, “Raster Calculator” tool reference: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/raster-calculator.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/raster-calculator.htm</a>.</li>
 <li>Esri, “Con” tool reference: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/con-.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/con-.htm</a>.</li>
-<li>Esri, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">Focal Statistics</span>”: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/focal-statistics.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/focal-statistics.htm</a>.</li>
-<li>Esri, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zonal-statistics" data-term="zonal statistics">Zonal Statistics</span> as Table”: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/zonal-statistics-as-table.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/zonal-statistics-as-table.htm</a>.</li>
-<li>Esri, “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">Cell size</span> and resampling in analysis”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/performing-analysis/cell-size-and-resampling-in-analysis.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/performing-analysis/cell-size-and-resampling-in-analysis.htm</a>.</li>
+<li>Esri, “<span class="glossary-term" data-def="gloss-neighborhood-function" data-term="neighborhood function">Focal Statistics</span>”: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/focal-statistics.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/focal-statistics.htm</a>.</li>
+<li>Esri, “<span class="glossary-term" data-def="gloss-zonal-statistics" data-term="zonal statistics">Zonal Statistics</span> as Table”: <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/zonal-statistics-as-table.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/spatial-analyst/zonal-statistics-as-table.htm</a>.</li>
+<li>Esri, “<span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">Cell size</span> and resampling in analysis”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/performing-analysis/cell-size-and-resampling-in-analysis.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/analysis/spatial-analyst/performing-analysis/cell-size-and-resampling-in-analysis.htm</a>.</li>
 </ul>
 </section>
 <section id="qgis" class="level3" data-number="17.9.3">
 <h3 data-number="17.9.3" class="anchored" data-anchor-id="qgis"><span class="header-section-number">17.9.3</span> QGIS</h3>
 <ul>
-<li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> User Guide, “Raster Calculator”: <a href="https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_analysis.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_analysis.html</a>.</li>
-<li>QGIS User Guide, “Raster analysis” algorithms (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reclassification" data-term="reclassification">Reclassify</span> by table, Zonal statistics): <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html</a>.</li>
+<li><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> User Guide, “Raster Calculator”: <a href="https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_analysis.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_analysis.html</a>.</li>
+<li>QGIS User Guide, “Raster analysis” algorithms (<span class="glossary-term" data-def="gloss-reclassification" data-term="reclassification">Reclassify</span> by table, Zonal statistics): <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/rasteranalysis.html</a>.</li>
 <li>QGIS Training Manual, “Raster analysis” lessons: <a href="https://docs.qgis.org/latest/en/docs/training_manual/rasters/index.html" class="uri">https://docs.qgis.org/latest/en/docs/training_manual/rasters/index.html</a>.</li>
 </ul>
 </section>
 <section id="data-and-other-resources" class="level3" data-number="17.9.4">
 <h3 data-number="17.9.4" class="anchored" data-anchor-id="data-and-other-resources"><span class="header-section-number">17.9.4</span> Data and other resources</h3>
 <ul>
-<li>Multi-Resolution Land Characteristics Consortium (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-national-land-cover-database-nlcd" data-term="National Land Cover Database (NLCD)">NLCD</span>): <a href="https://www.mrlc.gov" class="uri">https://www.mrlc.gov</a>.</li>
-<li>USGS <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-3d-elevation-program-3dep" data-term="3D Elevation Program (3DEP)">3D Elevation Program</span> (3DEP): <a href="https://www.usgs.gov/3d-elevation-program" class="uri">https://www.usgs.gov/3d-elevation-program</a>.</li>
+<li>Multi-Resolution Land Characteristics Consortium (<span class="glossary-term" data-def="gloss-national-land-cover-database-nlcd" data-term="National Land Cover Database (NLCD)">NLCD</span>): <a href="https://www.mrlc.gov" class="uri">https://www.mrlc.gov</a>.</li>
+<li>USGS <span class="glossary-term" data-def="gloss-3d-elevation-program-3dep" data-term="3D Elevation Program (3DEP)">3D Elevation Program</span> (3DEP): <a href="https://www.usgs.gov/3d-elevation-program" class="uri">https://www.usgs.gov/3d-elevation-program</a>.</li>
 <li>USGS EarthExplorer, for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-landsat" data-term="Landsat">Landsat</span> and elevation data: <a href="https://earthexplorer.usgs.gov" class="uri">https://earthexplorer.usgs.gov</a>.</li>
 <li>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span>, “Map Algebra” and “Raster Data Models”: <a href="https://www.ucgis.org/site/gis-t-body-of-knowledge" class="uri">https://www.ucgis.org/site/gis-t-body-of-knowledge</a>.</li>
 </ul>
@@ -1005,6 +1005,36 @@ Consortium for Geographic Information Science (UCGIS).</span>
 
 </main> <!-- /main -->
 <script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
 
 /* update total correct if #webex-total_correct exists */
 update_total_correct = function() {
@@ -1092,6 +1122,11 @@ solveme_func = function(e) {
     }
   }
 
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
   update_total_correct();
 }
 
@@ -1109,6 +1144,8 @@ select_func = function(e) {
   } else if (this.value != "blank") {
     cl.add("webex-incorrect");
   }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
 
   update_total_correct();
 }
@@ -1174,6 +1211,10 @@ window.onload = function() {
     solveme[i].setAttribute("autocapitalize", "off");
     solveme[i].setAttribute("spellcheck", "false");
     solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
 
     /* adjust answer for ignorecase or nospaces */
     var cl = solveme[i].classList;
@@ -1190,7 +1231,7 @@ window.onload = function() {
     solveme[i].onkeyup = solveme_func;
     solveme[i].onchange = solveme_func;
 
-    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   /* set up radiogroups */
@@ -1203,7 +1244,11 @@ window.onload = function() {
   var selects = document.getElementsByClassName("webex-select");
   for (var i = 0; i < selects.length; i++) {
     selects[i].onchange = select_func;
-    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
   }
 
   update_total_correct();
@@ -1349,6 +1394,71 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
