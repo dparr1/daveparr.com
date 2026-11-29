@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>1&nbsp; Foundations of Geographic Information Science – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../glossary.html" rel="next">
+<link href="../units/unit-1.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7c59a5050cc64f0a73b1d3544981de3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-1.html">Unit 1: Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/giscience-foundations.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations of Geographic Information Science</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations of Geographic Information Science</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About the author</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-systems-science" id="toc-sec-systems-science" class="nav-link active" data-scroll-target="#sec-systems-science"><span class="header-section-number">1.1</span> Systems and science</a>
+  <ul class="collapse">
+  <li><a href="#gis-as-a-tool" id="toc-gis-as-a-tool" class="nav-link" data-scroll-target="#gis-as-a-tool"><span class="header-section-number">1.1.1</span> GIS as a tool</a></li>
+  <li><a href="#gis-as-a-science" id="toc-gis-as-a-science" class="nav-link" data-scroll-target="#gis-as-a-science"><span class="header-section-number">1.1.2</span> GIS as a science</a></li>
+  </ul></li>
+  <li><a href="#sec-special" id="toc-sec-special" class="nav-link" data-scroll-target="#sec-special"><span class="header-section-number">1.2</span> What is special about spatial data?</a>
+  <ul class="collapse">
+  <li><a href="#spatial-dependence-and-toblers-first-law" id="toc-spatial-dependence-and-toblers-first-law" class="nav-link" data-scroll-target="#spatial-dependence-and-toblers-first-law"><span class="header-section-number">1.2.1</span> Spatial dependence and Tobler’s First Law</a></li>
+  <li><a href="#spatial-heterogeneity" id="toc-spatial-heterogeneity" class="nav-link" data-scroll-target="#spatial-heterogeneity"><span class="header-section-number">1.2.2</span> Spatial heterogeneity</a></li>
+  </ul></li>
+  <li><a href="#sec-fields-objects" id="toc-sec-fields-objects" class="nav-link" data-scroll-target="#sec-fields-objects"><span class="header-section-number">1.3</span> Fields and objects</a>
+  <ul class="collapse">
+  <li><a href="#two-views-of-the-world" id="toc-two-views-of-the-world" class="nav-link" data-scroll-target="#two-views-of-the-world"><span class="header-section-number">1.3.1</span> Two views of the world</a></li>
+  <li><a href="#fields-objects-rasters-and-vectors" id="toc-fields-objects-rasters-and-vectors" class="nav-link" data-scroll-target="#fields-objects-rasters-and-vectors"><span class="header-section-number">1.3.2</span> Fields, objects, rasters, and vectors</a></li>
+  <li><a href="#when-the-choice-is-hard" id="toc-when-the-choice-is-hard" class="nav-link" data-scroll-target="#when-the-choice-is-hard"><span class="header-section-number">1.3.3</span> When the choice is hard</a></li>
+  </ul></li>
+  <li><a href="#sec-scale" id="toc-sec-scale" class="nav-link" data-scroll-target="#sec-scale"><span class="header-section-number">1.4</span> Scale, resolution, and detail</a>
+  <ul class="collapse">
+  <li><a href="#two-meanings-of-scale" id="toc-two-meanings-of-scale" class="nav-link" data-scroll-target="#two-meanings-of-scale"><span class="header-section-number">1.4.1</span> Two meanings of scale</a></li>
+  <li><a href="#resolution-and-level-of-detail" id="toc-resolution-and-level-of-detail" class="nav-link" data-scroll-target="#resolution-and-level-of-detail"><span class="header-section-number">1.4.2</span> Resolution and level of detail</a></li>
+  <li><a href="#measurements-that-depend-on-scale" id="toc-measurements-that-depend-on-scale" class="nav-link" data-scroll-target="#measurements-that-depend-on-scale"><span class="header-section-number">1.4.3</span> Measurements that depend on scale</a></li>
+  </ul></li>
+  <li><a href="#sec-uncertainty" id="toc-sec-uncertainty" class="nav-link" data-scroll-target="#sec-uncertainty"><span class="header-section-number">1.5</span> Uncertainty</a>
+  <ul class="collapse">
+  <li><a href="#where-uncertainty-comes-from" id="toc-where-uncertainty-comes-from" class="nav-link" data-scroll-target="#where-uncertainty-comes-from"><span class="header-section-number">1.5.1</span> Where uncertainty comes from</a></li>
+  <li><a href="#accuracy-and-precision" id="toc-accuracy-and-precision" class="nav-link" data-scroll-target="#accuracy-and-precision"><span class="header-section-number">1.5.2</span> Accuracy and precision</a></li>
+  <li><a href="#living-with-uncertainty" id="toc-living-with-uncertainty" class="nav-link" data-scroll-target="#living-with-uncertainty"><span class="header-section-number">1.5.3</span> Living with uncertainty</a></li>
+  </ul></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">1.6</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">1.7</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">1.8</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">1.9</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books" id="toc-books" class="nav-link" data-scroll-target="#books"><span class="header-section-number">1.9.1</span> Books</a></li>
+  <li><a href="#classic-papers" id="toc-classic-papers" class="nav-link" data-scroll-target="#classic-papers"><span class="header-section-number">1.9.2</span> Classic papers</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-1.html">Unit 1: Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/giscience-foundations.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations of Geographic Information Science</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations of Geographic Information Science</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain the difference between a geographic information <em>system</em> and geographic information <em>science</em>, and give an example of a question each one answers.</li>
+<li>State <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law of Geography</span>, and explain <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-heterogeneity" data-term="spatial heterogeneity">spatial heterogeneity</span> and why they matter for analysis.</li>
+<li>Describe the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-field" data-term="field">field</span> and object views of the world, and choose one for a given phenomenon.</li>
+<li>Distinguish <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cartographic-scale" data-term="cartographic scale">cartographic scale</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-scale" data-term="geographic scale">geographic scale</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resolution" data-term="resolution">resolution</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-level-of-detail" data-term="level of detail">level of detail</span>, and explain how changing any of them can change an answer.</li>
+<li>Explain why <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span> is part of all geographic data, name its main sources, and describe how to report it honestly.</li>
+</ol>
+</div>
+</div>
+<p>Imagine two analysts given the same task: estimate how much of Orange County, North Carolina, lies within 100 meters of a stream. The first downloads a stream layer, buffers it, and reports 18 percent. The second uses a different stream layer, made at a finer scale, and reports 31 percent. Neither made a mistake with the software. Both pressed the right buttons. So which answer is right?</p>
+<p>Your introductory <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> course taught you how to press the buttons: load data, make a map, run a buffer or an overlay. This book asks the questions behind the buttons. <em>Why</em> does a tool work? <em>When</em> does it fail? And <em>how do you know</em> your answer is right? The answer to the stream question, as you’ll see by the end of this chapter, is that both answers are correct for the data they used, and that the difference between them is not an error but a property of geographic information itself.</p>
+<p>This chapter lays the foundation for the rest of the book. It separates GIS as a set of tools from GIS as a science, introduces the two properties that make geographic data special, compares two ways of seeing the world, and looks closely at scale and uncertainty, which come up in every chapter that follows.</p>
+<section id="sec-systems-science" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-systems-science"><span class="header-section-number">1.1</span> Systems and science</h2>
+<section id="gis-as-a-tool" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="gis-as-a-tool"><span class="header-section-number">1.1.1</span> GIS as a tool</h3>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">geographic information system</span> (GIS)</strong> is “a computer-based system to aid in the collection, maintenance, storage, analysis, output, and distribution of spatial data and information” <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. It has five components: data, hardware, software, people, and procedures. That is the definition most intro courses start with, and it describes a tool, like a word processor or a spreadsheet: something you use to get a job done.</p>
+<p>Seen as a tool, GIS is judged by whether it does the job. Can it read this file? Can it run this buffer? Does the map look right? Those are good questions, but they leave out a harder one: is the answer it gives <em>true</em>?</p>
+</section>
+<section id="gis-as-a-science" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="gis-as-a-science"><span class="header-section-number">1.1.2</span> GIS as a science</h3>
+<p>In 1992 the geographer Michael Goodchild argued that the hard problems in GIS were not about software at all <span class="citation" data-cites="goodchild1992">(Goodchild 1992)</span>. How should a continuous surface be broken into discrete pieces? How much error can a data set carry before an analysis means nothing? How should a computer represent a place, like “downtown,” that has no clear edge? These are scientific questions, and Goodchild gave the <span class="glossary-term" aria-describedby="gloss-field" data-term="field">field</span> that studies them a name: <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">geographic information science</span></strong>, or <strong>GIScience</strong>.</p>
+<p>GIScience is the science behind the system. It asks how geographic information is collected, represented, analyzed, and communicated, and what happens to the truth at each step. It draws on geography, computer science, statistics, cognitive science, and geodesy, and its findings show up in your software every time a projection is applied, a spatial index speeds a query, or a tool warns you that two layers are in different coordinate systems.</p>
+<div id="tbl-systems-science" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-systems-science-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: Two ways of looking at GIS.
+</figcaption>
+<div aria-describedby="tbl-systems-science-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">GISystems</th>
+<th style="text-align: left;">GIScience</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Goal</td>
+<td style="text-align: left;">Solve a practical problem</td>
+<td style="text-align: left;">Understand geographic information itself</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Typical question</td>
+<td style="text-align: left;">Which parcels are within 100 m of a stream?</td>
+<td style="text-align: left;">How does the stream layer’s scale change the answer?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Judged by</td>
+<td style="text-align: left;">Does it work, on time and on budget?</td>
+<td style="text-align: left;">Is it true, and how sure are we?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Example</td>
+<td style="text-align: left;">Mapping today’s flood extent</td>
+<td style="text-align: left;">Modeling how error in elevation data spreads into a flood map</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Every analyst does a little of both. When you choose a projection, decide on a cell size, or wonder why your result differs from a colleague’s, you are asking a GIScience question. This course is about learning to ask those questions on purpose.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Think of a GIS project you did in an earlier course. What decision did you make without thinking about it (a projection, a data source, a cell size, a classification)? How might the result have changed if you had chosen differently?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-special" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-special"><span class="header-section-number">1.2</span> What is special about spatial data?</h2>
+<p>A spreadsheet of student grades and a layer of county poverty rates are both tables of numbers. Why can’t we analyze them the same way? Because geographic data have two properties that ordinary data do not, and both break assumptions that classical statistics depends on <span class="citation" data-cites="anselin1989">(Anselin 1989)</span>.</p>
+<section id="spatial-dependence-and-toblers-first-law" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="spatial-dependence-and-toblers-first-law"><span class="header-section-number">1.2.1</span> Spatial dependence and Tobler’s First Law</h3>
+<p>In 1970 the geographer Waldo Tobler wrote what became the most quoted sentence in geography: “everything is related to everything else, but near things are more related than distant things” <span class="citation" data-cites="tobler1970">(Tobler 1970)</span>. This is <strong><span class="glossary-term" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law of Geography</span></strong>. It describes <strong><span class="glossary-term" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span></strong>: values at nearby locations tend to be similar. The temperature in Chapel Hill is a good guess for the temperature in Carrboro, and a poor guess for the temperature in Asheville. Neighboring census tracts tend to have similar incomes. The soil on one side of a fence is usually much like the soil on the other.</p>
+<p>You can see the First Law in data. <a href="#fig-distance-decay" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> takes 400 sample points from an elevation surface and compares every pair. Points close together have similar elevations; the farther apart two points are, the more their elevations differ. This pattern, where similarity falls off with distance, is called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-distance-decay" data-term="distance decay">distance decay</span></strong>.</p>
+<div id="fig-distance-decay" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatter plot with distance between two points in kilometers on the horizontal axis, from 0 to 10, and difference in elevation in meters on the vertical axis, from 0 to about 350. Thousands of light blue dots fill a wedge that is narrow near zero distance and widens to the right. A dark navy line for the median difference rises steadily from about 10 meters at the shortest distances to about 130 meters at 10 kilometers.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-distance-decay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/giscience-foundations/distance-decay.png" class="img-fluid figure-img" style="width:85.0%" alt="A scatter plot with distance between two points in kilometers on the horizontal axis, from 0 to 10, and difference in elevation in meters on the vertical axis, from 0 to about 350. Thousands of light blue dots fill a wedge that is narrow near zero distance and widens to the right. A dark navy line for the median difference rises steadily from about 10 meters at the shortest distances to about 130 meters at 10 kilometers.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-distance-decay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: Distance decay in an elevation surface. Each dot compares one pair of sample points: how far apart they are, and how different their elevations are. The line shows the typical difference at each distance. Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>The statistical name for spatial dependence is <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span></strong>: the correlation of a variable with itself across space. It can be positive, when similar values cluster together; zero, when values are arranged at random; or negative, when unlike values sit next to each other, as on a checkerboard (<a href="#fig-autocorrelation" class="quarto-xref">Figure&nbsp;<span>1.2</span></a>). Positive spatial autocorrelation is by far the most common in the real world. Negative autocorrelation is rare, and appears where things compete for space, such as stores spacing themselves out or trees shading out their neighbors.</p>
+<div id="fig-autocorrelation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square grids of 12 by 12 cells, each about half dark navy and half light gray. In the left grid, labeled positive autocorrelation, clustered, the dark cells form one large connected band across the middle and right. In the middle grid, labeled no autocorrelation, random, the dark cells are scattered with no pattern. In the right grid, labeled negative autocorrelation, dispersed, dark and light cells alternate in a perfect checkerboard.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-autocorrelation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/giscience-foundations/autocorrelation.png" class="img-fluid figure-img" alt="Three square grids of 12 by 12 cells, each about half dark navy and half light gray. In the left grid, labeled positive autocorrelation, clustered, the dark cells form one large connected band across the middle and right. In the middle grid, labeled no autocorrelation, random, the dark cells are scattered with no pattern. In the right grid, labeled negative autocorrelation, dispersed, dark and light cells alternate in a perfect checkerboard.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-autocorrelation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: Three patterns of spatial autocorrelation in a grid of 144 cells. Each grid has the same number of dark and light cells; only their arrangement differs. Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>Spatial dependence is a gift and a problem. It is a gift because it makes geography possible at all: if nearby places were no more alike than distant ones, a map would be noise, and we could never estimate the value at an unsampled location from its neighbors. Interpolation, which you will meet later in the book, is the First Law put to work.</p>
+<p>It is a problem because most classical statistical tests assume that observations are <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-independence" data-term="independence">independent</span></strong>: that knowing one value tells you nothing about another. Spatial data break that assumption. Fifty neighboring census tracts are not fifty independent pieces of evidence, because each one is partly a copy of its neighbors. Treating them as independent makes a result look more certain than it is, and that is one of the most common mistakes in published spatial analysis.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tobler’s First Law first appeared almost as an aside, in a 1970 paper about a computer animation of the growth of Detroit <span class="citation" data-cites="tobler1970">(Tobler 1970)</span>. More than thirty years later, geographers were still debating whether it really is a law, and what a “second law” might be <span class="citation" data-cites="sui2004">(Sui 2004)</span>.</p>
+</div>
+</div>
+</section>
+<section id="spatial-heterogeneity" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="spatial-heterogeneity"><span class="header-section-number">1.2.2</span> Spatial heterogeneity</h3>
+<p>The second property is <strong><span class="glossary-term" aria-describedby="gloss-spatial-heterogeneity" data-term="spatial heterogeneity">spatial heterogeneity</span></strong>: the world is not the same everywhere. A relationship that holds in one place may be weaker, stronger, or reversed in another. Rainfall predicts crop yield well in western Kansas, where farms depend on it, and poorly in the irrigated Central Valley of California. The link between income and health may be different in rural eastern North Carolina than in the Research Triangle. Michael Goodchild has suggested it as a “second law of geography.”</p>
+<p>Heterogeneity matters because a single number fitted to a whole study area, such as one average or one regression coefficient, can hide the most interesting part of the answer. An effect that averages out to zero across a state may be strongly positive in the mountains and strongly negative on the coast. Later chapters introduce local statistics and geographically weighted methods that let a relationship change from place to place.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A study reports that, across all 100 North Carolina counties, the number of grocery stores has no relationship with rates of diet-related illness. Using spatial heterogeneity, explain how this could be true for the state as a whole and still be false for many individual regions.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-fields-objects" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-fields-objects"><span class="header-section-number">1.3</span> Fields and objects</h2>
+<p>Before anything can go into a <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>, someone has to decide what kind of thing it is. <span class="glossary-term" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">GIScience</span> recognizes two basic ways of seeing the geographic world, and the choice between them shapes everything that follows <span class="citation" data-cites="couclelis1992 longley2015">(Couclelis 1992; Longley et al. 2015)</span>.</p>
+<section id="two-views-of-the-world" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="two-views-of-the-world"><span class="header-section-number">1.3.1</span> Two views of the world</h3>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-field" data-term="field">field</span></strong> view sees the world as a set of variables, each with a value at every location. Elevation is a field: there is an elevation at every point on Earth, with no gaps. So are temperature, air pressure, soil moisture, and noise level. A field has no edges or individual things in it, only a value that changes, smoothly or abruptly, from place to place.</p>
+<p>The <strong>object</strong> view sees the world as an empty space filled with <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-discrete-object" data-term="discrete object">discrete objects</span></strong>: things with identities and edges. A building, a road, a well, a lake, and a county are objects. Between the objects there is nothing to record. Each object can carry attributes (a building’s height, a road’s name), and objects can be counted.</p>
+<p><a href="#fig-fields-objects" class="quarto-xref">Figure&nbsp;<span>1.3</span></a> shows the same small area both ways. On the left, elevation is a field that covers every part of the map. On the right, the lake, roads, buildings, and trees are objects, and the space between them is empty.</p>
+<div id="fig-fields-objects" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two square maps side by side. The left map is a continuous elevation surface shaded from pale green in the valleys through tan to white on the highest hill, with gray contour lines labeled from 150 to 450 meters and a color bar for elevation from about 120 to 500 meters. The right map has a plain off-white background with a pale blue lake polygon, two red road lines that meet in a T, about eight small gray building rectangles near the roads, and five green dots for trees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fields-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/giscience-foundations/fields-objects.png" class="img-fluid figure-img" alt="Two square maps side by side. The left map is a continuous elevation surface shaded from pale green in the valleys through tan to white on the highest hill, with gray contour lines labeled from 150 to 450 meters and a color bar for elevation from about 120 to 500 meters. The right map has a plain off-white background with a pale blue lake polygon, two red road lines that meet in a T, about eight small gray building rectangles near the roads, and five green dots for trees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fields-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: The same area seen as a field (left) and as discrete objects (right). Synthetic data.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="fields-objects-rasters-and-vectors" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="fields-objects-rasters-and-vectors"><span class="header-section-number">1.3.2</span> Fields, objects, rasters, and vectors</h3>
+<p>The two views line up loosely with the two main data models you already know. Fields are usually stored as <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span></strong>, a grid of cells with a value in each, and objects are usually stored as <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vectors</span></strong>: points, lines, and polygons. But the match is loose, and confusing a <em>view of the world</em> with a <em>data model</em> causes trouble.</p>
+<p>A field can be stored as vectors: contour lines, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-triangulated-irregular-network-tin" data-term="triangulated irregular network (TIN)">triangulated irregular network</span> (TIN), or a set of sample points are all vector ways of recording a continuous surface. An object can be stored in a raster: a land-cover raster stores lakes and forests as groups of cells with the same code. The view comes first; the data model is a decision about how to store it.</p>
+<div id="tbl-fields-objects" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fields-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.2: Fields, objects, and the data models used to store them.
+</figcaption>
+<div aria-describedby="tbl-fields-objects-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Phenomenon</th>
+<th style="text-align: left;">Usually seen as</th>
+<th style="text-align: left;">Often stored as</th>
+<th style="text-align: left;">Could also be stored as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Elevation</td>
+<td style="text-align: left;">Field</td>
+<td style="text-align: left;">Raster (DEM)</td>
+<td style="text-align: left;">Contours or a TIN (vector)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Air temperature</td>
+<td style="text-align: left;">Field</td>
+<td style="text-align: left;">Raster</td>
+<td style="text-align: left;">Weather station points</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Building footprints</td>
+<td style="text-align: left;">Objects</td>
+<td style="text-align: left;">Polygons</td>
+<td style="text-align: left;">Cells in a land-use raster</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Streams</td>
+<td style="text-align: left;">Objects</td>
+<td style="text-align: left;">Lines</td>
+<td style="text-align: left;">Cells in a flow raster</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Land cover</td>
+<td style="text-align: left;">Either</td>
+<td style="text-align: left;">Raster</td>
+<td style="text-align: left;">Polygons</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="when-the-choice-is-hard" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="when-the-choice-is-hard"><span class="header-section-number">1.3.3</span> When the choice is hard</h3>
+<p>Some phenomena don’t fit neatly into either view. Is a forest an object, with an edge you can draw on a map, or a field of tree density that fades gradually into grassland? Is a wetland a polygon, or a field of soil saturation that changes with the seasons? Is “the Research Triangle” a place with a boundary at all?</p>
+<p>There is no single right answer. The choice depends on the question. If you are counting the number of forest patches for a habitat study, the forest is a set of objects. If you are modeling how fire moves through vegetation, it is a field of fuel load. What matters is that you make the choice deliberately, and that you remember the edges you drew around a forest are a decision you made, not a fact about the world. Geographers call the study of what kinds of things exist in the geographic world, and how we categorize them, the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ontology" data-term="ontology">ontology</span></strong> of geographic information.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>How would you represent a hurricane in a GIS: as an object (a storm with a track and a name), as a field (wind speed and rainfall everywhere), or both? What question would lead you to each choice?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-scale" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-scale"><span class="header-section-number">1.4</span> Scale, resolution, and detail</h2>
+<p>No word in geography causes more confusion than <strong>scale</strong>, because it has two meanings that run in opposite directions.</p>
+<section id="two-meanings-of-scale" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="two-meanings-of-scale"><span class="header-section-number">1.4.1</span> Two meanings of scale</h3>
+<p><strong><span class="glossary-term" aria-describedby="gloss-cartographic-scale" data-term="cartographic scale">Cartographic scale</span></strong> is the ratio between a distance on a map and the same distance on the ground, often written as a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-representative-fraction" data-term="representative fraction">representative fraction</span></strong> such as 1:24,000. A <em>large-scale</em> map has a large fraction (1:24,000 is larger than 1:1,000,000), so it shows a <em>small</em> area in great detail, such as a single town. A <em>small-scale</em> map shows a large area, such as a whole country, with little detail.</p>
+<p><strong><span class="glossary-term" aria-describedby="gloss-geographic-scale" data-term="geographic scale">Geographic scale</span></strong>, or the scale of analysis, is the size of the area or the process being studied. A “large-scale study” in this sense covers a <em>large</em> area, such as a whole continent. That is the opposite of the cartographer’s meaning, so in your own writing it is clearer to say “fine” and “coarse,” or “local” and “regional,” than “large” and “small.”</p>
+</section>
+<section id="resolution-and-level-of-detail" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="resolution-and-level-of-detail"><span class="header-section-number">1.4.2</span> Resolution and level of detail</h3>
+<p><strong><span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">Resolution</span></strong> is the size of the smallest feature a data set can show. For a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>, it is the cell size: a 10 m elevation model can show features about 10 meters across, and nothing smaller. For <span class="glossary-term" aria-describedby="gloss-vector" data-term="vector">vector data</span>, resolution is tied to the scale at which the data were captured. A stream layer digitized from 1:100,000 maps leaves out small streams and smooths the bends of large ones, while one digitized at 1:24,000 keeps far more of both. <strong><span class="glossary-term" aria-describedby="gloss-level-of-detail" data-term="level of detail">Level of detail</span></strong> is the broader idea: how much of the world’s complexity a representation keeps.</p>
+<p><a href="#fig-resolution" class="quarto-xref">Figure&nbsp;<span>1.4</span></a> shows the same elevation <span class="glossary-term" aria-describedby="gloss-field" data-term="field">field</span> at three cell sizes. At 200 m the hills and valleys are clear. At 1,000 m their general pattern survives but the shapes are lost. At 2,500 m the 10 km square is reduced to sixteen cells, and only the broad slope from north to south remains.</p>
+<div id="fig-resolution" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square elevation maps of the same area with the same green to tan to white color scheme. The left map, 200 meter cells in a 50 by 50 grid, shows smooth hills, valleys, and a bright white peak near the bottom left. The middle map, 1,000 meter cells in a 10 by 10 grid, shows the same general pattern as blocky squares, and the peak is a single pale cell. The right map, 2,500 meter cells in a 4 by 4 grid, has only sixteen large cells, green at the top and brown at the bottom, and no hills or valleys can be seen.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-resolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/giscience-foundations/resolution.png" class="img-fluid figure-img" alt="Three square elevation maps of the same area with the same green to tan to white color scheme. The left map, 200 meter cells in a 50 by 50 grid, shows smooth hills, valleys, and a bright white peak near the bottom left. The middle map, 1,000 meter cells in a 10 by 10 grid, shows the same general pattern as blocky squares, and the peak is a single pale cell. The right map, 2,500 meter cells in a 4 by 4 grid, has only sixteen large cells, green at the top and brown at the bottom, and no hills or valleys can be seen.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-resolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: One elevation field at three resolutions: the same 10 km square divided into 200 m, 1,000 m, and 2,500 m cells. Each cell holds the average of the finer cells inside it. Synthetic data.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="measurements-that-depend-on-scale" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="measurements-that-depend-on-scale"><span class="header-section-number">1.4.3</span> Measurements that depend on scale</h3>
+<p>Resolution is not just about how a map looks. Many measurements change with it. The most famous example is the length of a coastline. In 1967 the mathematician Benoit Mandelbrot asked “How long is the coast of Britain?” and showed that the answer depends on the length of the ruler <span class="citation" data-cites="mandelbrot1967">(Mandelbrot 1967)</span>. A long ruler steps across bays and headlands; a short one follows them in and out, and finds a longer coast. <a href="#fig-coastline" class="quarto-xref">Figure&nbsp;<span>1.5</span></a> measures one synthetic coastline with three rulers. The straight-line distance from end to end is 10 km, but the measured length grows from about 12 km to about 18 km as the ruler shrinks, and it would keep growing with a shorter ruler still.</p>
+<div id="fig-coastline" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three copies of the same jagged green coastline against a pale blue sea, each about 10 kilometers wide. In each, a red line of straight segments with dots at the joints follows the coast. On the left, labeled ruler 3 kilometers, length about 12 kilometers, the red line has only a few long segments that cut across the bays. In the middle, ruler 1.2 kilometers, length about 13 kilometers, the segments follow the larger bends. On the right, ruler 0.4 kilometers, length about 18 kilometers, many short segments trace nearly every bend of the coast.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-coastline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/giscience-foundations/coastline.png" class="img-fluid figure-img" alt="Three copies of the same jagged green coastline against a pale blue sea, each about 10 kilometers wide. In each, a red line of straight segments with dots at the joints follows the coast. On the left, labeled ruler 3 kilometers, length about 12 kilometers, the red line has only a few long segments that cut across the bays. In the middle, ruler 1.2 kilometers, length about 13 kilometers, the segments follow the larger bends. On the right, ruler 0.4 kilometers, length about 18 kilometers, many short segments trace nearly every bend of the coast.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coastline-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.5: The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coastline-paradox" data-term="coastline paradox">coastline paradox</span>. The same coastline measured by walking a ruler (red) of 3 km, 1.2 km, and 0.4 km along it. A shorter ruler follows more of the bays and headlands, so the measured length grows. Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>This is the answer to the stream question at the start of the chapter. The finer-scale stream layer includes small headwater streams and the true wiggles of every channel, so it has far more stream length, and a buffer around it covers far more land. Neither number is wrong. Each is true at its own scale, and a responsible analyst reports the scale along with the number.</p>
+<p>A related problem arises when data are counted or averaged in zones. The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">modifiable areal unit problem</span> (MAUP)</strong> is the finding that results can change, sometimes dramatically, when the same data are grouped into different zones: counties rather than census tracts, or the same area split along different lines <span class="citation" data-cites="openshaw1984">(Openshaw 1984)</span>. A correlation between two variables can be strong at one zoning and disappear at another. You will meet the MAUP again whenever you work with census data or summarize points into areas.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Trivia time: how much longer is California’s coast than North Carolina’s?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Along the general outline of the ocean coast, California’s coastline is 840 miles long and North Carolina’s is 301 miles, so California’s is almost three times as long <span class="citation" data-cites="noaa1975">(National Oceanic and Atmospheric Administration 1975)</span>. Now measure the tidal shoreline instead: the shore of every sound, bay, inlet, and tidal river, as far up as the tide reaches. How do the two states compare?</p>
+<details>
+<summary>
+Show the answer
+</summary>
+They come out almost the same: about 3,427 miles for California and 3,375 miles for North Carolina <span class="citation" data-cites="noaa1975">(National Oceanic and Atmospheric Administration 1975)</span>. North Carolina’s Outer Banks enclose Pamlico and Albemarle Sounds, and their shores and the tidal rivers that feed them add thousands of miles that the general outline steps right across. Neither figure is wrong: they are measurements of the same coast at different resolutions, which is exactly the point of <a href="#fig-coastline" class="quarto-xref">Figure&nbsp;<span>1.5</span></a>.
+</details>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-uncertainty" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-uncertainty"><span class="header-section-number">1.5</span> Uncertainty</h2>
+<p>Every geographic data set is a simplified, imperfect model of the world. A road’s centerline is drawn a few meters from where the road really is. A soil polygon labeled “Cecil sandy loam” contains patches of other soils. A census count misses some people and counts others twice. This is not because someone was careless. It is because the world is endlessly detailed and data are finite. <span class="glossary-term" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">GIScience</span> treats <strong><span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span></strong> as a property of all geographic information, something to measure and report, not a flaw to hide <span class="citation" data-cites="zhang2002 longley2015">(Zhang and Goodchild 2002; Longley et al. 2015)</span>.</p>
+<section id="where-uncertainty-comes-from" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="where-uncertainty-comes-from"><span class="header-section-number">1.5.1</span> Where uncertainty comes from</h3>
+<p>Uncertainty enters at every step from the world to the map:</p>
+<ul>
+<li><strong>Conception.</strong> Some things have no sharp definition. Where exactly does a forest end, or a neighborhood begin? This kind of uncertainty is called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vagueness" data-term="vagueness">vagueness</span></strong>, and no amount of careful measurement removes it.</li>
+<li><strong>Measurement.</strong> Instruments and methods have limits. A phone’s GPS position may be off by 5 meters or more; a satellite image cannot see anything smaller than its pixels; two people digitizing the same map will draw slightly different lines.</li>
+<li><strong>Representation.</strong> Choosing a <span class="glossary-term" aria-describedby="gloss-field" data-term="field">field</span> or object view, a cell size, or a classification throws away information, as the previous two sections showed.</li>
+<li><strong>Analysis.</strong> Each operation can carry uncertainty forward and enlarge it. A small error in elevation becomes a larger error in slope, and a larger one still in a model that depends on slope.</li>
+</ul>
+</section>
+<section id="accuracy-and-precision" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="accuracy-and-precision"><span class="header-section-number">1.5.2</span> Accuracy and precision</h3>
+<p>Two words describe the quality of a measurement, and they are often confused. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-accuracy" data-term="accuracy">Accuracy</span></strong> is how close a measurement is to the true value. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-precision" data-term="precision">Precision</span></strong> is how finely it is reported, or how consistent repeated measurements are. A coordinate written to eight decimal places looks impressive, but if it came from a phone GPS in a downtown street, it may be precise to a millimeter and accurate only to 10 meters. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-precision" data-term="false precision">False precision</span>, reporting more digits than the data can support, is one of the easiest ways to mislead a reader without meaning to.</p>
+</section>
+<section id="living-with-uncertainty" class="level3" data-number="1.5.3">
+<h3 data-number="1.5.3" class="anchored" data-anchor-id="living-with-uncertainty"><span class="header-section-number">1.5.3</span> Living with uncertainty</h3>
+<p>Because uncertainty can’t be removed, the goal is to understand it and communicate it. In practice that means:</p>
+<ol type="1">
+<li><strong>Reading the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span>.</strong> Find out the data’s scale, date, source, and stated accuracy before using them.</li>
+<li><strong>Matching the data to the question.</strong> Data made for a statewide map may be unfit for a decision about a single parcel.</li>
+<li><strong>Testing sensitivity.</strong> Run the analysis with a different data source, cell size, or zoning, and see whether the answer changes. If it does, that change is part of your result.</li>
+<li><strong>Reporting honestly.</strong> Give ranges or margins of error where you can, round to a sensible number of digits, and say what the data can’t show.</li>
+</ol>
+<p>Uncertainty runs through this whole book. You will quantify it in projections, measure it in data quality assessments, carry it through analyses, and show it on maps.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A city wants to know which homes are inside a 500 m buffer around an industrial site, to decide who is eligible for free air filters. List three sources of uncertainty in that analysis. For a home 490 m from the site, how confident would you be that it is really inside the buffer?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="check-your-understanding" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">1.6</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Who coined the term “geographic information science,” arguing that the hard problems in GIS were scientific questions? <select class="webex-select"><option value="blank"></option><option value="">Waldo Tobler</option><option value="answer">Michael Goodchild</option><option value="">Benoit Mandelbrot</option><option value="">Paul Bolstad</option></select></p></li>
+<li><p>“Near things are more related than distant things” describes: <select class="webex-select"><option value="blank"></option><option value="answer">Spatial dependence</option><option value="">Spatial heterogeneity</option><option value="">The modifiable areal unit problem</option><option value="">False precision</option></select></p></li>
+<li><p>A checkerboard pattern of high and low values shows positive spatial autocorrelation. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>Air temperature is best described as a: <select class="webex-select"><option value="blank"></option><option value="answer">Field</option><option value="">Discrete object</option><option value="">Network</option><option value="">Polygon</option></select></p></li>
+<li><p>Which map shows a smaller area in more detail? <select class="webex-select"><option value="blank"></option><option value="answer">1:24,000</option><option value="">1:1,000,000</option></select></p></li>
+<li><p>The finding that results change when the same data are grouped into different zones is called the modifiable areal unit ___ (one word). <input class="webex-solveme nospaces ignorecase" size="8" data-answer="[&quot;problem&quot;]"></p></li>
+<li><p>A coordinate reported to eight decimal places from a phone GPS is very precise, and therefore very accurate. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>Where exactly a forest ends and grassland begins is an example of which kind of uncertainty? <select class="webex-select"><option value="blank"></option><option value="">Measurement error</option><option value="answer">Vagueness</option><option value="">Projection distortion</option><option value="">False precision</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 3
+</button>
+<p>Positive autocorrelation means <em>similar</em> values sit together. On a checkerboard, every cell’s neighbors are <em>unlike</em> it.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">1.7</span> Summary</h2>
+<ul>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span></strong> is a tool for collecting, storing, analyzing, and displaying geographic data. <strong><span class="glossary-term" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">GIScience</span></strong> is the science behind it: how geographic information is represented and analyzed, and how true the results are.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law</span></strong> says near things are more related than distant things. This <strong><span class="glossary-term" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span></strong> (measured as <strong><span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span></strong>) makes interpolation possible, but breaks the <span class="glossary-term" aria-describedby="gloss-independence" data-term="independence">independence</span> assumption of classical statistics.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-spatial-heterogeneity" data-term="spatial heterogeneity">Spatial heterogeneity</span></strong> means relationships change from place to place, so one number for a whole study area can hide important local patterns.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-field" data-term="field">field</span></strong> view sees continuous variables with a value everywhere; the <strong>object</strong> view sees discrete things with edges. The view is a choice about the world; <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> and <span class="glossary-term" aria-describedby="gloss-vector" data-term="vector">vector</span> are choices about storage.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-cartographic-scale" data-term="cartographic scale">Cartographic scale</span></strong> and <strong><span class="glossary-term" aria-describedby="gloss-geographic-scale" data-term="geographic scale">geographic scale</span></strong> run in opposite directions. <strong><span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">Resolution</span></strong> limits the smallest feature a data set can show, and many measurements, such as coastline length, change with it. The <strong><span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span></strong> shows that results also change with the zones used.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">Uncertainty</span></strong> is part of all geographic data. It comes from conception, measurement, representation, and analysis. Distinguish <strong><span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span></strong> from <strong><span class="glossary-term" aria-describedby="gloss-precision" data-term="precision">precision</span></strong>, test how sensitive your results are, and report them honestly.</li>
+</ul>
+<p>Now go back to the two analysts at the start of the chapter. Could you explain to their boss why their answers differ, and what each should have reported along with the number?</p>
+</section>
+<section id="exercises" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">1.8</span> Exercises</h2>
+<ol type="1">
+<li><strong>System or science?</strong> For a topic you care about, write one <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GISystems</span> task and one <span class="glossary-term" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">GIScience</span> research question. Explain what makes the second one a scientific question.</li>
+<li><strong>Testing the <span class="glossary-term" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">First Law</span>.</strong> Find a map of a variable you expect to be positively <span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">autocorrelated</span> (such as median household income by census tract) and one you expect to be close to random. Describe what you see, and explain the processes that would produce each pattern.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-field" data-term="field">Fields</span> or objects?</strong> For each of the following, say whether you would treat it as a field or as objects, and how you would store it: soil type, wildfire perimeters, traffic noise, cell towers, flood depth, and school districts. For at least one, argue for the other choice.</li>
+<li><strong>Scale words.</strong> Find a news article or research abstract that uses the phrase “large scale.” Which meaning of scale does it use? Rewrite the sentence so that there is no ambiguity.</li>
+<li><strong>The length of a river.</strong> In ArcGIS Pro or QGIS, load two versions of the same river at different scales (for example, the USGS National Hydrography Dataset at medium and high <span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">resolution</span>). Measure the river’s length in each. How much do they differ, and which would you report?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">Accuracy</span> and <span class="glossary-term" aria-describedby="gloss-precision" data-term="precision">precision</span>.</strong> Record the coordinates of the same spot on campus with your phone five times, a few minutes apart. How precise are the readings? How could you find out how accurate they are?</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Read Couclelis <span class="citation" data-cites="couclelis1992">(1992)</span> and Goodchild <span class="citation" data-cites="goodchild2004">(2004)</span>. In two pages, explain how the choice between a field and an object representation shapes a research question in your own field, using a specific data set you work with or plan to use.</li>
+<li>Anselin <span class="citation" data-cites="anselin1989">(1989)</span> argues that spatial data need their own methods. Find a published study in your field that treats spatial observations as <span class="glossary-term" aria-describedby="gloss-independence" data-term="independence">independent</span>. What might change if <span class="glossary-term" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span> were taken into account?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">1.9</span> Further reading and online resources</h2>
+<section id="books" class="level3" data-number="1.9.1">
+<h3 data-number="1.9.1" class="anchored" data-anchor-id="books"><span class="header-section-number">1.9.1</span> Books</h3>
+<ul>
+<li><em>Geographic Information Science and Systems</em>, by Paul Longley, Michael Goodchild, David Maguire, and David Rhind <span class="citation" data-cites="longley2015">(Longley et al. 2015)</span>. The standard text on <span class="glossary-term" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">GIScience</span>; Chapters 1 through 5 cover the ideas in this chapter in more depth.</li>
+<li><em>Uncertainty in Geographical Information</em>, by Jingxiong Zhang and Michael Goodchild <span class="citation" data-cites="zhang2002">(Zhang and Goodchild 2002)</span>. A thorough treatment of where <span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span> comes from and how to model it.</li>
+<li><em>Learning to Think Spatially</em>, by the National Research Council <span class="citation" data-cites="nrc2006">(National Research Council 2006)</span>. Why spatial thinking matters, and how <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> supports it. Free to read at <a href="https://nap.nationalacademies.org/catalog/11019" class="uri">https://nap.nationalacademies.org/catalog/11019</a>.</li>
+</ul>
+</section>
+<section id="classic-papers" class="level3" data-number="1.9.2">
+<h3 data-number="1.9.2" class="anchored" data-anchor-id="classic-papers"><span class="header-section-number">1.9.2</span> Classic papers</h3>
+<ul>
+<li>Michael Goodchild’s paper that named the <span class="glossary-term" aria-describedby="gloss-field" data-term="field">field</span>, “Geographical information science” <span class="citation" data-cites="goodchild1992">(Goodchild 1992)</span>, and his later reflection on GIScience and geography <span class="citation" data-cites="goodchild2004">(Goodchild 2004)</span>.</li>
+<li>Waldo Tobler’s paper that introduced the <span class="glossary-term" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">First Law</span> <span class="citation" data-cites="tobler1970">(Tobler 1970)</span>, and a forum on whether it is really a law <span class="citation" data-cites="sui2004">(Sui 2004)</span>.</li>
+<li>Helen Couclelis on fields, objects, and the raster-vector debate <span class="citation" data-cites="couclelis1992">(Couclelis 1992)</span>.</li>
+<li>Benoit Mandelbrot, “How long is the coast of Britain?” <span class="citation" data-cites="mandelbrot1967">(Mandelbrot 1967)</span>.</li>
+<li>Stan Openshaw’s short book on the modifiable areal unit problem <span class="citation" data-cites="openshaw1984">(Openshaw 1984)</span>.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
+related than distant things” (Tobler, 1970).</span>
+<span id="gloss-spatial-dependence">The tendency for values at nearby locations to be similar; the property
+that Tobler’s First Law describes.</span>
+<span id="gloss-spatial-heterogeneity">Variation from place to place: a relationship or average that holds in
+one area may be different, or reversed, in another.</span>
+<span id="gloss-field">A view of the world as a variable with a value at every location, such
+as elevation or temperature, with no edges or individual things.</span>
+<span id="gloss-cartographic-scale">The ratio of a distance on a map to the same distance on the ground. A
+large-scale map (such as 1:24,000) shows a small area in detail.</span>
+<span id="gloss-geographic-scale">The size of the area or process being studied. A “large-scale” study in
+this sense covers a large area, the opposite of the cartographer’s
+meaning.</span>
+<span id="gloss-resolution">The size of the smallest feature a data set can show. For a raster, the
+cell size.</span>
+<span id="gloss-level-of-detail">How much of the world’s complexity a representation keeps.</span>
+<span id="gloss-uncertainty">The gap between a data set and the world it represents. It enters
+through conception, measurement, representation, and analysis, and is
+part of all geographic data.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-geographic-information-science-giscience">The science behind GIS: how geographic information is collected,
+represented, analyzed, and communicated, and how true the results are.
+Named by Michael Goodchild in 1992.</span>
+<span id="gloss-distance-decay">The pattern in which places become less similar, or interact less, the
+farther apart they are.</span>
+<span id="gloss-spatial-autocorrelation">The correlation of a variable with itself across space. Positive when
+similar values cluster, negative when unlike values sit side by side,
+and zero when values are arranged at random.</span>
+<span id="gloss-independence">The assumption of many statistical tests that knowing one observation
+tells you nothing about another. Spatial dependence breaks it.</span>
+<span id="gloss-discrete-object">A view of the world as empty space filled with distinct things that have
+identities and edges, such as buildings, wells, or lakes.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons.
+Usually used for discrete objects.</span>
+<span id="gloss-triangulated-irregular-network-tin">A surface model made of triangles joining irregularly spaced sample
+points; a vector way of storing a field such as elevation.</span>
+<span id="gloss-ontology">The study of what kinds of things exist in the geographic world and how
+they are categorized, such as whether a forest is an object or a field.</span>
+<span id="gloss-representative-fraction">A map scale written as a ratio of map distance to ground distance, such
+as 1:24,000.</span>
+<span id="gloss-coastline-paradox">The finding that the measured length of a coastline grows as the ruler
+used to measure it gets shorter (Mandelbrot, 1967).</span>
+<span id="gloss-modifiable-areal-unit-problem-maup">The finding that results can change when the same data are grouped into
+different zones, such as tracts instead of counties (Openshaw, 1984).</span>
+<span id="gloss-vagueness">Uncertainty that comes from a thing having no sharp definition, such as
+where a forest ends or a neighborhood begins.</span>
+<span id="gloss-accuracy">How close a measurement is to the true value.</span>
+<span id="gloss-precision">How finely a measurement is reported, or how consistent repeated
+measurements are. Precise values are not necessarily accurate.</span>
+<span id="gloss-false-precision">Reporting more digits than the data can support, which makes a result
+look more certain than it is.</span>
+<span id="gloss-metadata">Data about data: who made a data set, when, how, at what scale and
+accuracy, and in what coordinate system.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu. Quarto's book layout marks
+  "Welcome" as active on every page, so this sets it from the page address:
+  the course pages match their own item, and every other page (chapters,
+  quizzes, glossary) is part of the Textbook. Pages with no menu item of
+  their own (the AI policy and privacy policy) highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "materials", "about"];
+  const NO_ITEM_PAGES = ["privacy", "ai-policy"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../units/unit-1.html" class="pagination-link" aria-label="Unit 1: Foundations">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Unit 1: Foundations</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../glossary.html" class="pagination-link" aria-label="Glossary">
+        <span class="nav-page-text">Glossary</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
