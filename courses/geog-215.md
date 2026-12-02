@@ -16,6 +16,10 @@ The course moves through six units:
 - **Statistics and science:** p-values, ANOVA, linear regression, reproducible projects, and spatial autocorrelation with Moran's I and Getis-Ord Gi\*.
 - **Next steps:** interactive maps and dashboards with leaflet and Shiny, and where spatial data science leads, from remote sensing to GeoAI.
 
+## Syllabus
+
+[Read the GEOG 215 syllabus](https://geog215.org/syllabus)
+
 ## Textbook
 
 The course has its own free, interactive textbook, written from the lectures. Every chapter is a runnable Quarto document, so the tables and maps come from the R code printed beside them, and many code boxes can be edited and run right in your browser.
