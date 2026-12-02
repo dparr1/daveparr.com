@@ -13,6 +13,10 @@ The course moves through three units, and each one ends with a project built on 
 - **Spatial data quality:** working with US Census data and georeferencing. The project is mapping Census data.
 - **Spatial analysis:** density analysis, measurement, and weather data. The project is a GIS project of your own.
 
+## Syllabus
+
+[Read the GEOG 370 syllabus](https://geog370.org/syllabus)
+
 ## Textbook
 
 The course has its own free, interactive open textbook, written from the lectures. Chapters explain the concepts behind geographic information and show how to put them into practice in QGIS and ArcGIS Pro. New chapters are being added as they are written.

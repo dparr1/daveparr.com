@@ -11,4 +11,7 @@ I teach in the Department of Geography and the Environment at the University of 
 ### [{{ course.title }}]({{ course.url | relative_url }})
 
 {{ course.summary }}
+{% if course.syllabus %}
+[Syllabus]({{ course.syllabus }})
+{% endif %}
 {% endfor %}
