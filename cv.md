@@ -13,7 +13,6 @@ comments: false
 - **2019–2021; 2023.** Visiting Senior Lecturer, Department of Geography, Dartmouth College, Hanover, New Hampshire
 - **2016–2020.** Assistant Professor of Geospatial Sciences, Department of Earth and Atmospheric Sciences, Metropolitan State University of Denver, Colorado
 - **2016.** Instructor and GIS Certificate Coordinator, Department of Geography, University of Colorado Boulder, Colorado
-- **2015–2016.** Adjunct Instructor, Department of Geography, South Dakota State University, Brookings, South Dakota
 - **2013–2014.** Adjunct Instructor, Department of Geography and GIS, Austin Community College, Austin, Texas
 - **2013.** Adjunct Instructor and Assistant Director for Germany GIS Study Abroad, Department of Geography, Texas State University, San Marcos, Texas
 - **2009–2013.** Graduate Assistant, Department of Geography, Texas State University, San Marcos, Texas
@@ -87,13 +86,6 @@ My publications are listed on the [Research]({{ '/research/' | relative_url }}) 
 - Mapping our Changing World (GEOG 2053)
 - Cartography (GEOG 3053)
 - Statistics for Geography (GEOG 3023)
-
-### South Dakota State University
-
-*3 classes taught, 42 seats.*
-
-- GIS Data and Integration (GEOG 473 / GEOG 573)
-- Vector and Raster Data Modeling (GEOG 474 / 574)
 
 ### Austin Community College
 
