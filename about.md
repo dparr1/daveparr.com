@@ -11,7 +11,7 @@ comments: false
 
 Hi, I'm Dave. I teach people to see the world as a map, and to teach a computer to see it too.
 
-I'm a Teaching Assistant Professor in the Department of Geography and the Environment at UNC-Chapel Hill. My classes cover the full toolkit of *where*: Spatial Data Science, GIS, programming, web mapping, spatial databases, cartography, spatial modeling and analysis, and the messy, essential work of finding and stitching data together.
+I'm a Teaching Assistant Professor in Spatial Data Science in the Department of Geography and the Environment at UNC-Chapel Hill. My classes cover the full toolkit of *where*: Spatial Data Science, GIS, programming, web mapping, spatial databases, cartography, spatial modeling and analysis, and the messy, essential work of finding and stitching data together.
 
 ## Where geography meets code
 
@@ -35,4 +35,4 @@ Put those together and you can answer questions that matter, in our discipline a
 
 When I'm not teaching, you'll find me on stage with my improv group, playing music with friends, cooking, or heading outdoors with my wife. I run on coffee, I'm happiest with a bit of early music playing, and teaching is the thing I'd do even if nobody paid me.
 
-If you're a student, a collaborator, or just someone who loves a good map, say hello.
+Based in Durham, NC. If you're a student, a collaborator, or just someone who loves a good map, say hello.
