@@ -3,6 +3,25 @@
 {% seo %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
+{%- comment -%}
+  Every font the reading-options panel offers. Browsers only download a font
+  file once text actually uses it, so unchosen fonts cost one small CSS file.
+{%- endcomment %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Cardo:ital,wght@0,400;0,700;1,400&family=Lexend:wght@300..700&display=swap">
+{%- comment -%}
+  Apply the visitor's saved font and text size before the page paints, so it
+  doesn't flash in the default first. _includes/font-controls.html saves them.
+{%- endcomment %}
+<script>
+  (function () {
+    var d = document.documentElement;
+    try {
+      var f = localStorage.getItem("dp-font");
+      var s = parseFloat(localStorage.getItem("dp-font-scale"));
+      if (f) d.setAttribute("data-font", f);
+      if (s >= 0.8 && s <= 1.6) d.style.setProperty("--font-scale", s);
+    } catch (e) {}
+  })();
+</script>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
 {% feed_meta %}

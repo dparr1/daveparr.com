@@ -1,4 +1,6 @@
-/* Palette and type follow the WordPress "Luminance" theme the site used */
+/* Palette follows the WordPress "Luminance" theme the site used. Type is
+   Atkinson Hyperlegible unless the visitor picks another font in the
+   reading-options panel, which sets data-font on <html>. */
 :root {
   --base: #eae8db;
   --contrast: #29281f;
@@ -6,15 +8,22 @@
   --rule: #cfccba;
   --code-bg: #29281f;
   --code-fg: #ffffff;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: var(--font);
+  --sans: var(--font);
   --content: 800px;
   --wide: 1200px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html[data-font="lexend"] { --font: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif; }
+html[data-font="cardo"] { --font: "Cardo", Georgia, "Times New Roman", serif; }
+html[data-font="sans"] { --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+html[data-font="serif"] { --font: Georgia, "Times New Roman", Times, serif; }
+
+/* Every size is in rem, so this one multiplier scales all the text */
+html { -webkit-text-size-adjust: 100%; font-size: calc(100% * var(--font-scale, 1)); }
 
 body {
   margin: 0;
@@ -44,6 +53,7 @@ img { height: auto; }
 .site-logo { display: block; line-height: 0; }
 .site-logo img { display: block; width: clamp(180px, 40vw, 300px); height: auto; }
 .site-description { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
+.header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 .site-nav a { text-decoration: none; font-weight: 500; }
 .site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; }
@@ -56,6 +66,28 @@ img { height: auto; }
 .nav-submenu { display: none; position: absolute; top: 100%; left: -0.75rem; z-index: 20; min-width: 9rem; margin: 0; padding: 0.4rem 0; list-style: none; background: var(--base); border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(41, 40, 31, 0.12); }
 .nav-submenu a { display: block; padding: 0.3rem 0.75rem; white-space: nowrap; }
 .nav-dropdown:hover .nav-submenu, .nav-dropdown:focus-within .nav-submenu { display: block; }
+
+/* Reading options: font and text size */
+.font-controls { position: relative; }
+.font-toggle { display: inline-flex; align-items: center; gap: 0.4em; font: inherit; font-weight: 500; color: inherit; background: transparent; border: 1px solid var(--rule); padding: 0.25rem 0.7rem; cursor: pointer; }
+.font-toggle:hover, .font-toggle[aria-expanded="true"] { border-color: var(--contrast); }
+.font-toggle-icon { font-weight: 700; letter-spacing: -0.02em; }
+.font-panel { position: absolute; top: calc(100% + 0.5rem); right: 0; z-index: 30; width: min(18rem, calc(100vw - 32px)); padding: 1rem; background: var(--base); border: 1px solid var(--rule); box-shadow: 0 6px 18px rgba(41, 40, 31, 0.12); }
+.font-panel[hidden] { display: none; }
+/* On phones the button wraps to the left edge, so open the panel rightward */
+@media (max-width: 699px) { .font-panel { left: 0; right: auto; } }
+.font-panel fieldset { border: 0; margin: 0 0 1rem; padding: 0; min-width: 0; }
+.font-panel fieldset:last-child { margin-bottom: 0; }
+.font-panel legend { padding: 0; margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.75rem; color: var(--muted); }
+.font-option { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0; cursor: pointer; line-height: 1.3; }
+.font-option input { margin: 0; accent-color: var(--contrast); }
+.size-row { display: flex; align-items: center; gap: 0.5rem; }
+.size-row button { font: inherit; color: inherit; background: transparent; border: 1px solid var(--rule); min-width: 2.5rem; padding: 0.2rem 0.5rem; cursor: pointer; }
+.size-row button:hover:not(:disabled) { border-color: var(--contrast); }
+.size-row button:disabled { opacity: 0.4; cursor: default; }
+.size-row output { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.size-row .size-reset { margin-left: auto; font-size: 0.85rem; }
+.font-toggle:focus-visible, .font-option input:focus-visible, .size-row button:focus-visible { outline: 2px solid var(--contrast); outline-offset: 2px; }
 
 .site-footer { border-top: 1px solid var(--rule); margin-top: clamp(3rem, 8vw, 6rem); font-size: 0.9rem; color: var(--muted); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding-top: 1.5rem; padding-bottom: 2rem; }
