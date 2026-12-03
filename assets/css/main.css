@@ -51,7 +51,7 @@ img { height: auto; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding-top: 1.5rem; padding-bottom: 1.25rem; }
 .site-title { font-family: var(--serif); font-size: clamp(2rem, 1.5rem + 2vw, 2.986rem); line-height: 1; text-decoration: none; }
 .site-logo { display: block; line-height: 0; }
-.site-logo img { display: block; width: clamp(180px, 40vw, 300px); height: auto; }
+.site-logo img { display: block; width: clamp(144px, 32vw, 240px); height: auto; }
 .site-description { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.95rem; }
 .header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
@@ -92,6 +92,31 @@ img { height: auto; }
 .site-footer { border-top: 1px solid var(--rule); margin-top: clamp(3rem, 8vw, 6rem); font-size: 0.9rem; color: var(--muted); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding-top: 1.5rem; padding-bottom: 2rem; }
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+
+/* Profile sidebar. On wide screens it sits in a column left of the page and
+   stays in view while scrolling; narrower, it becomes a card above the page. */
+.with-profile { display: grid; gap: 2rem; }
+.page-main { min-width: 0; }
+.profile { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1rem 1.25rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--rule); }
+.profile p { margin: 0; }
+.profile-photo { display: block; width: clamp(88px, 22vw, 128px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid var(--base); box-shadow: 0 0 0 1px var(--rule); }
+.profile-name { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.profile .profile-title { margin-top: 0.35rem; line-height: 1.4; }
+.profile-affiliation { display: block; color: var(--muted); font-size: 0.9em; }
+.profile .profile-location { display: flex; align-items: center; gap: 0.45rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.profile-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.profile-links a { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.15rem 0; text-decoration: none; }
+.profile-links a:hover span { text-decoration: underline; }
+.profile-links a:focus-visible { outline: 2px solid var(--contrast); outline-offset: 2px; }
+.icon { display: block; flex: none; width: 1.05em; height: 1.05em; }
+.profile-links .icon { width: 1.15em; height: 1.15em; }
+
+@media (min-width: 960px) {
+  .with-profile { grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(2.5rem, 4vw, 4rem); align-items: start; }
+  .profile { position: sticky; top: 1.5rem; grid-template-columns: 1fr; padding-bottom: 0; border-bottom: 0; max-height: calc(100vh - 3rem); overflow-y: auto; }
+  .profile-photo { width: 100%; max-width: 200px; }
+  .profile-links { flex-direction: column; gap: 0.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+}
 
 /* Post grid (home and archives) */
 .post-grid { display: grid; gap: clamp(2rem, 4vw, 3rem) 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
