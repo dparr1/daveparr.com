@@ -6,9 +6,19 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   {% include header.html %}
+  {%- comment -%} A page can hide the profile sidebar with `sidebar: false` {%- endcomment %}
+  {% if page.sidebar == false %}
   <main id="main" class="wrap">
     {{ content }}
   </main>
+  {% else %}
+  <div class="wrap with-profile">
+    {% include profile-sidebar.html %}
+    <main id="main" class="page-main">
+      {{ content }}
+    </main>
+  </div>
+  {% endif %}
   {% include footer.html %}
 </body>
 </html>

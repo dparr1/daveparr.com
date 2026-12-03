@@ -1,0 +1,14 @@
+{%- assign p = site.data.profile -%}
+<aside class="profile" aria-label="About {{ p.name }}">
+  <img class="profile-photo" src="{{ p.photo | relative_url }}" alt="{{ p.name }}" width="400" height="400">
+  <div class="profile-text">
+    <p class="profile-name">{{ p.name }}</p>
+    <p class="profile-title">{{ p.title }}<span class="profile-affiliation">{{ p.affiliation }}</span></p>
+    <p class="profile-location">{% include icon.html name="location" %}<span>{{ p.location }}</span></p>
+  </div>
+  <ul class="profile-links">
+    {%- for l in p.links %}
+    <li><a href="{{ l.url }}"{% unless l.url contains "mailto:" %} rel="me noopener"{% endunless %}>{% include icon.html name=l.icon %}<span>{{ l.label }}</span></a></li>
+    {%- endfor %}
+  </ul>
+</aside>
