@@ -4,7 +4,8 @@ Source for [daveparr.com](https://daveparr.com), a [Jekyll](https://jekyllrb.com
 
 ## Layout
 
-The look follows the old WordPress "Luminance" theme: Instrument Serif and Sans,
+The look follows the old WordPress "Luminance" theme (Atkinson Hyperlegible type,
+with a header panel that lets visitors switch font and text size),
 a warm off-white palette, and a grid of post cards on the home page.
 
 | Path                 | What it is                                             |

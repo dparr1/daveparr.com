@@ -1,0 +1,92 @@
+{%- comment -%}
+  Reading options: lets visitors pick a font and text size. Choices are saved
+  in localStorage and re-applied before paint by the script in head.html.
+  Each font's label is shown in that font so visitors can see what they get.
+{%- endcomment -%}
+<div class="font-controls">
+  <button type="button" class="font-toggle" aria-expanded="false" aria-controls="font-panel">
+    <span class="font-toggle-icon" aria-hidden="true">Aa</span> Text
+  </button>
+  <div class="font-panel" id="font-panel" role="group" aria-label="Reading options" hidden>
+    <fieldset>
+      <legend>Font</legend>
+      <label class="font-option" style="font-family: 'Atkinson Hyperlegible', sans-serif"><input type="radio" name="dp-font" value="" checked> Atkinson Hyperlegible</label>
+      <label class="font-option" style="font-family: 'Lexend', sans-serif"><input type="radio" name="dp-font" value="lexend"> Lexend</label>
+      <label class="font-option" style="font-family: 'Cardo', serif"><input type="radio" name="dp-font" value="cardo"> Cardo</label>
+      <label class="font-option" style="font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"><input type="radio" name="dp-font" value="sans"> Standard sans-serif</label>
+      <label class="font-option" style="font-family: Georgia, 'Times New Roman', serif"><input type="radio" name="dp-font" value="serif"> Standard serif</label>
+    </fieldset>
+    <fieldset>
+      <legend>Text size</legend>
+      <div class="size-row">
+        <button type="button" data-size="-1" aria-label="Smaller text">A&minus;</button>
+        <output aria-live="polite" aria-label="Text size">100%</output>
+        <button type="button" data-size="1" aria-label="Larger text">A+</button>
+        <button type="button" class="size-reset" data-size="0">Reset</button>
+      </div>
+    </fieldset>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var box = document.currentScript.previousElementSibling;
+    var toggle = box.querySelector(".font-toggle");
+    var panel = box.querySelector(".font-panel");
+    var out = panel.querySelector("output");
+    var smaller = panel.querySelector('[data-size="-1"]');
+    var larger = panel.querySelector('[data-size="1"]');
+    var MIN = 0.8, MAX = 1.6, STEP = 0.1;
+
+    function save(key, value) {
+      try { value === null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch (e) {}
+    }
+    function scale() {
+      return parseFloat(root.style.getPropertyValue("--font-scale")) || 1;
+    }
+    function showScale() {
+      var s = scale();
+      out.textContent = Math.round(s * 100) + "%";
+      smaller.disabled = s <= MIN + 0.001;
+      larger.disabled = s >= MAX - 0.001;
+    }
+
+    // Reflect what head.html already applied
+    var current = root.getAttribute("data-font") || "";
+    panel.querySelectorAll('input[name="dp-font"]').forEach(function (r) {
+      r.checked = r.value === current;
+      r.addEventListener("change", function () {
+        if (r.value) root.setAttribute("data-font", r.value); else root.removeAttribute("data-font");
+        save("dp-font", r.value || null);
+      });
+    });
+    showScale();
+
+    panel.querySelectorAll("[data-size]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var dir = +b.getAttribute("data-size");
+        var s = dir === 0 ? 1 : Math.round((scale() + dir * STEP) * 10) / 10;
+        s = Math.min(MAX, Math.max(MIN, s));
+        if (s === 1) root.style.removeProperty("--font-scale"); else root.style.setProperty("--font-scale", s);
+        save("dp-font-scale", s === 1 ? null : s);
+        showScale();
+      });
+    });
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", open);
+    }
+    toggle.addEventListener("click", function () {
+      var open = panel.hidden;
+      setOpen(open);
+      if (open) panel.querySelector("input:checked").focus();
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!box.contains(e.target)) setOpen(false);
+    });
+  })();
+</script>
