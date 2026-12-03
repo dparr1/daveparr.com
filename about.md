@@ -5,10 +5,6 @@ permalink: /about/
 comments: false
 ---
 
-![Strips of satellite imagery showing coastlines, farmland, rivers, deltas and mountains]({{ '/assets/img/about/satellite-banner.jpg' | relative_url }})
-
-<img src="{{ '/assets/img/about/dave-parr-headshot.jpg' | relative_url }}" alt="Dave Parr" width="200" height="200">
-
 Hi, I'm Dave. I teach people to see the world as a map, and to teach a computer to see it too.
 
 I'm a Teaching Assistant Professor in Spatial Data Science in the Department of Geography and the Environment at UNC-Chapel Hill. My classes cover the full toolkit of *where*: Spatial Data Science, GIS, programming, web mapping, spatial databases, cartography, spatial modeling and analysis, and the messy, essential work of finding and stitching data together.
@@ -32,6 +28,11 @@ Put those together and you can answer questions that matter, in our discipline a
 - **GIS and society:** digital places, web GIS, and how maps shape the way we live
 
 ## Off the clock
+
+<figure class="about-photo">
+  <img src="{{ '/assets/img/about/david-and-abigail.jpg' | relative_url }}" alt="David and Abigail smiling in a selfie beneath towering redwood trees" width="800" height="600">
+  <figcaption>David and his wife, Abigail</figcaption>
+</figure>
 
 When I'm not teaching, you'll find me on stage with my improv group, playing music with friends, cooking, or heading outdoors with my wife. I run on coffee, I'm happiest with a bit of early music playing, and teaching is the thing I'd do even if nobody paid me.
 
