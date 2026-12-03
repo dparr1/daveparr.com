@@ -1,10 +1,11 @@
 // Cloudflare Worker that serves the built Jekyll site from _site/.
 // `npx wrangler deploy` runs the build command first, then uploads _site/.
+// LANG must be UTF-8 or Sass fails with "Invalid US-ASCII character".
 {
   "name": "daveparr-com",
   "compatibility_date": "2026-10-01",
   "build": {
-    "command": "bundle install && bundle exec jekyll build"
+    "command": "export LANG=C.UTF-8 && bundle install && bundle exec jekyll build"
   },
   "assets": {
     "directory": "./_site",
