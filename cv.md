@@ -7,21 +7,21 @@ comments: false
 
 ## Academic Appointments
 
-- **2024–present.** Teaching Assistant Professor, Department of Geography and Environment, University of North Carolina at Chapel Hill, North Carolina
-- **2023–2024.** Senior Lecturer of Geography and Geospatial Sciences, Department of Earth and Atmospheric Sciences, Metropolitan State University of Denver, Colorado
+- **2024–present.** Teaching Assistant Professor, Department of Geography and Environment, <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/unc-chapel-hill.png' | relative_url }}" alt="">University</span> of North Carolina at Chapel Hill, North Carolina
+- **2023–2024.** Senior Lecturer of Geography and Geospatial Sciences, Department of Earth and Atmospheric Sciences, <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/msu-denver.png' | relative_url }}" alt="">Metropolitan</span> State University of Denver, Colorado
 - **2020–2023.** Lecturer of Geography and Geospatial Sciences, Department of Earth and Atmospheric Sciences, Metropolitan State University of Denver, Colorado
-- **2019–2021; 2023.** Visiting Senior Lecturer, Department of Geography, Dartmouth College, Hanover, New Hampshire
+- **2019–2021; 2023.** Visiting Senior Lecturer, Department of Geography, <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/dartmouth.png' | relative_url }}" alt="">Dartmouth</span> College, Hanover, New Hampshire
 - **2016–2020.** Assistant Professor of Geospatial Sciences, Department of Earth and Atmospheric Sciences, Metropolitan State University of Denver, Colorado
-- **2016.** Instructor and GIS Certificate Coordinator, Department of Geography, University of Colorado Boulder, Colorado
-- **2013–2014.** Adjunct Instructor, Department of Geography and GIS, Austin Community College, Austin, Texas
-- **2013.** Adjunct Instructor and Assistant Director for Germany GIS Study Abroad, Department of Geography, Texas State University, San Marcos, Texas
+- **2016.** Instructor and GIS Certificate Coordinator, Department of Geography, <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/cu-boulder.svg' | relative_url }}" alt="">University</span> of Colorado Boulder, Colorado
+- **2013–2014.** Adjunct Instructor, Department of Geography and GIS, <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/austin-cc.png' | relative_url }}" alt="">Austin</span> Community College, Austin, Texas
+- **2013.** Adjunct Instructor and Assistant Director for Germany GIS Study Abroad, Department of Geography, <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/texas-state.png' | relative_url }}" alt="">Texas</span> State University, San Marcos, Texas
 - **2009–2013.** Graduate Assistant, Department of Geography, Texas State University, San Marcos, Texas
 
 ## Education
 
-- **Ph.D. in Geographic Information Science**, August 2015. Texas State University, Department of Geography, San Marcos, TX. Dissertation: *The Production of Volunteered Geographic Information: A Study of OpenStreetMap in the United States.*
+- **Ph.D. in Geographic Information Science**, August 2015. <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/texas-state.png' | relative_url }}" alt="">Texas</span> State University, Department of Geography, San Marcos, TX. Dissertation: *The Production of Volunteered Geographic Information: A Study of OpenStreetMap in the United States.*
 - **M.Sc. in Geography**, August 2008. Texas State University-San Marcos, Department of Geography, San Marcos, TX. Thesis: *Innovation Diffusion in Geographic Information Science Research.*
-- **B.Sc. in Computer Science**, May 1996. Southern Methodist University, School of Engineering and Applied Sciences, Dallas, TX.
+- **B.Sc. in Computer Science**, May 1996. <span class="cv-uni"><img class="cv-logo" src="{{ '/assets/img/cv/smu.svg' | relative_url }}" alt="">Southern</span> Methodist University, School of Engineering and Applied Sciences, Dallas, TX.
 
 ## Honors and Awards
 
