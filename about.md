@@ -9,8 +9,30 @@ comments: false
 
 <img src="{{ '/assets/img/about/dave-parr-headshot.jpg' | relative_url }}" alt="Dave Parr" width="200" height="200">
 
-I am currently a Teaching Assistant Professor in the Department of Geography and the Environment at the University of North Carolina at Chapel Hill. I teach classes in Spatial Data Science, GIS, programming, web mapping, spatial databases, cartography, spatial modeling and analysis, data acquisition and integration.
+Hi, I'm Dave. I teach people to see the world as a map, and to teach a computer to see it too.
 
-I see my disciplines, Geographic Information Science (GIS) and Spatial Data Science as the intersections of Geography and Computer Science from which I have earned my degrees. Therefore, I want students to be able to think geographically that is, to critically consider the dynamic spatial and temporal issues of a problem and to consider how scale and distance impact our human and physical environments. I also want them to think computationally that is, to break problems into smaller components in a logical sequence and consider how a representation in a computer is related to the object in the real world. These skills understanding spatial relations and logical problem solving are critical skills in our discipline and in the wider world.
+I'm a Teaching Assistant Professor in Spatial Data Science in the Department of Geography and the Environment at UNC-Chapel Hill. My classes cover the full toolkit of *where*: Spatial Data Science, GIS, programming, web mapping, spatial databases, cartography, spatial modeling and analysis, and the messy, essential work of finding and stitching data together.
 
-My teaching and research interests include Volunteered Geographic Information, Space-Time Spatial Analysis and Modeling, GIS and Geography Education, and GIS and Society including Digital Places and Web GIS.
+## Where geography meets code
+
+My degrees are in Geography and Computer Science, and I've spent my career in the space where they overlap. To me, GIS and Spatial Data Science are what happens when you ask a geographer's questions with a programmer's tools.
+
+That's why I want my students to leave my classroom able to think two ways at once:
+
+- **Geographically.** Why is this happening *here*, and not over there? How do scale, distance and time shape what we see, in both human and physical landscapes?
+- **Computationally.** How do you break a big, tangled problem into small, logical steps? And when you put a river, a city or a neighborhood into a computer, what do you gain, and what gets lost?
+
+Put those together and you can answer questions that matter, in our discipline and well beyond it.
+
+## What I'm curious about
+
+- **Volunteered Geographic Information:** what happens when everyday people become the mapmakers
+- **Space-time analysis and modeling:** patterns that move and change
+- **GIS and geography education:** better ways to teach all of this
+- **GIS and society:** digital places, web GIS, and how maps shape the way we live
+
+## Off the clock
+
+When I'm not teaching, you'll find me on stage with my improv group, playing music with friends, cooking, or heading outdoors with my wife. I run on coffee, I'm happiest with a bit of early music playing, and teaching is the thing I'd do even if nobody paid me.
+
+Based in Durham, NC. If you're a student, a collaborator, or just someone who loves a good map, say hello.
