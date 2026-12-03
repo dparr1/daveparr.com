@@ -39,6 +39,21 @@ Alpine tundra ecosystems, like their arctic counterparts, have historically been
 Schliemann, S. A., Grevstad, N., & Parr, D. A. (2025). Controls on soil respiration in alpine tundra. *Geoderma Regional, 42*, e00987. [https://doi.org/10.1016/j.geodrs.2025.e00987](https://doi.org/10.1016/j.geodrs.2025.e00987) [[PDF]]({{ '/assets/pdf/schliemann-grevstad-parr-2025-soil-respiration-alpine-tundra.pdf' | relative_url }})
 {: .pub-citation}
 
+### [Fostering the Development of Earth Data Science Skills in a Diverse Community of Online Learners: A Case Study of the Earth Data Science Corps](https://doi.org/10.1080/26939169.2024.2362886)
+{: .pub-title}
+
+Published in *Journal of Statistics and Data Science Education*, 2025
+{: .pub-venue}
+
+[![First page of “Fostering the Development of Earth Data Science Skills in a Diverse Community of Online Learners: A Case Study of the Earth Data Science Corps”]({{ '/assets/img/research/quarderer-et-al-2025-earth-data-science-corps.jpg' | relative_url }}){: width="220" height="294" loading="lazy"}]({{ '/assets/pdf/quarderer-et-al-2025-earth-data-science-corps.pdf' | relative_url }})
+{: .pub-thumb}
+
+Today’s data-driven world requires earth and environmental scientists to have skills at the intersection of domain and data science. These skills are imperative to harness information contained in a growing volume of complex data to solve the world’s most pressing environmental challenges. Despite the importance of these skills, Earth and Environmental Data Science (EDS) training is not equally accessible, contributing to a lack of diversity in the field. This creates a critical need for EDS training opportunities designed specifically for underrepresented groups. In response, we developed the Earth Data Science Corps (EDSC) which couples a paid internship for undergraduate students with faculty training to build capacity to teach and learn EDS using Python at smaller Minority Serving Institutions. EDSC faculty participants are further empowered to teach these skills at their home institutions which scales the program beyond the training lead by our team. Using a Rasch modeling approach, we found that participating in the EDSC program had a significant impact on undergraduate learners’ comfort and confidence with technical and nontechnical data science skills, as well as their science identity and sense of belonging in science, two critical aspects of recruiting and retaining members of underrepresented groups in STEM.
+{: .pub-abstract}
+
+Quarderer, N. A., Wasser, L., Gold, A. U., Montaño, P., Herwehe, L., Halama, K., Biggane, E., Logan, J., Parr, D., Brady, S., Sanovia, J., Tinant, C. J., Yellow Thunder, E., White Eyes, J., Poor Bear/Bagola, L., Phelps, M., Phelps, T. O., Alberts, B., Johnson, M., … Balch, J. (2025). Fostering the development of earth data science skills in a diverse community of online learners: A case study of the Earth Data Science Corps. *Journal of Statistics and Data Science Education, 33*(1), 3–15. [https://doi.org/10.1080/26939169.2024.2362886](https://doi.org/10.1080/26939169.2024.2362886) [[PDF]]({{ '/assets/pdf/quarderer-et-al-2025-earth-data-science-corps.pdf' | relative_url }})
+{: .pub-citation}
+
 ### [Crisis Mapping and the Nepal Earthquake: The Impact of New Contributors]({{ '/assets/pdf/parr-2015-crisis-mapping-nepal-earthquake.pdf' | relative_url }})
 {: .pub-title}
 
