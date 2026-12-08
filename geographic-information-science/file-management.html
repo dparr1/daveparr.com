@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A — File Management for GIS – Geographic Information Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./glossary.html" rel="next">
+<link href="./chapters/whats-next.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog370.org/chapters/map-projections.html?embed=1
+    https://daveparr.com/geographic-information-science/chapters/map-projections.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #006D6A;
+    border: 1px solid #006D6A;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+
+<link rel="stylesheet" href="include/webex.css">
+<link rel="stylesheet" href="assets/sidebar.css">
+<link rel="stylesheet" href="assets/grade-table.css">
+<link rel="stylesheet" href="assets/schedule.css">
+<link rel="stylesheet" href="assets/checklist.css">
+<link rel="stylesheet" href="assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./file-management.html">Appendices</a></li><li class="breadcrumb-item"><a href="./file-management.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">File Management for GIS</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Geographic Information Science</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-370-geographic-information-science/releases/download/textbook-pdf/Geographic-Information-Science.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Data Models and Projections</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Data Models and Projections">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/what-is-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Is GIS?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/what-is-geographic-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Is Geographic Data?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/location-and-coordinates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Location and Coordinate Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/map-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Map Projections</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Attributes, Joins, and Classification</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Attributes, Joins, and Classification">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/attribute-queries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Attribute Data and Queries</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/database-joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Databases and Table Joins</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/spatial-joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial Joins</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/data-classing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Classing and Choropleth Maps</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Spatial Data Sources and Quality</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Spatial Data Sources and Quality">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/census-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Census Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/federal-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Federal Spatial Data Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/osm-data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">OpenStreetMap and Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uncertainty in Geospatial Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/digital-elevation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Digital Elevation Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Spatial Analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Spatial Analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/spatial-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Analysis: Selection, Buffers, and Overlay</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/geocoding-georeferencing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Geocoding and Georeferencing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Density and Neighborhoods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/raster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Raster Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Surfaces and Spatial Modeling</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Surfaces and Spatial Modeling">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Spatial Interpolation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/kriging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Kriging</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/suitability-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Suitability Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/risk-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Risk Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">GIS Software</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/qgis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Getting to Know QGIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/arcgis-pro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Getting to Know ArcGIS Pro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Looking Ahead</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/whats-next.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">What’s Next in GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./file-management.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">File Management for GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-fm-why" id="toc-sec-fm-why" class="nav-link active" data-scroll-target="#sec-fm-why"><span class="header-section-number">A.1</span> Why file management matters in GIS</a></li>
+  <li><a href="#sec-fm-folders" id="toc-sec-fm-folders" class="nav-link" data-scroll-target="#sec-fm-folders"><span class="header-section-number">A.2</span> Project folders and file names</a>
+  <ul class="collapse">
+  <li><a href="#one-folder-per-project" id="toc-one-folder-per-project" class="nav-link" data-scroll-target="#one-folder-per-project"><span class="header-section-number">A.2.1</span> One folder per project</a></li>
+  <li><a href="#where-to-put-the-folder" id="toc-where-to-put-the-folder" class="nav-link" data-scroll-target="#where-to-put-the-folder"><span class="header-section-number">A.2.2</span> Where to put the folder</a></li>
+  <li><a href="#naming-rules" id="toc-naming-rules" class="nav-link" data-scroll-target="#naming-rules"><span class="header-section-number">A.2.3</span> Naming rules</a></li>
+  <li><a href="#back-up-your-work" id="toc-back-up-your-work" class="nav-link" data-scroll-target="#back-up-your-work"><span class="header-section-number">A.2.4</span> Back up your work</a></li>
+  </ul></li>
+  <li><a href="#sec-fm-formats" id="toc-sec-fm-formats" class="nav-link" data-scroll-target="#sec-fm-formats"><span class="header-section-number">A.3</span> Formats made of more than one file</a>
+  <ul class="collapse">
+  <li><a href="#shapefiles" id="toc-shapefiles" class="nav-link" data-scroll-target="#shapefiles"><span class="header-section-number">A.3.1</span> Shapefiles</a></li>
+  <li><a href="#geopackages" id="toc-geopackages" class="nav-link" data-scroll-target="#geopackages"><span class="header-section-number">A.3.2</span> GeoPackages</a></li>
+  <li><a href="#file-geodatabases" id="toc-file-geodatabases" class="nav-link" data-scroll-target="#file-geodatabases"><span class="header-section-number">A.3.3</span> File geodatabases</a></li>
+  <li><a href="#other-multi-file-datasets" id="toc-other-multi-file-datasets" class="nav-link" data-scroll-target="#other-multi-file-datasets"><span class="header-section-number">A.3.4</span> Other multi-file datasets</a></li>
+  </ul></li>
+  <li><a href="#sec-fm-paths" id="toc-sec-fm-paths" class="nav-link" data-scroll-target="#sec-fm-paths"><span class="header-section-number">A.4</span> Paths and broken links</a>
+  <ul class="collapse">
+  <li><a href="#packaging-a-project-to-share" id="toc-packaging-a-project-to-share" class="nav-link" data-scroll-target="#packaging-a-project-to-share"><span class="header-section-number">A.4.1</span> Packaging a project to share</a></li>
+  </ul></li>
+  <li><a href="#sec-fm-zip" id="toc-sec-fm-zip" class="nav-link" data-scroll-target="#sec-fm-zip"><span class="header-section-number">A.5</span> Working with zip files</a>
+  <ul class="collapse">
+  <li><a href="#unzip-before-you-use-the-data" id="toc-unzip-before-you-use-the-data" class="nav-link" data-scroll-target="#unzip-before-you-use-the-data"><span class="header-section-number">A.5.1</span> Unzip before you use the data</a></li>
+  <li><a href="#folders-inside-folders-and-zip-files-inside-zip-files" id="toc-folders-inside-folders-and-zip-files-inside-zip-files" class="nav-link" data-scroll-target="#folders-inside-folders-and-zip-files-inside-zip-files"><span class="header-section-number">A.5.2</span> Folders inside folders, and zip files inside zip files</a></li>
+  <li><a href="#zip-files-a-browser-opened-for-you" id="toc-zip-files-a-browser-opened-for-you" class="nav-link" data-scroll-target="#zip-files-a-browser-opened-for-you"><span class="header-section-number">A.5.3</span> Zip files a browser opened for you</a></li>
+  <li><a href="#reading-zipped-data-directly" id="toc-reading-zipped-data-directly" class="nav-link" data-scroll-target="#reading-zipped-data-directly"><span class="header-section-number">A.5.4</span> Reading zipped data directly</a></li>
+  <li><a href="#zipping-data-to-share-or-hand-in" id="toc-zipping-data-to-share-or-hand-in" class="nav-link" data-scroll-target="#zipping-data-to-share-or-hand-in"><span class="header-section-number">A.5.5</span> Zipping data to share or hand in</a></li>
+  </ul></li>
+  <li><a href="#sec-fm-qgis" id="toc-sec-fm-qgis" class="nav-link" data-scroll-target="#sec-fm-qgis"><span class="header-section-number">A.6</span> File management in QGIS</a></li>
+  <li><a href="#sec-fm-pro" id="toc-sec-fm-pro" class="nav-link" data-scroll-target="#sec-fm-pro"><span class="header-section-number">A.7</span> File management in ArcGIS Pro</a></li>
+  <li><a href="#sec-fm-mac-pc" id="toc-sec-fm-mac-pc" class="nav-link" data-scroll-target="#sec-fm-mac-pc"><span class="header-section-number">A.8</span> Folder tasks on a Mac and on a PC</a>
+  <ul class="collapse">
+  <li><a href="#turn-on-file-extensions-and-hidden-files-first" id="toc-turn-on-file-extensions-and-hidden-files-first" class="nav-link" data-scroll-target="#turn-on-file-extensions-and-hidden-files-first"><span class="header-section-number">A.8.1</span> Turn on file extensions and hidden files first</a></li>
+  <li><a href="#paths-in-the-command-line" id="toc-paths-in-the-command-line" class="nav-link" data-scroll-target="#paths-in-the-command-line"><span class="header-section-number">A.8.2</span> Paths in the command line</a></li>
+  </ul></li>
+  <li><a href="#a-checklist-for-every-lab" id="toc-a-checklist-for-every-lab" class="nav-link" data-scroll-target="#a-checklist-for-every-lab"><span class="header-section-number">A.9</span> A checklist for every lab</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">A.10</span> Summary</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">A.11</span> Check your understanding</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">A.12</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">A.13</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#qgis" id="toc-qgis" class="nav-link" data-scroll-target="#qgis"><span class="header-section-number">A.13.1</span> QGIS</a></li>
+  <li><a href="#arcgis-pro" id="toc-arcgis-pro" class="nav-link" data-scroll-target="#arcgis-pro"><span class="header-section-number">A.13.2</span> ArcGIS Pro</a></li>
+  <li><a href="#formats" id="toc-formats" class="nav-link" data-scroll-target="#formats"><span class="header-section-number">A.13.3</span> Formats</a></li>
+  <li><a href="#mac-and-windows" id="toc-mac-and-windows" class="nav-link" data-scroll-target="#mac-and-windows"><span class="header-section-number">A.13.4</span> Mac and Windows</a></li>
+  <li><a href="#organizing-research-files" id="toc-organizing-research-files" class="nav-link" data-scroll-target="#organizing-research-files"><span class="header-section-number">A.13.5</span> Organizing research files</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./file-management.html">Appendices</a></li><li class="breadcrumb-item"><a href="./file-management.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">File Management for GIS</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Appendix A — File Management for GIS</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 30 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this appendix you should be able to:</p>
+<ol type="1">
+<li>Set up a project folder with clear, short names that <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> software can read without trouble.</li>
+<li>Recognize the GIS formats that are made of more than one file, and copy, rename, and share them without breaking them.</li>
+<li>Explain the difference between an absolute and a relative path, and why projects lose track of their data.</li>
+<li>Unzip downloaded data before using it, zip data to share it, and handle zip files inside zip files.</li>
+<li>Manage data inside <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> with the Browser panel and the Catalog pane.</li>
+<li>Do common folder tasks on both a Mac (Finder) and a Windows PC (File Explorer).</li>
+</ol>
+</div>
+</div>
+<p>Most problems in an introductory GIS lab are not GIS problems. They are file problems: a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-shapefile" data-term="shapefile">shapefile</span> copied without its other parts, a project opened from inside a zip file, a folder renamed after the map was made, or data saved somewhere nobody can find again. This appendix covers the habits and the few computer skills that prevent nearly all of them. Read it before the first lab, and come back to it whenever a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> won’t load or a project opens with missing data. The <a href="troubleshooting.qmd">Common GIS Problems</a> appendix covers what to do when something has already gone wrong.</p>
+<section id="sec-fm-why" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-fm-why"><span class="header-section-number">A.1</span> Why file management matters in GIS</h2>
+<p>A word processor keeps a document in one file. A <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> project is different in three ways:</p>
+<ul>
+<li><strong>A project is a set of links, not a container.</strong> A <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> project (<code>.qgz</code>) or an <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> project (<code>.aprx</code>) stores the map’s <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span>, symbols, and layouts, but each layer only <em>points</em> to a data file somewhere on disk (<a href="./chapters/qgis.html">Chapter 22</a>, <a href="./chapters/arcgis-pro.html">Chapter 23</a>). Move or rename the data, and the link breaks.</li>
+<li><strong>One dataset is often many files.</strong> A single <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> is at least three files, and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodatabase" data-term="geodatabase">file geodatabase</span> is a whole folder of files with cryptic names. Copy only some of them, and the data is damaged.</li>
+<li><strong>GIS software is older and stricter than most programs.</strong> Many GIS tools, especially older <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoprocessing" data-term="geoprocessing">geoprocessing tools</span> and the libraries under them, still trip over spaces, special characters, very long paths, and files that are being synced to the cloud.</li>
+</ul>
+<p>The good news is that a few habits fix all three.</p>
+</section>
+<section id="sec-fm-folders" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-fm-folders"><span class="header-section-number">A.2</span> Project folders and file names</h2>
+<section id="one-folder-per-project" class="level3" data-number="A.2.1">
+<h3 data-number="A.2.1" class="anchored" data-anchor-id="one-folder-per-project"><span class="header-section-number">A.2.1</span> One folder per project</h3>
+<p>Keep everything for a lab or project in <strong>one folder</strong>, with the data in subfolders inside it (<a href="#fig-fm-project-folder" class="quarto-xref">Figure&nbsp;<span>A.1</span></a>). Then the project and its data move together: you can copy the whole folder to another computer, zip it, or hand it in, and every link still works.</p>
+<div id="fig-fm-project-folder" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A folder tree. At the top is a folder named GEOG370 on the C drive or the user's home folder. Inside it is a folder named Lab05_joins. Lab05_joins holds the project files lab05.qgz and lab05.aprx, the file geodatabase lab05.gdb, and four subfolders: downloads, holding the original zip files such as tl_2025_37_county.zip; data, holding the extracted data such as the shapefile tl_2025_37_county and the table acs2024_nc_county.csv; output, holding results such as counties_joined.gpkg; and maps, holding exported maps such as lab05_map.pdf. A note says to keep the path short, with no spaces.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fm-project-folder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/file-management/fm-project-folder.png" class="img-fluid figure-img" alt="A folder tree. At the top is a folder named GEOG370 on the C drive or the user's home folder. Inside it is a folder named Lab05_joins. Lab05_joins holds the project files lab05.qgz and lab05.aprx, the file geodatabase lab05.gdb, and four subfolders: downloads, holding the original zip files such as tl_2025_37_county.zip; data, holding the extracted data such as the shapefile tl_2025_37_county and the table acs2024_nc_county.csv; output, holding results such as counties_joined.gpkg; and maps, holding exported maps such as lab05_map.pdf. A note says to keep the path short, with no spaces.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-project-folder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.1: A project folder that keeps the project file, its data, and its outputs together. Downloaded zip files stay in their own folder, and their extracted contents go into data.
+</figcaption>
+</figure>
+</div>
+<p>A layout that works well for every lab in this course:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Folder or file</th>
+<th>What goes in it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GEOG370/</code></td>
+<td>One folder for the whole course, near the top of your drive.</td>
+</tr>
+<tr class="even">
+<td><code>GEOG370/Lab05_joins/</code></td>
+<td>One folder per lab or project.</td>
+</tr>
+<tr class="odd">
+<td><code>downloads/</code></td>
+<td>The original zip files, untouched, so you can start over if something goes wrong.</td>
+</tr>
+<tr class="even">
+<td><code>data/</code></td>
+<td>The extracted data you will use.</td>
+</tr>
+<tr class="odd">
+<td><code>output/</code></td>
+<td>New <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> that you make with tools.</td>
+</tr>
+<tr class="even">
+<td><code>maps/</code></td>
+<td>Exported maps (PDF, PNG) and screenshots.</td>
+</tr>
+<tr class="odd">
+<td><code>lab05.qgz</code> or <code>lab05.aprx</code></td>
+<td>The project file, at the top of the lab folder.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="where-to-put-the-folder" class="level3" data-number="A.2.2">
+<h3 data-number="A.2.2" class="anchored" data-anchor-id="where-to-put-the-folder"><span class="header-section-number">A.2.2</span> Where to put the folder</h3>
+<p>Put the course folder somewhere short and local, such as <code>C:\GEOG370</code> on Windows or <code>/Users/yourname/GEOG370</code> on a Mac. Avoid:</p>
+<ul>
+<li><strong>The Downloads folder.</strong> It fills up, gets cleaned out, and is a poor place to find things later.</li>
+<li><strong>The Desktop.</strong> On many computers the Desktop is synced to OneDrive or iCloud, and its path is long.</li>
+<li><strong>USB drives and network drives</strong>, for working. They are slow, and unplugging one while <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> software has a file open can damage it. Copy data to your computer, work there, and copy the results back.</li>
+<li><strong>Cloud-synced folders (OneDrive, Dropbox, Google Drive, iCloud), for working.</strong> Sync clients lock, rename, or replace files while GIS software is writing to them, which can corrupt a <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">file geodatabase</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geopackage" data-term="GeoPackage">GeoPackage</span>. Some keep files “online only” until opened, so the GIS sees a file that isn’t really there. A synced folder is a fine place for a <strong>backup</strong> copy or a finished zip file; do the work on a local folder.</li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Work on a lab computer?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Lab computers often erase local files when you log out. Save your lab folder to the place your instructor names, or copy it to OneDrive or a USB drive <strong>after</strong> you close <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, and copy it back to the local drive before you start again.</p>
+</div>
+</div>
+</section>
+<section id="naming-rules" class="level3" data-number="A.2.3">
+<h3 data-number="A.2.3" class="anchored" data-anchor-id="naming-rules"><span class="header-section-number">A.2.3</span> Naming rules</h3>
+<p>Name files and folders as if the GIS software were a fussy old program, because parts of it are:</p>
+<ul>
+<li><strong>No spaces.</strong> Use underscores or capital letters instead: <code>nc_counties</code> or <code>NcCounties</code>, not <code>NC Counties</code>.</li>
+<li><strong>No special characters</strong>: avoid <code>&amp; # % ! ( ) ' , @ $</code> and accented letters. Letters, numbers, and underscores are always safe. A hyphen is safe in folder names, but some tools reject it in layer and field names.</li>
+<li><strong>Start with a letter</strong>, not a number. Many tools reject a layer or field named <code>2025_pop</code>; use <code>pop_2025</code>.</li>
+<li><strong>Keep names short</strong>, under about 30 characters, and keep the whole path short. Windows programs can still fail on paths longer than 260 characters, and a zip file extracted inside a deep folder can get there quickly.</li>
+<li><strong>Use lowercase</strong> when you can. Windows and macOS ignore case, but web servers and Linux don’t, so <code>Counties.shp</code> and <code>counties.shp</code> are different files there.</li>
+<li><strong>Make names describe the content</strong>: <code>nc_counties_2025_pop.gpkg</code> is better than <code>final2.gpkg</code>. Put dates in <code>YYYY-MM-DD</code> order so files sort in time order.</li>
+<li><strong>Don’t rename data files after you add them to a map.</strong> If you must, rename them in the GIS (<a href="#sec-fm-qgis" class="quarto-xref"><span>Section A.6</span></a>, <a href="#sec-fm-pro" class="quarto-xref"><span>Section A.7</span></a>) and fix the links.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Avoid</th>
+<th>Use instead</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>NC Counties (final).shp</code></td>
+<td><code>nc_counties.shp</code></td>
+<td>Spaces and parentheses</td>
+</tr>
+<tr class="even">
+<td><code>2025 population.csv</code></td>
+<td><code>pop_2025.csv</code></td>
+<td>Starts with a number; space</td>
+</tr>
+<tr class="odd">
+<td><code>Lab #3 – Joins/</code></td>
+<td><code>Lab03_joins/</code></td>
+<td><code>#</code>, en dash, and spaces</td>
+</tr>
+<tr class="even">
+<td><code>C:\Users\Jane Smith\OneDrive - UNC\Desktop\GEOG 370\Labs\Lab 3\Data\</code></td>
+<td><code>C:\GEOG370\Lab03_joins\data\</code></td>
+<td>Long path, spaces, synced folder</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="back-up-your-work" class="level3" data-number="A.2.4">
+<h3 data-number="A.2.4" class="anchored" data-anchor-id="back-up-your-work"><span class="header-section-number">A.2.4</span> Back up your work</h3>
+<p>Keep a second copy of your course folder somewhere else, such as OneDrive, Google Drive, or a USB drive, and update it at the end of each work session. Close the GIS program first, so every file is fully written. A quick way to back up a lab is to zip its folder (<a href="#sec-fm-zip" class="quarto-xref"><span>Section A.5</span></a>) and copy the zip file to the cloud.</p>
+</section>
+</section>
+<section id="sec-fm-formats" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="sec-fm-formats"><span class="header-section-number">A.3</span> Formats made of more than one file</h2>
+<p>Your computer’s file manager shows every file. <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> software shows <em>datasets</em>, and many datasets are made of several files or a whole folder. Knowing which formats are which is the key to copying them safely.</p>
+<section id="shapefiles" class="level3" data-number="A.3.1">
+<h3 data-number="A.3.1" class="anchored" data-anchor-id="shapefiles"><span class="header-section-number">A.3.1</span> Shapefiles</h3>
+<p>A <strong><span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span></strong> is one <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span> <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> stored in several files with the same name and different extensions (<a href="#fig-fm-shapefile" class="quarto-xref">Figure&nbsp;<span>A.2</span></a>). Three are required, and a shapefile with any of them missing won’t open or will open without its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attributes</span>.</p>
+<div id="fig-fm-shapefile" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A diagram. On the left, a file list shows seven files with the same name, nc_counties, and different extensions: .shp, geometry, required; .shx, index to the geometry, required; .dbf, attribute table, required; .prj, coordinate system, needed; .cpg, text encoding of the attributes; .sbn and .sbx, spatial index, optional; and .shp.xml, metadata, optional. A bracket groups them and an arrow points right to a single layer icon labeled nc_counties, as QGIS and ArcGIS Pro show it. Below, a red warning shows a copy of only nc_counties.shp failing to open.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fm-shapefile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/file-management/fm-shapefile-parts.png" class="img-fluid figure-img" alt="A diagram. On the left, a file list shows seven files with the same name, nc_counties, and different extensions: .shp, geometry, required; .shx, index to the geometry, required; .dbf, attribute table, required; .prj, coordinate system, needed; .cpg, text encoding of the attributes; .sbn and .sbx, spatial index, optional; and .shp.xml, metadata, optional. A bracket groups them and an arrow points right to a single layer icon labeled nc_counties, as QGIS and ArcGIS Pro show it. Below, a red warning shows a copy of only nc_counties.shp failing to open.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-shapefile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.2: The files that make up one shapefile, as File Explorer or Finder shows them. The first three are required; the .prj file is needed to know where the data is. GIS software shows all of them as one layer.
+</figcaption>
+</figure>
+</div>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Extension</th>
+<th>What it holds</th>
+<th>Needed?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.shp</code></td>
+<td>The geometry: points, lines, or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span></td>
+<td>Required</td>
+</tr>
+<tr class="even">
+<td><code>.shx</code></td>
+<td>An index to the geometry</td>
+<td>Required</td>
+</tr>
+<tr class="odd">
+<td><code>.dbf</code></td>
+<td>The attribute table</td>
+<td>Required</td>
+</tr>
+<tr class="even">
+<td><code>.prj</code></td>
+<td>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinate system</span> (<a href="./chapters/location-and-coordinates.html">Chapter 3</a>)</td>
+<td>Needed in practice: without it, the GIS doesn’t know where the data is</td>
+</tr>
+<tr class="odd">
+<td><code>.cpg</code></td>
+<td>The text encoding of the attributes (such as UTF-8)</td>
+<td>Keeps accented letters correct</td>
+</tr>
+<tr class="even">
+<td><code>.sbn</code>, <code>.sbx</code>, <code>.qix</code></td>
+<td>Spatial indexes (ArcGIS, <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>)</td>
+<td>Optional; rebuilt if missing</td>
+</tr>
+<tr class="odd">
+<td><code>.shp.xml</code></td>
+<td><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">Metadata</span></td>
+<td>Optional</td>
+</tr>
+</tbody>
+</table>
+<p>Rules for shapefiles:</p>
+<ul>
+<li><strong>Copy, move, rename, and delete all the parts together.</strong> The easiest way is to do it inside the GIS, which treats the parts as one dataset. In File Explorer or Finder, sort by name so the parts sit together, and select all of them.</li>
+<li><strong>Rename all the parts the same way</strong>, keeping the extensions. <code>roads.shp</code>, <code>roads.shx</code>, and <code>roads.dbf</code> must all become <code>streets.shp</code>, <code>streets.shx</code>, and <code>streets.dbf</code>. Again, renaming in the GIS does this for you.</li>
+<li><strong>Never open the <code>.dbf</code> in Excel and save it.</strong> Excel can change the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-type" data-term="data type">field types</span> and break the shapefile. Edit attributes in the GIS instead, or export the table to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-csv" data-term="CSV">CSV</span> first.</li>
+</ul>
+<p>Shapefiles have other limits too, such as 10-character field names and a 2 GB size limit, which is one reason this book recommends <span class="glossary-term" data-def="gloss-geopackage" data-term="GeoPackage">GeoPackage</span> for new data.</p>
+</section>
+<section id="geopackages" class="level3" data-number="A.3.2">
+<h3 data-number="A.3.2" class="anchored" data-anchor-id="geopackages"><span class="header-section-number">A.3.2</span> GeoPackages</h3>
+<p>A <strong>GeoPackage</strong> (<code>.gpkg</code>) keeps many vector layers, tables, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span> in <strong>one file</strong>, which makes it the easiest format to manage: copy one file and you have everything. It is QGIS’s default format, and <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> can read and write it too.</p>
+<p>While a GeoPackage is open in QGIS, you may see two extra files next to it, ending in <code>-wal</code> and <code>-shm</code>. They hold changes not yet written into the main file. Close the project (or QGIS) before copying a GeoPackage, and the extra files go away.</p>
+</section>
+<section id="file-geodatabases" class="level3" data-number="A.3.3">
+<h3 data-number="A.3.3" class="anchored" data-anchor-id="file-geodatabases"><span class="header-section-number">A.3.3</span> File geodatabases</h3>
+<p>A <strong><span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">file geodatabase</span></strong> is <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span>’s main format. It looks like one item in ArcGIS Pro, but on disk it is a <strong>folder</strong> whose name ends in <code>.gdb</code>, full of files with names like <code>a00000009.gdbtable</code>. Each <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-feature-class" data-term="feature class">feature class</span>, table, and raster inside is spread over several of those files.</p>
+<ul>
+<li><strong>Never open, rename, or move files inside a <code>.gdb</code> folder</strong> with File Explorer or Finder. Manage the feature classes in ArcGIS Pro’s Catalog pane, or in QGIS’s Browser panel.</li>
+<li><strong>Copy or move the whole <code>.gdb</code> folder</strong> at once, with the GIS closed. While ArcGIS Pro has a geodatabase open, it adds <code>.lock</code> files inside it; they disappear when the project is closed.</li>
+<li><strong>Zip the whole <code>.gdb</code> folder</strong> to share it.</li>
+<li>On a Mac, Finder shows a <code>.gdb</code> as an ordinary folder. QGIS on a Mac can read a file geodatabase and, in recent versions, write to it.</li>
+</ul>
+</section>
+<section id="other-multi-file-datasets" class="level3" data-number="A.3.4">
+<h3 data-number="A.3.4" class="anchored" data-anchor-id="other-multi-file-datasets"><span class="header-section-number">A.3.4</span> Other multi-file datasets</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Format</th>
+<th>What it looks like on disk</th>
+<th>Copy as</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Esri grid (old raster format)</td>
+<td>A folder named for the raster, plus a shared <code>info</code> folder beside it</td>
+<td>The whole parent folder; better, convert it to GeoTIFF</td>
+</tr>
+<tr class="even">
+<td>GeoTIFF (<code>.tif</code>)</td>
+<td>One <code>.tif</code>, often with <code>.tfw</code> (world file), <code>.aux.xml</code> (statistics and coordinate system), and <code>.ovr</code> (pyramids)</td>
+<td>All the files with the same name</td>
+</tr>
+<tr class="odd">
+<td>Image with world file (<code>.jpg</code>, <code>.png</code>)</td>
+<td>The image plus <code>.jgw</code> or <code>.pgw</code>, and often <code>.aux.xml</code></td>
+<td>All the files with the same name</td>
+</tr>
+<tr class="even">
+<td>Esri layer file (<code>.lyrx</code>) or QGIS layer style (<code>.qml</code>)</td>
+<td>One small file of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-symbology" data-term="symbology">symbology</span> that points to data elsewhere</td>
+<td>Together with the data it points to</td>
+</tr>
+<tr class="odd">
+<td>CSV with coordinates</td>
+<td>One <code>.csv</code>; ArcGIS may add a <code>schema.ini</code> beside it</td>
+<td>The <code>.csv</code> (and <code>schema.ini</code> if you want its field types)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sec-fm-paths" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="sec-fm-paths"><span class="header-section-number">A.4</span> Paths and broken links</h2>
+<p>A <strong>path</strong> is the address of a file: the drive, the folders, and the file name. Windows separates folders with a backslash and starts with a drive letter; macOS and Linux use a forward slash and start at <code>/</code>:</p>
+<pre><code>Windows:  C:\GEOG370\Lab05_joins\data\nc_counties.shp
+Mac:      /Users/jsmith/GEOG370/Lab05_joins/data/nc_counties.shp</code></pre>
+<p>An <strong>absolute path</strong> gives the whole address, from the drive or root down. A <strong>relative path</strong> gives the address starting from where the project file is, such as <code>data/nc_counties.shp</code>. A project saved with relative paths keeps working when you move or copy the whole project folder, because the data is still in the same place <em>relative to the project</em> (<a href="#fig-fm-paths" class="quarto-xref">Figure&nbsp;<span>A.3</span></a>).</p>
+<div id="fig-fm-paths" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. Left, relative paths: a project folder named Lab05_joins, holding lab05.qgz and a data folder, is moved from C:\GEOG370 to a USB drive E:\. The project stores data/nc_counties.shp, so the link still works, shown with a green check. Right, absolute paths: the same project stores C:\GEOG370\Lab05_joins\data\nc_counties.shp, or points to a file in Downloads outside the project folder. After the move, the stored path no longer exists, shown with a red cross and a broken link.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fm-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/file-management/fm-paths.png" class="img-fluid figure-img" alt="Two panels. Left, relative paths: a project folder named Lab05_joins, holding lab05.qgz and a data folder, is moved from C:\GEOG370 to a USB drive E:\. The project stores data/nc_counties.shp, so the link still works, shown with a green check. Right, absolute paths: the same project stores C:\GEOG370\Lab05_joins\data\nc_counties.shp, or points to a file in Downloads outside the project folder. After the move, the stored path no longer exists, shown with a red cross and a broken link.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-paths-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.3: Why projects lose their data. With relative paths, a project folder can be moved to another drive or computer and still find its data. With absolute paths, or with data kept outside the project folder, the links break.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span></strong> saves relative paths by default (Project ▸ Properties ▸ General ▸ <em>Save paths</em>: Relative).</li>
+<li><strong><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span></strong> stores paths relative to the project file when the data is on the same drive as the <code>.aprx</code>, and absolute paths when it is on another drive.</li>
+</ul>
+<p>Either way, links survive only if the data is <strong>inside</strong> the project folder. A <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> added straight from your Downloads folder or a USB drive will break as soon as that file moves or the drive is unplugged.</p>
+<p>When a link does break, the project still opens, but the layer can’t draw:</p>
+<ul>
+<li><strong>QGIS</strong> shows the <em>Handle Unavailable Layers</em> dialog when the project opens. Click the browse button next to each layer and pick the file in its new place; QGIS often finds the rest in the same folder automatically. Later, a warning icon beside the layer in the Layers panel means the same thing: click the icon, or right-click the layer ▸ <strong>Change Data Source</strong>, and pick the file.</li>
+<li><strong>ArcGIS Pro</strong> shows a red exclamation mark next to the layer in the Contents pane. Click it, and browse to the data’s new location. To fix many layers at once, right-click the map in the Catalog pane ▸ <strong>Update Data Sources</strong>, and replace the old folder with the new one.</li>
+</ul>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A QGIS <code>.qgz</code> project file is itself a zip file. Inside it is a <code>.qgs</code> file, plain XML text that lists every layer and its path, along with any auxiliary data. Rename a copy to <code>.zip</code>, extract it, and open the <code>.qgs</code> in a text editor, and you can read exactly where QGIS expects to find each file. Older projects, and projects saved by choice as <code>.qgs</code>, skip the zip.</p>
+</div>
+</div>
+<section id="packaging-a-project-to-share" class="level3" data-number="A.4.1">
+<h3 data-number="A.4.1" class="anchored" data-anchor-id="packaging-a-project-to-share"><span class="header-section-number">A.4.1</span> Packaging a project to share</h3>
+<p>To send a project to someone else, they need the data as well as the project file.</p>
+<ul>
+<li><strong>QGIS</strong>: if your project folder holds everything, zip the whole folder (<a href="#sec-fm-zip" class="quarto-xref"><span>Section A.5</span></a>). Or use the <strong>Package Layers</strong> tool in the Processing Toolbox, which copies every layer into a single <span class="glossary-term" data-def="gloss-geopackage" data-term="GeoPackage">GeoPackage</span>, and save a copy of the project that points to it.</li>
+<li><strong>ArcGIS Pro</strong>: on the <strong>Share</strong> tab, <strong>Project Package</strong> makes a <code>.ppkx</code> file with the project, its maps and layouts, and copies of all its data. <strong>Map Package</strong> (<code>.mpkx</code>) does the same for one map. Double-click a package to open it in ArcGIS Pro. You can also zip the project folder, as long as the data is inside it.</li>
+</ul>
+</section>
+</section>
+<section id="sec-fm-zip" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="sec-fm-zip"><span class="header-section-number">A.5</span> Working with zip files</h2>
+<p>Almost all <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> data you download comes in a <strong>zip file</strong> (<code>.zip</code>): one compressed file holding many files and folders. Census <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tiger-line" data-term="TIGER/Line">TIGER/Line</span> boundaries, The National Map downloads, NC OneMap data, and the labs in this book all arrive this way, because zipping keeps a <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span>’s parts together and makes the download smaller. Zip files are also how you will hand in a project or send data to someone else.</p>
+<section id="unzip-before-you-use-the-data" class="level3" data-number="A.5.1">
+<h3 data-number="A.5.1" class="anchored" data-anchor-id="unzip-before-you-use-the-data"><span class="header-section-number">A.5.1</span> Unzip before you use the data</h3>
+<p>The most common file problem in introductory GIS is <strong>working inside a zip file</strong>. Both Windows and macOS let you open a zip file and look inside it as if it were a folder. That view is read-only and temporary: a GIS program may refuse to add the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span>, add it without its other parts, fail to save edits, or lose the data when the window closes. Always <strong>extract</strong> (unzip) the files to a real folder first (<a href="#fig-fm-zip" class="quarto-xref">Figure&nbsp;<span>A.4</span></a>).</p>
+<div id="fig-fm-zip" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A flowchart of four steps. 1, Download: tl_2025_37_county.zip arrives in Downloads; move it to the project's downloads folder. 2, Extract: Extract All on Windows, or double-click on a Mac, into the data folder. 3, Check: all the parts are there, .shp, .shx, .dbf, and .prj; if there is another zip inside, extract that too. 4, Add to the map: from the data folder, in the QGIS Browser or the ArcGIS Pro Catalog pane. A red dashed arrow from the download straight to the map is crossed out: don't add data from inside the zip file.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fm-zip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/file-management/fm-zip-workflow.png" class="img-fluid figure-img" alt="A flowchart of four steps. 1, Download: tl_2025_37_county.zip arrives in Downloads; move it to the project's downloads folder. 2, Extract: Extract All on Windows, or double-click on a Mac, into the data folder. 3, Check: all the parts are there, .shp, .shx, .dbf, and .prj; if there is another zip inside, extract that too. 4, Add to the map: from the data folder, in the QGIS Browser or the ArcGIS Pro Catalog pane. A red dashed arrow from the download straight to the map is crossed out: don't add data from inside the zip file.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-zip-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.4: The workflow for downloaded data. Keep the original zip file, extract its contents into the project’s data folder, check what came out, and add the extracted data to the map. Don’t add data from inside the zip file.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Move the zip file</strong> from Downloads into your project’s <code>downloads</code> folder (or straight into <code>data</code>).</li>
+<li><strong>Extract it</strong> into the project’s <code>data</code> folder: on Windows, right-click ▸ <strong>Extract All</strong>; on a Mac, double-click the zip file (<a href="#sec-fm-mac-pc" class="quarto-xref"><span>Section A.8</span></a>).</li>
+<li><strong>Look at what came out.</strong> Did it make a new folder, or a folder inside a folder? Are all the parts of each shapefile there? Is there another zip file inside?</li>
+<li><strong>Add the data to your map</strong> from the extracted folder, through the Browser panel in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> or the Catalog pane in <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</li>
+<li>Keep the original zip file until the lab is done, in case you need to start over.</li>
+</ol>
+</section>
+<section id="folders-inside-folders-and-zip-files-inside-zip-files" class="level3" data-number="A.5.2">
+<h3 data-number="A.5.2" class="anchored" data-anchor-id="folders-inside-folders-and-zip-files-inside-zip-files"><span class="header-section-number">A.5.2</span> Folders inside folders, and zip files inside zip files</h3>
+<p>Extracting can leave a few surprises:</p>
+<ul>
+<li><strong>A doubled folder.</strong> Windows’ <em>Extract All</em> suggests a new folder named after the zip file. If the zip file already holds a folder with that name, you get <code>data\roads\roads\roads.shp</code>. That works, but it makes paths longer; move the inner folder up a level if you like, before adding any data to a map.</li>
+<li><strong>Nested zip files.</strong> Some downloads are a zip file of zip files, such as one zip per county or per map tile. Extract the outer zip file, then extract each inner one. Windows’ <em>Extract All</em> and Mac’s Archive Utility extract only one level at a time.</li>
+<li><strong>A <code>__MACOSX</code> folder and <code>._</code> files.</strong> Zip files made on a Mac include a hidden <code>__MACOSX</code> folder that shows up on Windows. It holds only Finder information; ignore it or delete it.</li>
+<li><strong>Path too long.</strong> On Windows, extracting a zip file with deep folders into an already deep folder can fail with a “path too long” or “can’t find file” error. Extract to a short path, such as <code>C:\GEOG370\temp</code>, and move the result.</li>
+<li><strong>Other archive types.</strong> Some data comes as <code>.7z</code>, <code>.tar.gz</code>, or <code>.rar</code>. Recent versions of Windows 11 and macOS can open most of these; otherwise use a free tool such as 7-Zip (Windows) or The Unarchiver (Mac).</li>
+</ul>
+</section>
+<section id="zip-files-a-browser-opened-for-you" class="level3" data-number="A.5.3">
+<h3 data-number="A.5.3" class="anchored" data-anchor-id="zip-files-a-browser-opened-for-you"><span class="header-section-number">A.5.3</span> Zip files a browser opened for you</h3>
+<p><strong>Safari on a Mac unzips downloads automatically</strong> (Safari ▸ Settings ▸ General ▸ <em>Open “safe” files after downloading</em>). If you download a zip file in Safari and find a folder instead, that is why; the data is ready to use. Other browsers leave the zip file as is.</p>
+</section>
+<section id="reading-zipped-data-directly" class="level3" data-number="A.5.4">
+<h3 data-number="A.5.4" class="anchored" data-anchor-id="reading-zipped-data-directly"><span class="header-section-number">A.5.4</span> Reading zipped data directly</h3>
+<p>QGIS can read data inside a zip file without extracting it. In the Browser panel, a zip file appears with a small arrow; expand it to see the layers inside, and drag one onto the map. This uses <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gdal" data-term="GDAL">GDAL</span>’s “virtual file system,” and the layer’s path starts with <code>/vsizip/</code>. It is handy for a quick look at a download, but the layer is <strong>read-only</strong>, and every redraw has to decompress the data. For lab work, extract first.</p>
+<p>ArcGIS Pro can’t read data from inside a zip file. Extract it first. (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-online" data-term="ArcGIS Online">ArcGIS Online</span> and ArcGIS Pro’s sharing tools, on the other hand, <em>expect</em> a zipped shapefile or <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">file geodatabase</span> when you upload one.)</p>
+</section>
+<section id="zipping-data-to-share-or-hand-in" class="level3" data-number="A.5.5">
+<h3 data-number="A.5.5" class="anchored" data-anchor-id="zipping-data-to-share-or-hand-in"><span class="header-section-number">A.5.5</span> Zipping data to share or hand in</h3>
+<p>To share a shapefile, a geodatabase, or a whole project, zip it:</p>
+<ul>
+<li><strong>A shapefile:</strong> select all of its parts (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, <code>.prj</code>, <code>.cpg</code>, and the rest) and compress them together. Many websites, including ArcGIS Online, want the shapefile’s files at the top level of the zip file, not in a folder inside it, and want one shapefile per zip file.</li>
+<li><strong>A file geodatabase:</strong> close ArcGIS Pro (or remove the geodatabase from the project), then compress the whole <code>.gdb</code> folder.</li>
+<li><strong>A project:</strong> close the project, then compress the whole project folder. Check that the data is inside it first (<a href="#sec-fm-paths" class="quarto-xref"><span>Section A.4</span></a>).</li>
+</ul>
+<p>Before you send a zip file, test it: copy it to a new folder, extract it, and open the project or add the layer. If it works there, it will work for the person you send it to.</p>
+</section>
+</section>
+<section id="sec-fm-qgis" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sec-fm-qgis"><span class="header-section-number">A.6</span> File management in QGIS</h2>
+<p>The <strong>Browser panel</strong> in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> (View ▸ Panels ▸ Browser) is a file manager built for <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> data (<a href="#fig-fm-qgis-browser" class="quarto-xref">Figure&nbsp;<span>A.5</span></a>). Unlike Finder or File Explorer, it shows each <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> as one item, lists the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> inside a <span class="glossary-term" data-def="gloss-geopackage" data-term="GeoPackage">GeoPackage</span> or <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">geodatabase</span>, and hides files that aren’t data.</p>
+<div id="fig-fm-qgis-browser" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A screenshot of QGIS. The Browser panel on the left has a Favorites entry for a folder named Lab05_joins. Expanded under it are the folders data, downloads, maps, and output, and the project file lab05. The data folder shows the CSV table acs2024_nc_county.csv and the shapefile nc_counties.shp as single items. The downloads folder shows nc_counties.zip expanded to show nc_counties.dbf and nc_counties.shp inside it. The output folder shows the GeoPackage counties_joined.gpkg expanded to list its two layers, counties_dissolved and counties_joined. The map on the right shows North Carolina's 100 counties.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fm-qgis-browser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/file-management/fm-qgis-browser.png" class="img-fluid figure-img" alt="A screenshot of QGIS. The Browser panel on the left has a Favorites entry for a folder named Lab05_joins. Expanded under it are the folders data, downloads, maps, and output, and the project file lab05. The data folder shows the CSV table acs2024_nc_county.csv and the shapefile nc_counties.shp as single items. The downloads folder shows nc_counties.zip expanded to show nc_counties.dbf and nc_counties.shp inside it. The output folder shows the GeoPackage counties_joined.gpkg expanded to list its two layers, counties_dissolved and counties_joined. The map on the right shows North Carolina's 100 counties.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-qgis-browser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.5: The QGIS Browser panel, with a lab folder added to Favorites. It shows a shapefile as one item, lists the layers inside a GeoPackage, and can look inside a zip file (where it also lists the shapefile’s .dbf as a table). QGIS 3.34 on Linux; county boundaries from Natural Earth (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-public-domain" data-term="public domain">public domain</span>).
+</figcaption>
+</figure>
+</div>
+<p>Useful things to do in the Browser panel:</p>
+<ul>
+<li><strong>Add a favorite.</strong> Right-click your course or lab folder (in the Browser or in Finder or File Explorer, then drag it in) ▸ <strong>Add as a Favorite</strong>. It stays at the top of the Browser in every project.</li>
+<li><strong>Add data.</strong> Drag a layer from the Browser onto the map, or double-click it.</li>
+<li><strong>Create a folder.</strong> Right-click a folder ▸ <strong>New</strong> ▸ <strong>Directory</strong>.</li>
+<li><strong>Rename or delete data.</strong> Right-click a layer ▸ <strong>Manage</strong> ▸ <strong>Rename</strong> or <strong>Delete</strong>. For a shapefile, QGIS renames or deletes every part together. (Do this before adding it to a project, or remove the layer from the project first.)</li>
+<li><strong>Open the folder in Finder or File Explorer.</strong> Right-click a folder ▸ <strong>Open Directory</strong>, or right-click a layer ▸ <strong>Show in Files</strong>.</li>
+<li><strong>Copy a layer</strong> into a GeoPackage by dragging it onto the GeoPackage in the Browser, or save it anywhere with right-click ▸ <strong>Export Layer</strong> ▸ <strong>To File</strong>.</li>
+<li><strong>Refresh.</strong> If files you just extracted don’t appear, right-click the folder ▸ <strong>Refresh</strong>.</li>
+</ul>
+<p>To <strong>save a copy of a layer</strong> in a new place or format, right-click it in the Layers panel ▸ <strong>Export</strong> ▸ <strong>Save Features As</strong>. This is the safest way to turn a shapefile into a GeoPackage, to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproject" data-term="reproject">reproject</span> a layer, or to save a layer that was read from inside a zip file. Set <strong>Project ▸ Properties ▸ General ▸ Save paths</strong> to <em>Relative</em> (the default) before you save a project, and set a <strong>Project Home</strong> on the same tab if you want the Browser to show the project’s folder at the top.</p>
+<p>A <strong>temporary scratch layer</strong>, which many Processing tools make when you leave the output as <code>[Create temporary layer]</code>, exists only in memory. A small icon beside it in the Layers panel warns you that it will be lost when QGIS closes. Right-click it ▸ <strong>Make Permanent</strong>, or export it, into your project folder.</p>
+</section>
+<section id="sec-fm-pro" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="sec-fm-pro"><span class="header-section-number">A.7</span> File management in ArcGIS Pro</h2>
+<p><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s <strong>Catalog pane</strong> (View ▸ Catalog Pane) does the same job as the <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> Browser (<a href="#fig-fm-pro-catalog" class="quarto-xref">Figure&nbsp;<span>A.6</span></a>). Its <strong>Folders</strong> entry starts with the project’s home folder, the folder that holds the <code>.aprx</code> file, which is where ArcGIS Pro puts new data unless you tell it otherwise.</p>
+<div id="fig-fm-pro-catalog" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two side-by-side schematic windows. Left, File Explorer, showing the folder Lab05_joins: the files lab05.aprx; a folder lab05.gdb containing files named a00000001.gdbtable, a00000001.gdbtablx, and more, with a warning not to touch them; and in the data folder, the files nc_counties.cpg, .dbf, .prj, .shp, .shp.xml, and .shx, plus acs2024_nc_county.csv. Right, the ArcGIS Pro Catalog pane, showing Folders, then Lab05_joins with lab05.gdb containing the feature classes counties and counties_joined, and the data folder containing one shapefile, nc_counties.shp, and one table, acs2024_nc_county.csv.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fm-pro-catalog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/file-management/fm-pro-catalog.png" class="img-fluid figure-img" alt="Two side-by-side schematic windows. Left, File Explorer, showing the folder Lab05_joins: the files lab05.aprx; a folder lab05.gdb containing files named a00000001.gdbtable, a00000001.gdbtablx, and more, with a warning not to touch them; and in the data folder, the files nc_counties.cpg, .dbf, .prj, .shp, .shp.xml, and .shx, plus acs2024_nc_county.csv. Right, the ArcGIS Pro Catalog pane, showing Folders, then Lab05_joins with lab05.gdb containing the feature classes counties and counties_joined, and the data folder containing one shapefile, nc_counties.shp, and one table, acs2024_nc_county.csv.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fm-pro-catalog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;A.6: The same lab folder seen two ways. File Explorer shows every file, including each part of the <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> and the files inside the <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">geodatabase</span> folder. The ArcGIS Pro Catalog pane shows datasets: one shapefile, one geodatabase with its <span class="glossary-term" data-def="gloss-feature-class" data-term="feature class">feature classes</span>, and one table. A schematic drawing, not a screenshot.
+</figcaption>
+</figure>
+</div>
+<p>Useful things to do in the Catalog pane:</p>
+<ul>
+<li><strong>Connect to a folder.</strong> Right-click <strong>Folders</strong> ▸ <strong>Add Folder Connection</strong>, and choose your course folder. Folder connections are saved with the project; to see a folder in every new project, add it in a project template or add it to <em>Favorites</em> (right-click the folder ▸ <strong>Add To Favorites</strong>).</li>
+<li><strong>Add data.</strong> Drag a dataset onto the map, or right-click it ▸ <strong>Add To Current Map</strong>.</li>
+<li><strong>Create a folder or geodatabase.</strong> Right-click a folder ▸ <strong>New</strong> ▸ <strong>Folder</strong> or <strong>File Geodatabase</strong>.</li>
+<li><strong>Copy, paste, rename, and delete.</strong> Right-click a dataset ▸ <strong>Copy</strong>, then right-click a folder or geodatabase ▸ <strong>Paste</strong>; or <strong>Rename</strong> (F2) and <strong>Delete</strong>. ArcGIS Pro copies and renames all of a shapefile’s parts, and handles geodatabase contents correctly. Remove a <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> from all maps before renaming or deleting its data.</li>
+<li><strong>Copy a path.</strong> Right-click a dataset or folder ▸ <strong>Copy Path</strong>, to paste into a tool or a lab answer.</li>
+<li><strong>Open the folder in File Explorer.</strong> Right-click a folder ▸ <strong>Show In File Explorer</strong>.</li>
+<li><strong>Refresh.</strong> If newly extracted files don’t appear, right-click the folder ▸ <strong>Refresh</strong> (F5).</li>
+</ul>
+<p>To <strong>save a copy of a layer</strong> in your project, right-click it in the Contents pane ▸ <strong>Data</strong> ▸ <strong>Export Features</strong> (or <strong>Export Table</strong> for a table). The <strong>Feature Class To Geodatabase</strong> tool copies many shapefiles into a geodatabase at once.</p>
+<p>In <strong>Project ▸ Options ▸ Current Settings</strong>, you can see and change the project’s <strong>home folder</strong>, <strong>default geodatabase</strong>, and <strong>default toolbox</strong>. Tool outputs go to the default geodatabase unless you choose another place, so check that it is inside your lab folder.</p>
+</section>
+<section id="sec-fm-mac-pc" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="sec-fm-mac-pc"><span class="header-section-number">A.8</span> Folder tasks on a Mac and on a PC</h2>
+<p>These are the everyday tasks of file management, in Finder on a Mac (macOS 13 Ventura or later) and File Explorer on Windows 11. Older versions are much the same; where menus differ, both are given. <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> runs only on Windows, so even Mac users will use File Explorer when they work on a lab computer or a Windows virtual machine.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Mac (Finder)</th>
+<th>Windows (File Explorer)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Open the file manager</td>
+<td>Click Finder in the Dock; in Finder, Command-N opens a new window</td>
+<td>Press Windows+E, or click the folder icon on the taskbar</td>
+</tr>
+<tr class="even">
+<td>Create a new folder</td>
+<td>File ▸ New Folder, or Shift-Command-N</td>
+<td><strong>New</strong> ▸ <strong>Folder</strong> on the toolbar, or Ctrl+Shift+N</td>
+</tr>
+<tr class="odd">
+<td>Rename a file or folder</td>
+<td>Select it and press Return, type the new name, press Return</td>
+<td>Select it and press F2, type the new name, press Enter</td>
+</tr>
+<tr class="even">
+<td>Copy and paste</td>
+<td>Command-C, then Command-V</td>
+<td>Ctrl+C, then Ctrl+V</td>
+</tr>
+<tr class="odd">
+<td>Move (cut and paste)</td>
+<td>Command-C, then Option-Command-V</td>
+<td>Ctrl+X, then Ctrl+V</td>
+</tr>
+<tr class="even">
+<td>Move or copy by dragging</td>
+<td>Dragging within a drive moves; to another drive copies. Hold Option to copy, Command to move.</td>
+<td>Dragging within a drive moves; to another drive copies. Hold Ctrl to copy, Shift to move.</td>
+</tr>
+<tr class="odd">
+<td>Duplicate</td>
+<td>Command-D</td>
+<td>Ctrl+C, then Ctrl+V in the same folder</td>
+</tr>
+<tr class="even">
+<td>Delete</td>
+<td>Command-Delete (to the Trash)</td>
+<td>Delete (to the Recycle Bin)</td>
+</tr>
+<tr class="odd">
+<td>Undo the last action</td>
+<td>Command-Z</td>
+<td>Ctrl+Z</td>
+</tr>
+<tr class="even">
+<td>Select several files</td>
+<td>Command-click each one; Shift-click a range in list view</td>
+<td>Ctrl+click each one; Shift+click a range</td>
+</tr>
+<tr class="odd">
+<td>Select all</td>
+<td>Command-A</td>
+<td>Ctrl+A</td>
+</tr>
+<tr class="even">
+<td>Show file extensions</td>
+<td>Finder ▸ Settings ▸ Advanced ▸ <em>Show all filename extensions</em></td>
+<td><strong>View</strong> ▸ <strong>Show</strong> ▸ <em>File name extensions</em> (Windows 10: View tab ▸ <em>File name extensions</em>)</td>
+</tr>
+<tr class="odd">
+<td>Show hidden files</td>
+<td>Shift-Command-. (period), to toggle</td>
+<td><strong>View</strong> ▸ <strong>Show</strong> ▸ <em>Hidden items</em> (Windows 10: View tab ▸ <em>Hidden items</em>)</td>
+</tr>
+<tr class="even">
+<td>See the full path of a folder</td>
+<td>View ▸ Show Path Bar (Option-Command-P)</td>
+<td>Click in the address bar at the top</td>
+</tr>
+<tr class="odd">
+<td>Copy a file’s path</td>
+<td>Right-click, hold Option, choose <em>Copy “name” as Pathname</em> (Option-Command-C)</td>
+<td>Right-click ▸ <strong>Copy as path</strong> (Ctrl+Shift+C). It adds quotes around the path.</td>
+</tr>
+<tr class="even">
+<td>Go to a folder by typing its path</td>
+<td>Go ▸ Go to Folder (Shift-Command-G)</td>
+<td>Click the address bar (Alt+D), type or paste the path, press Enter</td>
+</tr>
+<tr class="odd">
+<td>Sort files by name or type</td>
+<td>View ▸ as List, then click a column heading</td>
+<td><strong>View</strong> ▸ <strong>Details</strong>, then click a column heading</td>
+</tr>
+<tr class="even">
+<td>See a file’s size and location</td>
+<td>Select it, then File ▸ Get Info (Command-I)</td>
+<td>Right-click ▸ <strong>Properties</strong> (Alt+Enter)</td>
+</tr>
+<tr class="odd">
+<td>Search for a file</td>
+<td>Command-F in a Finder window, or Spotlight (Command-Space)</td>
+<td>Type in the search box at the top right of the window</td>
+</tr>
+<tr class="even">
+<td>Extract a zip file</td>
+<td>Double-click it; Archive Utility extracts it to a folder next to it</td>
+<td>Right-click ▸ <strong>Extract All</strong> ▸ choose a folder ▸ <strong>Extract</strong></td>
+</tr>
+<tr class="odd">
+<td>Compress files or a folder into a zip file</td>
+<td>Select them, right-click ▸ <strong>Compress</strong>. One item makes <code>name.zip</code>; several make <code>Archive.zip</code> (rename it).</td>
+<td>Select them, right-click ▸ <strong>Compress to</strong> ▸ <strong>ZIP File</strong> (older versions: <strong>Send to</strong> ▸ <strong>Compressed (zipped) folder</strong>).</td>
+</tr>
+<tr class="even">
+<td>Add a folder to the sidebar</td>
+<td>Drag it into the Favorites section of the sidebar</td>
+<td>Right-click ▸ <strong>Pin to Quick access</strong> (or <strong>Pin to Home</strong>)</td>
+</tr>
+<tr class="odd">
+<td>Open a folder in the <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span></td>
+<td>Drag it into the <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> Browser panel</td>
+<td>Drag it into the QGIS Browser, or use <strong>Add Folder Connection</strong> in ArcGIS Pro</td>
+</tr>
+</tbody>
+</table>
+<section id="turn-on-file-extensions-and-hidden-files-first" class="level3" data-number="A.8.1">
+<h3 data-number="A.8.1" class="anchored" data-anchor-id="turn-on-file-extensions-and-hidden-files-first"><span class="header-section-number">A.8.1</span> Turn on file extensions and hidden files first</h3>
+<p>Both Finder and File Explorer hide file extensions by default, so a <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span>’s parts all look like <code>nc_counties</code> with different icons, and you can’t tell <code>data.csv</code> from <code>data.csv.txt</code>. <strong>Turn on file extensions before your first lab.</strong> Turn on hidden files too when you are looking for something that should be there, such as a <code>.gdb</code> folder’s contents or a <code>__MACOSX</code> folder, and turn them off again when you are done.</p>
+</section>
+<section id="paths-in-the-command-line" class="level3" data-number="A.8.2">
+<h3 data-number="A.8.2" class="anchored" data-anchor-id="paths-in-the-command-line"><span class="header-section-number">A.8.2</span> Paths in the command line</h3>
+<p>You won’t need the command line in this course, but it is the fastest way to unzip many files at once, and you will see it in tutorials.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Mac (Terminal)</th>
+<th>Windows (PowerShell)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Extract a zip file</td>
+<td><code>unzip roads.zip -d roads</code></td>
+<td><code>Expand-Archive roads.zip -DestinationPath roads</code></td>
+</tr>
+<tr class="even">
+<td>Extract every zip file in a folder</td>
+<td><code>for f in *.zip; do unzip "$f" -d "${f%.zip}"; done</code></td>
+<td><code>Get-ChildItem *.zip \| ForEach-Object { Expand-Archive $_ -DestinationPath $_.BaseName }</code></td>
+</tr>
+<tr class="odd">
+<td>Zip a folder</td>
+<td><code>zip -r lab05.zip Lab05_joins</code></td>
+<td><code>Compress-Archive Lab05_joins lab05.zip</code></td>
+</tr>
+<tr class="even">
+<td>List files with sizes</td>
+<td><code>ls -lh</code></td>
+<td><code>Get-ChildItem</code> (or <code>dir</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>A path with spaces must be in quotes on the command line, which is one more reason to avoid spaces in names.</p>
+</section>
+</section>
+<section id="a-checklist-for-every-lab" class="level2" data-number="A.9">
+<h2 data-number="A.9" class="anchored" data-anchor-id="a-checklist-for-every-lab"><span class="header-section-number">A.9</span> A checklist for every lab</h2>
+<ul class="task-list">
+<li><label><input type="checkbox">Make a lab folder in your course folder, with a short name and no spaces: <code>GEOG370/Lab05_joins</code>.</label></li>
+<li><label><input type="checkbox">Move the downloaded zip files into it, and <strong>extract</strong> them into <code>data</code>.</label></li>
+<li><label><input type="checkbox">Check that each <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> has its <code>.shp</code>, <code>.shx</code>, <code>.dbf</code>, and <code>.prj</code>, and extract any zip files inside zip files.</label></li>
+<li><label><input type="checkbox">Save the project file (<code>.qgz</code> or <code>.aprx</code>) in the lab folder <strong>before</strong> adding data, so paths are relative.</label></li>
+<li><label><input type="checkbox">Add data from the lab folder, not from Downloads, a USB drive, or a zip file.</label></li>
+<li><label><input type="checkbox">Save tool outputs into <code>output</code> (<span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>) or the project’s <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">geodatabase</span> (<span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>), with names that say what they are.</label></li>
+<li><label><input type="checkbox">Rename, copy, and delete data <strong>inside the <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span></strong>, not in Finder or File Explorer.</label></li>
+<li><label><input type="checkbox">Save often, close the GIS, then back up or zip the lab folder.</label></li>
+</ul>
+</section>
+<section id="summary" class="level2" data-number="A.10">
+<h2 data-number="A.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">A.10</span> Summary</h2>
+<ul>
+<li>Keep each project and all its data in <strong>one folder</strong>, near the top of a local drive, with short names that have no spaces or special characters. Work locally and back up to the cloud or a USB drive.</li>
+<li>A <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> <strong>project</strong> stores links to data, not the data. Links survive a move when the data is inside the project folder and the project uses <strong>relative paths</strong>. Broken links are fixed in the Handle Unavailable <span class="glossary-term" data-def="gloss-layer" data-term="layer">Layers</span> dialog (<span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>) or with the red exclamation mark (<span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>).</li>
+<li>A <strong><span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span></strong> is several files that must stay together; a <strong><span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">file geodatabase</span></strong> is a folder you should manage only with GIS software; a <strong><span class="glossary-term" data-def="gloss-geopackage" data-term="GeoPackage">GeoPackage</span></strong> is one file.</li>
+<li><strong>Extract zip files before using the data</strong>, check for folders and zip files inside, and zip a whole shapefile, geodatabase, or project folder to share it. QGIS can read zipped data directly, read-only; ArcGIS Pro can’t.</li>
+<li>Use the <strong>Browser panel</strong> in QGIS and the <strong>Catalog pane</strong> in ArcGIS Pro to copy, rename, and delete data, because they treat multi-file datasets as one item.</li>
+<li>Finder and File Explorer do the same tasks with different shortcuts. Turn on <strong>file extensions</strong> in both.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level2" data-number="A.11">
+<h2 data-number="A.11" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">A.11</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Which three files must a shapefile have to open? <select class="webex-select"><option value="blank"></option><option value="">.shp, .prj, and .xml</option><option value="answer">.shp, .shx, and .dbf</option><option value="">.shp, .cpg, and .sbn</option><option value="">Only .shp</option></select></p></li>
+<li><p>You download <code>tl_2025_37_county.zip</code> and double-click it in File Explorer. Windows shows the files inside. What should you do next? <select class="webex-select"><option value="blank"></option><option value="">Drag the .shp file from that window onto the map</option><option value="answer">Extract All into your lab’s data folder, then add the data from there</option><option value="">Rename the zip file to .shp</option><option value="">Open the .dbf in Excel to check it</option></select></p></li>
+<li><p>A file geodatabase is stored on disk as: <select class="webex-select"><option value="blank"></option><option value="">One file ending in .gdb</option><option value="answer">A folder ending in .gdb, full of files you should not touch</option><option value="">A zip file</option><option value="">A set of shapefiles</option></select></p></li>
+<li><p>You move your lab folder from <code>C:\GEOG370</code> to a USB drive, and the project still finds its data. This works because the project uses: <select class="webex-select"><option value="blank"></option><option value="">Absolute paths</option><option value="answer">Relative paths, with the data inside the project folder</option><option value="">A cloud-synced folder</option><option value="">A file geodatabase</option></select></p></li>
+<li><p>Which of these names is safest for a GIS layer? <select class="webex-select"><option value="blank"></option><option value="">2025 Population (final).shp</option><option value="">Pop#2025.shp</option><option value="answer">pop_2025.shp</option><option value="">Population–2025.shp</option></select></p></li>
+<li><p>Which program can add a layer straight from inside a zip file, read-only? <select class="webex-select"><option value="blank"></option><option value="answer">QGIS</option><option value="">ArcGIS Pro</option><option value="">Both</option><option value="">Neither</option></select></p></li>
+<li><p>On a Mac, how do you copy a file’s full path in Finder? <select class="webex-select"><option value="blank"></option><option value="">Command-C</option><option value="answer">Right-click, hold Option, and choose Copy as Pathname</option><option value="">Shift-Command-. (period)</option><option value="">Double-click the file</option></select></p></li>
+<li><p>On Windows 11, how do you show file extensions in File Explorer? <select class="webex-select"><option value="blank"></option><option value="">Press F2</option><option value="answer">View ▸ Show ▸ File name extensions</option><option value="">Right-click ▸ Extract All</option><option value="">Ctrl+Shift+N</option></select></p></li>
+</ol>
+</section>
+<section id="exercises" class="level2" data-number="A.12">
+<h2 data-number="A.12" class="anchored" data-anchor-id="exercises"><span class="header-section-number">A.12</span> Exercises</h2>
+<ol type="1">
+<li><strong>Set up your course folder.</strong> Make a <code>GEOG370</code> folder near the top of your drive, turn on file extensions and hidden files, and add the folder as a favorite in your file manager and in the <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> Browser or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> Catalog pane. Write down its full path, copied with <em>Copy as Pathname</em> or <em>Copy as path</em>.</li>
+<li><strong>Unzip and inspect.</strong> Download North Carolina’s county boundaries from the Census Bureau’s <span class="glossary-term" data-def="gloss-tiger-line" data-term="TIGER/Line">TIGER/Line</span> page (Chapter 9). Extract the zip file into a new lab folder. List every file that came out and say what each one holds, using <a href="#fig-fm-shapefile" class="quarto-xref">Figure&nbsp;<span>A.2</span></a>.</li>
+<li><strong>Break it, then fix it.</strong> In QGIS or ArcGIS Pro, make a project in your lab folder that shows the counties, and save it. Close the program, then rename the data folder. Reopen the project, describe what you see, and repair the link.</li>
+<li><strong>Move a whole project.</strong> Copy your whole lab folder to a USB drive or a different folder, and open the copy of the project. Does it find its data? Why or why not?</li>
+<li><strong>Zip and test.</strong> Zip the counties <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> so it could be uploaded to <span class="glossary-term" data-def="gloss-arcgis-online" data-term="ArcGIS Online">ArcGIS Online</span>, with the parts at the top level of the zip file. Then extract it into a new folder and add it to a map to check that it works.</li>
+<li><strong>Count the files.</strong> In ArcGIS Pro, create a <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">file geodatabase</span> in your lab folder and copy the counties shapefile into it. Now look at the geodatabase in File Explorer with hidden items shown. How many files does it hold? Why should you never rename them there?</li>
+</ol>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="A.13">
+<h2 data-number="A.13" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">A.13</span> Further reading and online resources</h2>
+<section id="qgis" class="level3" data-number="A.13.1">
+<h3 data-number="A.13.1" class="anchored" data-anchor-id="qgis"><span class="header-section-number">A.13.1</span> QGIS</h3>
+<ul>
+<li><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> User Manual, “The Browser panel”: <a href="https://docs.qgis.org/latest/en/docs/user_manual/introduction/browser.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/introduction/browser.html</a>.</li>
+<li>QGIS User Manual, “Project files” and project properties (relative paths, project home): <a href="https://docs.qgis.org/latest/en/docs/user_manual/introduction/project_files.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/introduction/project_files.html</a>.</li>
+<li>QGIS User Manual, “Exploring Data Formats and Fields” (formats QGIS reads, including zipped files): <a href="https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/supported_data.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/managing_data_source/supported_data.html</a>.</li>
+<li><span class="glossary-term" data-def="gloss-gdal" data-term="GDAL">GDAL</span>, “GDAL Virtual File Systems” (how <code>/vsizip/</code> reads inside zip files): <a href="https://gdal.org/en/stable/user/virtual_file_systems.html" class="uri">https://gdal.org/en/stable/user/virtual_file_systems.html</a>.</li>
+</ul>
+</section>
+<section id="arcgis-pro" class="level3" data-number="A.13.2">
+<h3 data-number="A.13.2" class="anchored" data-anchor-id="arcgis-pro"><span class="header-section-number">A.13.2</span> ArcGIS Pro</h3>
+<ul>
+<li><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> help, “<span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">Shapefiles</span> in ArcGIS Pro”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/data/shapefiles/working-with-shapefiles-in-arcgis-pro.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/data/shapefiles/working-with-shapefiles-in-arcgis-pro.htm</a>.</li>
+<li>ArcGIS Pro help, “The Catalog pane, catalog view, and browse dialog box”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/projects/the-catalog-pane-catalog-view-and-browse-dialog-box.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/projects/the-catalog-pane-catalog-view-and-browse-dialog-box.htm</a>.</li>
+<li>ArcGIS Pro help, “Repair broken data sources for <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> and tables”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/repair-broken-data-links.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/mapping/layer-properties/repair-broken-data-links.htm</a>.</li>
+<li>ArcGIS Pro help, “Share a project package”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/sharing/overview/project-package.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/sharing/overview/project-package.htm</a>.</li>
+<li>ArcGIS Pro help, “<span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">File geodatabases</span>”: <a href="https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/manage-file-gdb/file-geodatabases.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/manage-file-gdb/file-geodatabases.htm</a>.</li>
+</ul>
+</section>
+<section id="formats" class="level3" data-number="A.13.3">
+<h3 data-number="A.13.3" class="anchored" data-anchor-id="formats"><span class="header-section-number">A.13.3</span> Formats</h3>
+<ul>
+<li><span class="glossary-term" data-def="gloss-esri" data-term="Esri">Esri</span>, <em>ESRI Shapefile Technical Description</em> (1998), the original description of the shapefile’s files: <a href="https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf" class="uri">https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/whitepapers/pdfs/shapefile.pdf</a>.</li>
+<li>“Switch from Shapefile,” a community site on the shapefile’s limits and the alternatives: <a href="http://switchfromshapefile.org" class="uri">http://switchfromshapefile.org</a>.</li>
+<li><span class="glossary-term" data-def="gloss-geopackage" data-term="GeoPackage">GeoPackage</span>, from the Open Geospatial Consortium: <a href="https://www.geopackage.org" class="uri">https://www.geopackage.org</a>.</li>
+</ul>
+</section>
+<section id="mac-and-windows" class="level3" data-number="A.13.4">
+<h3 data-number="A.13.4" class="anchored" data-anchor-id="mac-and-windows"><span class="header-section-number">A.13.4</span> Mac and Windows</h3>
+<ul>
+<li>Apple, “Mac keyboard shortcuts”: <a href="https://support.apple.com/en-us/102650" class="uri">https://support.apple.com/en-us/102650</a>.</li>
+<li>Apple, “Compress and uncompress files on Mac” (macOS User Guide): <a href="https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac" class="uri">https://support.apple.com/guide/mac-help/zip-and-unzip-files-and-folders-on-mac-mchlp2528/mac</a>.</li>
+<li>Microsoft, “Zip and unzip files”: <a href="https://support.microsoft.com/en-us/windows/zip-and-unzip-files-8d28fa72-f2f9-712f-67df-f80cf89fd4e5" class="uri">https://support.microsoft.com/en-us/windows/zip-and-unzip-files-8d28fa72-f2f9-712f-67df-f80cf89fd4e5</a>.</li>
+<li>Microsoft, “Keyboard shortcuts in Windows”: <a href="https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec" class="uri">https://support.microsoft.com/en-us/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec</a>.</li>
+<li>Microsoft, “File Explorer in Windows”: <a href="https://support.microsoft.com/en-us/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1" class="uri">https://support.microsoft.com/en-us/windows/file-explorer-in-windows-ef370130-1cca-9dc5-e0df-2f7416fe1cb1</a>.</li>
+<li>7-Zip, a free archive tool for Windows: <a href="https://www.7-zip.org" class="uri">https://www.7-zip.org</a>. The Unarchiver, a free archive tool for Mac: <a href="https://theunarchiver.com" class="uri">https://theunarchiver.com</a>.</li>
+</ul>
+</section>
+<section id="organizing-research-files" class="level3" data-number="A.13.5">
+<h3 data-number="A.13.5" class="anchored" data-anchor-id="organizing-research-files"><span class="header-section-number">A.13.5</span> Organizing research files</h3>
+<ul>
+<li>Jenny Bryan, “How to name files” (slides on file names that people and computers can both read): <a href="https://speakerdeck.com/jennybc/how-to-name-files" class="uri">https://speakerdeck.com/jennybc/how-to-name-files</a>.</li>
+<li>Data Carpentry, “Data Organization in Spreadsheets,” on naming and organizing data files: <a href="https://datacarpentry.org/spreadsheet-ecology-lesson/" class="uri">https://datacarpentry.org/spreadsheet-ecology-lesson/</a>.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
+<span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
+<span id="gloss-shapefile">A common vector format from Esri that stores one layer in several files
+with the same name: .shp (geometry), .shx (index), and .dbf (attributes)
+are required, and .prj holds the coordinate system.</span>
+<span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
+elevation. Layers for the same area stack on top of each other to make a
+map.</span>
+<span id="gloss-geodatabase">Esri’s format for storing feature classes, tables, and rasters together.
+A file geodatabase is a folder ending in .gdb.</span>
+<span id="gloss-geoprocessing">Running a GIS tool on spatial data to make new data, such as buffering,
+clipping, or overlaying layers.</span>
+<span id="gloss-geopackage">An open file format (.gpkg) from the Open Geospatial Consortium that
+stores many vector and raster layers in a single file. It is QGIS’s
+default format.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons, each
+defined by x, y coordinates and linked to its attributes. Best for
+discrete objects.</span>
+<span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
+year it was built. Attributes are stored in a table with one row per
+feature.</span>
+<span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
+last points are the same, such as a lake, a park, or a county.</span>
+<span id="gloss-coordinate-system">A system of numbers, such as latitude and longitude, that gives every
+location a unique position so layers line up with each other.</span>
+<span id="gloss-metadata">Data about data: who made a dataset, when, how, in what coordinate
+system, and how accurate it is.</span>
+<span id="gloss-data-type">How a field is stored, such as text, integer, double, or date. It limits
+what the field can hold.</span>
+<span id="gloss-csv">A plain-text table in which values are separated by commas, one record
+per line.</span>
+<span id="gloss-raster">A data model that stores the world as a regular grid of equal-sized
+cells, each holding one value. Best for continuous data and imagery.</span>
+<span id="gloss-esri">The company that makes ArcGIS, founded in 1969 by Jack and Laura
+Dangermond in Redlands, California.</span>
+<span id="gloss-feature-class">Esri’s term for a vector layer stored in a geodatabase: a set of
+features with the same geometry type and fields.</span>
+<span id="gloss-symbology">The rules that control how a layer is drawn: its symbols, colors, sizes,
+and classes.</span>
+<span id="gloss-tiger-line">The Census Bureau’s boundary files for states, counties, tracts, roads,
+and other features.</span>
+<span id="gloss-gdal">The Geospatial Data Abstraction Library, open-source software that reads
+and writes hundreds of raster and vector formats. QGIS, ArcGIS Pro, and
+many other programs use it.</span>
+<span id="gloss-arcgis-online">Esri’s system for making and sharing maps and layers on the web.</span>
+<span id="gloss-public-domain">Not protected by copyright, so free for anyone to use, change, and
+republish. Works made by U.S. federal employees are public domain (17
+U.S.C. § 105).</span>
+<span id="gloss-reproject">To convert a layer’s coordinates from one CRS to another and save the
+result. Defining a projection, by contrast, only labels what the
+coordinates already are.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog370.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapters/whats-next.html" class="pagination-link" aria-label="What's Next in GIS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">What’s Next in GIS</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./glossary.html" class="pagination-link" aria-label="Glossary">
+        <span class="nav-page-text">Glossary</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
