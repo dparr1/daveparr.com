@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix B — Common GIS Problems and How to Fix Them – Geographic Information Science</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./glossary.html" rel="next">
+<link href="./file-management.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-cdffc68322864500d1560222ba069f12.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog370.org/chapters/map-projections.html?embed=1
+    https://daveparr.com/geographic-information-science/chapters/map-projections.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #006D6A;
+    border: 1px solid #006D6A;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+
+<link rel="stylesheet" href="include/webex.css">
+<link rel="stylesheet" href="assets/sidebar.css">
+<link rel="stylesheet" href="assets/grade-table.css">
+<link rel="stylesheet" href="assets/schedule.css">
+<link rel="stylesheet" href="assets/checklist.css">
+<link rel="stylesheet" href="assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./file-management.html">Appendices</a></li><li class="breadcrumb-item"><a href="./troubleshooting.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Common GIS Problems and How to Fix Them</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Geographic Information Science</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-370-geographic-information-science/releases/download/textbook-pdf/Geographic-Information-Science.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Data Models and Projections</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Data Models and Projections">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/what-is-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">What Is GIS?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/what-is-geographic-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What Is Geographic Data?</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/location-and-coordinates.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Location and Coordinate Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/map-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Map Projections</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Attributes, Joins, and Classification</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Attributes, Joins, and Classification">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/attribute-queries.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Attribute Data and Queries</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/database-joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Databases and Table Joins</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/spatial-joins.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Spatial Joins</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/data-classing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Data Classing and Choropleth Maps</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Spatial Data Sources and Quality</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Spatial Data Sources and Quality">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/census-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Census Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/federal-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Federal Spatial Data Sets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/osm-data-quality.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">OpenStreetMap and Data Quality</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/uncertainty.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Uncertainty in Geospatial Data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/digital-elevation-models.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Digital Elevation Models</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Spatial Analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Spatial Analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/spatial-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Analysis: Selection, Buffers, and Overlay</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/geocoding-georeferencing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Geocoding and Georeferencing</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/density.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Density and Neighborhoods</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/raster.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Raster Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Surfaces and Spatial Modeling</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Surfaces and Spatial Modeling">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Spatial Interpolation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/kriging.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Kriging</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/suitability-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Suitability Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/risk-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Risk Analysis</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">GIS Software</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/qgis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Getting to Know QGIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/arcgis-pro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Getting to Know ArcGIS Pro</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Looking Ahead</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/whats-next.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">What’s Next in GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./file-management.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">File Management for GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./troubleshooting.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Common GIS Problems and How to Fix Them</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-ts-index" id="toc-sec-ts-index" class="nav-link active" data-scroll-target="#sec-ts-index"><span class="header-section-number">B.1</span> Find your problem</a></li>
+  <li><a href="#sec-ts-first-steps" id="toc-sec-ts-first-steps" class="nav-link" data-scroll-target="#sec-ts-first-steps"><span class="header-section-number">B.2</span> First steps for any problem</a></li>
+  <li><a href="#sec-ts-coordinates" id="toc-sec-ts-coordinates" class="nav-link" data-scroll-target="#sec-ts-coordinates"><span class="header-section-number">B.3</span> Coordinate systems</a>
+  <ul class="collapse">
+  <li><a href="#sec-ts-crs" id="toc-sec-ts-crs" class="nav-link" data-scroll-target="#sec-ts-crs"><span class="header-section-number">B.3.1</span> Layers in the wrong place</a></li>
+  <li><a href="#sec-ts-xy" id="toc-sec-ts-xy" class="nav-link" data-scroll-target="#sec-ts-xy"><span class="header-section-number">B.3.2</span> Points from a table in the wrong place</a></li>
+  <li><a href="#sec-ts-datum" id="toc-sec-ts-datum" class="nav-link" data-scroll-target="#sec-ts-datum"><span class="header-section-number">B.3.3</span> Small shifts between layers</a></li>
+  </ul></li>
+  <li><a href="#sec-ts-data" id="toc-sec-ts-data" class="nav-link" data-scroll-target="#sec-ts-data"><span class="header-section-number">B.4</span> Missing and damaged data</a>
+  <ul class="collapse">
+  <li><a href="#sec-ts-broken" id="toc-sec-ts-broken" class="nav-link" data-scroll-target="#sec-ts-broken"><span class="header-section-number">B.4.1</span> Missing data and broken links</a></li>
+  <li><a href="#sec-ts-shapefile" id="toc-sec-ts-shapefile" class="nav-link" data-scroll-target="#sec-ts-shapefile"><span class="header-section-number">B.4.2</span> Incomplete shapefiles</a></li>
+  <li><a href="#sec-ts-zip" id="toc-sec-ts-zip" class="nav-link" data-scroll-target="#sec-ts-zip"><span class="header-section-number">B.4.3</span> Data still in a zip file</a></li>
+  </ul></li>
+  <li><a href="#sec-ts-attributes" id="toc-sec-ts-attributes" class="nav-link" data-scroll-target="#sec-ts-attributes"><span class="header-section-number">B.5</span> Joins and attributes</a>
+  <ul class="collapse">
+  <li><a href="#sec-ts-join" id="toc-sec-ts-join" class="nav-link" data-scroll-target="#sec-ts-join"><span class="header-section-number">B.5.1</span> Table joins that return NULLs</a></li>
+  <li><a href="#sec-ts-text-numbers" id="toc-sec-ts-text-numbers" class="nav-link" data-scroll-target="#sec-ts-text-numbers"><span class="header-section-number">B.5.2</span> Numbers stored as text</a></li>
+  <li><a href="#sec-ts-spatial-join" id="toc-sec-ts-spatial-join" class="nav-link" data-scroll-target="#sec-ts-spatial-join"><span class="header-section-number">B.5.3</span> Spatial join counts are off</a></li>
+  <li><a href="#sec-ts-selection" id="toc-sec-ts-selection" class="nav-link" data-scroll-target="#sec-ts-selection"><span class="header-section-number">B.5.4</span> A selection was still active</a></li>
+  <li><a href="#sec-ts-geometry" id="toc-sec-ts-geometry" class="nav-link" data-scroll-target="#sec-ts-geometry"><span class="header-section-number">B.5.5</span> Invalid geometries</a></li>
+  </ul></li>
+  <li><a href="#sec-ts-units" id="toc-sec-ts-units" class="nav-link" data-scroll-target="#sec-ts-units"><span class="header-section-number">B.6</span> Units and measurement</a>
+  <ul class="collapse">
+  <li><a href="#sec-ts-units-degrees" id="toc-sec-ts-units-degrees" class="nav-link" data-scroll-target="#sec-ts-units-degrees"><span class="header-section-number">B.6.1</span> Distances and areas in degrees</a></li>
+  <li><a href="#sec-ts-nodata" id="toc-sec-ts-nodata" class="nav-link" data-scroll-target="#sec-ts-nodata"><span class="header-section-number">B.6.2</span> Raster NoData</a></li>
+  </ul></li>
+  <li><a href="#sec-ts-files" id="toc-sec-ts-files" class="nav-link" data-scroll-target="#sec-ts-files"><span class="header-section-number">B.7</span> Names, files, and folders</a>
+  <ul class="collapse">
+  <li><a href="#sec-ts-names" id="toc-sec-ts-names" class="nav-link" data-scroll-target="#sec-ts-names"><span class="header-section-number">B.7.1</span> Field and file names</a></li>
+  <li><a href="#sec-ts-outputs" id="toc-sec-ts-outputs" class="nav-link" data-scroll-target="#sec-ts-outputs"><span class="header-section-number">B.7.2</span> Lost outputs</a></li>
+  <li><a href="#sec-ts-locks" id="toc-sec-ts-locks" class="nav-link" data-scroll-target="#sec-ts-locks"><span class="header-section-number">B.7.3</span> Locked files and cloud folders</a></li>
+  <li><a href="#sec-ts-paths" id="toc-sec-ts-paths" class="nav-link" data-scroll-target="#sec-ts-paths"><span class="header-section-number">B.7.4</span> Permissions, paths, and special characters</a></li>
+  </ul></li>
+  <li><a href="#sec-ts-other" id="toc-sec-ts-other" class="nav-link" data-scroll-target="#sec-ts-other"><span class="header-section-number">B.8</span> Getting data and software to work</a>
+  <ul class="collapse">
+  <li><a href="#sec-ts-geocoding" id="toc-sec-ts-geocoding" class="nav-link" data-scroll-target="#sec-ts-geocoding"><span class="header-section-number">B.8.1</span> Geocoding misses</a></li>
+  <li><a href="#sec-ts-license" id="toc-sec-ts-license" class="nav-link" data-scroll-target="#sec-ts-license"><span class="header-section-number">B.8.2</span> Licenses and sign-in</a></li>
+  </ul></li>
+  <li><a href="#sec-ts-summary" id="toc-sec-ts-summary" class="nav-link" data-scroll-target="#sec-ts-summary"><span class="header-section-number">B.9</span> Summary</a></li>
+  <li><a href="#sec-ts-further-reading" id="toc-sec-ts-further-reading" class="nav-link" data-scroll-target="#sec-ts-further-reading"><span class="header-section-number">B.10</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#help-for-the-software" id="toc-help-for-the-software" class="nav-link" data-scroll-target="#help-for-the-software"><span class="header-section-number">B.10.1</span> Help for the software</a></li>
+  <li><a href="#asking-for-help" id="toc-asking-for-help" class="nav-link" data-scroll-target="#asking-for-help"><span class="header-section-number">B.10.2</span> Asking for help</a></li>
+  <li><a href="#formats-and-coordinate-systems" id="toc-formats-and-coordinate-systems" class="nav-link" data-scroll-target="#formats-and-coordinate-systems"><span class="header-section-number">B.10.3</span> Formats and coordinate systems</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./file-management.html">Appendices</a></li><li class="breadcrumb-item"><a href="./troubleshooting.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Common GIS Problems and How to Fix Them</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Appendix B — Common GIS Problems and How to Fix Them</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Everyone who uses <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> runs into the same few dozen problems: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span> that land in the ocean, joins full of NULLs, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-buffer" data-term="buffer">buffer</span> that covers the planet, a tool that fails with a message nobody can read. The good news is that the problems repeat. Once you have seen one and fixed it, you will recognize it the next time in seconds.</p>
+<p>This appendix collects the problems students in this course meet most often. Each one is written the same way:</p>
+<ul>
+<li><strong>What you see</strong>: the symptom, in the words you would use to describe it.</li>
+<li><strong>Why it happens</strong>: the cause, with a link back to the chapter that explains the idea behind it.</li>
+<li><strong>How to fix it</strong>: the steps in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span></strong> and in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span></strong>.</li>
+</ul>
+<p>Many problems start with how files are stored, copied, zipped, and moved. The <a href="./file-management.html">File Management appendix</a> covers folders, paths, and zip files on Windows and macOS; this appendix links to it where it helps.</p>
+<section id="sec-ts-index" class="level2" data-number="B.1">
+<h2 data-number="B.1" class="anchored" data-anchor-id="sec-ts-index"><span class="header-section-number">B.1</span> Find your problem</h2>
+<div id="tbl-ts-index" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ts-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.1: Symptoms and where to find their fixes.
+</figcaption>
+<div aria-describedby="tbl-ts-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What you see</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="glossary-term" data-def="gloss-layer" data-term="layer">Layers</span> don’t line up, or one is in the wrong place</td>
+<td><a href="#sec-ts-crs">Layers in the wrong place</a></td>
+</tr>
+<tr class="even">
+<td>Points from a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-csv" data-term="CSV">CSV</span> are missing, or off the coast of Africa</td>
+<td><a href="#sec-ts-xy">Points from a table in the wrong place</a></td>
+</tr>
+<tr class="odd">
+<td>Layers are a few meters (or tens of meters) apart</td>
+<td><a href="#sec-ts-datum">Small shifts between layers</a></td>
+</tr>
+<tr class="even">
+<td>A red exclamation mark or warning icon next to a layer</td>
+<td><a href="#sec-ts-broken">Missing data and broken links</a></td>
+</tr>
+<tr class="odd">
+<td>A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-shapefile" data-term="shapefile">shapefile</span> won’t open, or opens with no <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attributes</span> or no location</td>
+<td><a href="#sec-ts-shapefile">Incomplete shapefiles</a></td>
+</tr>
+<tr class="even">
+<td>A layer inside a zip file won’t open, or opens but can’t be saved</td>
+<td><a href="#sec-ts-zip">Data still in a zip file</a></td>
+</tr>
+<tr class="odd">
+<td>A table join gives NULL in every row, or in some rows</td>
+<td><a href="#sec-ts-join">Table joins that return NULLs</a></td>
+</tr>
+<tr class="even">
+<td>A field can’t be used for a graduated map or a calculation</td>
+<td><a href="#sec-ts-text-numbers">Numbers stored as text</a></td>
+</tr>
+<tr class="odd">
+<td>A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span> or point count gives the wrong numbers</td>
+<td><a href="#sec-ts-spatial-join">Spatial join counts are off</a></td>
+</tr>
+<tr class="even">
+<td>A tool used only some of the features</td>
+<td><a href="#sec-ts-selection">A selection was still active</a></td>
+</tr>
+<tr class="odd">
+<td>A tool fails with “invalid geometry”</td>
+<td><a href="#sec-ts-geometry">Invalid geometries</a></td>
+</tr>
+<tr class="even">
+<td>A <span class="glossary-term" data-def="gloss-buffer" data-term="buffer">buffer</span> is enormous, or distances and areas look wrong</td>
+<td><a href="#sec-ts-units">Distances and areas in degrees</a></td>
+</tr>
+<tr class="odd">
+<td>A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> has a black or white frame, or its statistics look wrong</td>
+<td><a href="#sec-ts-nodata">Raster NoData</a></td>
+</tr>
+<tr class="even">
+<td>Field names are cut short, or a name is “invalid”</td>
+<td><a href="#sec-ts-names">Field and file names</a></td>
+</tr>
+<tr class="odd">
+<td>My results disappeared, or I can’t find the output</td>
+<td><a href="#sec-ts-outputs">Lost outputs</a></td>
+</tr>
+<tr class="even">
+<td>“Cannot get exclusive schema lock,” “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-database" data-term="database">database</span> is locked,” or “already exists”</td>
+<td><a href="#sec-ts-locks">Locked files and cloud folders</a></td>
+</tr>
+<tr class="odd">
+<td>“Cannot create output,” “permission denied,” or a tool fails for no clear reason</td>
+<td><a href="#sec-ts-paths">Permissions, paths, and special characters</a></td>
+</tr>
+<tr class="even">
+<td>Addresses fail to geocode, or land in the wrong place</td>
+<td><a href="#sec-ts-geocoding">Geocoding misses</a></td>
+</tr>
+<tr class="odd">
+<td>“The tool is not licensed,” or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> won’t start</td>
+<td><a href="#sec-ts-license">Licenses and sign-in</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-ts-first-steps" class="level2" data-number="B.2">
+<h2 data-number="B.2" class="anchored" data-anchor-id="sec-ts-first-steps"><span class="header-section-number">B.2</span> First steps for any problem</h2>
+<p>Before working through a specific problem, a few habits solve or narrow down most of them.</p>
+<ol type="1">
+<li><strong>Read the whole message.</strong> Error messages are long, but the useful line is usually in the middle: a file name, a field name, or a feature number. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, each error has a six-digit code, such as <code>ERROR 000464</code>; click the code to open its help page. In <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, the message often names the feature or the file that caused the trouble.</li>
+<li><strong>Find the log.</strong> In QGIS, open <strong>View ▸ Panels ▸ Log Messages</strong> for warnings that never appeared on screen, and <strong>Processing ▸ History</strong> to see exactly what each tool was run with. In ArcGIS Pro, the <strong>History</strong> pane (on the <strong>Analysis</strong> tab, ▸ <strong>History</strong>) lists every tool you ran, with its messages and parameters.</li>
+<li><strong>Check the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinate system</span>, the selection, and the file location.</strong> These three cause more than half of the problems in this appendix. Look at each <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span>’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span> in its properties, clear any selection, and check that the data are in a normal, unzipped, local folder.</li>
+<li><strong>Try a small test.</strong> Run the tool on a few features, or on a copy of the data in a new folder. If the small test works, the problem is in the data or the path, not the tool.</li>
+<li><strong>Restart the program.</strong> Locks, stale caches, and memory problems often clear when you close and reopen QGIS or ArcGIS Pro. Save your project first.</li>
+<li><strong>Search for the exact message.</strong> Copy the error text, in quotes, into a search engine. Someone has almost always met it before, on <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Stack Exchange, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span> Community forums, or the QGIS issue tracker. Remove your own file names from the search first.</li>
+</ol>
+<p>When you ask for help, from your instructor, a TA, or a forum, include the program and version, the tool, the exact message, and what you expected to happen. A screenshot of the whole window is often the fastest way to show all four.</p>
+</section>
+<section id="sec-ts-coordinates" class="level2" data-number="B.3">
+<h2 data-number="B.3" class="anchored" data-anchor-id="sec-ts-coordinates"><span class="header-section-number">B.3</span> Coordinate systems</h2>
+<section id="sec-ts-crs" class="level3" data-number="B.3.1">
+<h3 data-number="B.3.1" class="anchored" data-anchor-id="sec-ts-crs"><span class="header-section-number">B.3.1</span> Layers in the wrong place</h3>
+<p><strong>What you see.</strong> Two <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> that should overlap don’t. One draws in the right place and the other is somewhere else: a speck near the edge of the map, far out in the ocean, off the coast of West Africa, or nowhere at all. Zoom to Layer on the missing layer sends you to an empty part of the world.</p>
+<p><strong>Why it happens.</strong> Every layer stores <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> and a label saying which <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">coordinate reference system</span> (CRS) those coordinates are in. Both programs <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproject" data-term="reproject">reproject</span> layers <strong>on the fly</strong>, so layers in different CRSs normally line up on screen. They don’t line up when the label is <strong>missing</strong> or <strong>wrong</strong>: the software reads the numbers in the wrong system and puts them in the wrong place. A <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> that has lost its <code>.prj</code> file has no label at all (<a href="#sec-ts-shapefile" class="quarto-xref"><span>Section B.4.2</span></a>). The difference between <em>defining</em> a CRS and <em>projecting</em> data is explained in <a href="./chapters/map-projections.html#sec-software">Chapter 4</a>; coordinate systems and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodetic-datum" data-term="geodetic datum">datums</span> are in <a href="./chapters/location-and-coordinates.html">Chapter 3</a>.</p>
+<p>Look at the layer’s extent, its coordinates, to tell which mistake it is:</p>
+<ul>
+<li>Numbers between −180 and 180, and −90 and 90, are <strong>degrees</strong> of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span>. North Carolina is about −84 to −75 and 34 to 37.</li>
+<li>Numbers in the hundreds of thousands or millions are <strong>projected</strong> coordinates in meters or feet, such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">State Plane</span>. In NC State Plane (meters), North Carolina’s X values run from about 120,000 to 930,000.</li>
+<li>A layer in degrees that is labeled as a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected CRS</span> is read as a few meters from that <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projection</span>’s origin, so it shows up as a tiny speck. A projected layer labeled as degrees has numbers far outside the range of latitude and longitude, so it may not draw at all.</li>
+</ul>
+<p><strong>How to fix it.</strong> First find out what CRS the data are <em>really</em> in: read the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span>, the website you downloaded the data from, or the extent as described above. Then <strong>define</strong> (assign) that CRS. Defining doesn’t change the coordinates; it only corrects the label.</p>
+<ul>
+<li><strong><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>.</strong> A layer with no CRS has a warning icon next to its name in the Layers panel. Right-click the layer ▸ <strong>Layer CRS ▸ Set Layer CRS</strong>, and choose the correct CRS. This fixes it for this project only; to fix the file itself, run <strong>Processing Toolbox ▸ <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">Vector</span> general ▸ Assign projection</strong> and save the result, or export it with <strong>Export ▸ Save Features As</strong>.</li>
+<li><strong><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</strong> When you add a layer with no coordinate system, Pro warns that it has an <em>Unknown</em> coordinate system. Run the <strong>Define Projection</strong> tool on the layer and choose the correct coordinate system. Define Projection changes the input data in place, so work on a copy if you are not sure.</li>
+</ul>
+<p>Once the label is right, <strong>project</strong> the data into the coordinate system you want to work in: <strong>Reproject Layer</strong> in QGIS, or <strong>Project</strong> (<strong>Project <span class="glossary-term" data-def="gloss-raster" data-term="raster">Raster</span></strong> for rasters) in ArcGIS Pro.</p>
+<div class="callout callout-style-simple callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Don’t “fix” a layer by defining the CRS you want
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A common mistake is to define a layer as the CRS you <em>want</em> it in, such as NC State Plane, when its coordinates are really in latitude and longitude. The label changes but the numbers don’t, so the layer jumps somewhere new and is still wrong. Define the CRS the data are <strong>in</strong>; project to the CRS you <strong>want</strong>.</p>
+</div>
+</div>
+</section>
+<section id="sec-ts-xy" class="level3" data-number="B.3.2">
+<h3 data-number="B.3.2" class="anchored" data-anchor-id="sec-ts-xy"><span class="header-section-number">B.3.2</span> Points from a table in the wrong place</h3>
+<p><strong>What you see.</strong> You made points from a <span class="glossary-term" data-def="gloss-csv" data-term="CSV">CSV</span> of coordinates, and nothing appears, or every point is in one spot, or the points are in Antarctica, China, or the ocean near 0° latitude and 0° longitude (a spot jokingly called <em>Null Island</em>).</p>
+<p><strong>Why it happens.</strong> One of four mistakes, in order of how often they happen:</p>
+<ol type="1">
+<li><strong>X and Y are swapped.</strong> X is <strong>longitude</strong> (east–west) and Y is <strong>latitude</strong> (north–south). People say “lat-long,” so latitude often ends up in the X box. North Carolina then lands in Antarctica.</li>
+<li><strong>The sign of the longitude is missing.</strong> Longitudes west of Greenwich are negative. Chapel Hill is at −79.05, not 79.05. Without the minus sign, the points land in China.</li>
+<li><strong>Blank or zero coordinates.</strong> Rows with missing coordinates are dropped, or placed at (0, 0).</li>
+<li><strong>The wrong CRS.</strong> Projected coordinates (such as State Plane meters) were labeled as latitude and longitude (EPSG:4326), or the other way around (<a href="#sec-ts-crs" class="quarto-xref"><span>Section B.3.1</span></a>).</li>
+</ol>
+<p>A fifth cause is coordinates written in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-degrees-minutes-and-seconds-dms" data-term="degrees, minutes, and seconds (DMS)">degrees, minutes, and seconds</span></strong>, such as <code>35°54'47"N</code>, which the tools can’t read as numbers. Convert them to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-decimal-degrees-dd" data-term="decimal degrees (DD)">decimal degrees</span> first (<a href="./chapters/location-and-coordinates.html">Chapter 3</a>).</p>
+<p><strong>How to fix it.</strong> Open the CSV in a text editor and look at the values. Then make the points again with the right fields and CRS.</p>
+<ul>
+<li><strong>QGIS.</strong> <strong>Layer ▸ Add Layer ▸ Add Delimited Text Layer.</strong> Under <em>Geometry Definition</em>, choose <em>Point coordinates</em>, set the <strong>X field</strong> to longitude and the <strong>Y field</strong> to latitude, and set the <strong>Geometry CRS</strong> to the CRS the coordinates are in (usually EPSG:4326 for latitude and longitude). The sample table at the bottom of the dialog shows how QGIS is reading each column.</li>
+<li><strong>ArcGIS Pro.</strong> Run <strong>XY Table To Point</strong>. Set <strong>X Field</strong> to longitude, <strong>Y Field</strong> to latitude, and <strong>Coordinate System</strong> to the coordinates’ CRS (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">GCS</span> WGS 1984 for most latitude and longitude). Pro tries to guess the fields from their names; check its guess.</li>
+</ul>
+<p>Fix missing minus signs in the CSV, or with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-field-calculator" data-term="field calculator">field calculator</span> (<code>-1 * "lon"</code> in QGIS, <code>-1 * !lon!</code> in ArcGIS Pro), then make the points again.</p>
+</section>
+<section id="sec-ts-datum" class="level3" data-number="B.3.3">
+<h3 data-number="B.3.3" class="anchored" data-anchor-id="sec-ts-datum"><span class="header-section-number">B.3.3</span> Small shifts between layers</h3>
+<p><strong>What you see.</strong> Two layers line up <em>almost</em>. Roads sit one or two meters beside the roads on the imagery, or, with older data, tens of meters away.</p>
+<p><strong>Why it happens.</strong> The layers use different <strong>datums</strong>, such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nad27" data-term="NAD27">NAD27</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nad83" data-term="NAD83">NAD83</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> (<a href="./chapters/location-and-coordinates.html#sec-datums">Chapter 3</a>). Converting between datums needs a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span></strong>. If the software uses no transformation, or the wrong one, the layers are shifted. NAD83 and WGS84 differ by a meter or two in North Carolina; NAD27 differs from both by tens of meters. A small shift can also be real error in one of the layers (<a href="./chapters/uncertainty.html">Chapter 12</a>), so check the metadata for the data’s stated accuracy before blaming the datum.</p>
+<p><strong>How to fix it.</strong></p>
+<ul>
+<li><strong>QGIS.</strong> When more than one transformation is possible, QGIS asks you to choose one when you add the layer, or picks a default. To review them, open <strong>Project ▸ Properties ▸ Transformations</strong>. Choose the most accurate transformation listed for your area; QGIS shows each one’s accuracy.</li>
+<li><strong>ArcGIS Pro.</strong> When the map’s geographic coordinate system differs from a layer’s, Pro shows a warning. Open the map’s <strong>Properties ▸ Transformation</strong> tab, and choose the transformation from the layer’s datum to the map’s. The <strong>Project</strong> tool also has a <em>Geographic Transformation</em> parameter.</li>
+</ul>
+<p>For analysis, project all layers into one CRS, on the same datum, before you begin.</p>
+</section>
+</section>
+<section id="sec-ts-data" class="level2" data-number="B.4">
+<h2 data-number="B.4" class="anchored" data-anchor-id="sec-ts-data"><span class="header-section-number">B.4</span> Missing and damaged data</h2>
+<section id="sec-ts-broken" class="level3" data-number="B.4.1">
+<h3 data-number="B.4.1" class="anchored" data-anchor-id="sec-ts-broken"><span class="header-section-number">B.4.1</span> Missing data and broken links</h3>
+<p><strong>What you see.</strong> You open a project and a <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> has a <strong>red exclamation mark</strong> (<span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>) or a <strong>warning triangle</strong> and the <em>Handle Unavailable Layers</em> window (<span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>). The layer is listed, but nothing draws.</p>
+<p><strong>Why it happens.</strong> A project file (<code>.qgz</code> or <code>.aprx</code>) does not contain your data. It only stores the <strong>path</strong> to each file. If the file was moved, renamed, deleted, or is on a drive that isn’t connected, the path no longer leads anywhere. This happens most often when a project is copied to another computer, emailed, or moved from a lab computer to a laptop, without the data, or when the data were in Downloads and have since been cleaned up. See the <a href="./file-management.html#sec-fm-paths">File Management appendix</a> for how to organize project folders so this doesn’t happen.</p>
+<p><strong>How to fix it.</strong> Find the data first (search your computer by the file name), then point the layer at it.</p>
+<ul>
+<li><strong>QGIS.</strong> In the <em>Handle Unavailable Layers</em> window, double-click the path of each layer, browse to the file, and click <strong>Apply Changes</strong>. Use <strong>Auto-Find</strong> if all the files moved together. Later, you can fix one layer by clicking its warning icon, or by right-clicking it ▸ <strong>Change Data Source</strong>.</li>
+<li><strong>ArcGIS Pro.</strong> Click the red exclamation mark to open the data source dialog, and browse to the file. Or right-click the layer ▸ <strong>Properties ▸ Source ▸ Set Data Source</strong>. If many layers from the same folder are broken, fixing one usually lets Pro offer to fix the rest.</li>
+</ul>
+<p><strong>How to prevent it.</strong> Keep each project’s data in one folder, with the project file inside that folder, and save <strong>relative paths</strong>, so that the project still works when the whole folder is copied. In QGIS, check <strong>Project ▸ Properties ▸ General ▸ Save paths: Relative</strong> (the default). ArcGIS Pro stores relative paths by default. To share a whole ArcGIS Pro project, data and all, use <strong>Share ▸ Package ▸ Project</strong> to make a single <code>.ppkx</code> file. In QGIS, zip the whole project folder.</p>
+</section>
+<section id="sec-ts-shapefile" class="level3" data-number="B.4.2">
+<h3 data-number="B.4.2" class="anchored" data-anchor-id="sec-ts-shapefile"><span class="header-section-number">B.4.2</span> Incomplete shapefiles</h3>
+<p><strong>What you see.</strong> A <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span> won’t open (“not a valid data source,” “failed to open”), or it opens with no <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attribute table</span>, or with no <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinate system</span>.</p>
+<p><strong>Why it happens.</strong> A shapefile is not one file but several: <code>.shp</code>, <code>.shx</code>, and <code>.dbf</code> are required, and <code>.prj</code> holds the coordinate system (<a href="./chapters/what-is-geographic-data.html#sec-stored">Chapter 2</a>). Copying, emailing, or uploading only the <code>.shp</code> file, or renaming one part but not the others, breaks the set.</p>
+<div id="tbl-ts-shapefile" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ts-shapefile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.2: What happens when part of a shapefile is missing.
+</figcaption>
+<div aria-describedby="tbl-ts-shapefile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Missing or mismatched file</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.shx</code></td>
+<td>The layer won’t open at all, or (in QGIS) opens only after the index is rebuilt</td>
+</tr>
+<tr class="even">
+<td><code>.dbf</code></td>
+<td>The layer won’t open, or opens with no attributes</td>
+</tr>
+<tr class="odd">
+<td><code>.prj</code></td>
+<td>The layer opens with no <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span>, and may draw in the wrong place (<a href="#sec-ts-crs" class="quarto-xref"><span>Section B.3.1</span></a>)</td>
+</tr>
+<tr class="even">
+<td>A part with a different name (<code>roads.shp</code>, <code>Roads_old.dbf</code>)</td>
+<td>Treated as missing: every part must have exactly the same name</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>How to fix it.</strong> The best fix is to go back to the source: download or unzip the data again, and copy <strong>all</strong> the files with the same name together. If only the <code>.prj</code> file is missing, define the CRS (<a href="#sec-ts-crs" class="quarto-xref"><span>Section B.3.1</span></a>).</p>
+<ul>
+<li><strong>QGIS.</strong> If only the <code>.shx</code> is missing, run <strong>Processing Toolbox ▸ <span class="glossary-term" data-def="gloss-vector" data-term="vector">Vector</span> general ▸ Repair Shapefile</strong>, which rebuilds the index from the <code>.shp</code> file.</li>
+<li><strong>ArcGIS Pro.</strong> Pro cannot rebuild a missing <code>.shx</code>. Get the files again, or rebuild the index in QGIS.</li>
+</ul>
+<p>To stop this happening, convert shapefiles you work with to a single-file format: a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geopackage" data-term="GeoPackage">GeoPackage</span></strong> (<code>.gpkg</code>) in QGIS, or a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-feature-class" data-term="feature class">feature class</span> in a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodatabase" data-term="geodatabase">file geodatabase</span></strong> in ArcGIS Pro.</p>
+</section>
+<section id="sec-ts-zip" class="level3" data-number="B.4.3">
+<h3 data-number="B.4.3" class="anchored" data-anchor-id="sec-ts-zip"><span class="header-section-number">B.4.3</span> Data still in a zip file</h3>
+<p><strong>What you see.</strong> You downloaded data, double-clicked the <code>.zip</code> file, and dragged the layer into your <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>. It opens but can’t be edited, or the project can’t find it the next day, or ArcGIS Pro’s Catalog doesn’t show the files at all.</p>
+<p><strong>Why it happens.</strong> Most GIS data are downloaded as <strong>zip files</strong>. On Windows, double-clicking a zip file opens it <em>like</em> a folder, but the files inside are still compressed; programs that open them work on a temporary copy that may vanish. QGIS can read some layers straight from a zip file, but cannot save changes to them. ArcGIS Pro cannot read inside zip files.</p>
+<p><strong>How to fix it.</strong> <strong>Extract</strong> (unzip) the zip file into your project’s data folder first, then add the data from there. On Windows, right-click the zip ▸ <strong>Extract All</strong>; on a Mac, double-click it in Finder. If a layer is already in your project from inside a zip, extract the zip and point the layer at the extracted file (<a href="#sec-ts-broken" class="quarto-xref"><span>Section B.4.1</span></a>). The <a href="./file-management.html#sec-fm-zip">File Management appendix</a> shows the steps on both systems, and how to zip a project folder to hand it in.</p>
+</section>
+</section>
+<section id="sec-ts-attributes" class="level2" data-number="B.5">
+<h2 data-number="B.5" class="anchored" data-anchor-id="sec-ts-attributes"><span class="header-section-number">B.5</span> Joins and attributes</h2>
+<section id="sec-ts-join" class="level3" data-number="B.5.1">
+<h3 data-number="B.5.1" class="anchored" data-anchor-id="sec-ts-join"><span class="header-section-number">B.5.1</span> Table joins that return NULLs</h3>
+<p><strong>What you see.</strong> You joined a table to a <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span>, and the joined fields are NULL (empty) in every row, or in some rows.</p>
+<p><strong>Why it happens.</strong> A table join matches records whose <strong>key</strong> values are exactly equal (<a href="./chapters/database-joins.html#sec-joining">Chapter 6</a>). “Almost equal” doesn’t count. The four usual causes are the ones in <a href="./chapters/database-joins.html#tbl-join-problems">Chapter 6’s table of join problems</a>:</p>
+<ol type="1">
+<li><strong>Different <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-type" data-term="data type">field types</span>.</strong> One key is text and the other is a number. Some tools refuse the join; others run it and match nothing.</li>
+<li><strong>Lost leading zeros.</strong> A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid" data-term="GEOID">GEOID</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fips-code" data-term="FIPS code">FIPS code</span> such as <code>06001</code> was read as the number <code>6001</code>. This is the most common cause of all, and it often comes from opening and saving a <span class="glossary-term" data-def="gloss-csv" data-term="CSV">CSV</span> in Excel.</li>
+<li><strong>Spaces and capitalization.</strong> <code>'Wake '</code> (with a trailing space) does not equal <code>'Wake'</code>, and <code>'WAKE'</code> does not equal <code>'Wake'</code>.</li>
+<li><strong>Different codes for the same thing.</strong> One table uses county names and the other uses FIPS codes, or one uses 5-digit county GEOIDs and the other 11-digit <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-census-tract" data-term="census tract">tract</span> GEOIDs.</li>
+</ol>
+<p>If <em>some</em> rows are NULL, look at those rows first: they are often the ones with a leading zero, an odd spelling, or a key that really isn’t in the other table.</p>
+<p><strong>How to fix it.</strong> Open both tables side by side and compare a few key values character by character, and check each key’s field type. Then make a new key field in one table that matches the other.</p>
+<ul>
+<li><strong><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>.</strong> Check field types in <strong>Layer Properties ▸ Fields</strong>. Use the <strong><span class="glossary-term" data-def="gloss-field-calculator" data-term="field calculator">Field Calculator</span></strong> to make a new text field from a number, putting back leading zeros: <code>lpad(to_string("GEOID"), 11, '0')</code> for 11-digit tract GEOIDs (5 for counties). Remove spaces and fix case with <code>upper(trim("NAME"))</code>. When loading a CSV, uncheck <em>Detect field types</em>, or add a <code>.csvt</code> file (<a href="./chapters/database-joins.html#sec-census-join">Chapter 6</a>), so IDs stay text. Make the join in <strong>Layer Properties ▸ Joins</strong>.</li>
+<li><strong><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</strong> Check field types in the <strong>Fields</strong> view (right-click the layer ▸ <strong>Data Design ▸ Fields</strong>). Add a new <strong>Text</strong> field and use <strong>Calculate Field</strong> with Python: <code>str(!GEOID!).zfill(11)</code> restores leading zeros, and <code>!NAME!.strip().upper()</code> removes spaces and fixes case. In the <strong>Add Join</strong> tool, click <strong>Validate Join</strong> before running it: it reports how many records match.</li>
+</ul>
+<p>Joins in both programs are <strong>temporary</strong>: they are stored in the project, not the layer. To keep the joined fields, export the layer (<strong>Export ▸ Save Features As</strong> in QGIS, <strong>Export Features</strong> in ArcGIS Pro).</p>
+</section>
+<section id="sec-ts-text-numbers" class="level3" data-number="B.5.2">
+<h3 data-number="B.5.2" class="anchored" data-anchor-id="sec-ts-text-numbers"><span class="header-section-number">B.5.2</span> Numbers stored as text</h3>
+<p><strong>What you see.</strong> A field of numbers doesn’t appear in the field list for a graduated (classed) map, or it sorts as 1, 10, 100, 2, 20, or a calculation fails with a type error.</p>
+<p><strong>Why it happens.</strong> The field’s <strong>type</strong> is text (string), even though its values look like numbers. This happens when a CSV column has any non-numeric value in it, such as a blank, a comma in <code>1,234</code>, a note like <code>N/A</code>, or a Census code like <code>-</code> or <code>(X)</code>. The whole column is then read as text. Graduated maps (<a href="./chapters/data-classing.html">Chapter 8</a>) and arithmetic need numeric fields. Census tables have their own special values; see <a href="./chapters/census-data.html">Chapter 9</a>.</p>
+<p><strong>How to fix it.</strong> Add a new numeric field and calculate it from the text field. Clean the values first if you need to.</p>
+<ul>
+<li><strong>QGIS.</strong> In the Field Calculator, create a new field of type <em>Decimal number (real)</em> with <code>to_real(replace("POP", ',', ''))</code>. Values that can’t be converted become NULL. A <code>.csvt</code> file can also set the types when the CSV is loaded.</li>
+<li><strong>ArcGIS Pro.</strong> Add a field of type <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-double" data-term="Double">Double</span></strong> (or <strong>Long</strong> for whole numbers), and use <strong>Calculate Field</strong>. For clean values, <code>!POP!</code> converts automatically; to remove commas, use <code>float(!POP!.replace(",", ""))</code>.</li>
+</ul>
+<p>Remember the reverse problem: ID codes (GEOIDs, FIPS codes, ZIP Codes) should be <strong>text</strong>, never numbers (<a href="#sec-ts-join" class="quarto-xref"><span>Section B.5.1</span></a>).</p>
+</section>
+<section id="sec-ts-spatial-join" class="level3" data-number="B.5.3">
+<h3 data-number="B.5.3" class="anchored" data-anchor-id="sec-ts-spatial-join"><span class="header-section-number">B.5.3</span> Spatial join counts are off</h3>
+<p><strong>What you see.</strong> A <span class="glossary-term" data-def="gloss-spatial-join" data-term="spatial join">spatial join</span> or point-in-polygon count gives totals that are too high, too low, or zero; some features got no match; or the output has many more rows than the input.</p>
+<p><strong>Why it happens.</strong> Spatial joins depend on four choices (<a href="./chapters/spatial-joins.html">Chapter 7</a>): which layer is the <strong>target</strong> and which is the <strong>join</strong> layer, the <strong>spatial relationship</strong> (intersects, within, contains, closest), the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cardinality" data-term="cardinality">cardinality</span></strong> (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-one" data-term="one-to-one">one-to-one</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">one-to-many</span>), and the <strong><span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinate system</span></strong>. Typical mistakes:</p>
+<ul>
+<li><strong>The layers are in the wrong order.</strong> Joining counties <em>to</em> schools gives each school its county; joining schools <em>to</em> counties gives each county a count of schools. Decide which layer you want rows of in the output; that is the target.</li>
+<li><strong>One-to-many when you wanted a count.</strong> A one-to-many join makes one output row for every match, so a county with 30 schools appears 30 times (<a href="./chapters/spatial-joins.html#sec-sj-cardinality">Chapter 7</a>).</li>
+<li><strong>Points on boundaries.</strong> With <em>intersects</em>, a point exactly on the line between two <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span> is counted in <strong>both</strong>; with <em>within</em>, a point on the edge may be counted in <strong>neither</strong>.</li>
+<li><strong>Distances in degrees.</strong> A distance or nearest join on unprojected data measures in degrees, which can even pick the wrong nearest feature (<a href="./chapters/spatial-joins.html#sec-sj-crs">Chapter 7</a>).</li>
+<li><strong>A selection was active</strong>, so only part of a layer was used (<a href="#sec-ts-selection" class="quarto-xref"><span>Section B.5.4</span></a>).</li>
+<li><strong>The layers don’t overlap at all</strong>, because one is in the wrong place (<a href="#sec-ts-crs" class="quarto-xref"><span>Section B.3.1</span></a>).</li>
+</ul>
+<p><strong>How to fix it.</strong> Check the totals: the sum of the counts should equal the number of points (unless points fall outside every polygon). Then choose the tool and options that match your question.</p>
+<ul>
+<li><strong>QGIS.</strong> To count points in polygons, use <strong>Count Points in Polygon</strong>. To summarize <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attributes</span> of features in each polygon, use <strong>Join Attributes by Location (Summary)</strong>. <strong>Join Attributes by Location</strong> has a <em>Join type</em> option: <em>one-to-many</em> (one feature for each match) or <em>first matching feature only</em> (one-to-one).</li>
+<li><strong>ArcGIS Pro.</strong> <strong>Spatial Join</strong> sets the <em>Target Features</em> and <em>Join Features</em>, the <em>Join Operation</em> (<strong>Join one to one</strong> adds a <code>Join_Count</code> field; <strong>Join one to many</strong> makes a row per match), and the <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-predicate" data-term="spatial predicate">Match Option</span></em>. <strong>Summarize Within</strong> counts and sums features inside polygons.</li>
+</ul>
+<p>Project both layers into a <span class="glossary-term" data-def="gloss-projected-coordinate-system" data-term="projected coordinate system">projected CRS</span> before any distance-based join.</p>
+</section>
+<section id="sec-ts-selection" class="level3" data-number="B.5.4">
+<h3 data-number="B.5.4" class="anchored" data-anchor-id="sec-ts-selection"><span class="header-section-number">B.5.4</span> A selection was still active</h3>
+<p><strong>What you see.</strong> A tool ran without errors, but the output has only a few features, or a count or statistic is far too small.</p>
+<p><strong>Why it happens.</strong> Features were still selected from an earlier step. ArcGIS Pro’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoprocessing" data-term="geoprocessing">geoprocessing tools</span> use <strong>only the selected features</strong> when a layer has a selection. QGIS tools have a <strong>Selected features only</strong> checkbox, which is easy to leave checked. Exports and the attribute table’s statistics can also use the selection.</p>
+<p><strong>How to fix it.</strong> Clear the selection before you run the tool, unless you meant to use it.</p>
+<ul>
+<li><strong>QGIS.</strong> <strong>Edit ▸ Select ▸ Deselect Features from All Layers</strong>, or the <em>Deselect</em> button on the toolbar. In each tool, check that <em>Selected features only</em> is unchecked.</li>
+<li><strong>ArcGIS Pro.</strong> <strong>Map</strong> tab ▸ <strong>Clear</strong> (in the Selection group). The attribute table’s footer shows how many records are selected.</li>
+</ul>
+</section>
+<section id="sec-ts-geometry" class="level3" data-number="B.5.5">
+<h3 data-number="B.5.5" class="anchored" data-anchor-id="sec-ts-geometry"><span class="header-section-number">B.5.5</span> Invalid geometries</h3>
+<p><strong>What you see.</strong> A tool such as Clip, Intersection, Dissolve, or <span class="glossary-term" data-def="gloss-buffer" data-term="buffer">Buffer</span> fails. QGIS reports that a <em>feature has invalid geometry</em>. ArcGIS Pro may fail with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-topology" data-term="topology">topology</span> error, or a vague one such as <code>ERROR 999999: Something unexpected caused the tool to fail</code>. Or the tool runs, but the output is missing pieces.</p>
+<p><strong>Why it happens.</strong> Some polygons break the rules of a valid geometry: a boundary crosses itself (a “bow tie”), a ring isn’t closed, a hole lies outside its polygon, or a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vertex" data-term="vertex">vertex</span> is repeated. These come from careless <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digitize" data-term="digitize">digitizing</span>, from converting between formats, and from simplifying boundaries. Drawing tools often display them fine, so you don’t notice until an analysis tool trips over them (<a href="./chapters/spatial-analysis.html#sec-overlay">Chapter 14</a>).</p>
+<p><strong>How to fix it.</strong> Find the bad features, then repair them into a new layer.</p>
+<ul>
+<li><strong>QGIS.</strong> <strong>Processing Toolbox ▸ <span class="glossary-term" data-def="gloss-vector" data-term="vector">Vector</span> geometry ▸ Check Validity</strong> lists the invalid features and why. <strong>Fix Geometries</strong> repairs them into a new layer; run the analysis on that. As a last resort, Processing’s settings can <em>skip</em> invalid features (<strong>Settings ▸ Options ▸ Processing ▸ General ▸ Invalid features filtering</strong>), but then those features are silently left out of the result.</li>
+<li><strong>ArcGIS Pro.</strong> <strong>Check Geometry</strong> writes a table of the problems. <strong>Repair Geometry</strong> fixes them, in place, so run it on a copy.</li>
+</ul>
+</section>
+</section>
+<section id="sec-ts-units" class="level2" data-number="B.6">
+<h2 data-number="B.6" class="anchored" data-anchor-id="sec-ts-units"><span class="header-section-number">B.6</span> Units and measurement</h2>
+<section id="sec-ts-units-degrees" class="level3" data-number="B.6.1">
+<h3 data-number="B.6.1" class="anchored" data-anchor-id="sec-ts-units-degrees"><span class="header-section-number">B.6.1</span> Distances and areas in degrees</h3>
+<p><strong>What you see.</strong> A 500-meter <span class="glossary-term" data-def="gloss-buffer" data-term="buffer">buffer</span> covers the whole state, or the whole planet. A <em>Distance</em> field is full of numbers like 0.0047. An area field has tiny decimals. Areas you calculated disagree with the official figures.</p>
+<p><strong>Why it happens.</strong> Tools measure in the <strong>units of the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span>’s <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span></strong>. If the layer is in <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> (a <span class="glossary-term" data-def="gloss-geographic-coordinate-system-gcs" data-term="geographic coordinate system (GCS)">geographic coordinate system</span>), the units are <strong>degrees</strong>, and “500” means 500 degrees, more than the circumference of the Earth. A degree isn’t a fixed distance, so degrees can’t be converted to meters with one number (<a href="./chapters/spatial-joins.html#sec-sj-crs">Chapter 7</a>). Setting the <em>map’s</em> CRS doesn’t help: tools read the <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> stored in the layer, not the ones drawn on screen.</p>
+<p><strong>How to fix it.</strong> Project the layers into a <span class="glossary-term" data-def="gloss-projected-coordinate-system" data-term="projected coordinate system">projected CRS</span> with meters or feet, suited to your area: <span class="glossary-term" data-def="gloss-state-plane-coordinate-system-spcs" data-term="State Plane Coordinate System (SPCS)">NC State Plane</span> (EPSG:32119, meters) or <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 17N (EPSG:26917) for North Carolina (<a href="./chapters/map-projections.html#sec-choosing">Chapter 4</a>). Then run the tool again.</p>
+<ul>
+<li><strong><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>.</strong> <strong><span class="glossary-term" data-def="gloss-reproject" data-term="reproject">Reproject Layer</span></strong>, then buffer the projected layer. The Buffer tool warns when the distance is in degrees: watch for the unit next to the distance box. In the <span class="glossary-term" data-def="gloss-field-calculator" data-term="field calculator">Field Calculator</span>, <code>$area</code> and <code>$length</code> measure on the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> in the units set in <strong>Project ▸ Properties ▸ General</strong>, while <code>area(@geometry)</code> and <code>length(@geometry)</code> measure in the layer’s own CRS units.</li>
+<li><strong><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</strong> Use <strong>Project</strong>. Pro’s Buffer tool lets you type a distance with its unit (such as <em>500 Meters</em>) and buffers geodesically when the data are in a geographic coordinate system, so check the <em>Method</em> parameter. For areas and lengths, use <strong>Calculate Geometry <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">Attributes</span></strong> and choose the units and coordinate system, or a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> measure.</li>
+</ul>
+<p>Areas also depend on the <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span>: an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area" data-term="equal-area">equal-area projection</span> gives true areas; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span> exaggerates them badly away from the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span> (<a href="./chapters/map-projections.html#sec-distortion">Chapter 4</a>).</p>
+</section>
+<section id="sec-ts-nodata" class="level3" data-number="B.6.2">
+<h3 data-number="B.6.2" class="anchored" data-anchor-id="sec-ts-nodata"><span class="header-section-number">B.6.2</span> Raster NoData</h3>
+<p><strong>What you see.</strong> A <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> has a black, white, or gray frame around it, or black corners after it was reprojected or clipped. Or the raster’s statistics are wrong: the minimum elevation is 0 in the mountains, or −9999, or −3.4 × 10<sup>38</sup>. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">Map algebra</span> output has holes where you expected values.</p>
+<p><strong>Why it happens.</strong> Every cell must hold a value, so cells with no data hold a special <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nodata" data-term="NoData">NoData</span></strong> code (<a href="./chapters/raster.html#sec-raster-basics">Chapter 17</a>). If the raster’s NoData value isn’t set, the software treats the code as real data, draws it as a frame, and includes it in statistics. The opposite problem is NoData spreading: in map algebra, any cell that is NoData in <em>any</em> input is NoData in the output.</p>
+<p><strong>How to fix it.</strong> Find the code the frame or the odd minimum is using (click a frame cell with the Identify tool), then declare it as NoData.</p>
+<ul>
+<li><strong>QGIS.</strong> For display only: <strong>Layer Properties ▸ Transparency ▸ Additional no data value</strong>. To set it in the file: <strong>Raster ▸ Conversion ▸ Translate (Convert Format)</strong>, and set <em>Assign a specified NoData value to output bands</em>. Fill small holes with <strong>Fill NoData</strong> (in Raster analysis).</li>
+<li><strong>ArcGIS Pro.</strong> For display: in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-symbology" data-term="symbology">Symbology</span></strong>, set the <em>Display background value</em> or the NoData color. To set it in the data: <strong>Set Raster Properties</strong> (the <em>NoData</em> parameter), or <strong>Copy Raster</strong> with a <em>NoData Value</em>. Fill holes with <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">Focal Statistics</span></strong> or <strong>Elevation Void Fill</strong> for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEMs</span> (<a href="./chapters/digital-elevation-models.html">Chapter 13</a>).</li>
+</ul>
+<p>When rasters are combined, also check that they have the same <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span></strong>, <strong>extent</strong>, and <strong>CRS</strong>; otherwise, outputs are clipped to their overlap or resampled in ways you didn’t choose (<a href="./chapters/raster.html#sec-combining-rasters">Chapter 17</a>).</p>
+</section>
+</section>
+<section id="sec-ts-files" class="level2" data-number="B.7">
+<h2 data-number="B.7" class="anchored" data-anchor-id="sec-ts-files"><span class="header-section-number">B.7</span> Names, files, and folders</h2>
+<section id="sec-ts-names" class="level3" data-number="B.7.1">
+<h3 data-number="B.7.1" class="anchored" data-anchor-id="sec-ts-names"><span class="header-section-number">B.7.1</span> Field and file names</h3>
+<p><strong>What you see.</strong> After exporting to a <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">shapefile</span>, <code>POPULATION_2020</code> has become <code>POPULATIO</code> or <code>POPULATION</code>, and two fields have names like <code>POP_2020</code> and <code>POP_2020_1</code>. Or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> refuses an output name with <code>ERROR 000354: The name contains invalid characters</code>.</p>
+<p><strong>Why it happens.</strong> Shapefile field names can be at most <strong>10 characters</strong> long (<a href="./chapters/what-is-geographic-data.html#sec-stored">Chapter 2</a>). Both programs shorten longer names when saving to a shapefile. <span class="glossary-term" data-def="gloss-geodatabase" data-term="geodatabase">Geodatabase</span> <span class="glossary-term" data-def="gloss-feature-class" data-term="feature class">feature classes</span> and field names have their own rules: they must start with a letter, and contain only letters, numbers, and underscores, with no spaces, hyphens, or periods. Names starting with a number, such as <code>2020_pop</code>, fail in many tools.</p>
+<p><strong>How to fix it.</strong> Use short, plain names everywhere: <code>pop2020</code>, <code>med_inc</code>, <code>nc_counties</code>. Letters, numbers, and underscores; start with a letter; no spaces. Better still, save to a <strong><span class="glossary-term" data-def="gloss-geopackage" data-term="GeoPackage">GeoPackage</span></strong> (<span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>) or a <strong>file geodatabase</strong> (ArcGIS Pro), which allow longer field names. To rename fields, use <strong>Refactor Fields</strong> or <strong>Rename Field</strong> in QGIS, or <strong>Alter Field</strong> in ArcGIS Pro. The same naming rules are good practice for files and folders (see the <a href="./file-management.html#sec-fm-folders">File Management appendix</a>).</p>
+</section>
+<section id="sec-ts-outputs" class="level3" data-number="B.7.2">
+<h3 data-number="B.7.2" class="anchored" data-anchor-id="sec-ts-outputs"><span class="header-section-number">B.7.2</span> Lost outputs</h3>
+<p><strong>What you see.</strong> A <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> you made yesterday is gone. Or a tool finished, but you can’t find where it saved the result.</p>
+<p><strong>Why it happens.</strong> In <strong>QGIS</strong>, Processing tools save to a <strong>temporary layer</strong> by default, kept only in memory and marked with a chip icon in the Layers panel. Temporary layers disappear when you close QGIS (<a href="./chapters/qgis.html">Chapter 22</a>). In <strong>ArcGIS Pro</strong>, outputs go to the project’s <strong>default geodatabase</strong> (a <code>.gdb</code> folder inside the project folder) unless you choose another location. Its files can’t be seen as separate files in File Explorer.</p>
+<p><strong>How to fix it.</strong></p>
+<ul>
+<li><strong>QGIS.</strong> Right-click a temporary layer ▸ <strong>Make Permanent</strong> to save it to a file before you close QGIS. In each tool, click the <code>…</code> next to the output and choose <strong>Save to File</strong> or <strong>Save to GeoPackage</strong>. QGIS warns you about temporary layers when you close the project; don’t click past the warning.</li>
+<li><strong>ArcGIS Pro.</strong> Look in the <strong>Catalog</strong> pane ▸ <strong><span class="glossary-term" data-def="gloss-database" data-term="database">Databases</span></strong>, in the project’s default geodatabase. The <strong>History</strong> pane shows the full output path of every tool you ran. To export a layer to a shapefile or another folder, use <strong>Export Features</strong>.</li>
+</ul>
+</section>
+<section id="sec-ts-locks" class="level3" data-number="B.7.3">
+<h3 data-number="B.7.3" class="anchored" data-anchor-id="sec-ts-locks"><span class="header-section-number">B.7.3</span> Locked files and cloud folders</h3>
+<p><strong>What you see.</strong> ArcGIS Pro reports <code>ERROR 000464: Cannot get exclusive schema lock</code> or <code>ERROR 000725: Dataset already exists</code>. QGIS reports that a GeoPackage <em>database is locked</em>, or that it can’t overwrite or delete a file. Files go missing, appear twice (“roads (1).shp”), or a geodatabase becomes corrupted, in a OneDrive, Dropbox, iCloud, or Google Drive folder.</p>
+<p><strong>Why it happens.</strong></p>
+<ul>
+<li><strong>Another program has the file open.</strong> The same layer is open in ArcGIS Pro and QGIS at once, in two copies of the same program, in Excel (a <span class="glossary-term" data-def="gloss-csv" data-term="CSV">CSV</span>), or in an editing session. Programs lock files while they use them. ArcGIS Pro also leaves small <code>.lock</code> files in geodatabases while they are open.</li>
+<li><strong>The output already exists.</strong> By default, ArcGIS Pro won’t overwrite an existing dataset.</li>
+<li><strong>A cloud service is syncing the files.</strong> Cloud folders upload each file as it changes. A geodatabase or shapefile is many small files that change together, and syncing them one by one, or downloading them only when opened (“files on demand”), can lock, duplicate, or corrupt them.</li>
+</ul>
+<p><strong>How to fix it.</strong></p>
+<ul>
+<li>Close the data in every other program, stop editing (<strong>Save Edits</strong> and <strong>Toggle Editing</strong> off in QGIS, <strong>Edit ▸ Save</strong> and close the editing session in ArcGIS Pro), and try again. If that fails, close and reopen the program.</li>
+<li><strong>ArcGIS Pro, “already exists.”</strong> Give the output a new name, or delete the old one. To allow overwriting, check <strong>Project ▸ Options ▸ <span class="glossary-term" data-def="gloss-geoprocessing" data-term="geoprocessing">Geoprocessing</span> ▸ Allow geoprocessing tools to overwrite existing datasets</strong>.</li>
+<li><strong>Cloud folders.</strong> Work on a copy in a local folder that isn’t synced, such as <code>C:\GIS\</code> on Windows or a <code>GIS</code> folder in your home folder on a Mac, and copy the finished project back. If you must work in a synced folder, mark it <em>Always keep on this device</em>, and pause syncing while you work. The <a href="./file-management.html#sec-fm-folders">File Management appendix</a> covers where to keep project folders.</li>
+</ul>
+<p>Never delete <code>.lock</code> files by hand while a program is running. Close the program, and they go away.</p>
+</section>
+<section id="sec-ts-paths" class="level3" data-number="B.7.4">
+<h3 data-number="B.7.4" class="anchored" data-anchor-id="sec-ts-paths"><span class="header-section-number">B.7.4</span> Permissions, paths, and special characters</h3>
+<p><strong>What you see.</strong> A tool fails with <code>ERROR 000210: Cannot create output</code>, “permission denied,” “access is denied,” or a general failure, though the inputs look fine. Or QGIS on a Mac can’t see or open files on your Desktop, in Documents, or in Downloads.</p>
+<p><strong>Why it happens.</strong></p>
+<ul>
+<li><strong>No permission to write.</strong> The output is going to a folder you can’t write to: <code>C:\Program Files</code>, the root of <code>C:\</code>, a read-only network drive, a lab computer’s protected folder, or a folder that requires administrator rights.</li>
+<li><strong>macOS privacy settings.</strong> macOS asks before an app may read your Desktop, Documents, or Downloads folders. If you clicked <em>Don’t Allow</em>, QGIS can’t see your files there.</li>
+<li><strong>Long paths.</strong> Windows has a limit of 260 characters for a full path. Deeply nested folders with long names, such as <code>C:\Users\…\OneDrive - University of North Carolina at Chapel Hill\Courses\GEOG 370\Labs\Lab 6 Table Joins\Data\…</code>, can exceed it, and some tools fail without saying why.</li>
+<li><strong>Spaces and special characters.</strong> Many tools, especially older <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> tools, fail on paths with spaces, accented letters, or characters such as <code>#</code>, <code>&amp;</code>, <code>(</code>, or <code>'</code>. Older <span class="glossary-term" data-def="gloss-esri" data-term="Esri">Esri</span> raster formats limit names to 13 characters, with no spaces.</li>
+</ul>
+<p><strong>How to fix it.</strong> Keep <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> work in a short, simple path: <code>C:\GIS\geog370\lab06\</code> on Windows, or <code>~/GIS/geog370/lab06/</code> on a Mac, with no spaces or special characters in any folder or file name. Write outputs to that folder, or to the project’s geodatabase.</p>
+<ul>
+<li><strong>On a Mac,</strong> open <strong>System Settings ▸ Privacy &amp; Security ▸ Files and Folders</strong> (or <em>Full Disk Access</em>), and allow QGIS to use the folders it needs. Then restart QGIS.</li>
+<li><strong>On a lab computer,</strong> save to the folder your instructor or the lab tells you to use, not the desktop or the program’s folder, and copy your work to your own storage before you log off.</li>
+</ul>
+</section>
+</section>
+<section id="sec-ts-other" class="level2" data-number="B.8">
+<h2 data-number="B.8" class="anchored" data-anchor-id="sec-ts-other"><span class="header-section-number">B.8</span> Getting data and software to work</h2>
+<section id="sec-ts-geocoding" class="level3" data-number="B.8.1">
+<h3 data-number="B.8.1" class="anchored" data-anchor-id="sec-ts-geocoding"><span class="header-section-number">B.8.1</span> Geocoding misses</h3>
+<p><strong>What you see.</strong> Many addresses come back <strong>unmatched</strong> or <strong>tied</strong>, or matched addresses land at the center of a ZIP Code or city instead of on the street.</p>
+<p><strong>Why it happens.</strong> A geocoder matches each address against a reference file and scores each candidate (<a href="./chapters/geocoding-georeferencing.html#sec-geocoding">Chapter 15</a>). Addresses fail when they don’t agree with the reference: misspellings, missing street types, abbreviations the geocoder doesn’t know, apartment and suite numbers in the street field, PO Boxes and rural routes (which aren’t places on a street), new streets not yet in the reference file, and ZIP Codes that lost a leading zero. An address that matches only to a ZIP Code or city is placed at that area’s center, which can be kilometers from the real location.</p>
+<p><strong>How to fix it.</strong></p>
+<ul>
+<li><strong>Clean the table before <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geocoding" data-term="geocoding">geocoding</span>.</strong> Put the street address, city, state, and ZIP Code in separate fields; keep ZIP Codes as text; move unit numbers to their own field; fix obvious typos.</li>
+<li><strong>Check the match type</strong>, not just whether a match was made. Keep only street-address matches for point-level analysis, and report how many were coarser.</li>
+<li><strong>Review unmatched and tied addresses by hand.</strong> In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, use the <strong>Rematch Addresses</strong> pane after <strong>Geocode Table</strong>. With the Census Geocoder, correct the failed rows and run them again. <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> has no geocoder of its own for tables; use the Census Geocoder, or a plugin such as MMQGIS, and bring the results in as points (<a href="#sec-ts-xy" class="quarto-xref"><span>Section B.3.2</span></a>).</li>
+<li><strong>Report the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-match-rate" data-term="match rate">match rate</span></strong> with any map or analysis of geocoded data.</li>
+</ul>
+<p>In ArcGIS Pro, geocoding a table with the ArcGIS World Geocoding Service uses your organization’s <strong>credits</strong>. Geocode a small test first, and ask your instructor which geocoder to use for course work.</p>
+</section>
+<section id="sec-ts-license" class="level3" data-number="B.8.2">
+<h3 data-number="B.8.2" class="anchored" data-anchor-id="sec-ts-license"><span class="header-section-number">B.8.2</span> Licenses and sign-in</h3>
+<p><strong>What you see.</strong> ArcGIS Pro won’t start, asks you to sign in again, or reports <code>ERROR 000824: The tool is not licensed</code>. A tool you see in a tutorial is missing or grayed out.</p>
+<p><strong>Why it happens.</strong> ArcGIS Pro checks your license when it starts, through your <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-online" data-term="ArcGIS Online">ArcGIS Online</span> account (<a href="./chapters/arcgis-pro.html#sec-arcgis-license">Chapter 23</a>). Some tools, such as most <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> and surface tools, need an <strong>extension</strong>, such as Spatial Analyst or 3D Analyst, that must be included in your license. Tutorials may also assume a higher license level (Standard or Advanced) than yours. ArcGIS Pro runs only on Windows.</p>
+<p><strong>How to fix it.</strong></p>
+<ul>
+<li><strong>Sign-in problems.</strong> Check your internet connection, sign out and back in with your university account (<strong>Project ▸ Portals</strong>, or the sign-in name at the top right), and restart Pro. A license can be taken offline for work without the internet; ask your instructor before you need it.</li>
+<li><strong>Tool not licensed.</strong> Open <strong>Project ▸ Licensing</strong> to see your license level and which extensions are on. If the extension you need isn’t listed, ask your instructor or the university’s <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> license administrator.</li>
+<li><strong>On a Mac,</strong> use a Windows virtual machine or the university’s virtual computer lab for ArcGIS Pro, or do the work in QGIS, which runs on macOS and needs no license.</li>
+</ul>
+<p>QGIS needs no license. When it misbehaves after a plugin or a setting change, start it with a fresh <strong>user profile</strong> (<strong>Settings ▸ User Profiles ▸ New Profile</strong>), or disable recently added plugins in <strong>Plugins ▸ Manage and Install Plugins</strong> (<a href="./chapters/qgis.html">Chapter 22</a>).</p>
+</section>
+</section>
+<section id="sec-ts-summary" class="level2" data-number="B.9">
+<h2 data-number="B.9" class="anchored" data-anchor-id="sec-ts-summary"><span class="header-section-number">B.9</span> Summary</h2>
+<ul>
+<li>Most <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> problems come from a short list of causes: <strong><span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinate systems</span></strong>, <strong>file paths and zip files</strong>, <strong><span class="glossary-term" data-def="gloss-data-type" data-term="data type">field types</span> and key values</strong>, <strong>selections left active</strong>, <strong>units</strong>, and <strong>locked or synced files</strong>.</li>
+<li>When a <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> is in the wrong place, check its <span class="glossary-term" data-def="gloss-coordinate-reference-system-crs" data-term="coordinate reference system (CRS)">CRS</span>. <strong>Define</strong> the CRS the data are in; <strong>project</strong> to the CRS you want.</li>
+<li>When a join returns NULLs, compare the keys’ <strong>field types</strong> and <strong>values</strong> character by character. Keep ID codes as text.</li>
+<li>Measure distances and areas in a <strong>projected</strong> CRS, and set <strong><span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span></strong> on <span class="glossary-term" data-def="gloss-raster" data-term="raster">rasters</span> before you analyze them.</li>
+<li>Keep each project in one local folder with a short path and plain names, save outputs to files, and unzip data before using it.</li>
+</ul>
+</section>
+<section id="sec-ts-further-reading" class="level2" data-number="B.10">
+<h2 data-number="B.10" class="anchored" data-anchor-id="sec-ts-further-reading"><span class="header-section-number">B.10</span> Further reading and online resources</h2>
+<section id="help-for-the-software" class="level3" data-number="B.10.1">
+<h3 data-number="B.10.1" class="anchored" data-anchor-id="help-for-the-software"><span class="header-section-number">B.10.1</span> Help for the software</h3>
+<ul>
+<li><span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> Documentation, <em>QGIS User Guide</em>: <a href="https://docs.qgis.org/latest/en/docs/user_manual/" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/</a>.</li>
+<li>QGIS Documentation, <em>Processing algorithms</em> (Check Validity, Fix Geometries, Repair <span class="glossary-term" data-def="gloss-shapefile" data-term="shapefile">Shapefile</span>, and others): <a href="https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/index.html" class="uri">https://docs.qgis.org/latest/en/docs/user_manual/processing_algs/qgis/index.html</a>.</li>
+<li><span class="glossary-term" data-def="gloss-esri" data-term="Esri">Esri</span>, <em><span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> help</em>: <a href="https://pro.arcgis.com/en/pro-app/latest/help/main/welcome-to-the-arcgis-pro-app-help.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/help/main/welcome-to-the-arcgis-pro-app-help.htm</a>.</li>
+<li>Esri, <em><span class="glossary-term" data-def="gloss-geoprocessing" data-term="geoprocessing">Geoprocessing tool</span> errors and warnings</em> (look up any six-digit error code): <a href="https://pro.arcgis.com/en/pro-app/latest/tool-reference/tool-errors-and-warnings/geoprocessing-tool-errors-and-warnings.htm" class="uri">https://pro.arcgis.com/en/pro-app/latest/tool-reference/tool-errors-and-warnings/geoprocessing-tool-errors-and-warnings.htm</a>.</li>
+</ul>
+</section>
+<section id="asking-for-help" class="level3" data-number="B.10.2">
+<h3 data-number="B.10.2" class="anchored" data-anchor-id="asking-for-help"><span class="header-section-number">B.10.2</span> Asking for help</h3>
+<ul>
+<li><span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Stack Exchange, a question-and-answer site for GIS users: <a href="https://gis.stackexchange.com" class="uri">https://gis.stackexchange.com</a>.</li>
+<li>Esri Community, forums for ArcGIS users: <a href="https://community.esri.com" class="uri">https://community.esri.com</a>.</li>
+<li>QGIS, community support and mailing lists: <a href="https://qgis.org/resources/support/" class="uri">https://qgis.org/resources/support/</a>.</li>
+</ul>
+</section>
+<section id="formats-and-coordinate-systems" class="level3" data-number="B.10.3">
+<h3 data-number="B.10.3" class="anchored" data-anchor-id="formats-and-coordinate-systems"><span class="header-section-number">B.10.3</span> Formats and coordinate systems</h3>
+<ul>
+<li><em>Switch from Shapefile</em>, on the limits of the shapefile: <a href="http://switchfromshapefile.org" class="uri">http://switchfromshapefile.org</a>.</li>
+<li>EPSG.io, to look up a <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinate system</span> by its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-epsg-code" data-term="EPSG code">EPSG code</span> or name: <a href="https://epsg.io" class="uri">https://epsg.io</a>.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
+elevation. Layers for the same area stack on top of each other to make a
+map.</span>
+<span id="gloss-buffer">The region within a specified distance of a point, line, or polygon.</span>
+<span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
+<span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
+<span id="gloss-csv">A plain-text table in which values are separated by commas, one record
+per line.</span>
+<span id="gloss-shapefile">A common vector format from Esri that stores one layer in several files
+with the same name: .shp (geometry), .shx (index), and .dbf (attributes)
+are required, and .prj holds the coordinate system.</span>
+<span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
+year it was built. Attributes are stored in a table with one row per
+feature.</span>
+<span id="gloss-spatial-join">A join that matches the features of two layers by location instead of by
+a shared key, then appends attributes from one to the other.</span>
+<span id="gloss-raster">A data model that stores the world as a regular grid of equal-sized
+cells, each holding one value. Best for continuous data and imagery.</span>
+<span id="gloss-database">An organized collection of tables, usually stored and managed by a
+database management system.</span>
+<span id="gloss-coordinate-system">A system of numbers, such as latitude and longitude, that gives every
+location a unique position so layers line up with each other.</span>
+<span id="gloss-coordinate-reference-system-crs">The full description of how coordinates relate to the Earth: a datum,
+plus a projection with its parameters, plus units.</span>
+<span id="gloss-esri">The company that makes ArcGIS, founded in 1969 by Jack and Laura
+Dangermond in Redlands, California.</span>
+<span id="gloss-reproject">To convert a layer’s coordinates from one CRS to another and save the
+result. Defining a projection, by contrast, only labels what the
+coordinates already are.</span>
+<span id="gloss-geodetic-datum">A model that fixes an ellipsoid’s size, shape, and position relative to
+the Earth, realized by a network of control points, so latitude and
+longitude point to real places. Examples are NAD27, NAD83, and WGS84.</span>
+<span id="gloss-longitude">The angle east or west of the prime meridian, from 0° at Greenwich to
+180° east or west.</span>
+<span id="gloss-latitude">The angle north or south of the equator, from 0° at the equator to 90°
+at the poles.</span>
+<span id="gloss-universal-transverse-mercator-utm">A system of 60 zones, each 6° of longitude wide, each a secant
+Transverse Mercator projection in meters. North Carolina spans zones 17N
+and 18N.</span>
+<span id="gloss-state-plane-coordinate-system-spcs">A U.S. system of about 120 zones following state and county lines, built
+for surveyors, with error held to 1 part in 10,000. North Carolina has
+one zone (EPSG:32119 in meters, 2264 in feet).</span>
+<span id="gloss-projected-coordinate-system">A coordinate system that gives positions as <em>x, y</em> in meters or
+feet, on a map projection built on a datum, such as UTM or State Plane.</span>
+<span id="gloss-map-projection">A mathematical method for flattening the round Earth onto a flat map.
+Every projection distorts area, shape, distance, or direction in some
+way.</span>
+<span id="gloss-metadata">Data about data: who made a dataset, when, how, in what coordinate
+system, and how accurate it is.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons, each
+defined by x, y coordinates and linked to its attributes. Best for
+discrete objects.</span>
+<span id="gloss-degrees-minutes-and-seconds-dms">Latitude or longitude written in degrees, minutes (1/60 of a degree),
+and seconds (1/3,600 of a degree), with a hemisphere letter, such as 79°
+03′ 21″ W.</span>
+<span id="gloss-decimal-degrees-dd">Latitude or longitude written as one signed number, such as −79.0558.
+Negative numbers are south latitudes and west longitudes.</span>
+<span id="gloss-geographic-coordinate-system-gcs">A coordinate system that gives positions as latitude and longitude, in
+degrees, on a datum. EPSG:4326 (WGS84) and 4269 (NAD83) are examples.</span>
+<span id="gloss-field-calculator">A tool that computes values and writes them into a field, for every
+record or for the selected records only.</span>
+<span id="gloss-nad27">The North American Datum of 1927. It used the Clarke 1866 ellipsoid and
+an origin at Meades Ranch, Kansas.</span>
+<span id="gloss-nad83">The North American Datum of 1983, an earth-centered datum on the GRS 80
+ellipsoid, fixed to the North American plate. The datum of most U.S.
+government GIS data.</span>
+<span id="gloss-wgs84">The World Geodetic System of 1984, the global, earth-centered datum used
+by GPS. It differs from NAD83 by about 1 to 2 meters in North America.</span>
+<span id="gloss-datum-transformation">Equations or a grid of measured shifts that convert coordinates from one
+datum to another.</span>
+<span id="gloss-geopackage">An open file format (.gpkg) from the Open Geospatial Consortium that
+stores many vector and raster layers in a single file. It is QGIS’s
+default format.</span>
+<span id="gloss-feature-class">Esri’s term for a vector layer stored in a geodatabase: a set of
+features with the same geometry type and fields.</span>
+<span id="gloss-geodatabase">Esri’s format for storing feature classes, tables, and rasters together.
+A file geodatabase is a folder ending in .gdb.</span>
+<span id="gloss-data-type">How a field is stored, such as text, integer, double, or date. It limits
+what the field can hold.</span>
+<span id="gloss-geoid">The Census Bureau’s identifier for a geographic area, made by stringing
+FIPS codes together. A tract GEOID has 11 characters.</span>
+<span id="gloss-fips-code">A numeric code the U.S. government assigns to each state, county, and
+other area, such as 37 for North Carolina and 37135 for Orange County.</span>
+<span id="gloss-census-tract">A relatively permanent subdivision of a county with 1,200 to 8,000
+people, about 4,000 on average.</span>
+<span id="gloss-double">A 64-bit data type for decimal numbers, with about 15 significant
+digits. Float is the 32-bit version, with about 7.</span>
+<span id="gloss-cardinality">How many records in one table match each record in another: one-to-one,
+many-to-one, one-to-many, or many-to-many.</span>
+<span id="gloss-one-to-one">Each destination record matches exactly one source record, and the other
+way around.</span>
+<span id="gloss-one-to-many">One destination record matches many source records. Summarize the source
+first, or use a relate.</span>
+<span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
+last points are the same, such as a lake, a park, or a county.</span>
+<span id="gloss-spatial-predicate">A rule that tests a spatial relationship between two geometries, such as
+intersects, contains, within, or touches.</span>
+<span id="gloss-geoprocessing">Running a GIS tool on spatial data to make new data, such as buffering,
+clipping, or overlaying layers.</span>
+<span id="gloss-topology">The recorded connections between features, such as which polygons share
+an edge and which lines meet at a node. It keeps neighbors from having
+gaps or overlaps.</span>
+<span id="gloss-vertex">An intermediate point where a line or polygon boundary changes
+direction.</span>
+<span id="gloss-digitize">To create vector features by drawing them, clicking each point or vertex
+on a map or image.</span>
+<span id="gloss-ellipsoid">A smooth mathematical model of the Earth’s shape: an ellipse rotated
+about its polar axis, wider at the equator than from pole to pole.
+Examples are Clarke 1866, GRS 80, and WGS 84.</span>
+<span id="gloss-geodesic-distance">Distance measured along the curved surface of the ellipsoid, rather than
+on a flat projected map.</span>
+<span id="gloss-equal-area">A projection that keeps relative area true. Use one to measure or
+compare areas, or to map density.</span>
+<span id="gloss-web-mercator">The Mercator variant used by nearly every web map (EPSG:3857). Good for
+display, never for measuring distance or area.</span>
+<span id="gloss-equator">The parallel halfway between the poles, at 0° latitude. It is the only
+parallel that is a great circle.</span>
+<span id="gloss-map-algebra">Math on rasters, cell by cell, such as adding two grids or finding every
+cell where slope is under 10 percent.</span>
+<span id="gloss-nodata">A code meaning a raster cell has no value. Any map algebra operation
+that touches NoData outputs NoData, and statistics skip it.</span>
+<span id="gloss-symbology">The rules that control how a layer is drawn: its symbols, colors, sizes,
+and classes.</span>
+<span id="gloss-neighborhood-function">A raster function that computes a statistic from a window of cells
+around each cell and writes it to the center cell.</span>
+<span id="gloss-digital-elevation-model">A raster whose cell values are elevations of the ground surface.</span>
+<span id="gloss-cell-size">The real-world length of one side of a raster cell, such as 30 meters.
+Smaller cells give finer resolution and larger files.</span>
+<span id="gloss-geocoding">Turning an address or place name into coordinates, so it can be put on a
+map.</span>
+<span id="gloss-match-rate">The share of addresses in a table that were successfully geocoded.</span>
+<span id="gloss-arcgis-online">Esri’s system for making and sharing maps and layers on the web.</span>
+<span id="gloss-epsg-code">A number that identifies a coordinate reference system in the EPSG
+registry, such as 4326 for WGS84 or 32119 for North Carolina State
+Plane.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+/* GEOG 370 accessibility additions (marked "a11y" below): each select and
+   fill-in box gets an aria-label from its question text, and right/wrong
+   feedback is also given as hidden text in a polite live region, so screen
+   readers hear it (the colors and the CSS check/cross icons are visual only). */
+
+/* a11y: the question text around a control, with each control read as "blank". */
+webex_label = function(ctl) {
+  var box = ctl.closest("li, p, td, div") || ctl.parentElement;
+  var ctls = box.querySelectorAll(".webex-select, .webex-solveme");
+  var clone = box.cloneNode(true);
+  clone.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c, i) {
+    /* One control: the question alone. Several: number the blanks. */
+    if (ctls.length === 1) { c.replaceWith(""); return; }
+    var n = "blank " + (i + 1);
+    c.replaceWith(ctls[i] === ctl ? "(" + n + ", this answer)" : "(" + n + ")");
+  });
+  clone.querySelectorAll(".webex-icon, .webex-solution, ul, ol").forEach(function(c) { c.remove(); });
+  var text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text || "Answer";
+}
+
+/* a11y: say whether the answer is right. state: "correct", "incorrect" or "". */
+webex_status = function(ctl, state) {
+  var icon = ctl.nextElementSibling;
+  if (!icon || !icon.classList.contains("webex-icon")) return;
+  var live = icon.querySelector(".webex-sr");
+  if (!live) return;
+  var text = state === "correct" ? "Correct" : state === "incorrect" ? "Incorrect" : "";
+  if (live.textContent !== text) live.textContent = text;
+}
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  /* a11y: while typing, only announce a right answer; on change, either. */
+  var state = cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "";
+  if (state === "correct" || (e && e.type === "change") || state === "") webex_status(this, state);
+
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+  webex_status(this, cl.contains("webex-correct") ? "correct" :
+    cl.contains("webex-incorrect") ? "incorrect" : "");
+
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+    /* a11y: name the box after its question */
+    if (!solveme[i].hasAttribute("aria-label") && !solveme[i].labels.length) {
+      solveme[i].setAttribute("aria-label", webex_label(solveme[i]));
+    }
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    /* a11y: name the select after its question */
+    if (!selects[i].hasAttribute("aria-label") && !selects[i].labels.length) {
+      selects[i].setAttribute("aria-label", webex_label(selects[i]));
+    }
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'><span class='webex-sr visually-hidden' aria-live='polite'></span></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog370.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<!--
+  Accessibility fixes for Quarto's own page parts (every page).
+
+  1. Collapsible callouts (`collapse="true"`, e.g. the Solution boxes in
+     Spatial Joins): Quarto's toggle is a plain <div>, so it can't be reached
+     with Tab or opened with Enter/Space. Make it a focusable button, and drop
+     its aria-label ("Toggle callout"), which hid the callout's title.
+  2. Wide tables: wrap each table in a scroll box so that on a phone only the
+     table scrolls sideways, not the whole page (WCAG 1.4.10). A box that does
+     scroll is focusable and labeled, so keyboard users can scroll it too.
+     Long bare URLs and inline code may break anywhere, and self-check
+     dropdowns are no wider than the screen, for the same reason.
+-->
+<style>
+  .sds-table-scroll { overflow-x: auto; max-width: 100%; }
+  main a, main :not(pre) > code { overflow-wrap: anywhere; }
+  main :not(pre) > code { white-space: pre-wrap; }
+  main .webex-select { max-width: 100%; }
+  .page-navigation > div { min-width: 0; }
+  .page-navigation .nav-page a { overflow-wrap: anywhere; }
+  .sds-table-scroll:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+  .callout-header[role="button"]:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+</style>
+<script>
+(function () {
+  // 1. Collapsible callouts
+  document.querySelectorAll('.callout-header[data-bs-toggle="collapse"]').forEach(function (h) {
+    h.setAttribute("role", "button");
+    h.setAttribute("tabindex", "0");
+    h.removeAttribute("aria-label");
+    h.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); h.click(); }
+    });
+  });
+
+  // 2. Wide tables
+  var boxes = [];
+  document.querySelectorAll("main table").forEach(function (t) {
+    var p = t.parentElement;
+    if (p.classList.contains("sds-table-scroll") || p.classList.contains("table-responsive")) return;
+    var box = document.createElement("div");
+    box.className = "sds-table-scroll";
+    t.parentNode.insertBefore(box, t);
+    box.appendChild(t);
+    boxes.push(box);
+  });
+  function update() {
+    boxes.forEach(function (box) {
+      var scrolls = box.scrollWidth > box.clientWidth + 1;
+      if (scrolls && !box.hasAttribute("tabindex")) {
+        var cap = box.querySelector("caption");
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        box.setAttribute("aria-label", cap ? cap.textContent.trim() : "Table (scrolls sideways)");
+      } else if (!scrolls && box.hasAttribute("tabindex")) {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  update();
+  window.addEventListener("resize", update);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./file-management.html" class="pagination-link" aria-label="File Management for GIS">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">File Management for GIS</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./glossary.html" class="pagination-link" aria-label="Glossary">
+        <span class="nav-page-text">Glossary</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
