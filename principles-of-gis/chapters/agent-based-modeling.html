@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Agent-Based Modeling – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/remote-sensing.html" rel="next">
+<link href="../chapters/spatial-diffusion.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-6.html">Unit 6: Modeling processes and remote sensing</a></li><li class="breadcrumb-item"><a href="../chapters/agent-based-modeling.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-abm-emergence" id="toc-sec-abm-emergence" class="nav-link active" data-scroll-target="#sec-abm-emergence"><span class="header-section-number">15.1</span> Complex systems and emergence</a></li>
+  <li><a href="#sec-abm-anatomy" id="toc-sec-abm-anatomy" class="nav-link" data-scroll-target="#sec-abm-anatomy"><span class="header-section-number">15.2</span> The anatomy of an agent-based model</a></li>
+  <li><a href="#sec-abm-classic" id="toc-sec-abm-classic" class="nav-link" data-scroll-target="#sec-abm-classic"><span class="header-section-number">15.3</span> Classic models</a></li>
+  <li><a href="#sec-abm-gis" id="toc-sec-abm-gis" class="nav-link" data-scroll-target="#sec-abm-gis"><span class="header-section-number">15.4</span> Coupling agents to GIS data</a></li>
+  <li><a href="#sec-abm-applications" id="toc-sec-abm-applications" class="nav-link" data-scroll-target="#sec-abm-applications"><span class="header-section-number">15.5</span> Applications</a></li>
+  <li><a href="#sec-abm-odd" id="toc-sec-abm-odd" class="nav-link" data-scroll-target="#sec-abm-odd"><span class="header-section-number">15.6</span> Describing a model: the ODD protocol</a></li>
+  <li><a href="#sec-abm-vv" id="toc-sec-abm-vv" class="nav-link" data-scroll-target="#sec-abm-vv"><span class="header-section-number">15.7</span> Is the model right?</a></li>
+  <li><a href="#sec-abm-stochastic" id="toc-sec-abm-stochastic" class="nav-link" data-scroll-target="#sec-abm-stochastic"><span class="header-section-number">15.8</span> Stochasticity, repeated runs, and sensitivity</a></li>
+  <li><a href="#sec-abm-compare" id="toc-sec-abm-compare" class="nav-link" data-scroll-target="#sec-abm-compare"><span class="header-section-number">15.9</span> ABM, cellular automata, and equation-based models</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">15.10</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">15.11</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">15.12</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">15.13</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">15.13.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">15.13.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">15.13.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-6.html">Unit 6: Modeling processes and remote sensing</a></li><li class="breadcrumb-item"><a href="../chapters/agent-based-modeling.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 21 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain how simple rules followed by many individuals can produce an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-emergence" data-term="emergence">emergent</span> pattern that none of them intended, and give geographic examples.</li>
+<li>Describe an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based model</span> by its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-agent" data-term="agent">agents</span>, attributes, rules, environment, and schedule of time steps, and write that description in the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-odd-protocol" data-term="ODD protocol">ODD protocol</span>.</li>
+<li>Explain how agents can be coupled to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> data (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span>, networks, parcels, and roads), and how ArcGIS Pro, a Python notebook, and ArcGIS Online divide the work.</li>
+<li>Run a model many times with different random <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-random-seed" data-term="random seed">seeds</span> and parameters, and interpret a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parameter-sweep" data-term="parameter sweep">parameter sweep</span> and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sensitivity-analysis" data-term="sensitivity analysis">sensitivity analysis</span>.</li>
+<li>Distinguish <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-verification" data-term="verification">verification</span>, calibration, and validation, and explain how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-pattern-oriented-modeling" data-term="pattern-oriented modeling">pattern-oriented modeling</span> uses several observed patterns to test a model.</li>
+<li>Choose between an agent-based model, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cellular-automaton" data-term="cellular automaton">cellular automaton</span>, and an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equation-based-model" data-term="equation-based model">equation-based model</span> for a given question.</li>
+</ol>
+</div>
+</div>
+<p>Suppose Dare County’s emergency managers are planning for a strong hurricane on the Outer Banks in late summer, when visitors in rental houses can far outnumber year-round residents. They need to know how long an evacuation would take and where traffic would back up. A road map and the capacity of the bridges to the mainland are part of the answer, but not all of it. Each household decides for itself when to leave, which way to go, and whether to wait for a neighbor or a relative. Some leave at the first warning, some wait to see the forecast track, and some stay. The traffic jam on US 158 or US 64 is made by thousands of these decisions, and no one decides to make it.</p>
+<p>Questions like this one are about <strong>many individuals acting and reacting</strong>, and the patterns their actions make together. This chapter introduces <strong>agent-based modeling (ABM)</strong>, a way to simulate those individuals one by one in a GIS environment. It explains what an agent-based model is made of, the classic models that every modeler knows, how agents connect to GIS data, how to describe and test a model, and why you must run a model many times before you believe it. In the lab you will run Thomas <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s segregation model</span> in an ArcGIS Pro notebook, on a grid and then on polygons.</p>
+<section id="sec-abm-emergence" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-abm-emergence"><span class="header-section-number">15.1</span> Complex systems and emergence</h2>
+<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-complex-adaptive-system" data-term="complex adaptive system">complex adaptive system</span></strong> is made of many parts, or <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span>, that interact with one another and with their surroundings, and that change their behavior in response <span class="citation" data-cites="holland1995">(Holland 1995)</span>. A city, a traffic stream, a flock of birds, a forest with its deer and wolves, and an outbreak of flu are all complex adaptive systems. They share three traits:</p>
+<ul>
+<li><strong>Many interacting individuals.</strong> What one does changes what the others face. A driver who brakes slows the cars behind.</li>
+<li><strong>Local information.</strong> Each individual sees only its neighborhood: the car ahead, the houses next door, the nearest food.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-emergence" data-term="emergence">Emergence</span>.</strong> The system shows patterns at a larger scale, such as a jam that travels backward down a highway, or neighborhoods that sort by group, that no individual planned and that you can’t find by looking at one individual’s rules.</li>
+</ul>
+<p>An <strong><span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based model</span></strong> simulates such a system from the bottom up. Instead of writing an equation for the whole (how many cars pass a point each hour), you write rules for each individual (how a driver chooses a speed) and let the computer play them out for thousands of individuals at once <span class="citation" data-cites="bonabeau2002">(Bonabeau 2002)</span>. The pattern that results is an output of the model, not an input. This makes ABM a way to ask “could these individual behaviors be enough to produce the pattern we see?”, which is a question about mechanisms, not only about prediction.</p>
+</section>
+<section id="sec-abm-anatomy" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-abm-anatomy"><span class="header-section-number">15.2</span> The anatomy of an agent-based model</h2>
+<p>Every <span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based model</span>, however large, has the same five parts. <span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s segregation model</span>, which you will run in the lab, shows each one.</p>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">Agents</span>:</strong> the individuals that make decisions. In Schelling’s model each agent is a household that belongs to one of two groups.</li>
+<li><strong>Attributes:</strong> the values each agent carries, also called state variables, such as its group, its location, its wealth, or its age. Agents can differ in every attribute, which is called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-heterogeneity" data-term="heterogeneity">heterogeneity</span></strong>, and their attributes can change as the model runs.</li>
+<li><strong>Rules:</strong> what each agent does each time step, usually an “if this, then that” based on what it can sense. A Schelling household looks at its neighbors. If the share of neighbors from its own group is below its <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-similarity-threshold" data-term="similarity threshold">similarity threshold</span></strong>, it is unhappy and moves to an empty home.</li>
+<li><strong>Environment:</strong> the space the agents live in and the things in it, such as a grid of cells, a road network, or a set of parcels. The environment can have its own attributes (land cover, rent, slope) and can change, as grass grows back after sheep eat it.</li>
+<li><strong>Time steps:</strong> the model advances in discrete steps, such as a minute, a day, or a year. The <strong>schedule</strong> says what happens in each step and in what order. Agents can act one after another in a random order (asynchronous updating) or all at once from the same snapshot (synchronous updating), and the choice can change the results.</li>
+</ul>
+<p>The model also needs an <strong>initialization</strong>, the state of everything at step zero, and <strong>observations</strong>, the measures you record as it runs. In Schelling’s model you might record the <strong>mean share of like neighbors</strong>: for each agent, the share of its occupied neighbors that belong to its own group, averaged over all agents. With two equal groups placed at random it starts near 50%.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Schelling’s agents all share one threshold. In a real Durham neighborhood, preferences differ from household to household, and so do incomes and the homes for sale. Which of these differences would you add first, and as what: an attribute, a rule, or part of the environment?</p>
+</div>
+</div>
+</section>
+<section id="sec-abm-classic" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-abm-classic"><span class="header-section-number">15.3</span> Classic models</h2>
+<p>A handful of models come up again and again, because each shows <span class="glossary-term" aria-describedby="gloss-emergence" data-term="emergence">emergence</span> with very simple rules.</p>
+<p><strong><span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s segregation model</span>.</strong> In 1971 the economist Thomas Schelling placed two kinds of <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span> on a checkerboard and moved each unhappy agent to an empty square <span class="citation" data-cites="schelling1971 schelling1978">(Schelling 1971, 1978)</span>. The surprising finding was that mild preferences are enough for strong segregation. Agents who are content as a minority, as long as at least about a third of their neighbors are like them, still end up in a city of largely separate neighborhoods. <a href="#fig-abm-grid" class="quarto-xref">Figure&nbsp;<span>15.1</span></a> shows this on a 50 by 50 grid. With a <span class="glossary-term" aria-describedby="gloss-similarity-threshold" data-term="similarity threshold">threshold</span> of 30%, the mean share of like neighbors rises from 49% to 75% in 13 steps, so the average agent ends with far more like neighbors than it asked for.</p>
+<div id="fig-abm-grid" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square grids of small colored cells, blue for group A, orange for group B, and white for empty. The left grid, labeled random start with 49% like neighbors, is a fine speckle of blue and orange. The middle grid, labeled threshold 30% after 13 steps with 75% like neighbors, shows blue and orange patches several cells across with ragged edges. The right grid, labeled threshold 50% after 21 steps with 87% like neighbors, shows large solid blue and orange regions with smooth boundaries and white empty cells mostly along the edges between them.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-abm-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/agent-based-modeling/schelling-grid.png" class="img-fluid figure-img" alt="Three square grids of small colored cells, blue for group A, orange for group B, and white for empty. The left grid, labeled random start with 49% like neighbors, is a fine speckle of blue and orange. The middle grid, labeled threshold 30% after 13 steps with 75% like neighbors, shows blue and orange patches several cells across with ragged edges. The right grid, labeled threshold 50% after 21 steps with 87% like neighbors, shows large solid blue and orange regions with smooth boundaries and white empty cells mostly along the edges between them.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-abm-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.1: Schelling’s model on a 50 by 50 grid with 10% of cells empty and two equal groups (simulated). Left, the random start. Middle and right, the end states after every agent is happy, with similarity thresholds of 30% and 50%. Each agent counts the occupied cells among its eight neighbors.
+</figcaption>
+</figure>
+</div>
+<p>The model makes no claim that preferences are the only cause of segregation, or even the main one. In Durham, as in most American cities, segregation was built by <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-redlining" data-term="redlining">redlining</span>, restrictive covenants, discriminatory lending, and urban renewal projects such as the one that cleared much of the Hayti community. What Schelling showed is that segregation can arise even without anyone wanting it, so a segregated map alone can’t tell you what people prefer. That is a lesson about inferring individual behavior from aggregate patterns, a version of the ecological fallacy.</p>
+<p><strong>Sugarscape.</strong> Joshua Epstein and Robert Axtell built an artificial society on a grid whose cells grow “sugar” at different rates <span class="citation" data-cites="epstein1996">(Epstein and Axtell 1996)</span>. Agents with different vision and metabolism move to the richest cell they can see, eat, and die if they run out. From these rules come migration, a skewed distribution of wealth, and, as they added trade, mating, and disease, much of the structure of a simple economy. The environment here is a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>, and the agents are its consumers.</p>
+<p><strong>Predator-prey.</strong> In the wolf-sheep model taught with NetLogo, sheep eat grass that regrows, wolves eat sheep, and both reproduce and die. The populations rise and fall in cycles like those of the Lotka-Volterra equations, but the model can also show what the equations can’t: local extinctions, patches of overgrazed grass, and the chance that both species die out in a small run.</p>
+<p><strong>Flocking.</strong> Craig Reynolds’ “boids” each follow three rules: separation (don’t crowd your neighbors), alignment (steer toward their average heading), and cohesion (steer toward their average position) <span class="citation" data-cites="reynolds1987">(Reynolds 1987)</span>. Lifelike flocks, schools, and herds emerge, with no leader. The same idea of local steering rules drives models of pedestrians in crowds.</p>
+</section>
+<section id="sec-abm-gis" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-abm-gis"><span class="header-section-number">15.4</span> Coupling agents to GIS data</h2>
+<p>A <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> gives <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span> a real place to live. Each kind of GIS data becomes a different kind of environment.</p>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Rasters</span></strong> hold attributes that agents sense and change, such as land cover, food, slope, or a cost surface from Chapter 8. Each agent knows its cell and looks at nearby cells, much like the focal operations of Chapter 7.</li>
+<li><strong>Networks</strong> constrain movement, as roads, sidewalks, and trails do. Agents move along edges, and the shortest paths and travel times of Chapter 13 become their route choices. An evacuation model loads households onto the road network and lets congestion slow them.</li>
+<li><strong>Parcels and buildings</strong> are the decision units for land-use and housing models: who owns a parcel, what it is zoned for, what it is worth, and whether its owner sells or builds.</li>
+<li><strong>Polygons with adjacency</strong> define neighbors for agents that live in places rather than cells, such as census block groups. The neighbors are the polygons that share an edge or a corner, the same <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-contiguity" data-term="contiguity">contiguity</span></strong> used for the spatial weights of Chapter 12. <a href="#fig-abm-blocks" class="quarto-xref">Figure&nbsp;<span>15.2</span></a> runs Schelling’s rules on such polygons. The irregular shapes give agents between three and nine neighbors, and the pattern still <span class="glossary-term" aria-describedby="gloss-emergence" data-term="emergence">emerges</span>.</li>
+</ul>
+<div id="fig-abm-blocks" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two maps of the same square area 4.5 kilometers across, divided into about 900 irregular polygons of similar size. Polygons are blue for group A, orange for group B, or white for empty. The left map, the random start with 50% like neighbors, is a fine mix of blue and orange polygons. The right map, after 10 steps with a 30% threshold and 72% like neighbors, shows blue and orange clusters of many polygons each, with white empty polygons scattered along their edges.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-abm-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/agent-based-modeling/schelling-blocks.png" class="img-fluid figure-img" alt="Two maps of the same square area 4.5 kilometers across, divided into about 900 irregular polygons of similar size. Polygons are blue for group A, orange for group B, or white for empty. The left map, the random start with 50% like neighbors, is a fine mix of blue and orange polygons. The right map, after 10 steps with a 30% threshold and 72% like neighbors, shows blue and orange clusters of many polygons each, with white empty polygons scattered along their edges.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-abm-blocks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.2: The same rules on 900 irregular polygons (simulated blocks about 150 m across, not real ones), with neighbors defined by shared edges or corners. With a <span class="glossary-term" aria-describedby="gloss-similarity-threshold" data-term="similarity threshold">threshold</span> of 30%, the mean share of like neighbors rises from 50% to 72% in 10 steps.
+</figcaption>
+</figure>
+</div>
+<p><strong>ArcGIS Pro has no built-in <span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based modeling</span> engine.</strong> Its geoprocessing tools work on whole layers, not on thousands of individuals that each decide something every step. The usual pattern is to split the work. Pro supplies the data, prepares the environment (rasters, a network, a neighbor table from <strong>Polygon Neighbors</strong>), and maps and animates the results. The model’s logic runs in Python, in a <strong>notebook in ArcGIS Pro</strong>, which reads layers into NumPy arrays or pandas tables with ArcPy, loops over the time steps, and writes the results back as fields, rasters, or a feature class with a time field. With time enabled on that layer, the <strong>time slider</strong> plays the model as an animation, and you can share it to ArcGIS Online as a web map. Chapter 17 says more about notebooks and ArcPy.</p>
+<p>The core of Schelling’s rule is only a few lines of NumPy. Here <code>s</code> holds each site’s group (0 or 1, or -1 for empty), and <code>nb</code> lists each site’s neighbors:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> similarity(s, nb):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    ns <span class="op">=</span> np.append(s, <span class="op">-</span><span class="dv">1</span>)[nb]                 <span class="co"># each site's neighbors' groups</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    like <span class="op">=</span> (ns <span class="op">==</span> s[:, <span class="va">None</span>]).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)     <span class="co"># neighbors in my group</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    occupied <span class="op">=</span> (ns <span class="op">&gt;=</span> <span class="dv">0</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>)          <span class="co"># neighbors that aren't empty</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> like <span class="op">/</span> occupied                    <span class="co"># share of like neighbors</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>unhappy <span class="op">=</span> np.where(similarity(s, nb) <span class="op">&lt;</span> threshold)[<span class="dv">0</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Because <code>nb</code> is just a list of neighbors, the same code runs on a grid and on polygons. For larger models, dedicated platforms do more of the work for you: <strong>NetLogo</strong> for teaching and quick prototypes, <strong>Repast</strong> and <strong>GAMA</strong> for large models, and <strong>Mesa</strong> with its geographic extension <strong>Mesa-Geo</strong> for models in Python <span class="citation" data-cites="crooks2019">(Crooks et al. 2019)</span>.</p>
+</section>
+<section id="sec-abm-applications" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-abm-applications"><span class="header-section-number">15.5</span> Applications</h2>
+<p><span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">Agent-based models</span> are used wherever individual decisions and local interactions shape a geographic outcome. <a href="#tbl-abm-applications" class="quarto-xref">Table&nbsp;<span>15.1</span></a> lists some of the main fields.</p>
+<div id="tbl-abm-applications" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-abm-applications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.1: Some applications of agent-based modeling, with examples in North Carolina.
+</figcaption>
+<div aria-describedby="tbl-abm-applications-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Application</th>
+<th><span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">Agents</span></th>
+<th>Environment and <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> data</th>
+<th>Example question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pedestrians and evacuation</td>
+<td>People</td>
+<td>Building floor plans, sidewalks, campus paths, road network</td>
+<td>How long does Kenan Stadium take to empty after a game?</td>
+</tr>
+<tr class="even">
+<td>Traffic</td>
+<td>Drivers and vehicles</td>
+<td>Road network with lanes, signals, and capacities</td>
+<td>Where does a jam form when one lane of I-40 closes?</td>
+</tr>
+<tr class="odd">
+<td>Land-use change</td>
+<td>Landowners, developers, farmers</td>
+<td>Parcels, zoning, land cover <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">rasters</span>, roads</td>
+<td>Where will farmland in Johnston County become subdivisions?</td>
+</tr>
+<tr class="even">
+<td>Disease spread</td>
+<td>People in households, schools, and workplaces</td>
+<td>Buildings, census blocks, commuting flows</td>
+<td>How much does closing schools slow an outbreak?</td>
+</tr>
+<tr class="odd">
+<td>Wildlife</td>
+<td>Individual animals</td>
+<td>Habitat and cost rasters, roads, rivers</td>
+<td>Can black bears disperse between the Uwharries and the Sandhills?</td>
+</tr>
+<tr class="even">
+<td>Household decisions</td>
+<td>Households</td>
+<td>Parcels, housing stock, flood zones, incomes</td>
+<td>Who moves away from repeated flooding in eastern NC?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Pedestrian models often use the <strong>social force model</strong>, in which each walker is pushed toward a goal and away from walls and other walkers <span class="citation" data-cites="helbing1995">(Helbing and Molnár 1995)</span>. Traffic models range from <span class="glossary-term" aria-describedby="gloss-cellular-automaton" data-term="cellular automaton">cellular automata</span> of cars on a road <span class="citation" data-cites="nagel1992">(Nagel and Schreckenberg 1992)</span> to large simulations of a whole region’s daily travel. Land-use models give agents preferences, budgets, and parcels, and couple them to zoning and markets <span class="citation" data-cites="parker2003">(Parker et al. 2003)</span>. Disease models place synthetic people in real homes, schools, and workplaces so that contacts follow daily routines, which links this chapter to the epidemic models of Chapter 14.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Dare County model needs to know when each household leaves. What data could you use to set that rule, and how would you check that the model’s departures look like a real evacuation?</p>
+</div>
+</div>
+</section>
+<section id="sec-abm-odd" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-abm-odd"><span class="header-section-number">15.6</span> Describing a model: the ODD protocol</h2>
+<p><span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">Agent-based models</span> are easy to build and hard to describe. A paper that says “<span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span> move to better locations” leaves out a dozen choices (which agents act first, how far they look, what happens in a tie) that can change the results. The <strong><span class="glossary-term" aria-describedby="gloss-odd-protocol" data-term="ODD protocol">ODD protocol</span></strong>, for Overview, Design concepts, and Details, gives a standard order for describing a model so that someone else can understand it and rebuild it <span class="citation" data-cites="grimm2006 grimm2020">(<span class="nocase">Grimm et al.</span> 2006, 2020)</span>.</p>
+<ul>
+<li><strong>Overview:</strong> the model’s purpose and the patterns it should reproduce; the entities (agents, environment) and their state variables and scales; and an overview of the processes and their schedule.</li>
+<li><strong>Design concepts:</strong> a checklist of ideas, each answered briefly: basic principles, <span class="glossary-term" aria-describedby="gloss-emergence" data-term="emergence">emergence</span>, adaptation, objectives, learning, prediction, sensing, interaction, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-stochastic" data-term="stochastic">stochasticity</span>, collectives, and observation. For <span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s model</span>, emergence is the segregated pattern, sensing is each agent seeing its neighbors, and stochasticity is the random start and random choice of an empty home.</li>
+<li><strong>Details:</strong> initialization, input data (such as the <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> layers), and submodels, each rule written out fully enough to be programmed.</li>
+</ul>
+<p>Writing an ODD description before you code is a good habit. It forces you to decide what the model is for, which decides what it must include and what it can leave out.</p>
+</section>
+<section id="sec-abm-vv" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-abm-vv"><span class="header-section-number">15.7</span> Is the model right?</h2>
+<p>Three questions sound alike but are different.</p>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-verification" data-term="verification">Verification</span>:</strong> does the code do what you meant it to? Test the rules on tiny cases you can check by hand, run extreme settings (a <span class="glossary-term" aria-describedby="gloss-similarity-threshold" data-term="similarity threshold">threshold</span> of 0 should mean nobody ever moves), and watch the animation for <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span> doing impossible things.</li>
+<li><strong>Calibration:</strong> which parameter values make the model match data? You adjust the values you can’t measure directly, such as how long households wait before leaving, until the model reproduces an observed pattern.</li>
+<li><strong>Validation:</strong> does the calibrated model match data it was <em>not</em> tuned to? A model that reproduces the evacuation traffic counts it was calibrated on has only been fitted. One that also reproduces the counts from a different storm has been tested.</li>
+</ul>
+<p>A single pattern is a weak test, because many different models can produce it, a problem called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equifinality" data-term="equifinality">equifinality</span></strong> (Chapter 14). <strong><span class="glossary-term" aria-describedby="gloss-pattern-oriented-modeling" data-term="pattern-oriented modeling">Pattern-oriented modeling</span></strong> uses several patterns at different scales at once, such as the total time to clear the island, where queues form, and how departures are spread over the day <span class="citation" data-cites="grimm2005">(Grimm et al. 2005)</span>. A model that reproduces all of them is more believable than one that matches any one, and the patterns help rule out wrong rules and narrow down parameter values.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Schelling worked out the first segregation models by hand, moving two kinds of coins around a checkerboard, before running them on a computer. Schelling later shared the 2005 Nobel Memorial Prize in Economic Sciences, for work on conflict and cooperation.</p>
+</div>
+</div>
+</section>
+<section id="sec-abm-stochastic" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="sec-abm-stochastic"><span class="header-section-number">15.8</span> Stochasticity, repeated runs, and sensitivity</h2>
+<p>Most <span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based models</span> are <strong><span class="glossary-term" aria-describedby="gloss-stochastic" data-term="stochastic">stochastic</span></strong>: they use random numbers for the starting positions, the order in which <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span> act, and their choices. Run the model twice and you get two different maps. A random number generator started from the same <strong><span class="glossary-term" aria-describedby="gloss-random-seed" data-term="random seed">seed</span></strong> gives the same numbers every time, so a run can be repeated exactly, which is essential for checking and sharing results. But one run, or one seed, is a sample of one.</p>
+<p>The answer is <strong>repeated runs</strong>: run the model many times with different seeds and report the distribution of the results, such as a mean and a range. Then do a <strong><span class="glossary-term" aria-describedby="gloss-parameter-sweep" data-term="parameter sweep">parameter sweep</span></strong>: run it over a range of values of one or more parameters, with repeated runs at each value. <a href="#fig-abm-sweep" class="quarto-xref">Figure&nbsp;<span>15.3</span></a> does both for <span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s model</span>. On the left, ten runs at each of three thresholds rise to about the same level, so at these thresholds the random seed changes the map but hardly changes the amount of segregation. On the right, the sweep shows how the outcome depends on the <span class="glossary-term" aria-describedby="gloss-similarity-threshold" data-term="similarity threshold">threshold</span>. Segregation rises in steps, because with eight neighbors the share of like neighbors can only take values such as 2/8 or 3/8. It reaches nearly complete separation at 70%, then collapses: when agents want more than about three quarters of their neighbors to be like them, too few homes can satisfy them, so they keep moving and the grid never settles.</p>
+<div id="fig-abm-sweep" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two charts. The left chart plots mean share of like neighbors from 0.5 to 1.0 against time step from 0 to 100. Ten blue lines for a 30% threshold rise quickly from 0.5, level off between about 0.75 and 0.78, and end between steps 11 and 22. Ten green lines for a 50% threshold rise to about 0.87 to 0.90 and end between steps 13 and 26. Ten red lines for an 80% threshold stay near 0.51 and wiggle all the way to step 100. The right chart plots final share of like neighbors against the similarity threshold from 0% to 90%, with ten dots and a mean line at each threshold. The line starts at 0.5 at 0%, rises in steps to about 0.6 at 25%, jumps to 0.76 at 30%, climbs to 0.88 at 45% to 50% and 0.99 at 70%, then falls steeply to about 0.8 at 75% and 0.5 from 80% on. A gray band from about 73% to 90% is labeled too demanding, agents never settle. A dotted line at 0.5 is labeled random mixing.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-abm-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/agent-based-modeling/schelling-sweep.png" class="img-fluid figure-img" alt="Two charts. The left chart plots mean share of like neighbors from 0.5 to 1.0 against time step from 0 to 100. Ten blue lines for a 30% threshold rise quickly from 0.5, level off between about 0.75 and 0.78, and end between steps 11 and 22. Ten green lines for a 50% threshold rise to about 0.87 to 0.90 and end between steps 13 and 26. Ten red lines for an 80% threshold stay near 0.51 and wiggle all the way to step 100. The right chart plots final share of like neighbors against the similarity threshold from 0% to 90%, with ten dots and a mean line at each threshold. The line starts at 0.5 at 0%, rises in steps to about 0.6 at 25%, jumps to 0.76 at 30%, climbs to 0.88 at 45% to 50% and 0.99 at 70%, then falls steeply to about 0.8 at 75% and 0.5 from 80% on. A gray band from about 73% to 90% is labeled too demanding, agents never settle. A dotted line at 0.5 is labeled random mixing.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-abm-sweep-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;15.3: Repeated runs and a parameter sweep of Schelling’s model on the 50 by 50 grid (simulated). Left, the mean share of like neighbors at each step for ten runs, with seeds 1 to 10, at thresholds of 30%, 50%, and 80%. Runs at 30% and 50% stop when every agent is happy; at 80% they run to the limit of 100 steps. Right, the final share for ten runs at each threshold from 0% to 90%, with the mean as a line.
+</figcaption>
+</figure>
+</div>
+<p>A sweep is one form of <strong><span class="glossary-term" aria-describedby="gloss-sensitivity-analysis" data-term="sensitivity analysis">sensitivity analysis</span></strong>, which asks how much the outputs change when the inputs change. Varying one parameter at a time, as in <a href="#fig-abm-sweep" class="quarto-xref">Figure&nbsp;<span>15.3</span></a>, is a start, but parameters can interact: the effect of the threshold depends on the share of empty homes. Global methods vary all parameters together over their ranges, using many runs. Sensitivity analysis tells you which parameters matter most, and so which ones you must measure or calibrate carefully, and which ones you can leave rough.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A model run once gives an evacuation time of 14 hours. Run 50 times, it gives 11 to 19 hours. Which would you report to Dare County, and how would you explain the range to someone who wants one number?</p>
+</div>
+</div>
+</section>
+<section id="sec-abm-compare" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="sec-abm-compare"><span class="header-section-number">15.9</span> ABM, cellular automata, and equation-based models</h2>
+<p>Chapter 14 introduced <strong><span class="glossary-term" aria-describedby="gloss-cellular-automaton" data-term="cellular automaton">cellular automata</span> (CA)</strong>, in which each cell of a grid changes state according to the states of its neighbors, as in a model of urban growth. An <span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based model</span> and a CA can look alike, and <span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s model</span> on a grid is almost both. The difference is in what decides and what moves. In a CA, the cells are fixed and they are the decision makers. In an ABM, the <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span> are separate from the space, can move through it, and can differ from one another. <strong><span class="glossary-term" aria-describedby="gloss-equation-based-model" data-term="equation-based model">Equation-based models</span></strong>, such as the SIR model of Chapter 14 or the Lotka-Volterra equations, describe whole populations with a few aggregate variables. <a href="#tbl-abm-compare" class="quarto-xref">Table&nbsp;<span>15.2</span></a> compares the three.</p>
+<div id="tbl-abm-compare" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-abm-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;15.2: Three ways to model a spatial process.
+</figcaption>
+<div aria-describedby="tbl-abm-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Equation-based model</th>
+<th>Cellular automaton</th>
+<th>Agent-based model</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unit</td>
+<td>Whole population or region</td>
+<td>Fixed cell</td>
+<td>Individual agent</td>
+</tr>
+<tr class="even">
+<td>Space</td>
+<td>Usually none, or a few zones</td>
+<td>A grid of cells</td>
+<td>Any: grid, network, polygons, continuous</td>
+</tr>
+<tr class="odd">
+<td>Who changes</td>
+<td>Aggregate variables</td>
+<td>Cell states</td>
+<td>Agents, which can move</td>
+</tr>
+<tr class="even">
+<td>Differences among individuals</td>
+<td>Averaged away</td>
+<td>Only by cell</td>
+<td>Each agent can differ</td>
+</tr>
+<tr class="odd">
+<td>Interaction</td>
+<td>Average mixing</td>
+<td>Fixed neighbors</td>
+<td>Neighbors that change as agents move</td>
+</tr>
+<tr class="even">
+<td>Strengths</td>
+<td>Fast, analyzable, few parameters</td>
+<td>Simple, good for land cover and spread</td>
+<td>Behavior, <span class="glossary-term" aria-describedby="gloss-heterogeneity" data-term="heterogeneity">heterogeneity</span>, mobility</td>
+</tr>
+<tr class="odd">
+<td>Weaknesses</td>
+<td>Misses local and individual effects</td>
+<td>Cells can’t move or choose</td>
+<td>Many parameters, slow, hard to validate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Choose the simplest model that can answer your question. If what matters is how a population changes overall, an equation may do. If the process spreads from place to place over a landscape, a CA may do. If the answer depends on who individuals are, what they know, and where they go, as an evacuation does, you need agents.</p>
+</section>
+<section id="check-your-understanding" class="level2" data-number="15.10">
+<h2 data-number="15.10" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">15.10</span> Check your understanding</h2>
+<ol type="1">
+<li><p>An emergent pattern is one that: <select class="webex-select"><option value="blank"></option><option value="">Every agent is programmed to produce</option><option value="answer">Arises from many agents’ interactions without being planned by any of them</option><option value="">Appears only in equation-based models</option><option value="">Comes from the GIS data, not the agents</option></select></p></li>
+<li><p>In Schelling’s model, an agent’s group is best described as its: <select class="webex-select"><option value="blank"></option><option value="answer">Attribute</option><option value="">Rule</option><option value="">Environment</option><option value="">Time step</option></select></p></li>
+<li><p>Schelling’s main finding was that: <select class="webex-select"><option value="blank"></option><option value="">Segregation requires strong preferences</option><option value="answer">Mild preferences can be enough to produce strong segregation</option><option value="">Random moves always produce segregation</option><option value="">Agents never move once placed</option></select></p></li>
+<li><p>Why does ArcGIS Pro work with a Python notebook to run an agent-based model? <select class="webex-select"><option value="blank"></option><option value="">Pro cannot read rasters</option><option value="answer">Pro has no built-in ABM engine, so the model’s rules run in Python while Pro supplies data and maps</option><option value="">Notebooks are required for any map</option><option value="">ArcGIS Online runs the agents for free</option></select></p></li>
+<li><p>Adjusting a model’s unknown parameters until it reproduces observed data is: <select class="webex-select"><option value="blank"></option><option value="">Verification</option><option value="answer">Calibration</option><option value="">Validation</option><option value="">Initialization</option></select></p></li>
+<li><p>An agent has eight neighboring homes: five are its own group, two are the other group, and one is empty. What share of its occupied neighbors are like it? Give a decimal to two places. <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.71&quot;]"></p></li>
+<li><p>Why run a stochastic model many times with different seeds? <select class="webex-select"><option value="blank"></option><option value="">To make it run faster</option><option value="">Because one seed always gives the wrong answer</option><option value="answer">To see the distribution of outcomes, not just one sample of it</option><option value="">Because the ODD protocol forbids fixed seeds</option></select></p></li>
+<li><p>Which model fits best when individuals differ, move, and react to one another? <select class="webex-select"><option value="blank"></option><option value="">An equation-based model</option><option value="">A cellular automaton</option><option value="answer">An agent-based model</option><option value="">A buffer</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 6
+</button>
+<p>Empty homes are not neighbors to compare with, so count only the occupied ones: five like neighbors out of seven occupied.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="15.11">
+<h2 data-number="15.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.11</span> Summary</h2>
+<ul>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-complex-adaptive-system" data-term="complex adaptive system">complex adaptive system</span></strong> is made of many interacting individuals with local information, whose behavior produces <strong><span class="glossary-term" aria-describedby="gloss-emergence" data-term="emergence">emergent</span></strong> patterns that none of them planned.</li>
+<li>An <strong><span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based model</span></strong> has <strong><span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span></strong> with <strong>attributes</strong>, <strong>rules</strong>, an <strong>environment</strong>, and a <strong>schedule</strong> of time steps, plus an initialization and the observations you record.</li>
+<li>Classic models show emergence from simple rules: <strong><span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s segregation model</span></strong>, <strong>Sugarscape</strong>, <strong>predator-prey</strong>, and <strong>flocking</strong>.</li>
+<li><span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> supplies the environment: <strong><span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">rasters</span></strong> to sense and change, <strong>networks</strong> to move on, <strong>parcels</strong> to own and develop, and <strong>polygon adjacency</strong> to define neighbors. ArcGIS Pro has no ABM engine, so the rules run in <strong>Python in a Pro notebook</strong> and Pro maps and animates the results.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-odd-protocol" data-term="ODD protocol">ODD protocol</span></strong> describes a model in a standard order so others can understand and rebuild it.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-verification" data-term="verification">Verification</span></strong> checks the code, <strong>calibration</strong> fits parameters to data, and <strong>validation</strong> tests against data not used in fitting. <strong><span class="glossary-term" aria-describedby="gloss-pattern-oriented-modeling" data-term="pattern-oriented modeling">Pattern-oriented modeling</span></strong> tests a model against several patterns at once.</li>
+<li>Models are <strong><span class="glossary-term" aria-describedby="gloss-stochastic" data-term="stochastic">stochastic</span></strong>: use <strong><span class="glossary-term" aria-describedby="gloss-random-seed" data-term="random seed">seeds</span></strong> to repeat a run, <strong>repeated runs</strong> to see the spread of outcomes, and <strong><span class="glossary-term" aria-describedby="gloss-parameter-sweep" data-term="parameter sweep">parameter sweeps</span></strong> and <strong><span class="glossary-term" aria-describedby="gloss-sensitivity-analysis" data-term="sensitivity analysis">sensitivity analysis</span></strong> to see what matters.</li>
+<li>Use an <strong><span class="glossary-term" aria-describedby="gloss-equation-based-model" data-term="equation-based model">equation-based model</span></strong>, a <strong><span class="glossary-term" aria-describedby="gloss-cellular-automaton" data-term="cellular automaton">cellular automaton</span></strong>, or an <strong>ABM</strong> depending on whether populations, places, or individuals drive the process.</li>
+</ul>
+<p>Go back to Dare County. What would the agents, their attributes and rules, and the environment be in an evacuation model, which GIS layers would you need, and which patterns from past evacuations would you use to calibrate and validate it?</p>
+</section>
+<section id="exercises" class="level2" data-number="15.12">
+<h2 data-number="15.12" class="anchored" data-anchor-id="exercises"><span class="header-section-number">15.12</span> Exercises</h2>
+<ol type="1">
+<li><strong>Anatomy.</strong> For a model of students walking between classes on UNC’s campus, list the <span class="glossary-term" aria-describedby="gloss-agent" data-term="agent">agents</span>, three attributes, two rules, the environment, and a sensible time step.</li>
+<li><strong>By hand.</strong> On a 5 by 5 grid, place 11 agents of each group and 3 empty cells at random. With a <span class="glossary-term" aria-describedby="gloss-similarity-threshold" data-term="similarity threshold">threshold</span> of 50%, find the unhappy agents, move one, and recompute. Did the move make anyone else unhappy?</li>
+<li><strong>Coupling.</strong> For a land-use model of a growing county, say which <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> layers you would use as the environment and whether each is a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>, a network, or parcels.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-random-seed" data-term="random seed">Seeds</span>.</strong> Run <span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s model</span> ten times at one threshold with seeds 1 to 10. Report the mean and range of the final share of like neighbors and of the number of steps. Which varies more, and why?</li>
+<li><strong>Three models.</strong> For the spread of an invasive plant along the Haw River, describe what an <span class="glossary-term" aria-describedby="gloss-equation-based-model" data-term="equation-based model">equation-based model</span>, a CA, and an <span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">ABM</span> would each represent. Which would you choose?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-odd-protocol" data-term="ODD protocol">ODD</span> in brief.</strong> Write a one-paragraph Overview (purpose and patterns, entities and state variables, process overview and schedule) for the Dare County evacuation model.</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Build a larger model with <strong>Mesa</strong> and <strong>Mesa-Geo</strong> in a cloned ArcGIS Pro Python environment (clone the default environment in the <strong>Package Manager</strong>, then add the packages to the clone). Give agents a GIS environment from your own data, such as parcels or a road network, and bring the outputs back into Pro as a time-enabled layer. Note which package versions you used, because Mesa’s interface has changed between major versions.</li>
+<li>Write a full <strong>ODD</strong> description of a model from your own research area, using the current version of the protocol <span class="citation" data-cites="grimm2020">(<span class="nocase">Grimm et al.</span> 2020)</span>, including every design concept and the submodels in enough detail for someone else to program them.</li>
+<li>Calibrate a model with <strong>approximate Bayesian computation</strong> (ABC), which runs the model many times with parameters drawn from a prior and keeps those whose outputs fall close to the observed patterns <span class="citation" data-cites="beaumont2002">(Beaumont et al. 2002)</span>, or with a <strong>pattern-oriented</strong> approach <span class="citation" data-cites="grimm2005">(Grimm et al. 2005)</span>. Report which parameters the data constrain well and which they don’t.</li>
+<li>Read Epstein and Axtell’s <em>Growing Artificial Societies</em> <span class="citation" data-cites="epstein1996">(1996)</span>, Crooks, Malleson, Manley, and Heppenstall’s <em>Agent-Based Modelling and Geographical Information Systems</em> <span class="citation" data-cites="crooks2019">(2019)</span>, and Railsback and Grimm’s <em>Agent-Based and Individual-Based Modeling</em> <span class="citation" data-cites="railsback2019">(2019)</span>. Compare how each treats the link between a model and the real world it represents.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="15.13">
+<h2 data-number="15.13" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">15.13</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="15.13.1">
+<h3 data-number="15.13.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">15.13.1</span> Books and papers</h3>
+<ul>
+<li>Thomas Schelling’s paper on dynamic models of segregation <span class="citation" data-cites="schelling1971">(1971)</span>, and the book <em>Micromotives and Macrobehavior</em> <span class="citation" data-cites="schelling1978">(1978)</span>.</li>
+<li>Joshua Epstein and Robert Axtell’s <em>Growing Artificial Societies</em>, the Sugarscape book <span class="citation" data-cites="epstein1996">(1996)</span>.</li>
+<li>Andrew Crooks, Nick Malleson, Ed Manley, and Alison Heppenstall’s practical primer on <span class="glossary-term" aria-describedby="gloss-agent-based-model" data-term="agent-based model">agent-based modeling</span> with <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> <span class="citation" data-cites="crooks2019">(2019)</span>.</li>
+<li>Steven Railsback and Volker Grimm’s introduction to agent-based and individual-based modeling, built around NetLogo and <span class="glossary-term" aria-describedby="gloss-odd-protocol" data-term="ODD protocol">ODD</span> <span class="citation" data-cites="railsback2019">(2019)</span>.</li>
+<li>Volker Grimm and colleagues on the ODD protocol <span class="citation" data-cites="grimm2006 grimm2020">(2006, 2020)</span> and on <span class="glossary-term" aria-describedby="gloss-pattern-oriented-modeling" data-term="pattern-oriented modeling">pattern-oriented modeling</span> <span class="citation" data-cites="grimm2005">(2005)</span>.</li>
+<li>Eric Bonabeau’s short overview of agent-based modeling of human systems <span class="citation" data-cites="bonabeau2002">(2002)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="15.13.2">
+<h3 data-number="15.13.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">15.13.2</span> Online resources</h3>
+<ul>
+<li>NetLogo and its Models Library, which includes <span class="glossary-term" aria-describedby="gloss-schelling-s-segregation-model" data-term="Schelling’s segregation model">Schelling’s segregation model</span>, wolf-sheep predation, and flocking, all runnable in a web browser.</li>
+<li>The Mesa and Mesa-Geo documentation, with tutorials for agent-based models in Python.</li>
+<li>The CoMSES Network’s model library, where researchers share agent-based models with ODD descriptions.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="15.13.3">
+<h3 data-number="15.13.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">15.13.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“Notebooks in ArcGIS Pro”, “Polygon Neighbors (Analysis)”, “NumPyArrayToRaster”, “TableToNumPyArray”, “Visualize temporal data”, and “Package Manager” in the ArcGIS Pro help.</li>
+<li>“Share a web map” in the ArcGIS Pro help, and “Configure time settings” for Map Viewer in the ArcGIS Online help.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-emergence">A pattern at the scale of the whole system that arises from the
+interactions of many individuals, without any of them planning it.</span>
+<span id="gloss-agent-based-model">A simulation that represents many individual agents, each with its own
+attributes and rules, and lets their interactions over time produce the
+patterns of the whole system.</span>
+<span id="gloss-agent">In an agent-based model, an individual that senses its surroundings,
+makes decisions by its rules, and acts, such as a household, a driver,
+or an animal.</span>
+<span id="gloss-odd-protocol">A standard way to describe an agent-based model, in three parts:
+Overview, Design concepts, and Details.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-random-seed">The starting value of a random number generator; the same seed gives the
+same random numbers, so a run can be repeated exactly.</span>
+<span id="gloss-parameter-sweep">Running a model over a range of values of one or more parameters,
+usually with repeated runs at each value, to see how the results depend
+on them.</span>
+<span id="gloss-sensitivity-analysis">Testing how much a model’s result changes when its inputs or choices,
+such as weights, are changed.</span>
+<span id="gloss-verification">Checking that a model’s code does what the modeler meant it to do, for
+example by testing simple cases with known answers.</span>
+<span id="gloss-pattern-oriented-modeling">Designing and testing a model against several observed patterns at
+different scales at once, rather than against one.</span>
+<span id="gloss-cellular-automaton">A grid of cells, each in one of a few states, that change state at each
+time step by rules about their own state and their neighbors’ states.</span>
+<span id="gloss-equation-based-model">A model that describes a whole population with a few aggregate variables
+and equations, such as the SIR model, rather than with individuals.</span>
+<span id="gloss-schelling-s-segregation-model">Thomas Schelling’s model in which agents of two groups move when too few
+of their neighbors are like them; mild preferences produce strong
+segregation.</span>
+<span id="gloss-complex-adaptive-system">A system of many interacting individuals that respond to one another and
+to their surroundings, such as a city, a traffic stream, or a flock.</span>
+<span id="gloss-heterogeneity">Differences among agents in their attributes or rules, such as income or
+the threshold at which they move.</span>
+<span id="gloss-similarity-threshold">In Schelling’s model, the smallest share of like neighbors an agent will
+accept before it is unhappy and moves.</span>
+<span id="gloss-redlining">Marking neighborhoods as too risky for lending, often because of the
+race of their residents; named for the red shading of grade D areas on
+the HOLC maps.</span>
+<span id="gloss-contiguity">Defining neighbors by shared boundaries: rook contiguity counts shared
+edges, and queen contiguity counts shared edges or corners.</span>
+<span id="gloss-stochastic">Using random numbers, so that two runs of the same model can give
+different results.</span>
+<span id="gloss-equifinality">The case in which different parameter sets or model structures fit the
+observations equally well, so the data can’t tell them apart.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/spatial-diffusion.html" class="pagination-link" aria-label="Spatial Diffusion and Spread Modeling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/remote-sensing.html" class="pagination-link" aria-label="Remote Sensing Integration">
+        <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

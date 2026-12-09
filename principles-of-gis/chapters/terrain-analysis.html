@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>9&nbsp; Terrain and Surface Analysis – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/modeling-3d.html" rel="next">
+<link href="../units/unit-4.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-4.html">Unit 4: Surfaces: terrain, 3D, and interpolation</a></li><li class="breadcrumb-item"><a href="../chapters/terrain-analysis.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-ter-surfaces" id="toc-sec-ter-surfaces" class="nav-link active" data-scroll-target="#sec-ter-surfaces"><span class="header-section-number">9.1</span> Elevation surfaces</a></li>
+  <li><a href="#sec-lidar" id="toc-sec-lidar" class="nav-link" data-scroll-target="#sec-lidar"><span class="header-section-number">9.2</span> Lidar and point clouds</a></li>
+  <li><a href="#sec-ter-las" id="toc-sec-ter-las" class="nav-link" data-scroll-target="#sec-ter-las"><span class="header-section-number">9.3</span> LAS datasets in ArcGIS Pro</a></li>
+  <li><a href="#sec-terrain" id="toc-sec-terrain" class="nav-link" data-scroll-target="#sec-terrain"><span class="header-section-number">9.4</span> Terrain derivatives</a></li>
+  <li><a href="#sec-viewshed" id="toc-sec-viewshed" class="nav-link" data-scroll-target="#sec-viewshed"><span class="header-section-number">9.5</span> Visibility</a></li>
+  <li><a href="#sec-hydro-workflow" id="toc-sec-hydro-workflow" class="nav-link" data-scroll-target="#sec-hydro-workflow"><span class="header-section-number">9.6</span> Hydrologic modeling: the workflow</a></li>
+  <li><a href="#sec-sinks" id="toc-sec-sinks" class="nav-link" data-scroll-target="#sec-sinks"><span class="header-section-number">9.7</span> Sinks, and roads that act as dams</a></li>
+  <li><a href="#sec-flow" id="toc-sec-flow" class="nav-link" data-scroll-target="#sec-flow"><span class="header-section-number">9.8</span> Flow direction and accumulation</a></li>
+  <li><a href="#sec-streams" id="toc-sec-streams" class="nav-link" data-scroll-target="#sec-streams"><span class="header-section-number">9.9</span> Defining streams</a></li>
+  <li><a href="#sec-watersheds" id="toc-sec-watersheds" class="nav-link" data-scroll-target="#sec-watersheds"><span class="header-section-number">9.10</span> Watersheds</a></li>
+  <li><a href="#sec-hand" id="toc-sec-hand" class="nav-link" data-scroll-target="#sec-hand"><span class="header-section-number">9.11</span> Height above the nearest drainage and flood maps</a></li>
+  <li><a href="#sec-ter-checks" id="toc-sec-ter-checks" class="nav-link" data-scroll-target="#sec-ter-checks"><span class="header-section-number">9.12</span> Checking a terrain analysis</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">9.13</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">9.14</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">9.15</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">9.16</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">9.16.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">9.16.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">9.16.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-4.html">Unit 4: Surfaces: terrain, 3D, and interpolation</a></li><li class="breadcrumb-item"><a href="../chapters/terrain-analysis.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 27 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> becomes a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-point-cloud" data-term="point cloud">point cloud</span>, what its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-classification-code" data-term="classification code">classification codes</span> mean, and how a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> differs from a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">DSM</span>, and name the main sources of elevation data for North Carolina.</li>
+<li>Use a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-las-dataset" data-term="LAS dataset">LAS dataset</span> in ArcGIS Pro to filter points by class and build a DEM from ground returns with LAS Dataset To <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">Raster</span>, and compare it with a USGS 3DEP DEM.</li>
+<li>Compute and interpret <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-slope" data-term="slope">slope</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-aspect" data-term="aspect">aspect</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-curvature" data-term="curvature">curvature</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-hillshade" data-term="hillshade">hillshade</span>, and explain how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span> changes them.</li>
+<li>Run a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-viewshed" data-term="viewshed">viewshed</span> with observer and target heights, and explain how trees and buildings change the answer.</li>
+<li>Describe the hydrologic workflow that turns a DEM into <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-flow-direction" data-term="flow direction">flow direction</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">flow accumulation</span>, streams, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-watershed" data-term="watershed">watersheds</span>, and name the ArcGIS Pro tool for each step.</li>
+<li>Explain what <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-height-above-the-nearest-drainage" data-term="height above the nearest drainage">height above the nearest drainage</span> (HAND) can and can’t say about flood exposure compared with FEMA flood maps.</li>
+</ol>
+</div>
+</div>
+<p>Suppose the Town of Chapel Hill plans to extend the Bolin Creek greenway and add a small overlook on a ridge above the creek, and its stormwater staff have just received the newest lidar for Orange County. Before anyone draws a design, the staff have questions. How steep are the slopes the trail would cross? What could people see from the overlook, and who would see the overlook from their back yards? How much land drains to the creek at the culvert where the trail would cross it, and which buildings nearby sit only a meter or two above the water?</p>
+<p>Every one of those questions starts from the same thing: a model of the land’s surface. This chapter follows that surface from the laser pulses that measure it, through the point clouds and LAS datasets that store it in ArcGIS Pro, to the elevation rasters built from it and the measures computed from them: slope and aspect, visibility, and the flow of water over the land. Chapter 7 covered <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-algebra" data-term="map algebra">map algebra</span> and resampling, which these tools rest on, and Chapter 10 takes the same lidar into full 3D models of buildings and cities.</p>
+<section id="sec-ter-surfaces" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-ter-surfaces"><span class="header-section-number">9.1</span> Elevation surfaces</h2>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">digital elevation model</span></strong> (<strong>DEM</strong>) is a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> in which each cell holds the elevation of the ground, with trees and buildings removed. It is the bare-earth surface most terrain tools expect. A <strong><span class="glossary-term" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">digital surface model</span></strong> (<strong>DSM</strong>) holds the elevation of whatever is highest at each place: treetops, roofs, towers. Some agencies say <strong>digital terrain model</strong> for a bare-earth model, and some use it for a DEM with added breaklines, so check what a dataset means by it. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-triangulated-irregular-network-tin" data-term="triangulated irregular network (TIN)">triangulated irregular network</span></strong> (<strong>TIN</strong>) models a surface with triangles whose corners are measured points (Chapter 3). TINs follow sharp breaks such as a ridge or the edge of a road cut and are common in engineering, but most analysis in this chapter uses raster DEMs.</p>
+<p>Every elevation is measured from a <strong>vertical datum</strong>, a reference surface. In North Carolina it is usually <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span>, while tide gauges report water levels relative to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidal-datum" data-term="tidal datum">tidal datums</span> such as mean higher high water (Chapter 2). Mixing them up on the coast can move a shoreline by tens of meters.</p>
+<p>Where do DEMs come from? For the United States, the <strong>USGS 3D Elevation Program</strong> (<strong>3DEP</strong>) coordinates a national <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> collection and publishes seamless DEMs at 1/3 arc-second (about 10 m) and 1 arc-second (about 30 m) cells, and 1 m DEMs where lidar of good enough quality exists, through The National Map. Its lidar specification sets <strong>quality levels</strong>: quality level 2 (QL2), the usual national standard, asks for at least 2 points per square meter and a vertical <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> (root mean square error) of 10 cm or better on open ground.</p>
+<p>North Carolina was early. After Hurricane Floyd flooded eastern North Carolina in 1999, the state set up the <strong>North Carolina Floodplain Mapping Program</strong>, which collected one of the first statewide lidar datasets in the country to redraw its flood maps, and has since flown the state again at higher density. The state’s lidar <span class="glossary-term" aria-describedby="gloss-point-cloud" data-term="point cloud">point clouds</span> and DEMs are distributed through NC Emergency Management’s spatial data download site and are part of 3DEP, so the 3DEP DEM for Durham or Chapel Hill is often built from the state’s own points. The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span> say which collection a DEM came from, when it was flown, and its tested accuracy (Chapter 4).</p>
+<p>Lidar DEMs are usually <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-hydro-flattening" data-term="hydro-flattening">hydro-flattened</span></strong>: lakes and wide rivers are set to one flat elevation, and double-line streams to a smooth downhill surface, so that water doesn’t show the random bumps of a few scattered returns. Hydro-flattened is not the same as <strong>hydro-enforced</strong>, which also cuts through road crossings so water can flow under them (<a href="#sec-sinks" class="quarto-xref"><span>Section 9.7</span></a>).</p>
+</section>
+<section id="sec-lidar" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-lidar"><span class="header-section-number">9.2</span> Lidar and point clouds</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">Lidar</span></strong> (light detection and ranging) measures elevation by timing laser pulses sent from an aircraft to the ground and back. With the aircraft’s position from GNSS and its orientation from an inertial measurement unit, each echo becomes a point with x, y, and z. A single pulse can return several times: the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-first-return" data-term="first return">first return</span></strong> from the top of a tree, intermediate returns from branches, and the <strong>last return</strong>, often from the ground beneath. The result is a <strong><span class="glossary-term" aria-describedby="gloss-point-cloud" data-term="point cloud">point cloud</span></strong> of millions of points, stored in the LAS format of the American Society for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-photogrammetry" data-term="photogrammetry">Photogrammetry</span> and Remote Sensing (ASPRS) or in compressed LAZ files. Each point also carries its return number, the <strong>intensity</strong> of the echo, the scan angle, the time, and a <strong><span class="glossary-term" aria-describedby="gloss-classification-code" data-term="classification code">classification code</span></strong> that says what it hit (<a href="#tbl-ter-las-classes" class="quarto-xref">Table&nbsp;<span>9.1</span></a>).</p>
+<div id="tbl-ter-las-classes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ter-las-classes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.1: Common ASPRS classification codes in LAS files. Producers may leave classes 3 to 6 empty, and codes above 18 can be defined by the producer.
+</figcaption>
+<div aria-describedby="tbl-ter-las-classes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Class</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Unclassified</td>
+<td>Points the producer did not sort</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Ground</td>
+<td>Bare-earth <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEMs</span></td>
+</tr>
+<tr class="odd">
+<td>3, 4, 5</td>
+<td>Low, medium, and high vegetation</td>
+<td>Canopy height, fuel, habitat</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Building</td>
+<td>Footprints and roofs (Chapter 10)</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Low point (noise)</td>
+<td>Remove before any surface</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Water</td>
+<td>Shorelines, <span class="glossary-term" aria-describedby="gloss-hydro-flattening" data-term="hydro-flattening">hydro-flattening</span></td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Bridge deck</td>
+<td>Remove from DEMs so streams pass under</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>High noise</td>
+<td>Birds, clouds, and other stray points</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#fig-ter-lidar-profile" class="quarto-xref">Figure&nbsp;<span>9.1</span></a> shows a slice through a made-up point cloud. Ground returns are dense in the open, sparse under the trees, and missing under the roof and on the water. A DEM built from the ground points alone has to bridge those gaps, and a <span class="glossary-term" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">DSM</span> built from the highest point in each cell rides over the treetops and the roof. The difference between them, a <strong>normalized DSM</strong> (nDSM), is the height of whatever stands on the ground, a quick way to map tree heights or buildings with one local operation (Chapter 7).</p>
+<div id="fig-ter-lidar-profile" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A side view of gently rolling ground about 112 to 119 meters high. Gray ground points line the surface. On the left four tree crowns and on the right three tree crowns of dark green high-vegetation points rise 15 to 22 meters above the ground, with a few medium green points under them. In the middle a building with a flat roof of orange points stands about 7 meters high, with light green shrub points on each side, and to its right a small stream channel holds a few blue water points. A dark navy DEM line follows the ground, runs straight under the building, and is flat across the stream. A purple DSM line jumps up over each tree crown and the roof and follows the ground between them. A red X marks a low noise point below the ground and a purple X a high noise point in the air. A legend lists classes 2 ground, 3, 4, and 5 vegetation, 6 building, 7 low noise, 9 water, and 18 high noise.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ter-lidar-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terrain-analysis/lidar-profile.png" class="img-fluid figure-img" alt="A side view of gently rolling ground about 112 to 119 meters high. Gray ground points line the surface. On the left four tree crowns and on the right three tree crowns of dark green high-vegetation points rise 15 to 22 meters above the ground, with a few medium green points under them. In the middle a building with a flat roof of orange points stands about 7 meters high, with light green shrub points on each side, and to its right a small stream channel holds a few blue water points. A dark navy DEM line follows the ground, runs straight under the building, and is flat across the stream. A purple DSM line jumps up over each tree crown and the roof and follows the ground between them. A red X marks a low noise point below the ground and a purple X a high noise point in the air. A legend lists classes 2 ground, 3, 4, and 5 vegetation, 6 building, 7 low noise, 9 water, and 18 high noise.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ter-lidar-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: A cross-section through a simulated lidar point cloud 240 m long, with points colored by class. The DEM (dark line) follows the ground returns and crosses the building and the stream as straight or flat lines where there are no ground points; the DSM (purple line) follows the highest return in each 1 m cell. The two noise points are excluded from both.
+</figcaption>
+</figure>
+</div>
+<p>Classification is done mostly by software and checked by people. Ground filters look for the lowest points that form a plausible smooth surface, and then building and vegetation classes are found from shape and height above that ground. Errors are most common on steep slopes, under dense evergreen canopy, and at the edges of buildings, which is one reason North Carolina’s lidar is flown in winter, when the leaves are off and more pulses reach the ground.</p>
+</section>
+<section id="sec-ter-las" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-ter-las"><span class="header-section-number">9.3</span> LAS datasets in ArcGIS Pro</h2>
+<p>ArcGIS Pro works with <span class="glossary-term" aria-describedby="gloss-point-cloud" data-term="point cloud">point clouds</span> through a <strong><span class="glossary-term" aria-describedby="gloss-las-dataset" data-term="LAS dataset">LAS dataset</span></strong> (a <code>.lasd</code> file), made with <strong>Create LAS Dataset</strong>. It doesn’t copy the points. It references a set of LAS, LAZ, or zLAS files, along with optional surface constraints such as breaklines along shorelines, and stores statistics about them. Add one to a map and you can:</p>
+<ul>
+<li>Symbolize the points by elevation, class, return number, or intensity, and view them in a 3D scene or in a profile along a line.</li>
+<li>Filter which points draw and which feed tools, for example ground only, or <span class="glossary-term" aria-describedby="gloss-first-return" data-term="first return">first returns</span> only, on the layer’s LAS Filters properties.</li>
+<li>Check the statistics (the <strong>LAS Dataset Statistics</strong> tool or the dataset’s properties) to see which classes exist and how many points each has. Many older deliveries classify only ground, water, and noise.</li>
+<li>Fix or add classes with tools such as <strong>Classify LAS Ground</strong>, <strong>Classify LAS Building</strong>, <strong>Classify LAS By Height</strong>, <strong>Classify LAS Noise</strong>, and <strong>Change LAS <span class="glossary-term" aria-describedby="gloss-classification-code" data-term="classification code">Class Codes</span></strong>, or with a pretrained <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-deep-learning" data-term="deep learning">deep learning</span> model and <strong>Classify Point Cloud Using Trained Model</strong>.</li>
+</ul>
+<p>To make a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>, <strong>LAS Dataset To Raster</strong> turns the filtered points into cells. The choices decide the surface:</p>
+<ul>
+<li><strong>Which points.</strong> For a <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>, filter to ground (class 2), and often water (9) with the shoreline breaklines. For a <span class="glossary-term" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">DSM</span>, use first returns or all non-noise points.</li>
+<li><strong>How points become cells.</strong> <strong>Binning</strong> assigns each cell a value from the points inside it, such as the average, minimum, or maximum, and fills empty cells from their neighbors. The maximum of all returns makes a good DSM. <strong>Triangulation</strong> builds a <span class="glossary-term" aria-describedby="gloss-triangulated-irregular-network-tin" data-term="triangulated irregular network (TIN)">TIN</span> from the points and samples it, with linear or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-natural-neighbor-interpolation" data-term="natural neighbor interpolation">natural neighbor interpolation</span>, which bridges gaps under trees and buildings smoothly and is the usual choice for a DEM from ground points. Chapter 11 explains these interpolators.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-cell-size" data-term="cell size">Cell size</span>.</strong> Choose a cell no smaller than the typical spacing of the points you kept. QL2 <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> averages about 0.7 m between points, but ground points under a forest are much sparser, so 1 m is a common choice.</li>
+</ul>
+<p>A DEM you build yourself will rarely match the published 3DEP DEM exactly, even from the same points. Subtract one from the other with Raster Calculator and look at the difference: small differences everywhere come from the interpolation, and large ones mark breaklines, bridges and culverts, buildings misclassified as ground, or a different collection date.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A lidar tile was flown in February over a pine plantation and a hardwood forest side by side. Where would you expect fewer ground returns, and what would that do to a DEM built from them?</p>
+</div>
+</div>
+</section>
+<section id="sec-terrain" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sec-terrain"><span class="header-section-number">9.4</span> Terrain derivatives</h2>
+<p>From a <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-focal-operation" data-term="focal operation">focal operations</span> (Chapter 7) compute measures of the land’s shape <span class="citation" data-cites="wilson2000">(Wilson and Gallant 2000)</span>:</p>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-slope" data-term="slope">Slope</span></strong> is the steepness at each cell, the largest rate of change of elevation, in degrees or percent rise. A 45° slope is a 100% slope. ArcGIS Pro’s tools estimate it from the cell and its eight neighbors, using a method by Horn <span class="citation" data-cites="horn1981">(Horn 1981)</span>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-aspect" data-term="aspect">Aspect</span></strong> is the direction a slope faces, in degrees clockwise from north, with flat cells marked −1. Aspect is circular: 359° and 1° both face north. Don’t average aspect values directly, and don’t treat them as an ordinary number in a regression.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-curvature" data-term="curvature">Curvature</span></strong> is how the slope changes. <strong>Profile curvature</strong>, along the slope, says whether water speeds up or slows down as it flows. <strong>Plan curvature</strong>, across the slope, says whether flow converges, as in a hollow, or diverges, as on a ridge.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-hillshade" data-term="hillshade">Hillshade</span></strong> shows the terrain as if lit from one direction, by default from the northwest (azimuth 315°) at 45° above the horizon. It is for display, under other layers, and the lighting direction changes what you see. A <strong>multidirectional</strong> hillshade lights the terrain from several directions at once.</li>
+</ul>
+<p>The <strong>Surface Parameters</strong> tool computes slope, aspect, and several kinds of curvature in one tool, and lets you fit the surface over a larger neighborhood than 3 × 3, which smooths out noise in a fine <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> DEM. When a DEM’s horizontal units are degrees and its vertical units are meters, the older tools need a <strong>z-factor</strong> to convert between them, or the slopes are wildly wrong. Projecting the DEM first is safer. Slope from these tools also feeds cost surfaces in Chapter 8.</p>
+<p><span class="glossary-term" aria-describedby="gloss-cell-size" data-term="cell size">Cell size</span> changes every terrain derivative. A coarse DEM averages away small steep features, so slopes are gentler (<a href="#fig-slope-resolution" class="quarto-xref">Figure&nbsp;<span>9.2</span></a>). The steepest slopes, which matter for erosion and landslide risk, shrink the most. Compare slopes only between DEMs with the same cell size, and choose a cell size that fits the features you care about.</p>
+<div id="fig-slope-resolution" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two square slope maps shaded from white for flat through orange to purple for steep, with a horizontal color bar from 0 to 30 degrees under them. The left map, 5 m cells, has fine detail with many small steep patches. The right map, 30 m cells, is blocky and paler, with steep cells mainly along one diagonal band. A histogram at right shows the share of cells by slope: the orange outline for 30 m cells, mean 11.2 degrees, peaks near 10 degrees and falls off sooner, while the green outline for 5 m cells, mean 13.8 degrees, is lower in the middle and extends further to the right, past 30 degrees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-slope-resolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terrain-analysis/slope-resolution.png" class="img-fluid figure-img" alt="Two square slope maps shaded from white for flat through orange to purple for steep, with a horizontal color bar from 0 to 30 degrees under them. The left map, 5 m cells, has fine detail with many small steep patches. The right map, 30 m cells, is blocky and paler, with steep cells mainly along one diagonal band. A histogram at right shows the share of cells by slope: the orange outline for 30 m cells, mean 11.2 degrees, peaks near 10 degrees and falls off sooner, while the green outline for 5 m cells, mean 13.8 degrees, is lower in the middle and extends further to the right, past 30 degrees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-slope-resolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: Slope from the same simulated terrain with 5 m cells (left) and 30 m cells (middle). The coarser DEM smooths small features away, so its slopes are gentler: the mean falls from 13.8° to 11.2°, and the steepest cells, in the tail of the histogram (right), lose the most.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A county’s steep slope ordinance limits building on slopes over 25%. Its map was made from a 30 m DEM, and a developer now has a 1 m lidar DEM of the same site. Which map will show more land over 25%, and why might both sides argue about it?</p>
+</div>
+</div>
+</section>
+<section id="sec-viewshed" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-viewshed"><span class="header-section-number">9.5</span> Visibility</h2>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-viewshed" data-term="viewshed">viewshed</span></strong> is the set of cells that can be seen from one or more observer points. For each target cell, the tool traces a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-line-of-sight" data-term="line of sight">line of sight</span> from the observer and checks whether any terrain along the way rises above it. The settings that matter most are heights:</p>
+<ul>
+<li>The <strong>observer offset</strong> is the height of the observer above the ground, such as the height of a tower or of a person’s eyes on an overlook.</li>
+<li>The <strong>target offset</strong> (or surface offset) is the height above the ground of what must be seen, such as 1.5 m for a person, or the top of a building.</li>
+<li><strong>Earth <span class="glossary-term" aria-describedby="gloss-curvature" data-term="curvature">curvature</span> and refraction</strong> corrections matter over distances of several kilometers.</li>
+</ul>
+<p><a href="#fig-viewshed" class="quarto-xref">Figure&nbsp;<span>9.3</span></a> shows how much the observer height matters. From a 10 m tower on a hilltop, the hidden areas are the valleys and the far sides of nearby hills. Raising the tower to 40 m makes most of them visible.</p>
+<div id="fig-viewshed" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two copies of a gray hillshade of hilly terrain, each with a red triangle marking the tower near the center right. In the left map, titled 10 m tower, 61% of the area sees it, large dark blue areas cover a valley to the west of the tower, the lower right, and the upper right. In the right map, titled 40 m tower, 86% of the area sees it, only a few smaller blue patches remain, mostly one west of the tower and some at the edges.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-viewshed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terrain-analysis/viewshed.png" class="img-fluid figure-img" alt="Two copies of a gray hillshade of hilly terrain, each with a red triangle marking the tower near the center right. In the left map, titled 10 m tower, 61% of the area sees it, large dark blue areas cover a valley to the west of the tower, the lower right, and the upper right. In the right map, titled 40 m tower, 86% of the area sees it, only a few smaller blue patches remain, mostly one west of the tower and some at the edges.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-viewshed-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: The viewshed of a tower on a hilltop in simulated terrain, over a <span class="glossary-term" aria-describedby="gloss-hillshade" data-term="hillshade">hillshade</span>, with a 10 m tower (left) and a 40 m tower (right). Areas shaded dark blue can’t see the tower from 1.5 m above the ground. The taller tower is visible from 86% of the area, compared with 61% for the shorter one.
+</figcaption>
+</figure>
+</div>
+<p>A viewshed on a bare-earth <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> assumes there is nothing on the ground. Trees and buildings block views, so a viewshed on a <span class="glossary-term" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">DSM</span> can be very different, especially in wooded North Carolina, and leaf-off and leaf-on seasons differ too. Neither is simply right: a DEM viewshed shows what could be seen if the trees were cut, and a DSM viewshed shows what can be seen from the tops of things, not from the ground under the trees. Many analysts run both and report the range.</p>
+<p>In ArcGIS Pro, the <strong>Viewshed</strong> tool (Spatial Analyst) is the classic one, and the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">Geodesic</span> Viewshed</strong> tool (also called Viewshed 2) adds observer and target offsets as parameters, horizontal and vertical viewing angles, a maximum distance, and an option to count how many observers see each cell. <strong>Line of Sight</strong> and the 3D <strong>Visibility</strong> tools work with lines and 3D scenes (Chapter 10).</p>
+</section>
+<section id="sec-hydro-workflow" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-hydro-workflow"><span class="header-section-number">9.6</span> Hydrologic modeling: the workflow</h2>
+<p>The idea behind hydrologic modeling is simple: water runs downhill. If every cell sends its water to the lowest of its neighbors, you can follow the water from any cell to a stream and then to an outlet, and count how much land drains through each cell. The methods go back to the 1980s <span class="citation" data-cites="ocallaghan1984 jenson1988">(O’Callaghan and Mark 1984; Jenson and Domingue 1988)</span>, and ArcGIS Pro’s <strong>Hydrology</strong> toolset in Spatial Analyst follows the same steps (<a href="#tbl-hydro-tools" class="quarto-xref">Table&nbsp;<span>9.2</span></a>).</p>
+<div id="tbl-hydro-tools" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hydro-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.2: The standard hydrology workflow in ArcGIS Pro’s Spatial Analyst.
+</figcaption>
+<div aria-describedby="tbl-hydro-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>ArcGIS Pro tool</th>
+<th>What it produces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Condition the <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span></td>
+<td>Fill (and burning or breaching, <a href="#sec-sinks" class="quarto-xref"><span>Section 9.7</span></a>)</td>
+<td>A DEM where every cell can drain to an edge</td>
+</tr>
+<tr class="even">
+<td>2. <span class="glossary-term" aria-describedby="gloss-flow-direction" data-term="flow direction">Flow direction</span></td>
+<td>Flow Direction</td>
+<td>The neighbor each cell drains to</td>
+</tr>
+<tr class="odd">
+<td>3. <span class="glossary-term" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">Flow accumulation</span></td>
+<td>Flow Accumulation</td>
+<td>How many cells drain through each cell</td>
+</tr>
+<tr class="even">
+<td>4. Streams</td>
+<td>Con, then Stream Link, Stream Order, and Stream to Feature</td>
+<td>Stream cells, segments, order, and lines</td>
+</tr>
+<tr class="odd">
+<td>5. Outlets</td>
+<td>Snap <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-pour-point" data-term="pour point">Pour Point</span></td>
+<td>Outlets moved onto the cell of highest accumulation nearby</td>
+</tr>
+<tr class="even">
+<td>6. <span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">Watersheds</span></td>
+<td>Watershed or Basin</td>
+<td>The area draining to each outlet</td>
+</tr>
+<tr class="odd">
+<td>7. Distance and height to streams</td>
+<td>Flow Length and Flow Distance</td>
+<td>Distance along the flow path, and height above the stream</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Each step depends on the one before it, so an error early on, such as a road embankment that blocks a stream in the DEM, carries through to the watershed at the end. Check each output on the map before you go on, and once the chain works, save it as a model in ModelBuilder so you can rerun it (Chapter 17).</p>
+</section>
+<section id="sec-sinks" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="sec-sinks"><span class="header-section-number">9.7</span> Sinks, and roads that act as dams</h2>
+<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sink" data-term="sink">sink</span></strong> is a cell or group of cells lower than all their neighbors, with nowhere for water to go. Some sinks are real, such as quarries, karst depressions, or the low point of a parking lot. Most in a <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> are not. They come from small errors in the elevations, from cells that average a stream channel with its banks, and above all from <strong>road crossings</strong>: a <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> DEM shows the top of a road embankment, not the culvert under it, so the stream seems to be dammed.</p>
+<p>The <strong>Fill</strong> tool raises every sink to the level of its lowest outlet, so water can always flow on. It has a <strong>z-limit</strong>: sinks deeper than the limit are left alone, which keeps real depressions. Filling works well for small errors, but a filled road crossing becomes a flat pond behind the embankment, and the flow paths across that flat are arbitrary. Two better fixes are common. <strong>Stream burning</strong> lowers the DEM along a mapped stream network, such as the National Hydrography Dataset, so the modeled streams follow the real ones; it works only where the mapped streams line up with the DEM. <strong>Breaching</strong> cuts a narrow channel through the embankment at each culvert or bridge, which is how hydro-enforced DEMs are made.</p>
+<p>Whatever you do, compare the DEM before and after filling (in <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span> Calculator, the filled DEM minus the original). Large, deep fills mark the places where the model has had to guess.</p>
+</section>
+<section id="sec-flow" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="sec-flow"><span class="header-section-number">9.8</span> Flow direction and accumulation</h2>
+<p>The classic <strong><span class="glossary-term" aria-describedby="gloss-flow-direction" data-term="flow direction">D8</span></strong> method sends all of a cell’s water to the one of its eight neighbors with the steepest drop, measured as the elevation difference divided by the distance (1 cell to a side neighbor, about 1.41 cells to a diagonal one). <strong><span class="glossary-term" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">Flow accumulation</span></strong> then counts, for each cell, how many cells drain through it (<a href="#fig-d8" class="quarto-xref">Figure&nbsp;<span>9.4</span></a>). Cells on ridges have an accumulation of 0, and the count grows down each valley.</p>
+<div id="fig-d8" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two 5 by 5 grids. The left grid shows elevations from 78 meters in the upper left down to 16 meters in the lower right, each with an arrow pointing to the neighbor water flows to; most arrows point down or to the lower right, and the lower right cell is marked out. The right grid shows flow accumulation: zeros along the top row and left column, values rising to 8 and 5 in the middle row, 19 in the fourth row, and 24 in the lower right corner. The cells with 8, 5, 19, and 24 are shaded blue as the stream.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-d8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terrain-analysis/d8.png" class="img-fluid figure-img" alt="Two 5 by 5 grids. The left grid shows elevations from 78 meters in the upper left down to 16 meters in the lower right, each with an arrow pointing to the neighbor water flows to; most arrows point down or to the lower right, and the lower right cell is marked out. The right grid shows flow accumulation: zeros along the top row and left column, values rising to 8 and 5 in the middle row, 19 in the fourth row, and 24 in the lower right corner. The cells with 8, 5, 19, and 24 are shaded blue as the stream.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-d8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: D8 on a small <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>. Left: each cell’s elevation and the neighbor it drains to, the one with the steepest drop. Right: flow accumulation, the number of cells upstream of each cell. With a threshold of 4 cells, the shaded cells become the stream, which leaves through the corner cell with all 24 other cells upstream.
+</figcaption>
+</figure>
+</div>
+<p>D8 is simple and fast, but sending all the water one way makes flow lines that follow the eight compass directions and can’t spread out on a broad <span class="glossary-term" aria-describedby="gloss-slope" data-term="slope">slope</span>. The <strong>Flow Direction</strong> tool also offers <strong>D-infinity</strong>, which splits flow between the two cells nearest the steepest direction <span class="citation" data-cites="tarboton1997">(Tarboton 1997)</span>, and <strong>multiple flow direction</strong> (MFD), which divides flow among all lower neighbors. They give more realistic accumulation on hillslopes. For stream networks and <span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">watersheds</span>, D8 is still the usual choice, and the Stream Link, Stream Order, and Watershed tools expect it.</p>
+<p>Accumulation counts cells, so multiply by the cell area to get the <strong>contributing area</strong>: with 3 m cells, an accumulation of 10,000 cells is 0.09 km².</p>
+</section>
+<section id="sec-streams" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="sec-streams"><span class="header-section-number">9.9</span> Defining streams</h2>
+<p>There is no single accumulation at which a stream begins. You choose a <strong>threshold</strong>, and every cell with more accumulation than that becomes a stream cell, for example with <code>Con("flowacc" &gt; 5000, 1)</code>. A small threshold produces many small channels, some of which are only hollows that carry water in a storm; a large one keeps only the main stems (<a href="#fig-stream-thresholds" class="quarto-xref">Figure&nbsp;<span>9.5</span></a>).</p>
+<div id="fig-stream-thresholds" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three copies of a gray hillshade of hilly terrain, each with one watershed outlined in dark blue and the area outside it shaded darker. Blue stream lines, thicker downstream, drain toward an outlet at the bottom edge. With a threshold of 200 cells, 0.02 square kilometers, a dense branching network has 16.2 km of stream. With 1,000 cells, 0.1 square kilometers, a few main branches remain, 7.2 km. With 5,000 cells, 0.5 square kilometers, only the main stem remains, 2.3 km.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stream-thresholds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/terrain-analysis/stream-thresholds.png" class="img-fluid figure-img" alt="Three copies of a gray hillshade of hilly terrain, each with one watershed outlined in dark blue and the area outside it shaded darker. Blue stream lines, thicker downstream, drain toward an outlet at the bottom edge. With a threshold of 200 cells, 0.02 square kilometers, a dense branching network has 16.2 km of stream. With 1,000 cells, 0.1 square kilometers, a few main branches remain, 7.2 km. With 5,000 cells, 0.5 square kilometers, only the main stem remains, 2.3 km.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stream-thresholds-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.5: Streams from the same simulated <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> at three thresholds of <span class="glossary-term" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">flow accumulation</span>, inside the <span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">watershed</span> outlined in dark blue (outside it is shaded). With 10 m cells, 200 cells is a contributing area of 0.02 km², and the stream network is about seven times as long as at 5,000 cells (0.5 km²).
+</figcaption>
+</figure>
+</div>
+<p>Pick the threshold by comparing the result with something real: the National Hydrography Dataset’s high-resolution flowlines (NHD HR), a local stream inventory, or the blue lines on a topographic map. In the North Carolina Piedmont, perennial streams often begin where a few hectares drain to a point, but that varies with soils, <span class="glossary-term" aria-describedby="gloss-slope" data-term="slope">slope</span>, season, and pavement. Once you have stream cells, <strong>Stream Link</strong> gives each segment between junctions its own number, <strong>Stream Order</strong> ranks them (by the Strahler method, two first-order streams make a second-order stream), and <strong>Stream to Feature</strong> turns them into lines.</p>
+</section>
+<section id="sec-watersheds" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="sec-watersheds"><span class="header-section-number">9.10</span> Watersheds</h2>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">watershed</span></strong> (or catchment, or drainage basin) is all the land that drains to an outlet, called a <strong><span class="glossary-term" aria-describedby="gloss-pour-point" data-term="pour point">pour point</span></strong>. The <strong>Watershed</strong> tool traces every cell’s flow path and keeps the cells that reach the pour point. Two details matter:</p>
+<ul>
+<li>The pour point must sit on a cell of high <span class="glossary-term" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">flow accumulation</span>, or the watershed will be tiny. <strong>Snap Pour Point</strong> moves it to the highest-accumulation cell within a distance you set. Set the distance to a few cells; too large, and the point can jump to a different stream.</li>
+<li>The <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> must cover the whole watershed, or the part outside it is lost. Buffer the area you think drains to the outlet generously, or start from a published boundary.</li>
+</ul>
+<p>Check a delineated watershed against published areas. The USGS <strong>Watershed Boundary Dataset</strong> gives nested hydrologic units (HUC 8, 10, and 12), and USGS stream gauges, such as those on Morgan Creek near Chapel Hill and on Ellerbe Creek in Durham, list the drainage area above each gauge. StreamStats, a USGS web application, delineates the watershed above any point and estimates flood flows for it. ArcGIS Online’s ready-to-use <strong>Watershed</strong> service does it too, and uses credits.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A watershed you delineate for an urban creek comes out 15% larger than the drainage area the USGS lists for a gauge at the same place. Before you decide which is right, what would you check? Think about storm drains and pipes that cross ridges, filled road crossings, and the DEM’s edge.</p>
+</div>
+</div>
+</section>
+<section id="sec-hand" class="level2" data-number="9.11">
+<h2 data-number="9.11" class="anchored" data-anchor-id="sec-hand"><span class="header-section-number">9.11</span> Height above the nearest drainage and flood maps</h2>
+<p>Once you have streams and flow directions, you can ask how far above its stream each cell sits. <strong><span class="glossary-term" aria-describedby="gloss-height-above-the-nearest-drainage" data-term="height above the nearest drainage">Height above the nearest drainage</span></strong> (<strong>HAND</strong>) follows each cell’s flow path down to the first stream cell and records the difference in elevation <span class="citation" data-cites="nobre2011">(Nobre et al. 2011)</span>. A cell in the channel has a HAND of 0, a cell on a low terrace beside it might have 2 m, and a cell on a ridge might have 30 m. In ArcGIS Pro, the <strong>Flow Distance</strong> tool with the <strong>Vertical</strong> distance type computes it from the <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>, the stream <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>, and the <span class="glossary-term" aria-describedby="gloss-flow-direction" data-term="flow direction">flow direction</span> raster.</p>
+<p>HAND is useful because it is relative. Two buildings 100 m apart in elevation can both be 1 m above their nearest streams, and both are exposed. Mapping where HAND is below a water height gives a quick picture of what a flood of that height would cover, and the National Water Model’s flood inundation maps use HAND this way across the United States. But HAND is not a flood model. It knows nothing about how much water comes, how fast, or how high a given storm would push it, and it ignores bridges and culverts that back water up, levees, and storm drains.</p>
+<p>The official map of flood risk is FEMA’s <strong>flood insurance rate map</strong>, distributed as the <strong>National Flood Hazard Layer</strong> (NFHL), which North Carolina’s floodplain mapping program produces for the state from its <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> and engineering models. Its <strong>1% annual chance</strong> floodplain (zones A and AE), often called the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-1-annual-chance-floodplain" data-term="1% annual chance floodplain">100-year floodplain</span>, has a 1% chance of flooding in any year, not once a century; the <strong>0.2% annual chance</strong> floodplain (shaded zone X) is the “500-year” floodplain. A HAND map can complement the NFHL, for example by flagging buildings with low HAND along small streams FEMA didn’t study in detail, but can’t replace it. And much urban flooding isn’t from streams at all: heavy rain that overwhelms storm drains, called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-pluvial-flooding" data-term="pluvial flooding">pluvial flooding</span></strong>, floods low streets and basements far from any mapped floodplain. The <span class="glossary-term" aria-describedby="gloss-sink" data-term="sink">sinks</span> you filled are a start on where water would pond, but the pipes are not in the DEM.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A “100-year” flood is not rare over a lifetime. A house in the 1% annual chance floodplain has about a 26% chance of flooding at least once during a 30-year mortgage, since 1 − 0.99³⁰ ≈ 0.26.</p>
+</div>
+</div>
+</section>
+<section id="sec-ter-checks" class="level2" data-number="9.12">
+<h2 data-number="9.12" class="anchored" data-anchor-id="sec-ter-checks"><span class="header-section-number">9.12</span> Checking a terrain analysis</h2>
+<p>Terrain results look exact because every cell has a number. Before you <span class="glossary-term" aria-describedby="gloss-height-above-the-nearest-drainage" data-term="height above the nearest drainage">hand</span> one to a planning board or a stormwater engineer, check the choices behind it:</p>
+<ul>
+<li><strong>The surface.</strong> Bare earth or tops of things? A <span class="glossary-term" aria-describedby="gloss-viewshed" data-term="viewshed">viewshed</span>, a canopy map, and a flood map each need a different one, and the answer can change completely between them.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">Accuracy</span> against the question.</strong> A <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> with a vertical accuracy of 10 cm is excellent for slopes, but a 30 cm rise in water level is only three times that error. Say how big the effect you report is compared with the DEM’s error.</li>
+<li><strong>The date.</strong> <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">Lidar</span> is a snapshot. New subdivisions, graded sites, quarries, and beaches reshaped by a hurricane may look nothing like the DEM, so check the collection date against recent imagery (Chapter 16).</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-cell-size" data-term="cell size">Cell size</span>.</strong> Slopes, viewsheds, streams, and <span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">watersheds</span> all shift with cell size. Use one that fits the smallest feature that matters, and keep it the same when you compare places.</li>
+<li><strong>Units, datum, and conditioning.</strong> Feet or meters, <span class="glossary-term" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span> or a <span class="glossary-term" aria-describedby="gloss-tidal-datum" data-term="tidal datum">tidal datum</span>, filled or breached: write each down, because the next person can’t see them in the <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level2" data-number="9.13">
+<h2 data-number="9.13" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">9.13</span> Check your understanding</h2>
+<ol type="1">
+<li><p>A raster made from lidar first returns, showing treetops and roofs, is a: <select class="webex-select"><option value="blank"></option><option value="">DEM</option><option value="answer">DSM</option><option value="">TIN</option><option value="">Hillshade</option></select></p></li>
+<li><p>To build a bare-earth DEM with LAS Dataset To Raster, you filter the LAS dataset to: <select class="webex-select"><option value="blank"></option><option value="answer">Ground points, class 2</option><option value="">First returns of every class</option><option value="">High vegetation, class 5</option><option value="">Noise points, classes 7 and 18</option></select></p></li>
+<li><p>It is fine to average aspect values like any other number. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>Compared with a 5 m DEM, slopes from a 30 m DEM of the same land are usually: <select class="webex-select"><option value="blank"></option><option value="answer">Gentler</option><option value="">Steeper</option><option value="">The same</option><option value="">Undefined</option></select></p></li>
+<li><p>In a viewshed of a proposed tower, the observer offset should be: <select class="webex-select"><option value="blank"></option><option value="answer">The height of the tower</option><option value="">1.5 m, a person’s eye height</option><option value="">The DEM’s cell size</option><option value="">Zero</option></select></p></li>
+<li><p>Why must a DEM be filled or breached before computing flow direction? <select class="webex-select"><option value="blank"></option><option value="answer">So water can’t get trapped in sinks and can always drain to an edge</option><option value="">To convert its units to meters</option><option value="">To remove trees and buildings</option><option value="">To smooth its slopes</option></select></p></li>
+<li><p>With 1 m cells, a flow accumulation of 250,000 cells is a contributing area of how many square kilometers? <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;0.25&quot;]"></p></li>
+<li><p>A cell with a HAND of 1.5 m is: <select class="webex-select"><option value="blank"></option><option value="">1.5 m above sea level</option><option value="answer">1.5 m above the stream it drains to</option><option value="">1.5 m from the stream horizontally</option><option value="">Inside the FEMA floodplain</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 7
+</button>
+<p>Each 1 m cell covers 1 m². Multiply by the number of cells, then divide by 1,000,000 to get square kilometers.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="9.14">
+<h2 data-number="9.14" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.14</span> Summary</h2>
+<ul>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span></strong> shows bare earth and a <strong><span class="glossary-term" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">DSM</span></strong> the tops of things. Elevations sit on a <strong>vertical datum</strong> such as <span class="glossary-term" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span>. <strong>USGS 3DEP</strong> and the <strong>North Carolina Floodplain Mapping Program</strong> provide <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> and DEMs for the state, usually <strong><span class="glossary-term" aria-describedby="gloss-hydro-flattening" data-term="hydro-flattening">hydro-flattened</span></strong>.</li>
+<li><strong>Lidar</strong> gives a <strong><span class="glossary-term" aria-describedby="gloss-point-cloud" data-term="point cloud">point cloud</span></strong> with several returns per pulse, each point carrying a <strong><span class="glossary-term" aria-describedby="gloss-classification-code" data-term="classification code">classification code</span></strong> such as 2 for ground, 6 for building, and 9 for water.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-las-dataset" data-term="LAS dataset">LAS dataset</span></strong> references point files in ArcGIS Pro. Filter it by class and return, and use <strong>LAS Dataset To <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span></strong> to build a DEM from ground returns (triangulation) or a DSM from the highest returns (binning). Compare your DEM with 3DEP by subtracting.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-slope" data-term="slope">Slope</span></strong>, <strong><span class="glossary-term" aria-describedby="gloss-aspect" data-term="aspect">aspect</span></strong> (circular), <strong><span class="glossary-term" aria-describedby="gloss-curvature" data-term="curvature">curvature</span></strong>, and <strong><span class="glossary-term" aria-describedby="gloss-hillshade" data-term="hillshade">hillshade</span></strong> are focal measures of terrain. A coarser DEM gives gentler slopes, so compare only like with like.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-viewshed" data-term="viewshed">viewshed</span></strong> depends on the observer and target offsets, and on whether the surface includes trees and buildings. Run DEM and DSM viewsheds and say which you used.</li>
+<li>The <strong>hydrology workflow</strong> conditions the DEM, computes <strong><span class="glossary-term" aria-describedby="gloss-flow-direction" data-term="flow direction">D8</span> flow direction</strong> and <strong><span class="glossary-term" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">flow accumulation</span></strong>, defines streams with a <strong>threshold</strong>, and delineates <strong><span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">watersheds</span></strong> from snapped <strong><span class="glossary-term" aria-describedby="gloss-pour-point" data-term="pour point">pour points</span></strong>. Road crossings act as dams unless the DEM is breached or burned.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-height-above-the-nearest-drainage" data-term="height above the nearest drainage">HAND</span></strong> measures each cell’s height above its stream, a quick relative measure of flood exposure. It is not a flood model, and FEMA’s <strong>NFHL</strong> is the official map. <strong><span class="glossary-term" aria-describedby="gloss-pluvial-flooding" data-term="pluvial flooding">Pluvial flooding</span></strong> lies outside both.</li>
+</ul>
+<p>Go back to the Chapel Hill stormwater staff. Which surface would you use for each of their four questions (the trail’s slopes, the overlook’s view, the land draining to the culvert, and the low buildings), and what would you tell them about the trees and the culvert?</p>
+</section>
+<section id="exercises" class="level2" data-number="9.15">
+<h2 data-number="9.15" class="anchored" data-anchor-id="exercises"><span class="header-section-number">9.15</span> Exercises</h2>
+<ol type="1">
+<li><strong><span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">Lidar</span> surfaces.</strong> Make a <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> and a <span class="glossary-term" aria-describedby="gloss-digital-surface-model" data-term="digital surface model">DSM</span> for a small wooded area from one lidar tile, subtract them, and describe what the normalized DSM shows. Which classes did you use for each?</li>
+<li><strong>Two DEMs.</strong> Build a 1 m DEM from the ground points of a lidar tile and subtract the 3DEP 1 m DEM for the same area. Where are the differences largest, and why?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-slope" data-term="slope">Slope</span> units.</strong> Convert slopes of 5°, 15°, and 30° to percent rise, and a 25% slope to degrees.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-viewshed" data-term="viewshed">Viewshed</span> choices.</strong> Run a viewshed from one observer with three observer offsets, and on both a DEM and a DSM. Which choice changed the visible area most?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-flow-direction" data-term="flow direction">D8</span> by <span class="glossary-term" aria-describedby="gloss-height-above-the-nearest-drainage" data-term="height above the nearest drainage">hand</span>.</strong> A cell at 50 m has these neighbors: north 52, northeast 47, east 49, southeast 50, south 48, southwest 46, west 51, and northwest 53 m. Which way does D8 send its water? Remember that diagonal neighbors are about 1.41 cells away.</li>
+<li><strong>Thresholds and snap distance.</strong> Delineate the <span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">watershed</span> above the USGS gauge on Morgan Creek near Chapel Hill (or a point you choose on Bolin Creek) with snap distances of 0, 10, and 100 m, and make streams at three thresholds. Which threshold matches the NHD HR flowlines best, and what happens to the watershed as the snap distance grows?</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>DEM <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resolution" data-term="resolution">resolution</span> and derived hydrologic networks.</strong> Resample a lidar DEM of a Piedmont watershed to 1, 3, 10, and 30 m, rerun the hydrology workflow at the same contributing-area threshold, and compare stream length, drainage density, watershed area, and the distribution of slopes and HAND. Read Zhang and Montgomery <span class="citation" data-cites="zhang1994">(1994)</span> on grid size and hydrologic simulation, and say what <span class="glossary-term" aria-describedby="gloss-cell-size" data-term="cell size">cell size</span> you would defend for a question about headwater streams, and why.</li>
+<li><strong>Sea-level rise and storm surge on the North Carolina coast.</strong> Build an inundation model for a coastal town, such as Manteo or Beaufort, for several water levels. Convert the water levels from a <span class="glossary-term" aria-describedby="gloss-tidal-datum" data-term="tidal datum">tidal datum</span> (mean higher high water) to the DEM’s vertical datum, keep only flooded cells connected to the sea rather than every low cell (the simple “bathtub” model), and carry the DEM’s vertical error into a map of the likelihood that each cell floods <span class="citation" data-cites="gesch2009">(Gesch 2009)</span>. Compare your result with NOAA’s sea level rise viewer and with storm surge maps from NOAA’s SLOSH model, and explain why surge needs a dynamic model that a static water level can’t replace.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="9.16">
+<h2 data-number="9.16" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">9.16</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="9.16.1">
+<h3 data-number="9.16.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">9.16.1</span> Books and papers</h3>
+<ul>
+<li>John Wilson and John Gallant, editors, <em>Terrain Analysis</em> <span class="citation" data-cites="wilson2000">(2000)</span>.</li>
+<li>Berthold Horn on hill shading and estimating <span class="glossary-term" aria-describedby="gloss-slope" data-term="slope">slope</span> from a grid <span class="citation" data-cites="horn1981">(1981)</span>.</li>
+<li>John O’Callaghan and David Mark on extracting drainage networks from <span class="glossary-term" aria-describedby="gloss-digital-elevation-model" data-term="digital elevation model">DEMs</span> <span class="citation" data-cites="ocallaghan1984">(1984)</span>, and Susan Jenson and Julia Domingue on topographic structure and filling <span class="glossary-term" aria-describedby="gloss-sink" data-term="sink">sinks</span> <span class="citation" data-cites="jenson1988">(1988)</span>, the basis of ArcGIS’s hydrology tools.</li>
+<li>David Tarboton on the D-infinity <span class="glossary-term" aria-describedby="gloss-flow-direction" data-term="flow direction">flow direction</span> method <span class="citation" data-cites="tarboton1997">(1997)</span>.</li>
+<li>Antonio Nobre and colleagues on <span class="glossary-term" aria-describedby="gloss-height-above-the-nearest-drainage" data-term="height above the nearest drainage">height above the nearest drainage</span> <span class="citation" data-cites="nobre2011">(2011)</span>.</li>
+<li>Weihua Zhang and David Montgomery on DEM grid size and hydrologic simulation <span class="citation" data-cites="zhang1994">(1994)</span>, and Dean Gesch on <span class="glossary-term" aria-describedby="gloss-lidar" data-term="lidar">lidar</span> and mapping land vulnerable to sea-level rise <span class="citation" data-cites="gesch2009">(2009)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="9.16.2">
+<h3 data-number="9.16.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">9.16.2</span> Online resources</h3>
+<ul>
+<li>The USGS 3D Elevation Program and The National Map, for lidar <span class="glossary-term" aria-describedby="gloss-point-cloud" data-term="point cloud">point clouds</span> and DEMs, and the USGS lidar base specification, which defines the quality levels.</li>
+<li>North Carolina’s lidar and elevation data from NC Emergency Management’s spatial data download site, and the state’s Flood Risk Information System, which shows its flood maps.</li>
+<li>The ASPRS LAS specification, which lists the <span class="glossary-term" aria-describedby="gloss-classification-code" data-term="classification code">classification codes</span>.</li>
+<li>The USGS National Hydrography Dataset (NHD HR), the <span class="glossary-term" aria-describedby="gloss-watershed" data-term="watershed">Watershed</span> Boundary Dataset, and StreamStats; FEMA’s National Flood Hazard Layer; and NOAA’s sea level rise viewer.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="9.16.3">
+<h3 data-number="9.16.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">9.16.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“What is a <span class="glossary-term" aria-describedby="gloss-las-dataset" data-term="LAS dataset">LAS dataset</span>?”, “Create LAS Dataset”, “LAS Dataset To <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span>”, and “Classify LAS Ground” in the ArcGIS Pro help.</li>
+<li>“An overview of the Surface toolset”, “How Slope works”, “How Surface Parameters works”, and “Using <span class="glossary-term" aria-describedby="gloss-viewshed" data-term="viewshed">viewsheds</span> and observer points for visibility analysis”.</li>
+<li>“An overview of the Hydrology toolset”, “How Fill works”, “How Flow Direction works”, “How <span class="glossary-term" aria-describedby="gloss-flow-accumulation" data-term="flow accumulation">Flow Accumulation</span> works”, “How Watershed works”, and “How Flow Distance works”.</li>
+<li>In ArcGIS Online help, the “Watershed” task among the ready-to-use hydrology services, which uses credits.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-lidar">A way of measuring elevation by timing laser pulses from an aircraft to
+the surface and back, producing a classified point cloud.</span>
+<span id="gloss-point-cloud">A set of points with x, y, and z coordinates, usually millions of them,
+such as the returns from a lidar survey, each of which can carry
+attributes like intensity, return number, and class.</span>
+<span id="gloss-classification-code">A number stored with each lidar point that says what it hit, using the
+ASPRS standard codes, such as 2 for ground, 6 for building, and 9 for
+water.</span>
+<span id="gloss-digital-elevation-model">A raster of bare-earth elevation, as if trees and buildings were
+removed, often made from lidar ground points.</span>
+<span id="gloss-digital-surface-model">A raster of the elevation of the highest surfaces, such as treetops and
+roofs, made from lidar first returns.</span>
+<span id="gloss-las-dataset">An ArcGIS file (.lasd) that references a set of LAS, LAZ, or zLAS lidar
+files and their statistics, so they can be displayed, filtered by class
+or return, and used by tools without copying the points.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-slope">The steepness of the land at each cell, the largest rate of change of
+elevation, in degrees or percent rise.</span>
+<span id="gloss-aspect">The direction a slope faces, in degrees clockwise from north; a circular
+variable.</span>
+<span id="gloss-curvature">How slope changes across a surface. Profile curvature is measured along
+the slope and plan curvature across it, which shows whether flow speeds
+up or slows down, and converges or spreads out.</span>
+<span id="gloss-hillshade">A raster showing terrain as if lit from one direction, used as a
+backdrop for display.</span>
+<span id="gloss-cell-size">The width on the ground of one cell of a raster, which sets the smallest
+feature the raster can represent.</span>
+<span id="gloss-viewshed">The set of cells that can be seen from one or more observer points,
+given observer and target heights above a surface.</span>
+<span id="gloss-flow-direction">A raster recording the neighbor each cell drains to; D8 sends all of a
+cell’s water to the neighbor with the steepest drop.</span>
+<span id="gloss-flow-accumulation">A raster counting, for each cell, how many cells drain through it.</span>
+<span id="gloss-watershed">All the land that drains to an outlet, or pour point.</span>
+<span id="gloss-height-above-the-nearest-drainage">The height of a cell above the stream cell it drains to, a relative
+measure of flood exposure.</span>
+<span id="gloss-map-algebra">A vocabulary for raster analysis that combines rasters cell by cell,
+sorting operations into local, focal, zonal, and global.</span>
+<span id="gloss-triangulated-irregular-network-tin">A surface model made of triangles joining irregularly spaced sample
+points; a vector way of storing a field such as elevation.</span>
+<span id="gloss-navd-88">The current vertical datum of the United States, used for elevations in
+lidar, flood maps, and surveys. NAPGD2022 will replace it.</span>
+<span id="gloss-tidal-datum">A height reference defined by local tide gauges, such as mean higher
+high water (MHHW), used for shorelines and nautical charts.</span>
+<span id="gloss-accuracy">How close a measurement is to the true value.</span>
+<span id="gloss-metadata">Data about data: who made a data set, when, how, at what scale and
+accuracy, and in what coordinate system.</span>
+<span id="gloss-hydro-flattening">Setting lakes and wide rivers in a lidar DEM to one flat elevation, and
+double-line streams to a smooth downhill surface. It is not the same as
+hydro-enforcement, which also opens road crossings so water can flow.</span>
+<span id="gloss-first-return">The first echo a lidar pulse sends back, usually from the highest thing
+in its path, such as a treetop or a roof. Later returns can come from
+branches and the ground beneath.</span>
+<span id="gloss-photogrammetry">Measuring the shape and position of things from overlapping photographs,
+using the shift (parallax) of each point between photos taken from
+different places.</span>
+<span id="gloss-deep-learning">Machine learning with neural networks of many layers, which learn
+features such as edges, shapes, and objects from labeled examples.</span>
+<span id="gloss-natural-neighbor-interpolation">An interpolation method that weights each neighboring sample by the
+share of its Thiessen polygon that a new point at the prediction
+location would take. It needs no settings and gives no values outside
+the outer samples.</span>
+<span id="gloss-focal-operation">A raster operation in which each output cell is computed from a
+neighborhood of input cells around it, such as a 3 by 3 mean or slope.</span>
+<span id="gloss-line-of-sight">A line from an observer to a target, tested against a surface and 3D
+features to find which parts of it are visible and which are blocked.</span>
+<span id="gloss-geodesic-distance">The shortest distance between two points on the ellipsoid. It does not
+depend on any map projection.</span>
+<span id="gloss-pour-point">The outlet from which a watershed is delineated, usually snapped to the
+cell of highest flow accumulation nearby.</span>
+<span id="gloss-sink">A cell or group of cells in a DEM lower than all its neighbors, where
+water has nowhere to flow.</span>
+<span id="gloss-1-annual-chance-floodplain">The area FEMA maps as having a 1% chance of flooding in any year, zones
+A and AE on a flood insurance rate map.</span>
+<span id="gloss-pluvial-flooding">Flooding from heavy rain that overwhelms storm drains and ponds in low
+places, away from streams.</span>
+<span id="gloss-resolution">The size of the smallest feature a data set can show. For a raster, the
+cell size.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../units/unit-4.html" class="pagination-link" aria-label="Unit 4: Surfaces: terrain, 3D, and interpolation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Unit 4: Surfaces: terrain, 3D, and interpolation</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/modeling-3d.html" class="pagination-link" aria-label="3D Modeling and Visualization">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

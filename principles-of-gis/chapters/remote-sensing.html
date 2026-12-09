@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>16&nbsp; Remote Sensing Integration – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../units/unit-7.html" rel="next">
+<link href="../chapters/agent-based-modeling.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-6.html">Unit 6: Modeling processes and remote sensing</a></li><li class="breadcrumb-item"><a href="../chapters/remote-sensing.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-sensors" id="toc-sec-sensors" class="nav-link active" data-scroll-target="#sec-sensors"><span class="header-section-number">16.1</span> How sensors see</a></li>
+  <li><a href="#sec-signatures" id="toc-sec-signatures" class="nav-link" data-scroll-target="#sec-signatures"><span class="header-section-number">16.2</span> Spectral signatures and indices</a></li>
+  <li><a href="#sec-classify" id="toc-sec-classify" class="nav-link" data-scroll-target="#sec-classify"><span class="header-section-number">16.3</span> Classifying an image</a></li>
+  <li><a href="#sec-accuracy" id="toc-sec-accuracy" class="nav-link" data-scroll-target="#sec-accuracy"><span class="header-section-number">16.4</span> How accurate is the map?</a></li>
+  <li><a href="#sec-change" id="toc-sec-change" class="nav-link" data-scroll-target="#sec-change"><span class="header-section-number">16.5</span> Detecting change</a>
+  <ul class="collapse">
+  <li><a href="#sec-rs-helene" id="toc-sec-rs-helene" class="nav-link" data-scroll-target="#sec-rs-helene"><span class="header-section-number">16.5.1</span> Example: Helene in western North Carolina</a></li>
+  </ul></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">16.6</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">16.7</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">16.8</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">16.9</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">16.9.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">16.9.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">16.9.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-6.html">Unit 6: Modeling processes and remote sensing</a></li><li class="breadcrumb-item"><a href="../chapters/remote-sensing.html"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 23 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-electromagnetic-spectrum" data-term="electromagnetic spectrum">electromagnetic spectrum</span> and how passive and active sensors record it, and compare images by their spatial, spectral, temporal, and radiometric <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resolution" data-term="resolution">resolution</span>.</li>
+<li>Choose among Landsat, Sentinel-2, and NAIP imagery for a question, and use Sentinel-2 and Landsat image services from ArcGIS Living Atlas in ArcGIS Pro and ArcGIS Online.</li>
+<li>Read <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spectral-signature" data-term="spectral signature">spectral signatures</span>, and compute and interpret <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-normalized-difference-water-index" data-term="normalized difference water index">NDWI</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-normalized-burn-ratio" data-term="normalized burn ratio">NBR</span>.</li>
+<li>Classify an image with unsupervised, supervised, and object-based methods in ArcGIS Pro’s Image Classification Wizard.</li>
+<li>Assess a classification with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-confusion-matrix" data-term="confusion matrix">confusion matrix</span>, user’s and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-producer-s-accuracy" data-term="producer’s accuracy">producer’s accuracy</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kappa" data-term="kappa">kappa</span>, and quantity and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-allocation-disagreement" data-term="allocation disagreement">allocation disagreement</span>.</li>
+<li>Measure change between two dates with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-change-detection" data-term="change detection">Change Detection</span> Wizard, and explain why errors in each map and differences between images can look like change.</li>
+</ol>
+</div>
+</div>
+<p>Suppose a nonprofit that works to protect Jordan Lake, the reservoir that supplies drinking water to much of the Triangle, asks how much land in the New Hope Creek part of its watershed has been paved since 2001. Pavement and roofs send rain straight to streams, carrying nutrients that feed algae blooms in the lake, and the state’s rules for the lake limit how much new development can add. Nobody has surveyed every new driveway. But satellites have photographed the watershed every few days for decades. How do you turn those images into acres of new pavement, and how sure can you be?</p>
+<p>That is the work of <strong>remote sensing</strong>: measuring the earth from a distance, usually from the light it reflects. GEOG 370 introduced imagery as a basemap. This chapter treats images as data: how sensors record them, how to read and combine their <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spectral-band" data-term="spectral band">bands</span>, how to classify them into land cover, how to measure the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> of the result (Chapter 4 named the confusion matrix as the measure of thematic accuracy; here you build and read one), and how to detect change between two dates, including the damage left by a hurricane.</p>
+<section id="sec-sensors" class="level2" data-number="16.1">
+<h2 data-number="16.1" class="anchored" data-anchor-id="sec-sensors"><span class="header-section-number">16.1</span> How sensors see</h2>
+<p>Light is one part of the <strong><span class="glossary-term" aria-describedby="gloss-electromagnetic-spectrum" data-term="electromagnetic spectrum">electromagnetic spectrum</span></strong>, the range of energy that travels as waves, ordered by wavelength. Our eyes see only the visible part, from about 0.4 micrometers (µm, thousandths of a millimeter) for blue to about 0.7 µm for red. Beyond red lie the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-near-infrared" data-term="near infrared">near infrared</span></strong> (NIR, about 0.7 to 1.3 µm) and the <strong>shortwave infrared</strong> (SWIR, about 1.3 to 3 µm), which are still reflected sunlight; the <strong>thermal infrared</strong> (about 8 to 14 µm), which is heat given off by the surface itself; and, at wavelengths of centimeters, the <strong>microwaves</strong> that radar uses. Shorter than blue are ultraviolet, X-rays, and gamma rays, which the atmosphere mostly blocks.</p>
+<p>Sunlight reaches the ground, and different surfaces reflect different shares of it at different wavelengths. A sensor on a satellite or aircraft measures the reflected light in several <strong><span class="glossary-term" aria-describedby="gloss-spectral-band" data-term="spectral band">bands</span></strong>, each a range of wavelengths, and stores each band as one layer of a multiband <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> (Chapter 3). Most sensors record the visible bands (blue, green, red) and the NIR, which our eyes can’t see; many add SWIR, and Landsat also records thermal infrared. Sensors like these are <strong>passive</strong>, recording sunlight or emitted heat; <strong>active</strong> sensors such as lidar (Chapter 9) and radar send their own signal and time its return, and radar sees through clouds.</p>
+<p>Four kinds of <span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">resolution</span> describe an image:</p>
+<ul>
+<li><strong>Spatial resolution</strong> is the size of a pixel on the ground.</li>
+<li><strong>Spectral resolution</strong> is the number and width of the bands.</li>
+<li><strong>Temporal resolution</strong> is how often the sensor revisits a place.</li>
+<li><strong>Radiometric resolution</strong> is how finely each pixel’s brightness is recorded, such as 8 bits (256 levels) or 12 bits (4,096).</li>
+</ul>
+<p>No sensor is best at all four, so the choice depends on the question (<a href="#tbl-sensors" class="quarto-xref">Table&nbsp;<span>16.1</span></a>).</p>
+<div id="tbl-sensors" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sensors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.1: Some sources of imagery and land cover for North Carolina, all free.
+</figcaption>
+<div aria-describedby="tbl-sensors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Pixel size</th>
+<th>Bands</th>
+<th>Revisit</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NAIP aerial imagery</td>
+<td>0.6 to 1 m</td>
+<td>4 (blue, green, red, NIR)</td>
+<td>Every 2 to 3 years, in summer</td>
+<td>Seeing buildings and trees, and checking classifications</td>
+</tr>
+<tr class="even">
+<td>Sentinel-2 (European Space Agency)</td>
+<td>10 m (visible and NIR), 20 m (SWIR)</td>
+<td>13</td>
+<td>About 5 days</td>
+<td>Recent land cover and vegetation</td>
+</tr>
+<tr class="odd">
+<td>Landsat 8 and 9 (USGS and NASA)</td>
+<td>30 m</td>
+<td>11</td>
+<td>8 days combined</td>
+<td>Long records: Landsat images go back to 1972</td>
+</tr>
+<tr class="even">
+<td><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-national-land-cover-database" data-term="National Land Cover Database">NLCD</span> (from Landsat)</td>
+<td>30 m</td>
+<td>Land cover classes and percent impervious</td>
+<td>Several years, or yearly</td>
+<td>Land cover and change across the United States</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The <strong>National Land Cover Database</strong> (NLCD) is not an image but a product made from Landsat: a classified land cover map with about 16 classes, plus a raster of the percent of each 30 m cell that is impervious <span class="citation" data-cites="homer2020">(Homer et al. 2020)</span>. It has been released for a series of years since 2001, and a newer Annual NLCD gives a map for each year since 1985. For many questions about change across a county or a watershed, NLCD is the place to start, before you classify anything yourself.</p>
+<p>Images also need preparing. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-surface-reflectance" data-term="surface reflectance">Surface reflectance</span></strong> products, such as Sentinel-2 Level-2A and Landsat Collection 2 Level-2, have been corrected for the atmosphere, so values are comparable between dates; use them for <span class="glossary-term" aria-describedby="gloss-change-detection" data-term="change detection">change detection</span>. Clouds and their shadows must be masked, and the products come with a quality band to do it. ### Imagery from ArcGIS Living Atlas {#sec-rs-living-atlas}</p>
+<p>You don’t have to download whole scenes to use Sentinel-2 or Landsat. <strong>ArcGIS Living Atlas of the World</strong> offers both as <strong>image services</strong>, such as <strong>Sentinel-2 Views</strong> and <strong>Landsat Level-2 Views</strong>: collections of surface reflectance scenes, updated as new images arrive, that stream to ArcGIS Pro or to a web map in ArcGIS Online. An image service applies <strong>raster functions</strong> on the server as you view it, so the same service can show natural color, color infrared, or <span class="glossary-term" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span> without making a new raster. You filter it to a date range or a single scene with little cloud over your area, then export only your area, at full resolution, when you need pixels to analyze. In ArcGIS Online, the same services work in Map Viewer and in Esri’s Sentinel-2 and Landsat explorer apps, which are good for finding a clear date before you start in Pro. Viewing and exporting from these services uses no credits, but running raster analysis tools in ArcGIS Online does use credits, so do the analysis in ArcGIS Pro.</p>
+</section>
+<section id="sec-signatures" class="level2" data-number="16.2">
+<h2 data-number="16.2" class="anchored" data-anchor-id="sec-signatures"><span class="header-section-number">16.2</span> Spectral signatures and indices</h2>
+<p>A plot of a surface’s reflectance across wavelengths is its <strong><span class="glossary-term" aria-describedby="gloss-spectral-signature" data-term="spectral signature">spectral signature</span></strong> (<a href="#fig-signatures" class="quarto-xref">Figure&nbsp;<span>16.1</span></a>). The most important pattern is vegetation’s: chlorophyll absorbs red light for photosynthesis, while the structure of leaves reflects <span class="glossary-term" aria-describedby="gloss-near-infrared" data-term="near infrared">near infrared</span> strongly. So healthy vegetation is dark in red and bright in NIR. Water absorbs almost all NIR and SWIR. Pavement and roofs are moderately bright and fairly flat. Bare soil rises steadily toward the SWIR.</p>
+<div id="fig-signatures" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A line chart of reflectance from 0 to 0.6 against wavelength from 0.4 to 2.5 micrometers, with shaded bands labeled Blue, Green, Red, NIR, SWIR 1, and SWIR 2, and two gray bands labeled water vapor absorbs. Healthy vegetation, in green, is low in blue and red with a small green peak, then jumps to about 0.45 in the NIR, and falls in the SWIR. Dry grass and bare soil rise gradually to about 0.3 to 0.4. Pavement and roofs are flat near 0.1 to 0.18. Clear water starts near 0.07 in blue and falls to almost zero beyond 0.75 micrometers. The legend gives NDVI values: healthy vegetation 0.79, dry grass 0.29, bare soil 0.13, pavement and roofs 0.06, clear water minus 0.63.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-signatures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/remote-sensing/spectral-signatures.png" class="img-fluid figure-img" alt="A line chart of reflectance from 0 to 0.6 against wavelength from 0.4 to 2.5 micrometers, with shaded bands labeled Blue, Green, Red, NIR, SWIR 1, and SWIR 2, and two gray bands labeled water vapor absorbs. Healthy vegetation, in green, is low in blue and red with a small green peak, then jumps to about 0.45 in the NIR, and falls in the SWIR. Dry grass and bare soil rise gradually to about 0.3 to 0.4. Pavement and roofs are flat near 0.1 to 0.18. Clear water starts near 0.07 in blue and falls to almost zero beyond 0.75 micrometers. The legend gives NDVI values: healthy vegetation 0.79, dry grass 0.29, bare soil 0.13, pavement and roofs 0.06, clear water minus 0.63.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-signatures-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.1: Simplified spectral signatures of five surfaces, with the <span class="glossary-term" aria-describedby="gloss-spectral-band" data-term="spectral band">bands</span> of Sentinel-2 and Landsat shaded. Healthy vegetation is dark in red and bright in near infrared (NIR), which gives it a high <span class="glossary-term" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span>; water reflects almost no NIR and has a negative NDVI. Gray bands mark wavelengths where water vapor in the air absorbs light, which sensors avoid.
+</figcaption>
+</figure>
+</div>
+<p><strong>Band combinations</strong> take advantage of these signatures. A <strong>natural color</strong> display puts the red, green, and blue bands in the red, green, and blue channels of the screen. A <strong>color infrared</strong> display puts NIR in the red channel, red in green, and green in blue, so vegetation shows bright red and pavement blue-gray. ArcGIS Pro’s image layers offer these as named band combinations.</p>
+<p>A <strong>spectral index</strong> combines bands into one number. The best known is the <strong>normalized difference vegetation index</strong> <span class="citation" data-cites="tucker1979">(Tucker 1979)</span>:</p>
+<p><span class="math display">\[
+\text{NDVI} = \frac{\text{NIR} - \text{Red}}{\text{NIR} + \text{Red}}
+\]</span></p>
+<p>NDVI ranges from −1 to 1. Dense, healthy vegetation is typically 0.6 to 0.9, grass and crops lower, soil and pavement near 0.1, and water negative.</p>
+<p>Other <strong>normalized differences</strong> work the same way, each pairing a band where a surface is bright with one where it is dark (<a href="#tbl-rs-indices" class="quarto-xref">Table&nbsp;<span>16.2</span></a>). The <strong><span class="glossary-term" aria-describedby="gloss-normalized-difference-water-index" data-term="normalized difference water index">normalized difference water index</span></strong> (NDWI) of McFeeters <span class="citation" data-cites="mcfeeters1996">(1996)</span> uses green and NIR: water reflects some green and almost no NIR, so open water is positive and land negative, which makes it a quick way to map ponds, reservoirs, and floodwater. A second index with the same name, from Gao <span class="citation" data-cites="gao1996">(1996)</span>, uses NIR and SWIR to measure the water in leaves; check which one a tool computes before you interpret it. The <strong><span class="glossary-term" aria-describedby="gloss-normalized-burn-ratio" data-term="normalized burn ratio">normalized burn ratio</span></strong> (NBR) uses NIR and the longer SWIR band. Healthy vegetation is bright in NIR and dark in SWIR, while burned ground is the reverse, so NBR drops sharply after a fire. The difference between NBR before and after a fire (dNBR) is the usual measure of burn severity, used for fires such as those in the western North Carolina mountains in the fall of 2016.</p>
+<div id="tbl-rs-indices" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rs-indices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.2: Three spectral indices and the bands that compute them. Band numbers differ between sensors, so check them before you compute an index.
+</figcaption>
+<div aria-describedby="tbl-rs-indices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Index</th>
+<th>Formula</th>
+<th>Sentinel-2 bands</th>
+<th>Landsat 8 and 9 bands</th>
+<th>Picks out</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>NDVI</td>
+<td>(NIR − Red) / (NIR + Red)</td>
+<td>B8, B4</td>
+<td>B5, B4</td>
+<td>Green, healthy vegetation</td>
+</tr>
+<tr class="even">
+<td>NDWI (McFeeters)</td>
+<td>(Green − NIR) / (Green + NIR)</td>
+<td>B3, B8</td>
+<td>B3, B5</td>
+<td>Open water, floodwater</td>
+</tr>
+<tr class="odd">
+<td>NBR</td>
+<td>(NIR − SWIR 2) / (NIR + SWIR 2)</td>
+<td>B8, B12</td>
+<td>B5, B7</td>
+<td>Burned areas, by their drop in NBR</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In ArcGIS Pro, the <strong>Indices</strong> <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> functions and the <strong>Band Arithmetic</strong> function compute these without writing a new raster until you need one; tell them which band is which, since the band numbers differ between Sentinel-2 and Landsat.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>NDVI in a Piedmont pasture is 0.75 in June and 0.25 in January. A neighboring parking lot is 0.1 in both. If you compared a June image from 2005 with a January image from 2024, what would you conclude about the pasture, and why would you be wrong?</p>
+</div>
+</div>
+</section>
+<section id="sec-classify" class="level2" data-number="16.3">
+<h2 data-number="16.3" class="anchored" data-anchor-id="sec-classify"><span class="header-section-number">16.3</span> Classifying an image</h2>
+<p><strong>Image classification</strong> assigns each pixel, or each patch of pixels, to a land cover class. There are three broad approaches:</p>
+<ul>
+<li><strong>Unsupervised</strong> classification groups pixels into clusters with similar values (ArcGIS Pro’s ISO Cluster method), and you then decide what each cluster is. It needs no training data, but clusters don’t always match the classes you want.</li>
+<li><strong>Supervised</strong> classification starts from <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-training-sample" data-term="training sample">training samples</span></strong>: polygons you draw around examples of each class. A classifier learns what each class looks like and labels every pixel. Common classifiers are <strong>maximum likelihood</strong>, which assumes each class’s values are normally distributed, and machine learning methods such as <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-random-trees" data-term="Random Trees">random trees</span></strong> (random forest) and <strong>support <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span> machines</strong>, which handle more complex patterns.</li>
+<li><strong>Object-based</strong> classification first <strong>segments</strong> the image into patches of similar pixels, and then classifies the patches using their color, shape, and texture. It reduces the speckled “salt and pepper” look of pixel-by-pixel maps, especially in high-resolution images where one roof spans many pixels.</li>
+</ul>
+<p>ArcGIS Pro’s <strong>Image Classification Wizard</strong> (the <strong>Classification Wizard</strong> button on the <strong>Imagery</strong> tab) walks through these steps: choose the method and a <strong>classification schema</strong> (the list of classes), segment the image if you want objects, draw training samples, train and classify, merge classes, and then check <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> and fix errors by hand. The same steps can be run as separate geoprocessing tools, such as <strong>ISO Cluster <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-unsupervised-classification" data-term="unsupervised classification">Unsupervised Classification</span></strong>, <strong>Segment Mean Shift</strong>, <strong>Train Random Trees Classifier</strong>, and <strong>Classify <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span></strong>, which is how you would script them (Chapter 17). <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-deep-learning" data-term="deep learning">Deep learning</span> models, which can map buildings or trees directly, are a newer approach; Chapter 19 covers using pretrained <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoai" data-term="GeoAI">GeoAI</span> models from ArcGIS Living Atlas.</p>
+<p>Good training samples matter more than the choice of classifier. Draw many small samples spread across the image rather than a few big ones, include the variety within each class (shaded and sunlit roofs, new and old asphalt, pine and hardwood forest), and keep separate points for checking accuracy that you never trained on. Classes that look alike in the <span class="glossary-term" aria-describedby="gloss-spectral-band" data-term="spectral band">bands</span> will be confused whatever you do: dark roofs and asphalt, shaded pavement and water, bare fields and construction sites <span class="citation" data-cites="jensen2015">(Jensen 2015)</span>.</p>
+</section>
+<section id="sec-accuracy" class="level2" data-number="16.4">
+<h2 data-number="16.4" class="anchored" data-anchor-id="sec-accuracy"><span class="header-section-number">16.4</span> How accurate is the map?</h2>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-confusion-matrix" data-term="confusion matrix">confusion matrix</span></strong> (also called an error matrix) cross-tabulates what the map says against what is really there, at a sample of points. Chapter 4 named it as the measure of thematic <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>; here is how to build and read one. For a classified image, you check a sample of points against a reference that is better than the map, such as NAIP imagery or field visits <span class="citation" data-cites="congalton1991">(Congalton 1991)</span>. ArcGIS Pro’s <strong>Create Accuracy Assessment Points</strong> draws a stratified random sample, you record the true class of each point (by looking at higher-resolution imagery), and <strong>Compute Confusion Matrix</strong> builds the table (<a href="#tbl-rs-confusion" class="quarto-xref">Table&nbsp;<span>16.3</span></a>).</p>
+<div id="tbl-rs-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rs-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;16.3: A confusion matrix for a classified Sentinel-2 image (made-up numbers). Developed land is mapped well from the producer’s side, but one in five pixels mapped as developed is really something else, mostly grass and crops.
+</figcaption>
+<div aria-describedby="tbl-rs-confusion-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Ref: Water</th>
+<th style="text-align: right;">Ref: Developed</th>
+<th style="text-align: right;">Ref: Forest</th>
+<th style="text-align: right;">Ref: Grass and crops</th>
+<th style="text-align: right;">Map total</th>
+<th style="text-align: right;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-user-s-accuracy" data-term="user’s accuracy">User’s accuracy</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Map: Water</strong></td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">97.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Map: Developed</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">44</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">80.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Map: Forest</strong></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">86.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Map: Grass and crops</strong></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">78.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Reference total</strong></td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong><span class="glossary-term" aria-describedby="gloss-producer-s-accuracy" data-term="producer’s accuracy">Producer’s accuracy</span></strong></td>
+<td style="text-align: right;">97.9%</td>
+<td style="text-align: right;">84.6%</td>
+<td style="text-align: right;">89.7%</td>
+<td style="text-align: right;">69.0%</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>Overall: 86.0%</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Read the matrix by class. In <a href="#tbl-rs-confusion" class="quarto-xref">Table&nbsp;<span>16.3</span></a>, the map found 84.6% of the real developed land (producer’s accuracy), but only 80% of what it calls developed is developed (user’s accuracy): the map <strong>commits</strong> grass and crops to developed, a common confusion between bare fields and construction. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-quantity-disagreement" data-term="quantity disagreement">Quantity disagreement</span> is small, 2.5% (half the sum of the differences between the map and reference totals, 10 of 200 samples, divided by 200), so the map’s total amounts are about right; most of the 14% error is <span class="glossary-term" aria-describedby="gloss-allocation-disagreement" data-term="allocation disagreement">allocation disagreement</span>, 11.5%, the right amounts in the wrong places <span class="citation" data-cites="pontius2011">(Pontius and Millones 2011)</span>.</p>
+<p>Many reports also give <strong><span class="glossary-term" aria-describedby="gloss-kappa" data-term="kappa">kappa</span></strong> (Cohen’s kappa), which compares the observed agreement <span class="math inline">\(p_o\)</span> with the agreement <span class="math inline">\(p_e\)</span> you would expect by chance from the row and column totals <span class="citation" data-cites="cohen1960">(Cohen 1960)</span>:</p>
+<p><span class="math display">\[
+\kappa = \frac{p_o - p_e}{1 - p_e}, \qquad p_e = \sum_k \frac{\text{map total}_k \times \text{reference total}_k}{N^2}
+\]</span></p>
+<p>For <a href="#tbl-rs-confusion" class="quarto-xref">Table&nbsp;<span>16.3</span></a>, <span class="math inline">\(p_e = (48 \times 48 + 55 \times 52 + 60 \times 58 + 37 \times 42) / 200^2 = 0.255\)</span>, so <span class="math inline">\(\kappa = (0.86 - 0.255) / (1 - 0.255) = 0.81\)</span>. <strong>Compute Confusion Matrix</strong> reports kappa with the other measures. Kappa is widely asked for, but it compares the map with random guessing, which no one would make a map by, and it can’t tell you whether the errors are in the amounts or the places. Pontius and Millones argue for reporting quantity and allocation disagreement instead <span class="citation" data-cites="pontius2011">(2011)</span>. A good habit is to report overall, user’s, and producer’s accuracy and the two disagreements, and to give kappa as well when a reader or reviewer expects it.</p>
+<p>The sample design matters. A simple random sample puts few points in rare classes such as new development, so sample by class (stratified), and then weight each class’s results by its area to estimate the true area of each class with a confidence interval <span class="citation" data-cites="olofsson2014">(Olofsson et al. 2014)</span>. A map’s pixel count is not an unbiased estimate of area when the map has errors.</p>
+</section>
+<section id="sec-change" class="level2" data-number="16.5">
+<h2 data-number="16.5" class="anchored" data-anchor-id="sec-change"><span class="header-section-number">16.5</span> Detecting change</h2>
+<p>The simplest way to measure <strong>land cover change</strong> is to compare two classified maps of the same place from different dates, cell by cell, and tabulate every <strong>from-to</strong> combination: forest to developed, grass to developed, forest to grass, and so on (<a href="#fig-change" class="quarto-xref">Figure&nbsp;<span>16.2</span></a>). In ArcGIS Pro, the <strong><span class="glossary-term" aria-describedby="gloss-change-detection" data-term="change detection">Change Detection</span> Wizard</strong> on the <strong>Imagery</strong> tab walks through the steps. For <strong>categorical change</strong>, it takes a from <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> and a to raster of classes and writes a from-to raster whose attribute table lists the area of every combination. For <strong>pixel value change</strong>, it compares continuous values, such as <span class="glossary-term" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span> or one <span class="glossary-term" aria-describedby="gloss-spectral-band" data-term="spectral band">band</span>, between two dates, as a difference, and lets you keep only changes above a threshold. It can also look for change through a <strong>time series</strong> of many images. The wizard runs <strong>Compute Change Raster</strong>, which you can run directly or script, and <strong>Tabulate Area</strong> sums a from-to raster by zones such as subwatersheds.</p>
+<div id="fig-change" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square maps. The first, Year 1, 6 percent of land developed, is mostly dark green forest with yellow patches of grass and crops, a blue lake on the right, a small red town in the upper left, and a thin red road running diagonally to the lake. The second, Year 20, 26 percent of land developed, shows a large red developed area spreading from the town along the road, and a new red patch in the lower middle. The third, Change from year 1 to year 20, is light gray for no change, red for forest to developed along the road and around the town, orange for grass and crops to developed, and purple for a few patches of forest to grass and crops.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/remote-sensing/change.png" class="img-fluid figure-img" alt="Three square maps. The first, Year 1, 6 percent of land developed, is mostly dark green forest with yellow patches of grass and crops, a blue lake on the right, a small red town in the upper left, and a thin red road running diagonally to the lake. The second, Year 20, 26 percent of land developed, shows a large red developed area spreading from the town along the road, and a new red patch in the lower middle. The third, Change from year 1 to year 20, is light gray for no change, red for forest to developed along the road and around the town, orange for grass and crops to developed, and purple for a few patches of forest to grass and crops.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.2: Land cover on a synthetic landscape in two years 20 years apart, and the change between them. Developed land grows from 6% to 26% of the land, along the road and around the town, and about three quarters of the new development replaced forest. Forest also became grass and crops in a few new clearings.
+</figcaption>
+</figure>
+</div>
+<p>Two kinds of error can masquerade as change:</p>
+<ul>
+<li><strong>Errors in either map.</strong> If each map is 86% accurate, a comparison of the two can show change in many places where there was none. Real change is usually rare, so a small share of errors can be a large share of the apparent change. Assess the <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> of the change map itself, with reference points sampled in the change classes.</li>
+<li><strong>Differences between the images</strong> that aren’t changes on the ground: season, sun angle, clouds and haze, a different sensor, or images that don’t line up exactly. Compare images from the same season, use <span class="glossary-term" aria-describedby="gloss-surface-reflectance" data-term="surface reflectance">surface reflectance</span>, and check that they are registered to each other.</li>
+</ul>
+<p>For these reasons, products made for change, such as <span class="glossary-term" aria-describedby="gloss-national-land-cover-database" data-term="National Land Cover Database">NLCD</span>, are built to be consistent between years: later maps are updated only where change was detected, rather than classified fresh. If you need change across years, compare editions of the same product rather than your own classification and someone else’s.</p>
+<section id="sec-rs-helene" class="level3" data-number="16.5.1">
+<h3 data-number="16.5.1" class="anchored" data-anchor-id="sec-rs-helene"><span class="header-section-number">16.5.1</span> Example: Helene in western North Carolina</h3>
+<p>In late September 2024, the remnants of Hurricane Helene brought days of extreme rain to the mountains of western North Carolina. Rivers such as the Swannanoa and the French Broad flooded towns along their banks, and landslides and debris flows tore long scars down mountainsides. Satellite images are one of the fastest ways to see where. A pixel value change analysis works well: export a Sentinel-2 image from just before the storm and one from just after it, compute NDVI for each, and subtract. Where forest became bare soil, rock, or mud, NDVI falls by half a unit or more. Where a river scoured its floodplain, the drop follows the channel.</p>
+<p><a href="#fig-rs-storm" class="quarto-xref">Figure&nbsp;<span>16.3</span></a> shows the idea on a simulated 2 km square of forested slopes and a river. The two images are a few weeks apart, and the leaves have begun to change in the second, so NDVI over undamaged forest also falls, from about 0.80 to 0.73 on average. With a threshold of −0.3, the difference finds 53.6 ha of change, 99% of the 54.1 ha of scars and scoured floodplain, and almost nothing else. With a threshold of −0.1, it flags 107.7 ha, half of it healthy forest whose leaves were simply turning. The threshold, and the season, decide what counts as damage.</p>
+<div id="fig-rs-storm" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square maps. The first, NDVI before the storm, is dark green forest everywhere except a winding blue river crossing from left to right with a light green strip of fields along it. The second, NDVI after the storm, shows the same forest with about fourteen long, narrow cream streaks running down the slopes toward the river from above and below, and a wider cream band of bare ground along the river banks. The third, the difference, is pale pink over the forest and bright red over the streaks and the river banks, each outlined in a thin dark line, with a color bar from minus 0.8 in red to plus 0.8 in green.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rs-storm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/remote-sensing/storm-change.png" class="img-fluid figure-img" alt="Three square maps. The first, NDVI before the storm, is dark green forest everywhere except a winding blue river crossing from left to right with a light green strip of fields along it. The second, NDVI after the storm, shows the same forest with about fourteen long, narrow cream streaks running down the slopes toward the river from above and below, and a wider cream band of bare ground along the river banks. The third, the difference, is pale pink over the forest and bright red over the streaks and the river banks, each outlined in a thin dark line, with a color bar from minus 0.8 in red to plus 0.8 in green.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rs-storm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;16.3: Simulated NDVI on a 2 km square of forested slopes before and after a storm (10 m cells, as in Sentinel-2), and the difference between them. Landslide scars and a scoured river corridor drop by 0.5 or more; the forest around them drops a little because of autumn color. The dark outlines mark a drop of more than 0.3.
+</figcaption>
+</figure>
+</div>
+<p>Real storm images bring their own problems. Clouds linger for days after a hurricane, so the first clear image may come weeks later, after the season has changed. Shadows on steep mountain slopes change with the sun’s angle. And a drop in NDVI doesn’t say what happened: a landslide, a flooded field, a logged stand, and leaves turning all lower it. Check a sample of the change against post-storm aerial photographs, such as NOAA’s emergency response imagery, before you report acres of damage. For floods under clouds, as on the coastal plain after Hurricane Florence in 2018, radar images from Sentinel-1 can map standing water when optical images can’t see the ground.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A county emergency manager in the mountains wants a map of every landslide from a storm within a week, and the sky is still cloudy. What could optical images, radar images, and aerial photographs each tell them in that week, and what would you tell them not to trust yet?</p>
+</div>
+</div>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The Landsat archive is free. Until 2008, a single Landsat scene cost hundreds of dollars, and researchers used a handful at a time. When the USGS opened the archive, downloads jumped to millions of scenes a year, and studies of change across whole continents and decades became routine.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="check-your-understanding" class="level2" data-number="16.6">
+<h2 data-number="16.6" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">16.6</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Healthy vegetation reflects strongly in which band? <select class="webex-select"><option value="blank"></option><option value="">Red</option><option value="">Blue</option><option value="answer">Near infrared</option><option value="">Thermal</option></select></p></li>
+<li><p>The time between a sensor’s visits to the same place is its: <select class="webex-select"><option value="blank"></option><option value="">Spatial resolution</option><option value="">Spectral resolution</option><option value="answer">Temporal resolution</option><option value="">Radiometric resolution</option></select></p></li>
+<li><p>A pixel has NIR reflectance 0.40 and red reflectance 0.05. Its NDVI, to two decimal places, is <input class="webex-solveme nospaces" size="5" data-tol="0.01" data-answer="[&quot;0.78&quot;]">.</p></li>
+<li><p>Which index uses NIR and the longer SWIR band to find burned areas? <select class="webex-select"><option value="blank"></option><option value="">NDVI</option><option value="">NDWI</option><option value="answer">NBR</option><option value="">Kappa</option></select></p></li>
+<li><p>Supervised classification starts from: <select class="webex-select"><option value="blank"></option><option value="">Clusters the computer finds</option><option value="answer">Training samples of each class</option><option value="">A DEM</option><option value="">A confusion matrix</option></select></p></li>
+<li><p>The share of the map’s “developed” pixels that are really developed is the developed class’s: <select class="webex-select"><option value="blank"></option><option value="">Producer’s accuracy</option><option value="answer">User’s accuracy</option><option value="">Overall accuracy</option><option value="">Kappa</option></select></p></li>
+<li><p>For change detection, the two images should ideally be: <select class="webex-select"><option value="blank"></option><option value="answer">Surface reflectance from the same season</option><option value="">From different seasons, to show more variety</option><option value="">One raw and one corrected</option><option value="">At different resolutions</option></select></p></li>
+<li><p>Two maps that are each 86% accurate are compared. Most of the apparent change between them could be: <select class="webex-select"><option value="blank"></option><option value="answer">Error, since real change is rare</option><option value="">Real, since both maps are accurate</option><option value="">Impossible</option><option value="">Exactly 14%</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 3
+</button>
+<p>NDVI = (NIR − Red) / (NIR + Red) = 0.35 / 0.45.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="16.7">
+<h2 data-number="16.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.7</span> Summary</h2>
+<ul>
+<li>Sensors record parts of the <strong><span class="glossary-term" aria-describedby="gloss-electromagnetic-spectrum" data-term="electromagnetic spectrum">electromagnetic spectrum</span></strong> in <strong><span class="glossary-term" aria-describedby="gloss-spectral-band" data-term="spectral band">bands</span></strong>. Images differ in <strong>spatial</strong>, <strong>spectral</strong>, <strong>temporal</strong>, and <strong>radiometric <span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">resolution</span></strong>, and NAIP, Sentinel-2, Landsat, and <span class="glossary-term" aria-describedby="gloss-national-land-cover-database" data-term="National Land Cover Database">NLCD</span> each fit different questions. Use <strong><span class="glossary-term" aria-describedby="gloss-surface-reflectance" data-term="surface reflectance">surface reflectance</span></strong> and mask clouds. <strong>Living Atlas image services</strong> stream Sentinel-2 and Landsat to ArcGIS Pro and ArcGIS Online without credits; <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> analysis in ArcGIS Online uses credits.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-spectral-signature" data-term="spectral signature">Spectral signatures</span></strong> explain band combinations and indices. Vegetation is dark in red and bright in <span class="glossary-term" aria-describedby="gloss-near-infrared" data-term="near infrared">NIR</span>, so <strong><span class="glossary-term" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span></strong> is high for vegetation and negative for water. <strong><span class="glossary-term" aria-describedby="gloss-normalized-difference-water-index" data-term="normalized difference water index">NDWI</span></strong> picks out open water, and a drop in <strong><span class="glossary-term" aria-describedby="gloss-normalized-burn-ratio" data-term="normalized burn ratio">NBR</span></strong> marks burned ground.</li>
+<li><strong>Classification</strong> in the <strong>Image Classification Wizard</strong> can be unsupervised, supervised with <span class="glossary-term" aria-describedby="gloss-training-sample" data-term="training sample">training samples</span>, or object-based. Training samples that capture each class’s variety matter more than the classifier.</li>
+<li>Assess a map with a stratified sample and a <strong><span class="glossary-term" aria-describedby="gloss-confusion-matrix" data-term="confusion matrix">confusion matrix</span></strong>: user’s and <span class="glossary-term" aria-describedby="gloss-producer-s-accuracy" data-term="producer’s accuracy">producer’s accuracy</span> by class, <strong><span class="glossary-term" aria-describedby="gloss-kappa" data-term="kappa">kappa</span></strong> when a reader expects it, and <strong>quantity</strong> and <strong><span class="glossary-term" aria-describedby="gloss-allocation-disagreement" data-term="allocation disagreement">allocation disagreement</span></strong>. Estimate areas from the sample, not the pixel count.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-change-detection" data-term="change detection">Change detection</span></strong> compares dates cell by cell, as categorical from-to change or as pixel value change, in the <strong>Change Detection Wizard</strong>. A storm’s damage shows as a drop in NDVI, but the threshold and the season decide what counts. Errors in each map and differences between images can look like change, so use consistent products and assess the change map itself.</li>
+</ul>
+<p>Go back to the Jordan Lake nonprofit. Which source would you use to measure new pavement since 2001, and what would you tell them about how sure the number is?</p>
+</section>
+<section id="exercises" class="level2" data-number="16.8">
+<h2 data-number="16.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">16.8</span> Exercises</h2>
+<ol type="1">
+<li><strong><span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">Resolution</span>.</strong> Which source in <a href="#tbl-sensors" class="quarto-xref">Table&nbsp;<span>16.1</span></a> would you use to map new houses in a subdivision, to track crop greenness every week, and to measure forest loss since 1990? Explain each choice.</li>
+<li><strong>Indices by hand.</strong> Compute <span class="glossary-term" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span> for a pixel with <span class="glossary-term" aria-describedby="gloss-near-infrared" data-term="near infrared">NIR</span> 0.30 and red 0.10, and for one with NIR 0.08 and red 0.06. What might each be? Then compute <span class="glossary-term" aria-describedby="gloss-normalized-burn-ratio" data-term="normalized burn ratio">NBR</span> for a pixel with NIR 0.35 and SWIR 2 0.10 before a fire and NIR 0.15 and SWIR 2 0.25 after it, and the dNBR.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-spectral-band" data-term="spectral band">Band</span> combinations.</strong> Display a Sentinel-2 image of the Triangle in natural color and in color infrared. Find a golf course, a parking lot, and a pond, and describe how each looks in each.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-confusion-matrix" data-term="confusion matrix">Confusion matrix</span>.</strong> Using <a href="#tbl-rs-confusion" class="quarto-xref">Table&nbsp;<span>16.3</span></a>, compute the commission error for grass and crops and the omission error for developed land. Which would matter more for a study of new pavement? If the map had called every developed sample grass and crops instead, what would happen to overall <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> and to <span class="glossary-term" aria-describedby="gloss-kappa" data-term="kappa">kappa</span>?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-training-sample" data-term="training sample">Training samples</span>.</strong> Classify the same small area twice, once with three large training samples per class and once with fifteen small ones. Compare the maps.</li>
+<li><strong>Helene from space.</strong> In Sentinel-2 Views, find a clear image of the Swannanoa valley east of Asheville from before late September 2024 and the first clear one after it. Compute NDVI for each and use the <span class="glossary-term" aria-describedby="gloss-change-detection" data-term="change detection">Change Detection</span> Wizard’s pixel value change to map drops of more than 0.3. Find two landslide scars and one stretch of scoured riverbank, and one place where the drop is probably autumn color or shadow. What threshold would you report, and why?</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Time series with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-multidimensional-raster" data-term="multidimensional raster">multidimensional rasters</span>.</strong> Two dates show a difference; many dates show a trajectory. ArcGIS Pro stores a stack of images through time as a <strong>multidimensional raster</strong>, with time as a dimension, and Image Analyst tools work on the whole stack: <strong>Generate Trend <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span></strong> fits a trend to each pixel, and <strong>Analyze Changes Using CCDC</strong> fits a model of each pixel’s seasonal cycle and finds the dates when it breaks, following the continuous change detection method of Zhu and Woodcock <span class="citation" data-cites="zhu2014">(2014)</span>. Build a multidimensional raster of NDVI from several years of Landsat images of a Triangle county, find where and when forest was cleared, and compare your dates and areas with Annual <span class="glossary-term" aria-describedby="gloss-national-land-cover-database" data-term="National Land Cover Database">NLCD</span>. What does the time series see that two dates miss, and what does it get wrong?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-random-trees" data-term="Random Trees">Random Trees</span>, <span class="glossary-term" aria-describedby="gloss-deep-learning" data-term="deep learning">deep learning</span>, and their pitfalls.</strong> <strong>Random Trees</strong> is ArcGIS Pro’s name for random forests <span class="citation" data-cites="breiman2001">(Breiman 2001)</span>, an ensemble of decision trees trained on random subsets of the samples and bands; <strong>Train Random Trees Classifier</strong> builds it, and <strong>Train Deep Learning Model</strong> with <strong>Classify Pixels Using Deep Learning</strong> trains your own neural network from labeled chips. Both can look excellent and still fail. Test points drawn from inside or next to the training polygons share their <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span> (Chapter 12), so accuracy measured on them is inflated; hold out whole areas instead. Rare classes, such as new construction, are swamped by common ones. A model trained on one county, season, or sensor often fails on another. Classify a NAIP or Sentinel-2 scene with Random Trees, assess it once with test points mixed among the training areas and once with points from a separate area, and explain the difference. Chapter 19 covers pretrained <span class="glossary-term" aria-describedby="gloss-geoai" data-term="GeoAI">GeoAI</span> models from Living Atlas, which carry the same risks.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="16.9">
+<h2 data-number="16.9" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">16.9</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="16.9.1">
+<h3 data-number="16.9.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">16.9.1</span> Books and papers</h3>
+<ul>
+<li>John Jensen, <em>Introductory Digital Image Processing</em> <span class="citation" data-cites="jensen2015">(2015)</span>.</li>
+<li>Compton Tucker on red and infrared combinations for vegetation <span class="citation" data-cites="tucker1979">(1979)</span>, the origin of <span class="glossary-term" aria-describedby="gloss-normalized-difference-vegetation-index" data-term="normalized difference vegetation index">NDVI</span>, and Stuart McFeeters on the <span class="glossary-term" aria-describedby="gloss-normalized-difference-water-index" data-term="normalized difference water index">NDWI</span> for open water <span class="citation" data-cites="mcfeeters1996">(1996)</span>.</li>
+<li>Russell Congalton on assessing the <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> of classifications <span class="citation" data-cites="congalton1991">(1991)</span>, Robert Gilmore Pontius and Marco Millones on <span class="glossary-term" aria-describedby="gloss-kappa" data-term="kappa">kappa</span> and its alternatives <span class="citation" data-cites="pontius2011">(2011)</span>, and Pontus Olofsson and colleagues on good practice for estimating the area of land change <span class="citation" data-cites="olofsson2014">(2014)</span>.</li>
+<li>Zhe Zhu and Curtis Woodcock on continuous <span class="glossary-term" aria-describedby="gloss-change-detection" data-term="change detection">change detection</span> with every Landsat image <span class="citation" data-cites="zhu2014">(2014)</span>, and Leo Breiman on <span class="glossary-term" aria-describedby="gloss-random-trees" data-term="Random Trees">random forests</span> <span class="citation" data-cites="breiman2001">(2001)</span>.</li>
+<li>Collin Homer and colleagues on land cover change in the <span class="glossary-term" aria-describedby="gloss-national-land-cover-database" data-term="National Land Cover Database">NLCD</span> <span class="citation" data-cites="homer2020">(2020)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="16.9.2">
+<h3 data-number="16.9.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">16.9.2</span> Online resources</h3>
+<ul>
+<li>The Multi-Resolution Land Characteristics Consortium (MRLC), which distributes the NLCD, and the USGS EarthExplorer for Landsat.</li>
+<li>Sentinel-2 and Landsat imagery in ArcGIS Living Atlas, as image services you can add to ArcGIS Pro or a web map, and Esri’s Sentinel-2 and Landsat explorer apps in ArcGIS Online for finding clear dates.</li>
+<li>NOAA’s emergency response imagery, aerial photographs flown after hurricanes such as Helene, for checking storm damage.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="16.9.3">
+<h3 data-number="16.9.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">16.9.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“The Image Classification Wizard”, “Assess classification accuracy”, “Compute Change <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span>”, “The Change Detection Wizard”, “Indices functions”, “<span class="glossary-term" aria-describedby="gloss-multidimensional-raster" data-term="multidimensional raster">Multidimensional raster</span> data”, and “Introduction to <span class="glossary-term" aria-describedby="gloss-deep-learning" data-term="deep learning">deep learning</span>” in the ArcGIS Pro help.</li>
+<li>The ArcGIS Online help on imagery layers in Map Viewer, and on the credits used by raster analysis.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-electromagnetic-spectrum">The range of energy that travels as waves, ordered by wavelength, from
+gamma rays through visible light and infrared to microwaves and radio
+waves.</span>
+<span id="gloss-resolution">The size of the smallest feature a data set can show. For a raster, the
+cell size.</span>
+<span id="gloss-spectral-signature">The pattern of a surface’s reflectance across wavelengths, which lets
+different surfaces be told apart in an image.</span>
+<span id="gloss-normalized-difference-vegetation-index">A spectral index, (NIR − Red) / (NIR + Red), that is high for healthy
+vegetation and negative for water.</span>
+<span id="gloss-normalized-difference-water-index">A spectral index, (Green − NIR) / (Green + NIR) in McFeeters’ version,
+that is positive for open water. A second index of the same name uses
+NIR and SWIR to measure water in leaves.</span>
+<span id="gloss-normalized-burn-ratio">A spectral index, (NIR − SWIR 2) / (NIR + SWIR 2), that drops sharply
+where vegetation burns; the drop between dates (dNBR) measures burn
+severity.</span>
+<span id="gloss-confusion-matrix">A table that cross-tabulates the classes on a map against the true
+classes at a sample of reference points, from which overall, user’s, and
+producer’s accuracy are computed.</span>
+<span id="gloss-producer-s-accuracy">For one class, the share of reference samples that the map labels
+correctly. Its complement is omission error.</span>
+<span id="gloss-kappa">A measure of agreement in a confusion matrix that compares the observed
+agreement with the agreement expected by chance from the row and column
+totals.</span>
+<span id="gloss-allocation-disagreement">The part of a map’s error that comes from having the right amount of a
+class in the wrong places.</span>
+<span id="gloss-change-detection">Measuring how land cover or another property changed between images or
+maps of two or more dates, often as from-to classes.</span>
+<span id="gloss-spectral-band">A range of wavelengths that a sensor records, stored as one layer of a
+multiband image.</span>
+<span id="gloss-accuracy">How close a measurement is to the true value.</span>
+<span id="gloss-near-infrared">Wavelengths just longer than red light, invisible to our eyes, which
+healthy vegetation reflects strongly.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-national-land-cover-database">A 30 m land cover classification and percent impervious raster for the
+United States, made from Landsat imagery for a series of years.</span>
+<span id="gloss-surface-reflectance">Image values corrected for the effects of the atmosphere, so that images
+from different dates can be compared.</span>
+<span id="gloss-training-sample">An area drawn around a known example of a class, used to teach a
+supervised classifier what the class looks like.</span>
+<span id="gloss-random-trees">ArcGIS Pro’s name for the random forest classifier, an ensemble of
+decision trees each trained on a random subset of the samples and bands,
+which vote on each pixel’s class.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons.
+Usually used for discrete objects.</span>
+<span id="gloss-unsupervised-classification">Image classification that groups pixels into clusters of similar values,
+which the analyst then labels.</span>
+<span id="gloss-deep-learning">Machine learning with neural networks of many layers, which learn
+features such as edges, shapes, and objects from labeled examples.</span>
+<span id="gloss-geoai">The use of artificial intelligence methods, such as deep learning, with
+geographic data.</span>
+<span id="gloss-user-s-accuracy">For one class, the share of map samples that are correct on the ground.
+Its complement is commission error.</span>
+<span id="gloss-quantity-disagreement">The part of a map’s error that comes from having the wrong amount of
+each class.</span>
+<span id="gloss-multidimensional-raster">A raster with extra dimensions, such as time or depth, that stores a
+stack of images or variables as one dataset, for example an NDVI image
+for every month of several years.</span>
+<span id="gloss-spatial-autocorrelation">The correlation of a variable with itself across space. Positive when
+similar values cluster, negative when unlike values sit side by side,
+and zero when values are arranged at random.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/agent-based-modeling.html" class="pagination-link" aria-label="Agent-Based Modeling">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../units/unit-7.html" class="pagination-link" aria-label="Unit 7: Automation, communication, and ethics">
+        <span class="nav-page-text">Unit 7: Automation, communication, and ethics</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

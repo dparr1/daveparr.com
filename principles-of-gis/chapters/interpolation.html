@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Spatial Interpolation and Geostatistics – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../units/unit-5.html" rel="next">
+<link href="../chapters/modeling-3d.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-4.html">Unit 4: Surfaces: terrain, 3D, and interpolation</a></li><li class="breadcrumb-item"><a href="../chapters/interpolation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-interp" id="toc-sec-interp" class="nav-link active" data-scroll-target="#sec-interp"><span class="header-section-number">11.1</span> Filling in the gaps</a></li>
+  <li><a href="#sec-idw" id="toc-sec-idw" class="nav-link" data-scroll-target="#sec-idw"><span class="header-section-number">11.2</span> Inverse distance weighting</a></li>
+  <li><a href="#sec-int-splines" id="toc-sec-int-splines" class="nav-link" data-scroll-target="#sec-int-splines"><span class="header-section-number">11.3</span> Splines and natural neighbor</a></li>
+  <li><a href="#sec-semivariogram" id="toc-sec-semivariogram" class="nav-link" data-scroll-target="#sec-semivariogram"><span class="header-section-number">11.4</span> The semivariogram</a></li>
+  <li><a href="#sec-kriging" id="toc-sec-kriging" class="nav-link" data-scroll-target="#sec-kriging"><span class="header-section-number">11.5</span> Kriging</a></li>
+  <li><a href="#sec-cv" id="toc-sec-cv" class="nav-link" data-scroll-target="#sec-cv"><span class="header-section-number">11.6</span> Cross-validation</a></li>
+  <li><a href="#sec-interp-care" id="toc-sec-interp-care" class="nav-link" data-scroll-target="#sec-interp-care"><span class="header-section-number">11.7</span> Using interpolated surfaces with care</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">11.8</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">11.9</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">11.10</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">11.11</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">11.11.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">11.11.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">11.11.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-4.html">Unit 4: Surfaces: terrain, 3D, and interpolation</a></li><li class="breadcrumb-item"><a href="../chapters/interpolation.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 19 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain what <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-interpolation" data-term="spatial interpolation">spatial interpolation</span> does and when a variable is suitable for it.</li>
+<li>Describe <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inverse-distance-weighting" data-term="inverse distance weighting">inverse distance weighting</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spline" data-term="spline">splines</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-natural-neighbor-interpolation" data-term="natural neighbor interpolation">natural neighbor interpolation</span>, and the effect of IDW’s power and search neighborhood.</li>
+<li>Read a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-semivariogram" data-term="semivariogram">semivariogram</span>, and explain the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nugget" data-term="nugget">nugget</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sill" data-term="sill">sill</span>, and range.</li>
+<li>Explain how ordinary and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-kriging" data-term="universal kriging">universal kriging</span> use a semivariogram to make a prediction and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-prediction-standard-error" data-term="prediction standard error">prediction standard error</span> surface, and what <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-empirical-bayesian-kriging" data-term="Empirical Bayesian Kriging">Empirical Bayesian Kriging</span> adds.</li>
+<li>Compare interpolation methods with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cross-validation" data-term="cross-validation">cross-validation</span>, and judge a surface’s reliability from its standard error and the station network.</li>
+</ol>
+</div>
+</div>
+<p>Suppose a county’s emergency manager is planning where to open cooling centers before a summer heat wave. They want a map of how hot it got across the Triangle on last July’s hottest afternoon, for every neighborhood. What they have is a few dozen weather stations: some at airports, some at research farms and universities, some in volunteers’ yards, spread unevenly across five counties. Between the stations there is no measurement at all. How should they fill in the gaps, and how much should they trust the result in the places farthest from any station?</p>
+<p>That is a problem of <strong>spatial interpolation</strong>: estimating the values of a continuous surface at places where it wasn’t measured, from places where it was. This chapter covers the deterministic methods most <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> users reach for first, then <strong>geostatistics</strong>, which models how a variable changes with distance and uses that model to predict, and to say how uncertain each prediction is.</p>
+<section id="sec-interp" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sec-interp"><span class="header-section-number">11.1</span> Filling in the gaps</h2>
+<p>Interpolation rests on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law</span> from Chapter 1: near things are more related than distant things <span class="citation" data-cites="tobler1970">(Tobler 1970)</span>. Chapter 12 measures the same idea, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span>, for areas and points; here it is put to work on a continuous surface. If the temperature at the Raleigh-Durham airport is 35 °C, a place two kilometers away was probably close to 35 °C as well, and a place fifty kilometers away could have been quite different. Every interpolation method is a way to turn that idea into weights.</p>
+<p>Interpolation makes sense only for a variable that forms a <strong>continuous surface</strong>, a value that exists at every point, such as temperature, elevation, rainfall, air pollution, or the depth to groundwater. It doesn’t make sense for counts in areas (the number of people in a tract) or for things that exist only at points (store sales). If you find yourself interpolating median income from tract centroids, stop and ask whether a surface of income between tracts means anything.</p>
+<p>Methods differ in three ways:</p>
+<ul>
+<li><strong>Deterministic or geostatistical.</strong> Deterministic methods use a fixed formula based on distance or smoothness. Geostatistical methods fit a statistical model of how values vary with distance, and use it to give a prediction and a measure of its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span>.</li>
+<li><strong>Exact or inexact.</strong> An exact method returns the measured value at each sample point. An inexact method may not, which can be better when measurements contain error.</li>
+<li><strong>Local or global.</strong> A local method uses only the samples near each prediction location. A global method fits one function, such as a trend surface, to all the samples.</li>
+</ul>
+</section>
+<section id="sec-idw" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="sec-idw"><span class="header-section-number">11.2</span> Inverse distance weighting</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-inverse-distance-weighting" data-term="inverse distance weighting">Inverse distance weighting</span></strong> (<strong>IDW</strong>) estimates the value at a location as a weighted average of nearby samples, with weights that fall off with distance <span class="citation" data-cites="shepard1968">(Shepard 1968)</span>:</p>
+<p><span class="math display">\[
+\hat{z}(s_0) = \frac{\sum_{i} w_i \, z(s_i)}{\sum_{i} w_i}, \qquad w_i = \frac{1}{d_{i0}^{\,p}}
+\]</span></p>
+<p>where <em>d<sub>i0</sub></em> is the distance from sample <em>i</em> to the prediction location and <em>p</em> is the <strong>power</strong>. A larger power gives the nearest samples more weight. The <strong>search neighborhood</strong> sets which samples count: the nearest 12, say, or all within 10 km.</p>
+<p><a href="#fig-idw" class="quarto-xref">Figure&nbsp;<span>11.1</span></a> shows IDW along a line with three powers. With power 1, the surface is pulled toward the average of many samples and dips into sharp points at each station. With power 8, each station’s value spreads across a flat plateau and then jumps to the next station’s value. Power 2, the usual default, lies between. Two properties hold for every power. IDW is exact: it returns each station’s own value at the station. And IDW can never predict a value higher than the highest sample or lower than the lowest one, so a peak or valley between stations is always cut off.</p>
+<div id="fig-idw" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A line graph of temperature from 15 to 23 degrees along a transect from 0 to 10. A thick gray curve is the true surface, rising and falling smoothly. Eight dark dots are stations on the curve. A green line for power 1 dips into sharp V points at each station. A blue line for power 2 follows the true curve more closely. A red line for power 8 is a staircase of flat steps that jump halfway between stations. Between stations at 1.6 and 4.2, the true curve rises to about 19 while all three lines stay below the station values.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-idw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/interpolation/idw-power.png" class="img-fluid figure-img" alt="A line graph of temperature from 15 to 23 degrees along a transect from 0 to 10. A thick gray curve is the true surface, rising and falling smoothly. Eight dark dots are stations on the curve. A green line for power 1 dips into sharp V points at each station. A blue line for power 2 follows the true curve more closely. A red line for power 8 is a staircase of flat steps that jump halfway between stations. Between stations at 1.6 and 4.2, the true curve rises to about 19 while all three lines stay below the station values.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-idw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: Inverse distance weighting along a transect with eight stations and three powers, compared with the true surface. Power 1 sags toward the average and makes sharp points at the stations; power 8 makes flat steps. None of them can reach the true low near distance 5.6 or the true high near distance 2.2, because IDW never goes beyond the range of the samples.
+</figcaption>
+</figure>
+</div>
+<p>In ArcGIS Pro, you can run IDW as a Spatial Analyst tool or in the <strong>Geostatistical Wizard</strong> (Geostatistical Analyst), which can choose the power that gives the smallest <span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">cross-validation</span> error (<a href="#sec-cv" class="quarto-xref"><span>Section 11.6</span></a>) and shows you the result before you make a surface.</p>
+</section>
+<section id="sec-int-splines" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-int-splines"><span class="header-section-number">11.3</span> Splines and natural neighbor</h2>
+<p><span class="glossary-term" aria-describedby="gloss-inverse-distance-weighting" data-term="inverse distance weighting">IDW</span> is not the only deterministic method, and two others are worth knowing because they avoid its bull’s-eyes.</p>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-spline" data-term="spline">spline</span></strong> fits a flexible surface that passes through every sample while bending as little as possible, like a thin sheet of metal pinned at each station’s height. The result is smooth, which suits gently varying surfaces such as a water table or a temperature field on a calm day. Because the sheet keeps its curvature, a spline can overshoot: between or beyond stations it can rise above the highest sample or fall below the lowest, sometimes far below where samples are close together but differ a lot. In ArcGIS Pro, the Spatial Analyst <strong>Spline</strong> tool offers a <strong>regularized</strong> type, which is smoother and more prone to overshoot, and a <strong>tension</strong> type, which is stiffer and stays closer to the data. The Geostatistical Wizard’s <strong>Radial Basis Functions</strong> include the same family of splines and add <span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">cross-validation</span>.</p>
+<p><strong><span class="glossary-term" aria-describedby="gloss-natural-neighbor-interpolation" data-term="natural neighbor interpolation">Natural neighbor</span></strong> interpolation <span class="citation" data-cites="sibson1981">(Sibson 1981)</span> starts from the Thiessen (Voronoi) polygons of the samples. To predict at a new location, imagine adding it as a new sample: its polygon would take area from the polygons of its neighbors, and each neighbor’s weight is the share of the new polygon taken from it. Only true neighbors count, so there is no search radius or power to choose, and the surface is smooth except at the samples. Like IDW, it stays within the range of the data, and it gives no answer outside the convex hull of the samples. It is the usual choice for building a DEM from lidar ground points through a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-triangulated-irregular-network-tin" data-term="triangulated irregular network (TIN)">TIN</span> (Chapter 9), and the <strong>Natural Neighbor</strong> tool in Spatial Analyst makes it in one step.</p>
+<p><a href="#fig-int-deterministic" class="quarto-xref">Figure&nbsp;<span>11.2</span></a> compares the three methods on the same 25 simulated stations. IDW makes small rings around stations that differ from their neighbors. The spline is smooth, keeps rising into the empty corners, and goes slightly beyond the highest station. Natural neighbor is smooth inside the stations and blank outside them.</p>
+<div id="fig-int-deterministic" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square maps side by side with the same 25 white station dots and thin contour lines, colored from blue at about 15 degrees to red at about 21.5 degrees. The left map, IDW power 2, has a cool blue area in the upper left and a warm orange area in the upper right and lower left, with small circular contours around several single stations. The middle map, Spline, shows the same pattern with smooth curving contours and no rings, a darker blue in the upper left corner and a red upper right corner beyond the stations. The right map, Natural neighbor, is colored only inside an irregular polygon around the outer stations and white outside it, with smooth contours and no rings.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-int-deterministic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/interpolation/deterministic.png" class="img-fluid figure-img" alt="Three square maps side by side with the same 25 white station dots and thin contour lines, colored from blue at about 15 degrees to red at about 21.5 degrees. The left map, IDW power 2, has a cool blue area in the upper left and a warm orange area in the upper right and lower left, with small circular contours around several single stations. The middle map, Spline, shows the same pattern with smooth curving contours and no rings, a darker blue in the upper left corner and a red upper right corner beyond the stations. The right map, Natural neighbor, is colored only inside an irregular polygon around the outer stations and white outside it, with smooth contours and no rings.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-int-deterministic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.2: IDW, a thin-plate spline, and natural neighbor interpolation from the same 25 simulated stations, on the same color scale. IDW makes rings around single stations; the spline is smoothest, keeps trends going into the corners, and goes a little beyond the highest station (21.5 °C against 21.2 °C); natural neighbor is smooth and stops at the outer stations.
+</figcaption>
+</figure>
+</div>
+<p>Other deterministic methods are listed in <a href="#tbl-interp-methods" class="quarto-xref">Table&nbsp;<span>11.1</span></a>. Each has its uses, but none says how uncertain its predictions are.</p>
+<div id="tbl-interp-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-interp-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Common interpolation methods in ArcGIS Pro
+</figcaption>
+<div aria-describedby="tbl-interp-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>How it works</th>
+<th>Good for</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inverse distance weighting</td>
+<td>Weighted average of nearby samples, weights falling with distance</td>
+<td>A quick, simple surface</td>
+<td>Bull’s-eyes; can’t exceed the data’s range</td>
+</tr>
+<tr class="even">
+<td>Natural Neighbor</td>
+<td>Weights from the areas of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span> that a new point would take</td>
+<td>Irregularly spaced data, no settings to choose</td>
+<td>Can’t extrapolate beyond the samples’ outer hull</td>
+</tr>
+<tr class="odd">
+<td>Spline</td>
+<td>A flexible surface that passes through the samples with the least curvature</td>
+<td>Smooth surfaces such as water tables</td>
+<td>Can overshoot far above or below the data</td>
+</tr>
+<tr class="even">
+<td>Global polynomial (trend)</td>
+<td>One smooth polynomial fitted to all samples</td>
+<td>A regional trend, such as temperature falling from east to west</td>
+<td>Misses local detail; inexact</td>
+</tr>
+<tr class="odd">
+<td><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kriging" data-term="kriging">Kriging</span></td>
+<td>Weights from a model of how values vary with distance</td>
+<td>A prediction with a standard error</td>
+<td>Needs enough samples to model the variation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-semivariogram" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sec-semivariogram"><span class="header-section-number">11.4</span> The semivariogram</h2>
+<p>Geostatistics starts by measuring how much values differ as a function of distance. For every pair of samples, compute half the squared difference of their values, and plot it against the distance between them, the <strong>lag</strong>. Group the pairs into distance bins and average them, and you have the <strong>empirical <span class="glossary-term" aria-describedby="gloss-semivariogram" data-term="semivariogram">semivariogram</span></strong> <span class="citation" data-cites="isaaks1989">(Isaaks and Srivastava 1989)</span>:</p>
+<p><span class="math display">\[
+\gamma(h) = \frac{1}{2N(h)} \sum_{(i,j)\,:\,d_{ij} \approx h} \left( z(s_i) - z(s_j) \right)^2
+\]</span></p>
+<p>where <em>N</em>(<em>h</em>) is the number of pairs about distance <em>h</em> apart. If near things are more related, pairs close together differ little, so γ(<em>h</em>) is small at short lags and grows with distance. Eventually, pairs are far enough apart that they are no more alike than any two random samples, and the curve levels off.</p>
+<p>A smooth <strong>semivariogram model</strong>, such as the spherical, exponential, or Gaussian model, is then fitted to the points (<a href="#fig-semivariogram" class="quarto-xref">Figure&nbsp;<span>11.3</span></a>). Three numbers describe it:</p>
+<ul>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-nugget" data-term="nugget">nugget</span></strong> is the value where the model meets the vertical axis. It is the variation at distances shorter than the closest pairs of samples, plus measurement error. The name comes from gold mining: two samples taken side by side can differ if one holds a nugget.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-sill" data-term="sill">sill</span></strong> is the level where the model flattens out, the total variance of values that are far apart.</li>
+<li>The <strong>range</strong> is the distance at which the model reaches the sill. Samples farther apart than the range are effectively unrelated.</li>
+</ul>
+<div id="fig-semivariogram" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatter of 14 dark points, the empirical semivariance, against distance from 0 to 7. The points rise from about 0.37 at the shortest distance to about 0.8 by distance 4, then stay near 0.8. A green curve, the fitted spherical model, starts at 0.35 on the vertical axis, rises, and becomes flat at 0.81 at distance 3.8. A red double arrow from 0 to 0.35 at the left is labeled nugget. A dashed horizontal line at 0.81 is labeled sill, and a dashed vertical line at 3.8 is labeled range.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-semivariogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/interpolation/semivariogram.png" class="img-fluid figure-img" alt="A scatter of 14 dark points, the empirical semivariance, against distance from 0 to 7. The points rise from about 0.37 at the shortest distance to about 0.8 by distance 4, then stay near 0.8. A green curve, the fitted spherical model, starts at 0.35 on the vertical axis, rises, and becomes flat at 0.81 at distance 3.8. A red double arrow from 0 to 0.35 at the left is labeled nugget. A dashed horizontal line at 0.81 is labeled sill, and a dashed vertical line at 3.8 is labeled range.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-semivariogram-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.3: An empirical semivariogram from 220 sample points, with a fitted spherical model. The model starts at a nugget of about 0.35, rises with distance, and levels off at a sill of about 0.81 at a range of about 3.8 distance units. Beyond the range, pairs of points are no more alike than any two points chosen at random.
+</figcaption>
+</figure>
+</div>
+<p>The semivariogram can also differ by direction. Temperatures may change slowly along a coast and quickly away from it. That is <strong>anisotropy</strong>, and the model can allow for it.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>What would a semivariogram look like for a variable with no spatial pattern at all, such as values shuffled at random among the stations? What would that mean for interpolating it?</p>
+</div>
+</div>
+</section>
+<section id="sec-kriging" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-kriging"><span class="header-section-number">11.5</span> Kriging</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-kriging" data-term="kriging">Kriging</span></strong> uses the <span class="glossary-term" aria-describedby="gloss-semivariogram" data-term="semivariogram">semivariogram</span> model to choose the weights <span class="citation" data-cites="oliver1990">(Oliver and Webster 1990)</span>. Like <span class="glossary-term" aria-describedby="gloss-inverse-distance-weighting" data-term="inverse distance weighting">IDW</span>, it predicts with a weighted average of nearby samples. Unlike IDW, the weights come from the model and from how the samples are arranged, and they are chosen to make the prediction error as small as possible on average. Two things follow. Samples that are bunched together share weight, rather than each counting fully, so a cluster of stations in one town doesn’t swamp a lone station in another. And kriging gives a <strong>standard error</strong> for every prediction, a measure of how uncertain it is.</p>
+<p><a href="#fig-kriging" class="quarto-xref">Figure&nbsp;<span>11.4</span></a> shows a prediction surface and its standard error from 30 stations. The standard error depends on where the stations are and on the semivariogram, not on the values themselves. It is lowest near stations and in places where they are dense, and highest in the gaps and beyond the edges of the network. A standard error map is often the most useful thing kriging gives you, because it tells you where not to trust the prediction.</p>
+<div id="fig-kriging" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two squares with the same 30 white station dots. The left square, Prediction, shades temperatures from about 15 degrees in blue to 19 degrees in red, with smooth warm areas in the upper left, upper right, and lower middle and a cool spot in the lower right. The right square, Standard error, is light near the stations and dark navy in the large empty areas in the middle and lower right, ranging from about 1.35 to 1.85 degrees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kriging-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/interpolation/kriging.png" class="img-fluid figure-img" alt="Two squares with the same 30 white station dots. The left square, Prediction, shades temperatures from about 15 degrees in blue to 19 degrees in red, with smooth warm areas in the upper left, upper right, and lower middle and a cool spot in the lower right. The right square, Standard error, is light near the stations and dark navy in the large empty areas in the middle and lower right, ranging from about 1.35 to 1.85 degrees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kriging-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.4: Ordinary kriging from 30 stations, using a spherical semivariogram model. The prediction (left) is smooth between stations. The standard error (right) is lowest near stations, especially where they are close together in the upper left, and highest in the wide gaps in the middle and lower right.
+</figcaption>
+</figure>
+</div>
+<p><strong>Ordinary kriging</strong> assumes the mean is constant but unknown across the study area, and that the semivariogram describes all of the variation around it. <strong><span class="glossary-term" aria-describedby="gloss-universal-kriging" data-term="universal kriging">Universal kriging</span></strong> allows the mean to follow a <strong>trend</strong>, usually a first- or second-order polynomial of the coordinates, such as temperature rising from the mountains toward the coastal plain. It removes the trend, models the semivariogram of what is left (the residuals), kriges the residuals, and adds the trend back. Use a trend only when you can explain it: a polynomial fitted to a few stations can bend wildly near the edges. <strong>Indicator</strong> and <strong>probability kriging</strong> predict the probability of exceeding a threshold, such as 35 °C. Choosing and fitting the semivariogram model by hand takes experience, and the result depends on those choices.</p>
+<p>In the <strong>Geostatistical Wizard</strong>, you choose Kriging/CoKriging, then Ordinary or Universal, then the output surface type. <strong>Prediction</strong> maps the estimate. <strong><span class="glossary-term" aria-describedby="gloss-prediction-standard-error" data-term="prediction standard error">Prediction Standard Error</span></strong> maps the standard error from the same model, which is the map to put beside the prediction. <strong>Probability</strong> and <strong>Quantile</strong> surfaces answer threshold questions, such as where the chance of exceeding 35 °C is over one half. The wizard’s later pages show the semivariogram you are fitting, the search neighborhood, and the <span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">cross-validation</span> results before you make a layer, and you can change the output of a finished geostatistical layer, or rerun it, to get the standard error surface without fitting the model again.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Summer afternoon temperatures in North Carolina tend to rise from the mountains toward the coastal plain. Would you model that with a trend of the coordinates in universal kriging, or with elevation as a covariate? What would each assume about a station on a hilltop in the Triangle?</p>
+</div>
+</div>
+<p><strong><span class="glossary-term" aria-describedby="gloss-empirical-bayesian-kriging" data-term="Empirical Bayesian Kriging">Empirical Bayesian Kriging</span></strong> (<strong>EBK</strong>), in ArcGIS Pro’s Geostatistical Analyst, automates the hardest part <span class="citation" data-cites="krivoruchko2011">(Krivoruchko 2011)</span>. It divides the data into overlapping subsets, and for each subset it simulates many semivariograms rather than fitting one, so the standard errors include the <span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span> in the semivariogram itself. It needs few settings and is usually a sound first choice. <strong>EBK Regression Prediction</strong> adds explanatory <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span>, such as elevation or land cover, which helps a great deal when the variable depends strongly on them. Temperature, for example, usually falls with elevation and is higher over pavement.</p>
+<p>ArcGIS Online offers interpolation too. The <strong>Interpolate Points</strong> analysis tool in Map Viewer makes a prediction surface, with an optional error surface, from a hosted point layer using a method based on EBK. It is handy for a quick surface in a web map, but it runs on Esri’s servers and uses your organization’s <strong>credits</strong>, and it gives you fewer choices than the Geostatistical Wizard.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Kriging is named after Danie Krige, a South African mining engineer who in the 1950s worked out better ways to estimate the gold content of ore between boreholes. The French mathematician Georges Matheron built the theory on Krige’s work and named the method after him. Nuggets, sills, and much of the vocabulary of geostatistics still show its mining roots.</p>
+</div>
+</div>
+</section>
+<section id="sec-cv" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="sec-cv"><span class="header-section-number">11.6</span> Cross-validation</h2>
+<p>How do you know whether a surface is any good, when there are no measurements between stations to check it against? <strong><span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">Cross-validation</span></strong> removes each sample in turn, predicts its value from all the others, and compares the prediction with the measurement. The differences are summarized in a few statistics:</p>
+<ul>
+<li>The <strong>mean error</strong> should be close to 0. A positive mean says the method predicts too high on average.</li>
+<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-root-mean-square-error" data-term="root mean square error">root mean square error</span></strong> (<strong>RMSE</strong>) is the typical size of an error, in the variable’s units. Smaller is better. Use it to compare methods on the same data.</li>
+<li>For <span class="glossary-term" aria-describedby="gloss-kriging" data-term="kriging">kriging</span>, the <strong>average standard error</strong> should be close to the RMSE, and the <strong>root mean square standardized error</strong> should be close to 1. If it is greater than 1, the standard errors are too small, and the method is more confident than it should be; if less than 1, they are too large.</li>
+</ul>
+<p>ArcGIS Pro’s Geostatistical Wizard shows these statistics, with a graph of predicted against measured values, and the <strong>Cross Validation</strong> tool writes them to a table for any geostatistical layer. Cross-validation is a fair test only where the stations are. It can’t tell you how well a method does in a gap with no stations, which is exactly where the standard error map is worth reading.</p>
+</section>
+<section id="sec-interp-care" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="sec-interp-care"><span class="header-section-number">11.7</span> Using interpolated surfaces with care</h2>
+<ul>
+<li><strong>The network matters more than the method.</strong> With dense, even stations, most methods give similar surfaces. With sparse, clustered stations, no method can invent what happened in the gaps. Map the stations and the standard error beside any surface you share.</li>
+<li><strong>Know where stations are and why.</strong> Airport stations sit on open, flat ground. Urban rooftops and parking lots run hotter. A surface from airport stations alone can miss an urban heat island entirely.</li>
+<li><strong>Don’t extrapolate.</strong> Predictions beyond the outer stations are guesses about the trend. Clip the surface to the area the stations cover, or say plainly where it doesn’t apply.</li>
+<li><strong>Use what drives the variable.</strong> Where elevation, distance to the coast, or land cover controls the variable, a method that uses them as covariates (<span class="glossary-term" aria-describedby="gloss-empirical-bayesian-kriging" data-term="Empirical Bayesian Kriging">EBK</span> Regression Prediction, or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-regression-kriging" data-term="regression kriging">regression kriging</span>) will beat any method that uses distance alone.</li>
+<li><strong>Share the <span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span> with the surface.</strong> When you share a surface to ArcGIS Online, as a hosted imagery or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-hosted-tile-layer" data-term="hosted tile layer">tile layer</span> or as contour lines made with <strong>GA Layer To Contour</strong>, put the standard error layer and the stations in the same web map, so that no one sees the prediction alone.</li>
+<li><strong>Check the time.</strong> Readings must be from the same time to make one surface. Daily maximum temperatures from stations that record at different times of day aren’t quite the same measurement.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">11.8</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Which of these is suitable for interpolation? <select class="webex-select"><option value="blank"></option><option value="answer">Air temperature measured at weather stations</option><option value="">The number of people in each census tract</option><option value="">Sales at each store</option><option value="">The number of crashes at each intersection</option></select></p></li>
+<li><p>In IDW, a larger power gives: <select class="webex-select"><option value="blank"></option><option value="answer">More weight to the nearest samples</option><option value="">Equal weight to all samples</option><option value="">A smoother surface</option><option value="">A standard error</option></select></p></li>
+<li><p>IDW can predict a value higher than every sample. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>The distance at which a semivariogram model levels off is the: <select class="webex-select"><option value="blank"></option><option value="">Nugget</option><option value="">Sill</option><option value="answer">Range</option><option value="">Lag</option></select></p></li>
+<li><p>The nugget includes: <select class="webex-select"><option value="blank"></option><option value="answer">Variation at very short distances and measurement error</option><option value="">The total variance</option><option value="">The number of samples</option><option value="">The search neighborhood</option></select></p></li>
+<li><p>A kriging standard error is lowest: <select class="webex-select"><option value="blank"></option><option value="answer">Near stations, where they are dense</option><option value="">Where the predicted value is highest</option><option value="">In gaps between stations</option><option value="">Beyond the outer stations</option></select></p></li>
+<li><p>In cross-validation for kriging, a root mean square standardized error of 1.6 means the standard errors are: <select class="webex-select"><option value="blank"></option><option value="answer">Too small, so the model is overconfident</option><option value="">Too large</option><option value="">About right</option><option value="">Exactly correct</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 7
+</button>
+<p>Standardized errors divide each error by its standard error. If the errors are larger than the standard errors promised, what happens to the ratio?</p>
+</div>
+<ol start="8" type="1">
+<li>Which method adds explanatory rasters, such as elevation, to kriging in ArcGIS Pro? <select class="webex-select"><option value="blank"></option><option value="">Natural Neighbor</option><option value="">Global Polynomial Interpolation</option><option value="answer">EBK Regression Prediction</option><option value="">IDW</option></select></li>
+</ol>
+</section>
+<section id="summary" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.9</span> Summary</h2>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-spatial-interpolation" data-term="spatial interpolation">Spatial interpolation</span></strong> estimates a <strong>continuous surface</strong> at unsampled places from samples, using the idea that near things are more alike. It suits temperature or elevation, not counts in areas.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-inverse-distance-weighting" data-term="inverse distance weighting">Inverse distance weighting</span></strong> is a weighted average with weights 1/<em>d</em><sup><em>p</em></sup>. A larger <strong>power</strong> favors the nearest samples. IDW is exact and can’t go beyond the data’s range.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-spline" data-term="spline">spline</span></strong> bends as little as possible through the samples and can overshoot them. <strong><span class="glossary-term" aria-describedby="gloss-natural-neighbor-interpolation" data-term="natural neighbor interpolation">Natural neighbor</span></strong> weights samples by the <span class="glossary-term" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygon</span> areas a new point would take, needs no settings, and stops at the outer samples.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-semivariogram" data-term="semivariogram">semivariogram</span></strong> shows how half the squared difference between pairs grows with distance. A fitted model has a <strong><span class="glossary-term" aria-describedby="gloss-nugget" data-term="nugget">nugget</span></strong>, a <strong><span class="glossary-term" aria-describedby="gloss-sill" data-term="sill">sill</span></strong>, and a <strong>range</strong>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-kriging" data-term="kriging">Kriging</span></strong> chooses weights from the semivariogram to minimize error, shares weight among clustered samples, and gives a <strong>standard error</strong> for every prediction. <strong>Ordinary kriging</strong> assumes a constant mean, and <strong><span class="glossary-term" aria-describedby="gloss-universal-kriging" data-term="universal kriging">universal kriging</span></strong> removes a trend first. The Geostatistical Wizard maps the <strong><span class="glossary-term" aria-describedby="gloss-prediction-standard-error" data-term="prediction standard error">prediction standard error</span></strong> from the same model. <strong><span class="glossary-term" aria-describedby="gloss-empirical-bayesian-kriging" data-term="Empirical Bayesian Kriging">Empirical Bayesian Kriging</span></strong> automates the semivariogram and accounts for its <span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span>; <strong>EBK Regression Prediction</strong> adds covariates.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">Cross-validation</span></strong> predicts each sample from the others. Compare methods by <strong><span class="glossary-term" aria-describedby="gloss-root-mean-square-error" data-term="root mean square error">RMSE</span></strong>; for kriging, the average standard error should be near the RMSE and the RMS standardized error near 1.</li>
+<li>The station network matters more than the method: map the stations and the standard error, don’t extrapolate, and use covariates that drive the variable.</li>
+</ul>
+<p>Go back to the emergency manager at the start of the chapter. Which method would you use, and what would you put beside the temperature map so that they know where to trust it?</p>
+</section>
+<section id="exercises" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">11.10</span> Exercises</h2>
+<ol type="1">
+<li><strong><span class="glossary-term" aria-describedby="gloss-inverse-distance-weighting" data-term="inverse distance weighting">IDW</span> by hand.</strong> Two stations 1 km and 3 km from a location read 30 °C and 34 °C. Compute the IDW prediction with power 1 and with power 2. Which station has more influence as the power grows?</li>
+<li><strong>Suitable or not.</strong> For each variable, say whether interpolation is appropriate and why: ozone at monitors, median home value by tract, depth to groundwater at wells, the number of students at each school.</li>
+<li><strong>Read a <span class="glossary-term" aria-describedby="gloss-semivariogram" data-term="semivariogram">semivariogram</span>.</strong> A semivariogram for rainfall has a <span class="glossary-term" aria-describedby="gloss-nugget" data-term="nugget">nugget</span> of 2, a <span class="glossary-term" aria-describedby="gloss-sill" data-term="sill">sill</span> of 10, and a range of 25 km. Explain each number in a sentence, and say what share of the total variance is in the nugget.</li>
+<li><strong>Compare methods.</strong> Make IDW, <span class="glossary-term" aria-describedby="gloss-natural-neighbor-interpolation" data-term="natural neighbor interpolation">natural neighbor</span>, <span class="glossary-term" aria-describedby="gloss-spline" data-term="spline">spline</span>, and <span class="glossary-term" aria-describedby="gloss-empirical-bayesian-kriging" data-term="Empirical Bayesian Kriging">EBK</span> surfaces from one set of points. Compare the <span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">cross-validation</span> statistics of IDW and EBK, and the lowest and highest values of each surface with those of the points. Which would you use, and why?</li>
+<li><strong>Standard error.</strong> On an EBK standard error map, find the place with the highest standard error. Explain why it is high, and where you would add one station to lower it most.</li>
+<li><strong>Station siting.</strong> Find where three weather stations in your county are sited (airport, farm, rooftop, yard). How might their settings bias a temperature surface?</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Fit semivariogram models by hand.</strong> In the Geostatistical Wizard, run ordinary <span class="glossary-term" aria-describedby="gloss-kriging" data-term="kriging">kriging</span> on the lab’s stations and fit the semivariogram yourself rather than accepting the default. Try spherical, exponential, and Gaussian models, change the lag size and number of lags, and set the nugget, partial sill, and range by hand, with and without anisotropy. Report the cross-validation statistics for each model in a table and explain which you would choose and why, with reference to <span class="citation" data-cites="oliver1990">Oliver and Webster (1990)</span> and <span class="citation" data-cites="isaaks1989">Isaaks and Srivastava (1989)</span>. Then compare your best model with EBK. How much did your choices matter?</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-co-kriging" data-term="co-kriging">Co-kriging</span> and <span class="glossary-term" aria-describedby="gloss-regression-kriging" data-term="regression kriging">regression kriging</span>.</strong> <strong>Co-kriging</strong> predicts one variable from its own samples and from a second, correlated variable sampled at more places, using a cross-semivariogram of how the two vary together <span class="citation" data-cites="goovaerts1997">(Goovaerts 1997)</span>. <strong>Regression kriging</strong> fits a regression of the variable on covariate <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">rasters</span>, such as elevation and percent impervious surface, and kriges the regression’s residuals <span class="citation" data-cites="hengl2007">(Hengl et al. 2007)</span>. For daily maximum temperature in the Triangle, try co-kriging with a second variable you can get at more stations, and compare it with regression kriging (or EBK Regression Prediction) using elevation and NLCD impervious surface. Report the cross-validation statistics, map where the surfaces differ most, and say which assumptions of each method are least likely to hold for air temperature in a city.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="11.11">
+<h2 data-number="11.11" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">11.11</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="11.11.1">
+<h3 data-number="11.11.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">11.11.1</span> Books and papers</h3>
+<ul>
+<li>Edward Isaaks and Mohan Srivastava, <em>An Introduction to Applied Geostatistics</em> <span class="citation" data-cites="isaaks1989">(1989)</span>, the classic introduction.</li>
+<li>Konstantin Krivoruchko, <em>Spatial Statistical Data Analysis for <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Users</em> <span class="citation" data-cites="krivoruchko2011">(2011)</span>, which explains geostatistics with ArcGIS.</li>
+<li>Margaret Oliver and Richard Webster on <span class="glossary-term" aria-describedby="gloss-kriging" data-term="kriging">kriging</span> for GIS <span class="citation" data-cites="oliver1990">(1990)</span>.</li>
+<li>Pierre Goovaerts, <em>Geostatistics for Natural Resources Evaluation</em> <span class="citation" data-cites="goovaerts1997">(1997)</span>, for <span class="glossary-term" aria-describedby="gloss-co-kriging" data-term="co-kriging">co-kriging</span> and other multivariate methods.</li>
+<li>Tomislav Hengl, Gerard Heuvelink, and David Rossiter on <span class="glossary-term" aria-describedby="gloss-regression-kriging" data-term="regression kriging">regression kriging</span> <span class="citation" data-cites="hengl2007">(2007)</span>.</li>
+<li>Robin Sibson’s short description of <span class="glossary-term" aria-describedby="gloss-natural-neighbor-interpolation" data-term="natural neighbor interpolation">natural neighbor interpolation</span> <span class="citation" data-cites="sibson1981">(1981)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="11.11.2">
+<h3 data-number="11.11.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">11.11.2</span> Online resources</h3>
+<ul>
+<li>The State Climate Office of North Carolina, which runs a network of research weather stations across the state and explains how they are sited.</li>
+<li>NOAA’s Climate Data Online, where daily summaries from airport and cooperative weather stations can be downloaded.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="11.11.3">
+<h3 data-number="11.11.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">11.11.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“How inverse distance weighted interpolation works”, “How <span class="glossary-term" aria-describedby="gloss-spline" data-term="spline">Spline</span> works”, “How Natural Neighbor works”, “Understanding a <span class="glossary-term" aria-describedby="gloss-semivariogram" data-term="semivariogram">semivariogram</span>”, “Understanding <span class="glossary-term" aria-describedby="gloss-universal-kriging" data-term="universal kriging">universal kriging</span>”, “Understanding cokriging”, “What is <span class="glossary-term" aria-describedby="gloss-empirical-bayesian-kriging" data-term="Empirical Bayesian Kriging">Empirical Bayesian Kriging</span>?”, and “Performing <span class="glossary-term" aria-describedby="gloss-cross-validation" data-term="cross-validation">cross-validation</span> and validation” in the ArcGIS Pro help.</li>
+<li>“Interpolate Points” in the ArcGIS Online help, which also lists the credits the tool uses.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-spatial-interpolation">Estimating the values of a continuous surface at places where it wasn’t
+measured, from samples at places where it was.</span>
+<span id="gloss-inverse-distance-weighting">An interpolation method that predicts with a weighted average of nearby
+samples, using weights of one over distance raised to a power.</span>
+<span id="gloss-spline">An interpolation method that fits a smooth surface through the samples
+with the least possible bending. It can overshoot the highest and lowest
+samples.</span>
+<span id="gloss-natural-neighbor-interpolation">An interpolation method that weights each neighboring sample by the
+share of its Thiessen polygon that a new point at the prediction
+location would take. It needs no settings and gives no values outside
+the outer samples.</span>
+<span id="gloss-semivariogram">A graph of half the squared difference between pairs of samples against
+the distance between them, used to model how a variable changes with
+distance.</span>
+<span id="gloss-nugget">The value at which a semivariogram model meets the vertical axis, from
+variation at very short distances and measurement error.</span>
+<span id="gloss-sill">The level at which a semivariogram model flattens out, the variance of
+samples far apart.</span>
+<span id="gloss-universal-kriging">Kriging that allows the mean to follow a trend, usually a polynomial of
+the coordinates, by removing the trend and kriging the residuals.</span>
+<span id="gloss-prediction-standard-error">A surface of the standard error of each kriging prediction, made from
+the same model as the prediction; it is lowest near samples and highest
+in gaps and beyond the edges.</span>
+<span id="gloss-empirical-bayesian-kriging">A kriging method in ArcGIS Pro that simulates many semivariograms for
+overlapping subsets of the data, so its standard errors include the
+uncertainty in the semivariogram.</span>
+<span id="gloss-cross-validation">Removing each sample in turn, predicting it from the others, and
+comparing the prediction with the measured value to judge an
+interpolation method.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
+related than distant things” (Tobler, 1970).</span>
+<span id="gloss-spatial-autocorrelation">The correlation of a variable with itself across space. Positive when
+similar values cluster, negative when unlike values sit side by side,
+and zero when values are arranged at random.</span>
+<span id="gloss-uncertainty">The gap between a data set and the world it represents. It enters
+through conception, measurement, representation, and analysis, and is
+part of all geographic data.</span>
+<span id="gloss-triangulated-irregular-network-tin">A surface model made of triangles joining irregularly spaced sample
+points; a vector way of storing a field such as elevation.</span>
+<span id="gloss-thiessen-polygons">Polygons that divide an area so that every location belongs to the point
+it is nearest to; also called Voronoi polygons.</span>
+<span id="gloss-kriging">A geostatistical interpolation method that chooses weights from a
+semivariogram model to minimize prediction error, and gives a standard
+error for each prediction.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-root-mean-square-error">The square root of the mean squared difference between predicted and
+measured values; the typical size of an error, in the variable’s units.</span>
+<span id="gloss-regression-kriging">A method that fits a regression of the variable on covariates, such as
+elevation, and kriges the regression’s residuals.</span>
+<span id="gloss-hosted-tile-layer">An ArcGIS Online layer of pre-drawn image tiles at a set of scales. Fast
+to display, but it can’t be queried or restyled.</span>
+<span id="gloss-co-kriging">Kriging that predicts one variable from its own samples and from a
+second, correlated variable, using a cross-semivariogram of how the two
+vary together.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/modeling-3d.html" class="pagination-link" aria-label="3D Modeling and Visualization">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../units/unit-5.html" class="pagination-link" aria-label="Unit 5: Spatial statistics and networks">
+        <span class="nav-page-text">Unit 5: Spatial statistics and networks</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

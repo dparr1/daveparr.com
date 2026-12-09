@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Data Acquisition and Creation – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../units/unit-3.html" rel="next">
+<link href="../chapters/geodatabases-sql.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-2.html">Unit 2: Spatial databases and data acquisition</a></li><li class="breadcrumb-item"><a href="../chapters/data-acquisition.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-search" id="toc-sec-search" class="nav-link active" data-scroll-target="#sec-search"><span class="header-section-number">5.1</span> Finding data before you make it</a></li>
+  <li><a href="#sec-licenses" id="toc-sec-licenses" class="nav-link" data-scroll-target="#sec-licenses"><span class="header-section-number">5.2</span> Licenses and terms of use</a></li>
+  <li><a href="#sec-acq-georef" id="toc-sec-acq-georef" class="nav-link" data-scroll-target="#sec-acq-georef"><span class="header-section-number">5.3</span> Georeferencing scanned maps and images</a>
+  <ul class="collapse">
+  <li><a href="#residuals-and-rms-error" id="toc-residuals-and-rms-error" class="nav-link" data-scroll-target="#residuals-and-rms-error"><span class="header-section-number">5.3.1</span> Residuals and RMS error</a></li>
+  <li><a href="#georeferencing-in-arcgis-pro" id="toc-georeferencing-in-arcgis-pro" class="nav-link" data-scroll-target="#georeferencing-in-arcgis-pro"><span class="header-section-number">5.3.2</span> Georeferencing in ArcGIS Pro</a></li>
+  </ul></li>
+  <li><a href="#sec-acq-geocode" id="toc-sec-acq-geocode" class="nav-link" data-scroll-target="#sec-acq-geocode"><span class="header-section-number">5.4</span> Geocoding addresses</a>
+  <ul class="collapse">
+  <li><a href="#match-scores-match-rates-and-rematching" id="toc-match-scores-match-rates-and-rematching" class="nav-link" data-scroll-target="#match-scores-match-rates-and-rematching"><span class="header-section-number">5.4.1</span> Match scores, match rates, and rematching</a></li>
+  <li><a href="#positional-error" id="toc-positional-error" class="nav-link" data-scroll-target="#positional-error"><span class="header-section-number">5.4.2</span> Positional error</a></li>
+  </ul></li>
+  <li><a href="#sec-acq-gnss" id="toc-sec-acq-gnss" class="nav-link" data-scroll-target="#sec-acq-gnss"><span class="header-section-number">5.5</span> GPS and GNSS</a>
+  <ul class="collapse">
+  <li><a href="#differential-correction" id="toc-differential-correction" class="nav-link" data-scroll-target="#differential-correction"><span class="header-section-number">5.5.1</span> Differential correction</a></li>
+  </ul></li>
+  <li><a href="#sec-acq-field" id="toc-sec-acq-field" class="nav-link" data-scroll-target="#sec-acq-field"><span class="header-section-number">5.6</span> Field collection with Field Maps and Survey123</a></li>
+  <li><a href="#sec-acq-vgi" id="toc-sec-acq-vgi" class="nav-link" data-scroll-target="#sec-acq-vgi"><span class="header-section-number">5.7</span> Volunteered geographic information and OpenStreetMap</a></li>
+  <li><a href="#sec-acq-services" id="toc-sec-acq-services" class="nav-link" data-scroll-target="#sec-acq-services"><span class="header-section-number">5.8</span> Web services and APIs</a>
+  <ul class="collapse">
+  <li><a href="#apis" id="toc-apis" class="nav-link" data-scroll-target="#apis"><span class="header-section-number">5.8.1</span> APIs</a></li>
+  </ul></li>
+  <li><a href="#sec-inventory" id="toc-sec-inventory" class="nav-link" data-scroll-target="#sec-inventory"><span class="header-section-number">5.9</span> Keeping a data inventory</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">5.10</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.11</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.12</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">5.13</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">5.13.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">5.13.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-and-arcgis-online-help" id="toc-arcgis-pro-and-arcgis-online-help" class="nav-link" data-scroll-target="#arcgis-pro-and-arcgis-online-help"><span class="header-section-number">5.13.3</span> ArcGIS Pro and ArcGIS Online help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-2.html">Unit 2: Spatial databases and data acquisition</a></li><li class="breadcrumb-item"><a href="../chapters/data-acquisition.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 36 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-georeferencing" data-term="georeferencing">Georeference</span> a scanned map or image with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-control-point" data-term="control point">control points</span> in ArcGIS Pro, choose a transformation, and judge the result from its residuals, its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-total-rms-error" data-term="total RMS error">RMS error</span>, and independent <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoints</span>.</li>
+<li>Explain how an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-address-locator" data-term="address locator">address locator</span> geocodes a table of addresses, read match scores and match rates, rematch problem addresses, and describe the positional error that <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geocoding" data-term="geocoding">geocoded</span> points carry.</li>
+<li>Explain how a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gnss" data-term="GNSS">GNSS</span> receiver computes a position, what limits its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>, and how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-differential-correction" data-term="differential correction">differential correction</span> improves it, from a phone to a survey-grade receiver.</li>
+<li>Plan a field collection with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-field-maps" data-term="ArcGIS Field Maps">ArcGIS Field Maps</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-survey123" data-term="Survey123">Survey123</span> that sends data to a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-hosted-feature-layer" data-term="hosted feature layer">hosted feature layer</span> and back into ArcGIS Pro.</li>
+<li>Evaluate <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">volunteered geographic information</span>, such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>, for quality and bias.</li>
+<li>Get data through files, web services, and APIs (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wms" data-term="WMS">WMS</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wfs" data-term="WFS">WFS</span>, ArcGIS REST, OGC <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-api" data-term="API">API</span>), follow its license, and record every source in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-inventory" data-term="data inventory">data inventory</span>.</li>
+</ol>
+</div>
+</div>
+<p>Suppose a student is helping a Durham community history project map the Hayti neighborhood, for decades a center of Black business and community life in Durham, much of which was cleared in the 1960s and 1970s for urban renewal and the Durham Freeway. The project has a scanned city map from the early twentieth century, a list of businesses and churches typed from old city directories, a few dozen surviving buildings and historical markers that volunteers want to record on a walk, and today’s streets and census tracts. None of it is a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> layer yet. The scan is a picture with no coordinates. The addresses are text, and many of the streets they name are gone or renumbered. The walk will produce points only as good as the phones that record them.</p>
+<p>Most GIS courses start with data that someone else has already made. Real projects often start here, with sources that have to be found, fitted to the earth, matched, or collected by hand. This chapter covers the main ways data are acquired and created: finding existing data and reading its license, <strong>georeferencing</strong> scanned maps and images, <strong>geocoding</strong> addresses, collecting positions with <strong>GNSS</strong>, gathering data in the field with <strong>ArcGIS Field Maps</strong> and <strong>Survey123</strong>, using <strong>volunteered geographic information</strong> such as OpenStreetMap, and reading data from <strong>web services and APIs</strong>. Each method makes data with its own kind of error, and the chapter ends with the record you keep so that you, and anyone checking your work, can trace every layer to its source.</p>
+<section id="sec-search" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-search"><span class="header-section-number">5.1</span> Finding data before you make it</h2>
+<p>Making data is slow, so look first for data that already exist. A search goes better when it starts from the analysis, not from a search box. Before you look, write down what each dataset must be: <strong>what</strong> it measures and how, <strong>where and when</strong> (the extent and the date it must describe), <strong>how detailed</strong> (the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-resolution" data-term="resolution">resolution</span> or scale your question needs, Chapter 1), and <strong>how good</strong> (the <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> you need, Chapter 4). These are the tests of <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fitness-for-use" data-term="fitness for use">fitness for use</span></strong> from Chapter 4, applied before you download anything instead of after.</p>
+<div id="tbl-sources" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: Common kinds of sources for geographic data.
+</figcaption>
+<div aria-describedby="tbl-sources-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kind of source</th>
+<th style="text-align: left;">Examples</th>
+<th style="text-align: left;">Typical form</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Federal agencies</td>
+<td style="text-align: left;">Census Bureau (TIGER/Line, data.census.gov), USGS (The National Map), NOAA</td>
+<td style="text-align: left;">Downloads, web services, APIs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">State and local governments</td>
+<td style="text-align: left;">NC OneMap, county and city open data sites such as Durham’s</td>
+<td style="text-align: left;">Downloads and ArcGIS web services</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Curated collections</td>
+<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-living-atlas" data-term="Living Atlas">ArcGIS Living Atlas of the World</span></td>
+<td style="text-align: left;">Web layers ready to add to a map</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Volunteered data</td>
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span></td>
+<td style="text-align: left;">Downloads, web layers, and APIs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Libraries and archives</td>
+<td style="text-align: left;">UNC Libraries’ North Carolina Maps collection</td>
+<td style="text-align: left;">Scanned historic maps</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Search two or three kinds of sources for each need (<a href="#tbl-sources" class="quarto-xref">Table&nbsp;<span>5.1</span></a>), and compare what you find. When two sources cover the same thing, such as building footprints, the difference between them tells you how uncertain the layer is. Chapter 4 describes the state and federal portals in more detail.</p>
+<p>The <strong>ArcGIS Living Atlas of the World</strong> is a collection of layers, maps, and apps that Esri and others share, from census demographics to live weather. In ArcGIS Pro you browse it in the Catalog pane’s <strong>Portal</strong> tab. Each item has a page that says who made it, when it was last updated, and what it costs. Most items are free. <strong>Subscriber content</strong> needs an organizational account, such as UNC’s, but uses no <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-credits" data-term="credits">credits</span>. <strong>Premium content</strong> uses <strong>credits</strong>, the units in which ArcGIS Online charges for services, storage, and some data. Several methods in this chapter use credits too, so check before you run anything that says it does.</p>
+</section>
+<section id="sec-licenses" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-licenses"><span class="header-section-number">5.2</span> Licenses and terms of use</h2>
+<p>Finding data is not the same as being allowed to use it. Every dataset comes with terms, stated or not, and you are responsible for following them.</p>
+<ul>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-public-domain" data-term="public domain">Public domain</span>.</strong> Works of the U.S. federal government, such as Census and USGS data, are generally free of copyright in the United States. Use them for anything, and still cite them.</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-creative-commons" data-term="Creative Commons">Creative Commons</span>.</strong> <strong>CC0</strong> gives up all rights; <strong>CC BY</strong> requires only credit. Variants add conditions, such as <strong>NC</strong> (no commercial use) or <strong>SA</strong> (share derived work under the same license).</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-open-database-license" data-term="Open Database License">Open Database License</span> (ODbL).</strong> <span class="glossary-term" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>’s license lets you use, change, and share the data if you credit “© OpenStreetMap contributors” and share any database you derive from it under the ODbL too. A map image you make from it can be shared under your own terms, with the credit.</li>
+<li><strong>Terms of use.</strong> A web site, service, or archive may add its own terms: no redistribution, a limit on requests, or a required credit line for a scanned map. Read them, and keep a copy with your data record. When no license is stated, don’t assume the data are free to share. Ask the provider, or use the data only in ways that don’t redistribute it, such as an analysis whose results you report.</li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You build a layer of every grocery store in Durham by combining OpenStreetMap with a county business list whose terms say “no redistribution.” Can you post the combined layer on your project web site? What could you post instead?</p>
+</div>
+</div>
+</section>
+<section id="sec-acq-georef" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-acq-georef"><span class="header-section-number">5.3</span> Georeferencing scanned maps and images</h2>
+<p>A scanned map, an old aerial photograph, or a drone image without location data is just a grid of pixels with row and column numbers. <strong><span class="glossary-term" aria-describedby="gloss-georeferencing" data-term="georeferencing">Georeferencing</span></strong> gives it real-world coordinates by matching places you can see in the image to the same places in data that already have coordinates. Each matched pair is a <strong><span class="glossary-term" aria-describedby="gloss-control-point" data-term="control point">control point</span></strong> (often called a ground control point): a source location in the image, in pixels, and a target location on the map, in the map’s coordinate system. Good control points are places that are sharp in both, have not moved, and are spread across the whole image: street intersections, building corners, bridges, and survey monuments, not the middle of a field or a bend in a stream that has since moved.</p>
+<p>From the control points, the software fits a <strong>transformation</strong>, a set of equations that converts any pixel location to map coordinates (<a href="#tbl-acq-transform" class="quarto-xref">Table&nbsp;<span>5.2</span></a>). The simplest useful one is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-first-order-polynomial" data-term="first order polynomial">first order polynomial</span></strong>, also called the <strong>affine</strong> transformation. It can shift, scale, rotate, and skew the image, so straight lines stay straight and parallel lines stay parallel. It needs at least three control points. Higher-order polynomials bend the image to fit curved distortions, such as a paper map that shrank unevenly or a photograph taken from an angle, and need more points. A <strong>spline</strong> passes exactly through every control point and stretches the image between them, which suits rubber-sheeting a hand-drawn map onto known locations but gives no measure of fit.</p>
+<div id="tbl-acq-transform" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acq-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: Transformations offered by the Georeference tools in ArcGIS Pro.
+</figcaption>
+<div aria-describedby="tbl-acq-transform-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Transformation in ArcGIS Pro</th>
+<th style="text-align: left;">What it can do</th>
+<th style="text-align: left;">Minimum control points</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Zero order polynomial</td>
+<td style="text-align: left;">Shift only</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Similarity polynomial</td>
+<td style="text-align: left;">Shift, rotate, and scale evenly</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">First order polynomial (affine)</td>
+<td style="text-align: left;">Shift, rotate, scale, and skew; keeps lines straight</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Projective transformation</td>
+<td style="text-align: left;">Corrects the tilt of a photograph of a flat surface</td>
+<td style="text-align: left;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Second order polynomial</td>
+<td style="text-align: left;">Bends the image to fit gentle curves</td>
+<td style="text-align: left;">6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Third order polynomial</td>
+<td style="text-align: left;">Bends the image to fit more complex curves</td>
+<td style="text-align: left;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Adjust</td>
+<td style="text-align: left;">Fits a polynomial, then pulls the image toward each control point</td>
+<td style="text-align: left;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Spline</td>
+<td style="text-align: left;">Passes exactly through every control point</td>
+<td style="text-align: left;">10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="residuals-and-rms-error" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="residuals-and-rms-error"><span class="header-section-number">5.3.1</span> Residuals and RMS error</h3>
+<p>With more control points than the minimum, a polynomial can’t pass through all of them, so it finds the best compromise by least squares. For each control point, the <strong>residual</strong> is the distance between its target location and where the transformation puts its source location. The <strong><span class="glossary-term" aria-describedby="gloss-total-rms-error" data-term="total RMS error">total RMS error</span></strong> summarizes them:</p>
+<p><span class="math display">\[\text{RMS} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} \left(\Delta x_i^2 + \Delta y_i^2\right)}\]</span></p>
+<p>where <span class="math inline">\(n\)</span> is the number of control points and <span class="math inline">\(\Delta x_i\)</span> and <span class="math inline">\(\Delta y_i\)</span> are the residual’s parts in map units. A large residual on one point often means a mistake, such as a click on the wrong corner, and the usual fix is to check that point, then delete or move it. A pattern of residuals that all point the same way across one side of the image suggests distortion that the transformation can’t model.</p>
+<p>A low RMS is not proof of a good result. RMS measures how well the transformation fits the control points that built it, not how well it places everything else. A higher-order polynomial always fits its own points better, and with exactly the minimum number of points every residual is zero, which tells you nothing. The honest test uses <strong><span class="glossary-term" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoints</span></strong>: well-defined points that you leave out of the fit and use only to measure error, as in the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-positional-accuracy" data-term="positional accuracy">positional accuracy</span> tests of Chapter 4. <a href="#fig-acq-georef" class="quarto-xref">Figure&nbsp;<span>5.1</span></a> shows the difference on a simulated map. As the transformation grows more complex, the RMS of the twelve control points falls from 5.1 m to 1.6 m, but the error at eight checkpoints rises from 5.9 m to 11.9 m, because the third order polynomial bends the image to fit the noise in its own points.</p>
+<div id="fig-acq-georef" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. On the left, a tan rectangle stands for the scanned map, with twelve dark crosses marking control points and a red arrow from each showing its residual, exaggerated sixty times. Labels give each residual, from 1.8 meters at point 7 to 7.9 meters at point 10, and the title gives a total RMS error of 5.1 meters. The arrows point in different directions with no clear pattern. On the right, a bar chart compares two measures for three transformations. For the first order (affine) transformation, control point RMS is 5.1 meters and checkpoint error 5.9 meters. For the second order, RMS is 3.1 and checkpoint error 7.1. For the third order, RMS is 1.6 and checkpoint error 11.9. The blue RMS bars get shorter from left to right while the red checkpoint bars get taller.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-acq-georef-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/data-acquisition/georef-residuals.png" class="img-fluid figure-img" alt="Two panels. On the left, a tan rectangle stands for the scanned map, with twelve dark crosses marking control points and a red arrow from each showing its residual, exaggerated sixty times. Labels give each residual, from 1.8 meters at point 7 to 7.9 meters at point 10, and the title gives a total RMS error of 5.1 meters. The arrows point in different directions with no clear pattern. On the right, a bar chart compares two measures for three transformations. For the first order (affine) transformation, control point RMS is 5.1 meters and checkpoint error 5.9 meters. For the second order, RMS is 3.1 and checkpoint error 7.1. For the third order, RMS is 1.6 and checkpoint error 11.9. The blue RMS bars get shorter from left to right while the red checkpoint bars get taller.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-acq-georef-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Georeferencing a simulated scanned map of about 3 by 2.5 km with twelve control points. (a) Residuals of a first order (affine) fit, drawn 60 times longer than life, with each point’s residual in meters; the total RMS error is 5.1 m. (b) Control point RMS and error at eight independent checkpoints for three transformations. More complex transformations fit their own control points better and the checkpoints worse.
+</figcaption>
+</figure>
+</div>
+<p>So choose the simplest transformation that fits. For a printed map that was surveyed and drawn to scale, the first order polynomial is usually right. Report the transformation, the number of control points, the RMS, and, if you have them, the checkpoint errors. Remember too that the georeferenced map can be no more accurate than the map itself: a hand-drawn town map from 1910 may have streets out of place by tens of meters before you ever scan it.</p>
+</section>
+<section id="georeferencing-in-arcgis-pro" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="georeferencing-in-arcgis-pro"><span class="header-section-number">5.3.2</span> Georeferencing in ArcGIS Pro</h3>
+<p>In ArcGIS Pro, first set the map’s coordinate system to the one you want the image to use, such as NC <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> meters (WKID 6542), and add a reference layer you trust, such as current orthoimagery or street centerlines. Add the scan, select it in the Contents pane, and on the <strong>Imagery</strong> tab choose <strong>Georeference</strong>. The <strong>Georeference</strong> tab opens. <strong>Fit To Display</strong> moves the image roughly into view, and <strong>Move</strong>, <strong>Scale</strong>, and <strong>Rotate</strong> let you place it by hand. <strong>Add Control Points</strong> lets you click a place on the image, then the same place on the reference. The <strong>Control Point Table</strong> lists each point’s source and target coordinates and its residual, with the total RMS error; you can turn points off there to see how the fit changes. Choose the transformation from the <strong>Transformation</strong> list on the tab. When you are satisfied, <strong>Save</strong> stores the transformation with the original image (in an auxiliary file beside it), and ArcGIS draws it in place without changing its pixels. <strong>Save as New</strong> creates a new, transformed <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span>: this is <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rectification" data-term="rectification">rectification</span></strong>, which resamples the pixels onto a new grid aligned with the coordinate system. Use nearest neighbor resampling to keep a scan’s original colors, or bilinear for a smoother look. Export the control points to a text file too, so that you or someone else can repeat the work. Satellite and aerial images that need correction for terrain as well as tilt go through <strong>orthorectification</strong>, covered with remote sensing in Chapter 16.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You georeference a 1920s map of Chapel Hill to today’s streets and get an RMS of 3 m. Franklin Street fits well, but a neighborhood whose streets were later rerouted lands 40 m off. Is the RMS wrong? What would you write in the data record about where the layer can be trusted?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-acq-geocode" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-acq-geocode"><span class="header-section-number">5.4</span> Geocoding addresses</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-geocoding" data-term="geocoding">Geocoding</span></strong> turns a description of a place, usually a street address, into coordinates. It is how a table of clinic patients, crash reports, or business licenses becomes a point layer. The software that does it is an <strong><span class="glossary-term" aria-describedby="gloss-address-locator" data-term="address locator">address locator</span></strong> (in ArcGIS Pro simply a <strong>locator</strong>), which holds reference data and the rules for matching addresses to it.</p>
+<p>A locator works in three steps. It <strong>parses and standardizes</strong> the input, splitting “110 E. Franklin St, Chapel Hill” into a house number, a direction prefix, a street name, a street type, and a city, and turning “St.” and “Street” into the same thing. It <strong>searches</strong> its reference data for candidates. And it <strong>scores</strong> each candidate from 0 to 100 by how well its parts agree with the input. The candidate with the highest score is the match if that score is at least the locator’s <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-match-score" data-term="match score">minimum match score</span></strong>.</p>
+<p>What the match point means depends on the reference data. <strong>Point address</strong> and <strong>parcel</strong> references place the point on a building, an entrance, or a parcel, often within a few meters of the building. <strong>Street address</strong> references are street centerlines with an address range for each side of each segment, such as 100 to 198 on the left, and the locator <strong>interpolates</strong>: 150 is placed about halfway along, offset a set distance to the correct side. Coarser matches fall back to the <strong>street name</strong>, the <strong>postal code</strong>, or the <strong>city</strong>, and place the point at the center of that area.</p>
+<p>The ArcGIS World Geocoding Service, which ArcGIS Pro and ArcGIS Online use by default, combines all of these for addresses worldwide. Looking up a single address in the <strong>Locate</strong> pane to see where it is uses no <span class="glossary-term" aria-describedby="gloss-credits" data-term="credits">credits</span>, but <strong>batch geocoding</strong>, which geocodes a whole table and stores the results, <strong>uses ArcGIS Online credits for every address</strong>. A table of 10,000 addresses can use a large share of a class’s credits, so check the cost first, geocode a small sample before the full table, and don’t geocode the same table twice. A <strong>local locator</strong> built with the <strong>Create Locator</strong> tool from reference data you hold, such as the state’s address points on NC OneMap or a county’s street centerlines, uses no credits and works for historic street networks that no service knows.</p>
+<section id="match-scores-match-rates-and-rematching" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="match-scores-match-rates-and-rematching"><span class="header-section-number">5.4.1</span> Match scores, match rates, and rematching</h3>
+<p>The <strong>Geocode Addresses</strong> tool writes a point for every input row, with fields that describe the match: <strong>Status</strong> (M for matched, T for tied, when two candidates share the best score, and U for unmatched), <strong>Score</strong>, the matched address, and <strong>Addr_type</strong>, which says what kind of reference the point came from (point address, street address, street name, postal code, and so on). The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-match-rate" data-term="match rate">match rate</span></strong> is the share of rows that matched. Report it, and also report how many matched only to a street name or a postal code, because those points can be hundreds of meters or kilometers from the address.</p>
+<p>Unmatched and tied addresses need <strong>rematching</strong>. ArcGIS Pro’s <strong>Rematch Addresses</strong> pane shows each one with its candidates, and lets you fix a typo, choose the right candidate, or pick the location on the map. Common causes are misspelled street names, missing or wrong cities, apartment numbers in the street field, rural route and post office box addresses, new subdivisions missing from the reference, and, for historic lists like the Hayti project’s, streets that were renamed or no longer exist. Lowering the minimum match score raises the match rate but lets in wrong matches, so check a sample of low-scoring matches by eye. Unmatched addresses are rarely random. Rural addresses, new housing, and informal addresses fail more often, so a low match rate can bias an analysis against exactly the places it may be about. Ratcliffe, studying crime data, suggested 85% as a minimum acceptable match rate for point maps <span class="citation" data-cites="ratcliffe2004">(Ratcliffe 2004)</span>; whatever your threshold, say what it was and where the missing addresses were.</p>
+</section>
+<section id="positional-error" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="positional-error"><span class="header-section-number">5.4.2</span> Positional error</h3>
+<p>A matched address is not the same as a correct location. Street interpolation assumes that house numbers are spread evenly along the segment and that the range is fully used, and neither is usually true. Lots vary in width, a range of 100 to 198 may hold only numbers up to 180, and houses sit back from the street by different distances. <a href="#fig-acq-geocode" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> shows the result on a simulated block: every address matched with a perfect score, yet the points are a median of 29 m from their houses. On long rural roads with few houses, errors of hundreds of meters are common. Reviews of geocoding quality report the same pattern for real data: street geocodes are typically tens of meters off in towns and much farther in rural areas, while point address geocodes are far closer <span class="citation" data-cites="zandbergen2009 goldberg2007">(Zandbergen 2009; Goldberg et al. 2007)</span>.</p>
+<div id="fig-acq-geocode" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top panel: a gray street runs along the bottom with a made-up name and an address range of 100 to 198. Above it, eleven green lots of uneven width are labeled 100 to 180, each with a dark teal house set back from the street. Red dots along the street mark the geocoded points, spaced evenly by house number, and red lines join each dot to its house. The lines are short at the left end and lean farther to the right toward the east end, where the evenly spaced points fall behind the houses. The title gives a median error of 29 meters and a largest error of 39 meters. Bottom panel: two overlapping histograms of distance from geocoded point to house. Town addresses, in blue, are packed between 10 and 60 meters with a median of 26 meters. Rural addresses, in orange, spread thinly from about 20 meters to over 600 meters with a median of about 150 meters.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-acq-geocode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/data-acquisition/geocode-error.png" class="img-fluid figure-img" alt="Top panel: a gray street runs along the bottom with a made-up name and an address range of 100 to 198. Above it, eleven green lots of uneven width are labeled 100 to 180, each with a dark teal house set back from the street. Red dots along the street mark the geocoded points, spaced evenly by house number, and red lines join each dot to its house. The lines are short at the left end and lean farther to the right toward the east end, where the evenly spaced points fall behind the houses. The title gives a median error of 29 meters and a largest error of 39 meters. Bottom panel: two overlapping histograms of distance from geocoded point to house. Town addresses, in blue, are packed between 10 and 60 meters with a median of 26 meters. Rural addresses, in orange, spread thinly from about 20 meters to over 600 meters with a median of about 150 meters.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-acq-geocode-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: Positional error of street-interpolated geocodes, simulated. (a) One block with an address range of 100 to 198 on one side. Geocoded points are spaced evenly along the street by house number, but the lots are uneven, the last house is number 180, and the houses sit back at different depths; the median error is 29 m and the largest 39 m. (b) Errors for 1,200 simulated town addresses on short blocks and 900 rural addresses on long roads with few houses.
+</figcaption>
+</figure>
+</div>
+<p>That error matters downstream. A point 30 m off can land on the wrong side of a tract or block group boundary, which changes counts and rates for small areas; it can change which clinic is nearest (Chapter 13); and it can create or erase clusters in a hot spot analysis (Chapter 12). The error is also uneven, larger in rural areas, so it can bias a comparison between places rather than just blur it. And geocoded points of people’s homes are personal data: a precise map of patients’ addresses can identify them, a problem Chapter 20 takes up.</p>
+</section>
+</section>
+<section id="sec-acq-gnss" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-acq-gnss"><span class="header-section-number">5.5</span> GPS and GNSS</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-gnss" data-term="GNSS">GNSS</span></strong>, global navigation satellite systems, is the general name for satellite positioning. The U.S. <strong>GPS</strong> is one system; Russia’s GLONASS, the European Union’s Galileo, and China’s BeiDou are others, and most receivers, phones included, use several at once. Each satellite broadcasts its position and the exact time from an atomic clock. A receiver measures how long each signal took to arrive, multiplies by the speed of light to get a range to that satellite, and finds the one place that fits all the ranges, a process called <strong>trilateration</strong>. Because the receiver’s own clock is not exact, the ranges are really <strong>pseudoranges</strong> with a shared clock error, so a receiver needs at least <strong>four satellites</strong> to solve for its three coordinates and its clock offset.</p>
+<p>Several things limit <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>. <strong>Satellite clock and orbit errors</strong> are small errors in where a satellite says it is and when it sent its signal. <strong>The atmosphere</strong>, the ionosphere and troposphere, slows the signals by amounts that change with time of day and weather. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-multipath" data-term="multipath">Multipath</span></strong> is a signal that bounces off a building, cliff, or vehicle before it arrives, which makes the range too long; it is the main reason phones do poorly between tall buildings. <strong>Obstructions</strong> such as tree canopy and buildings block satellites, and a wooded field site in the Piedmont can lose many of them. Finally, <strong>satellite geometry</strong> matters: satellites spread across the sky give a stronger fix than satellites bunched together. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-dilution-of-precision" data-term="dilution of precision">Dilution of precision</span></strong> (DOP, often given as PDOP) measures this; lower is better, and many projects reject fixes with a PDOP above about 6. Vertical error is usually larger than horizontal, because all the satellites are above you. And a GNSS position is in a global frame tied to WGS84 or ITRF, which in North Carolina differs from NAD83(2011) by a meter or two. That is too small to see in a phone’s position but large for survey-grade work, so set the right <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span> (Chapter 2).</p>
+<section id="differential-correction" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="differential-correction"><span class="header-section-number">5.5.1</span> Differential correction</h3>
+<p>Most of these errors are nearly the same for two receivers a few kilometers apart. <strong><span class="glossary-term" aria-describedby="gloss-differential-correction" data-term="differential correction">Differential correction</span></strong> uses that fact. A <strong>base station</strong> at a precisely known location compares its computed position with its true one and works out the error; a <strong>rover</strong> in the field subtracts the same error from its own measurements. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sbas" data-term="SBAS">SBAS</span></strong> (satellite-based augmentation systems), such as the FAA’s <strong>WAAS</strong> over North America, broadcast regional corrections from satellites, free, to any receiver that can use them. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rtk" data-term="RTK">Real-time kinematic</span> (RTK)</strong> positioning uses a base station within a few tens of kilometers, or a network of them, and the phase of the satellite signals to reach a centimeter or two; surveyors in North Carolina can get real-time corrections from the North Carolina Geodetic Survey’s network of continuously operating base stations. <strong>Post-processing</strong> applies corrections after the fieldwork, using logged data from the receiver and from base stations such as those in the National Geodetic Survey’s CORS network.</p>
+<div id="tbl-acq-gnss" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acq-gnss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.3: Typical horizontal accuracy of GNSS positions by receiver and method. Real accuracy depends on the sky view, the time spent at each point, and the settings.
+</figcaption>
+<div aria-describedby="tbl-acq-gnss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Receiver and method</th>
+<th style="text-align: left;">Typical horizontal accuracy</th>
+<th style="text-align: left;">Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Smartphone, open sky</td>
+<td style="text-align: left;">About 5 m</td>
+<td style="text-align: left;">Navigation, approximate field notes, most <span class="glossary-term" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">VGI</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Smartphone, under trees or between buildings</td>
+<td style="text-align: left;">10 m or worse</td>
+<td style="text-align: left;">Finding your way; check every point</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mapping or GIS-grade receiver with SBAS</td>
+<td style="text-align: left;">1 to 3 m</td>
+<td style="text-align: left;">Natural resource inventories, utility poles, trail features</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GIS-grade receiver with real-time or post-processed correction</td>
+<td style="text-align: left;">Under 1 m, down to a few decimeters</td>
+<td style="text-align: left;">Asset inventories, small features, change mapping</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Survey-grade receiver with RTK</td>
+<td style="text-align: left;">1 to 2 cm</td>
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-control-point" data-term="control point">Control points</span>, construction, boundary and elevation work</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The U.S. government’s GPS.gov site says that GPS-enabled smartphones are typically accurate to within about 4.9 m under open sky <span class="citation" data-cites="gpsgov">(National Coordination Office for Space-Based Positioning, Navigation, and Timing, n.d.)</span>, and field tests of phones find that accuracy falls off quickly near buildings and under canopy <span class="citation" data-cites="zandbergen2011">(Zandbergen and Barbeau 2011)</span>. <a href="#fig-acq-gnss" class="quarto-xref">Figure&nbsp;<span>5.3</span></a> shows simulated fixes at one point from three kinds of receiver; note that the third panel is in centimeters. Two habits improve any receiver: collect several fixes at each point and average them, and record the receiver’s own estimate of accuracy with each point so that you can filter poor fixes later. <a href="#tbl-acq-gnss" class="quarto-xref">Table&nbsp;<span>5.3</span></a> gives typical figures; when accuracy matters, test it with <span class="glossary-term" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoints</span> as in Chapter 4.</p>
+<div id="fig-acq-gnss" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square scatter plots of east error against north error, each with a cross at the true point and a dashed circle holding 95 percent of the fixes. The first, for a phone under some trees, has red dots spread widely in a circle of radius 9.5 meters on axes from minus 12 to 12 meters, with the cloud shifted slightly to the southeast. The second, for a mapping receiver with SBAS on the same axes, has a tight blue cluster inside a circle of radius 2.2 meters. The third, for a survey receiver with RTK, uses axes from minus 5 to 5 centimeters and shows green dots in a circle of radius 2.8 centimeters.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-acq-gnss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/data-acquisition/gnss-fixes.png" class="img-fluid figure-img" alt="Three square scatter plots of east error against north error, each with a cross at the true point and a dashed circle holding 95 percent of the fixes. The first, for a phone under some trees, has red dots spread widely in a circle of radius 9.5 meters on axes from minus 12 to 12 meters, with the cloud shifted slightly to the southeast. The second, for a mapping receiver with SBAS on the same axes, has a tight blue cluster inside a circle of radius 2.2 meters. The third, for a survey receiver with RTK, uses axes from minus 5 to 5 centimeters and shows green dots in a circle of radius 2.8 centimeters.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-acq-gnss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Three hundred simulated GNSS fixes at one point from three kinds of receiver, with a dashed circle that holds 95% of the fixes. A phone under some trees: 95% within 9.5 m, with a cluster pulled to the southeast by multipath. A mapping receiver with SBAS corrections: 95% within 2.2 m. A survey receiver with RTK: 95% within 2.8 cm (note the scale in centimeters).
+</figcaption>
+</figure>
+</div>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Until May 2, 2000, the U.S. military deliberately degraded the GPS signal available to civilians, a policy called Selective Availability, which could put a position off by as much as about 100 meters. When it was switched off, ordinary receivers became several times more accurate overnight. The next day, a GPS enthusiast in Oregon hid a container in the woods and posted its coordinates online to test the new accuracy, and geocaching was born.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-acq-field" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-acq-field"><span class="header-section-number">5.6</span> Field collection with Field Maps and Survey123</h2>
+<p>When the data you need don’t exist, you collect them. Esri’s two main field apps both write to a <strong><span class="glossary-term" aria-describedby="gloss-hosted-feature-layer" data-term="hosted feature layer">hosted feature layer</span></strong> in ArcGIS Online, a layer whose features live in the cloud (Chapter 19), so that data collected on phones appear on the office map minutes later.</p>
+<p><strong><span class="glossary-term" aria-describedby="gloss-arcgis-field-maps" data-term="ArcGIS Field Maps">ArcGIS Field Maps</span></strong> is map-centered. You design the layer first, in ArcGIS Pro or ArcGIS Online, publish it as a hosted feature layer with editing turned on, and put it in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-map" data-term="web map">web map</span>. In <strong>Field Maps Designer</strong> you build a <strong>form</strong> for each layer: which fields to show, in what order, with pick lists from the layer’s <strong>domains</strong> (Chapter 4), required fields, default values, and conditions that show a question only when it applies. In the field, the Field Maps app shows the web map, records a point, line, or polygon from the device’s <span class="glossary-term" aria-describedby="gloss-gnss" data-term="GNSS">GNSS</span> or a tap on the map, and fills in the form. Field Maps can also save the receiver’s <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>, the number of satellites, and the fix type in fields on each point, and can use an external high-accuracy receiver.</p>
+<p><strong><span class="glossary-term" aria-describedby="gloss-survey123" data-term="Survey123">Survey123</span></strong> is form-centered. You design a survey, a questionnaire with a location question, in the Survey123 web designer, or in <strong>Survey123 Connect</strong> using a spreadsheet form (XLSForm) for more complex logic. Publishing the survey creates a hosted feature layer to hold the answers. People fill it in on the Survey123 field app or in a web browser, which makes it good for collecting from many people, including the public, while Field Maps suits trained crews who need the map (<a href="#tbl-acq-field" class="quarto-xref">Table&nbsp;<span>5.4</span></a>).</p>
+<div id="tbl-acq-field" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acq-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.4: Comparing ArcGIS Field Maps and Survey123.
+</figcaption>
+<div aria-describedby="tbl-acq-field-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">ArcGIS Field Maps</th>
+<th style="text-align: left;">Survey123</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Starts from</td>
+<td style="text-align: left;">A web map with editable layers</td>
+<td style="text-align: left;">A form (survey)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Geometry</td>
+<td style="text-align: left;">Points, lines, and polygons</td>
+<td style="text-align: left;">Mostly points; lines and polygons possible</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Best for</td>
+<td style="text-align: left;">Crews mapping and inspecting features on a map</td>
+<td style="text-align: left;">Questionnaires, inspections, public participation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Form design</td>
+<td style="text-align: left;">Field Maps Designer</td>
+<td style="text-align: left;">Survey123 web designer or Survey123 Connect (XLSForm)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Offline</td>
+<td style="text-align: left;">Offline map areas, with sync</td>
+<td style="text-align: left;">Surveys saved on the device, sent later</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Many field sites have no cell signal. Field Maps works <strong>offline</strong> if the layer has sync enabled and the web map has <strong>offline map areas</strong> that crews download before they leave; edits <strong>sync</strong> back when the device is online again. Survey123 keeps finished surveys in an outbox on the device until it can send them. Back at the office, add the hosted feature layer to an ArcGIS Pro map from the <strong>Portal</strong> tab. It is live: it shows the latest edits from the field. For analysis, export a dated copy to a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-file-geodatabase" data-term="file geodatabase">file geodatabase</span> with <strong>Export Features</strong>, as with any live service. Photos taken in the field are stored as <strong>attachments</strong> to each feature. Storing hosted feature layers and their attachments uses a small amount of ArcGIS Online <strong><span class="glossary-term" aria-describedby="gloss-credits" data-term="credits">credits</span></strong> each month, so delete practice layers you no longer need. A field collection is only as good as its design. Before you go out, test the form with two or three people, decide what counts as one feature (one tree, or one group of trees?), and write down how to place each kind of point (the trunk, or the center of the crown?). Think about people too. Photos can capture faces and license plates, and recording features on private property or near people’s homes needs care and, often, permission.</p>
+</section>
+<section id="sec-acq-vgi" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-acq-vgi"><span class="header-section-number">5.7</span> Volunteered geographic information and OpenStreetMap</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">Volunteered geographic information</span></strong> (VGI) is geographic data made by members of the public, an idea Goodchild called “citizens as sensors” <span class="citation" data-cites="goodchild2007">(Goodchild 2007)</span>. The largest example is <strong><span class="glossary-term" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span></strong> (OSM), a free map of the world built by millions of contributors who trace aerial imagery, record GPS tracks, and add what they know about their own places. OSM stores <strong>nodes</strong> (points), <strong>ways</strong> (lines and the outlines of areas), and <strong>relations</strong> (groups such as a bus route), each described by free-form <strong>tags</strong> such as <code>highway=residential</code> or <code>amenity=library</code>. Every edit is kept in the object’s history, which makes OSM’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lineage" data-term="lineage">lineage</span> unusually open. You can get OSM data as <span class="glossary-term" aria-describedby="gloss-living-atlas" data-term="Living Atlas">Living Atlas</span> layers in ArcGIS Pro, as regional extracts from download services, or through its APIs.</p>
+<p>OSM’s quality is often very good and always uneven. Haklay’s early comparison found OSM roads in London within about 6 m of Ordnance Survey data on average, but far less complete in poorer areas than in richer ones <span class="citation" data-cites="haklay2010">(Haklay 2010)</span>. Each element of quality from Chapter 4 varies in its own way. <strong><span class="glossary-term" aria-describedby="gloss-positional-accuracy" data-term="positional accuracy">Positional accuracy</span></strong> depends on the imagery or GPS that each contributor traced, and is usually a few meters for roads in well-mapped towns. <strong>Completeness</strong> varies with who has mapped a place: downtown Durham and UNC’s campus are mapped building by building, while some rural areas in eastern North Carolina may have little more than road lines imported from government data years ago. <strong>Attribute consistency</strong> is weaker than in government data because tags are a convention, not a schema, so one contributor’s <code>track</code> is another’s <code>service</code> road. <strong>Currency</strong> can be excellent, with new buildings mapped within days, or poor where no one edits. VGI also has <strong>bias</strong> in who contributes. Surveys of OSM contributors have found them to be mostly men and mostly from wealthier countries, and studies have argued that this shapes what gets mapped and how <span class="citation" data-cites="stephens2013 elwood2012">(Stephens 2013; Elwood et al. 2012)</span>. Companies now pay staff to edit OSM in places they care about, which improves the map there but adds another kind of selection. Goodchild and Li describe three ways to assure VGI quality: the crowd checking itself, trusted editors who review others’ work, and geographic rules that flag edits that don’t make sense <span class="citation" data-cites="goodchild2012">(Goodchild and Li 2012)</span>. For your own work, the rule is the same as for any source: test it where and for what you will use it. Chapter 4 explains how to test positional accuracy against a better reference, and the optional extra lab for this chapter does exactly that for OSM streets in Chapel Hill and Carrboro.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Open OpenStreetMap for your hometown and for a place nearby that is poorer or more rural. Which has more buildings, footpaths, and shops mapped? Whose daily geography would an analysis built on OSM leave out?</p>
+</div>
+</div>
+</section>
+<section id="sec-acq-services" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-acq-services"><span class="header-section-number">5.8</span> Web services and APIs</h2>
+<p>Much existing data never needs to be downloaded at all: you read it from a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-web-service" data-term="web service">web service</span></strong> that delivers data on request over the web. There are four broad ways to get data, each suited to a different job (<a href="#fig-access" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>).</p>
+<div id="fig-access" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four stacked rows, each with a label on the left, a small icon in the middle, and notes on the right. Row 1, Download a file: you get the whole dataset, such as a zipped shapefile or a CSV, and it is yours to keep, but it may be large and goes out of date. Row 2, Use a web service: a map or feature service sends what you ask to see, such as features in the current map extent, and stays up to date, but needs the service to stay online. Row 3, Query an API: you send a request with parameters and get back just the rows and fields you asked for, often as JSON, which can be scripted and repeated. Row 4, Read a cloud-native file: software reads only the parts of a large file it needs, such as one tile of a satellite image, over the web without downloading the rest.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-access-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/data-acquisition/access-ladder.png" class="img-fluid figure-img" alt="Four stacked rows, each with a label on the left, a small icon in the middle, and notes on the right. Row 1, Download a file: you get the whole dataset, such as a zipped shapefile or a CSV, and it is yours to keep, but it may be large and goes out of date. Row 2, Use a web service: a map or feature service sends what you ask to see, such as features in the current map extent, and stays up to date, but needs the service to stay online. Row 3, Query an API: you send a request with parameters and get back just the rows and fields you asked for, often as JSON, which can be scripted and repeated. Row 4, Read a cloud-native file: software reads only the parts of a large file it needs, such as one tile of a satellite image, over the web without downloading the rest.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-access-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: Four ways to get data, from the whole file to just the bytes you need. Moving down the ladder, you download less, but you depend more on the provider’s service being there and behaving the same way next time.
+</figcaption>
+</figure>
+</div>
+<p>A downloaded file is yours: it won’t change or disappear, and your analysis can be rerun on exactly the same data. A service is always current, but your analysis depends on it. Services come in two families (<a href="#tbl-acq-services" class="quarto-xref">Table&nbsp;<span>5.5</span></a>). The Open Geospatial Consortium (OGC) publishes open standards that any software can use; Esri’s <strong>ArcGIS REST</strong> services are what ArcGIS Online, ArcGIS Enterprise, NC OneMap, and most county open data sites use.</p>
+<div id="tbl-acq-services" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acq-services-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.5: Common web services for geographic data.
+</figcaption>
+<div aria-describedby="tbl-acq-services-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Service</th>
+<th style="text-align: left;">Standard</th>
+<th style="text-align: left;">What it sends</th>
+<th style="text-align: left;">Typical request</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-wms" data-term="WMS">WMS</span> (Web Map Service)</td>
+<td style="text-align: left;">OGC</td>
+<td style="text-align: left;">Map images for a requested area</td>
+<td style="text-align: left;"><code>?service=WMS&amp;request=GetMap&amp;layers=...&amp;bbox=...</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-wfs" data-term="WFS">WFS</span> (Web Feature Service)</td>
+<td style="text-align: left;">OGC</td>
+<td style="text-align: left;">Features, as GML or GeoJSON</td>
+<td style="text-align: left;"><code>?service=WFS&amp;request=GetFeature&amp;typeNames=...</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ogc-api-features" data-term="OGC API Features">OGC API Features</span></td>
+<td style="text-align: left;">OGC</td>
+<td style="text-align: left;">Features, as GeoJSON, through simple web addresses</td>
+<td style="text-align: left;"><code>.../collections/{name}/items?bbox=...</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Map service (MapServer)</td>
+<td style="text-align: left;">ArcGIS REST</td>
+<td style="text-align: left;">Map images, and features on query</td>
+<td style="text-align: left;"><code>.../MapServer/0/query?...</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Feature service (FeatureServer)</td>
+<td style="text-align: left;">ArcGIS REST</td>
+<td style="text-align: left;">Features to query, select, and edit</td>
+<td style="text-align: left;"><code>.../FeatureServer/0/query?where=...&amp;f=geojson</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Image service (ImageServer)</td>
+<td style="text-align: left;">ArcGIS REST</td>
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster data</span>, such as imagery or elevation</td>
+<td style="text-align: left;"><code>.../ImageServer/exportImage?...</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A service that sends map images (WMS, its tiled cousin WMTS, or an ArcGIS map image layer) is fast and good as a backdrop, but you can’t select or analyze what it shows. A service that sends features (WFS, OGC API Features, or an ArcGIS feature service) gives you the data itself. OGC services describe themselves in a <strong>GetCapabilities</strong> document that lists their layers, coordinate systems, and formats. <strong>OGC API Features</strong> is the newer OGC standard, built from plain web addresses that return <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-json" data-term="JSON">JSON</span>, so you can explore it in a browser. In ArcGIS Pro, add an ArcGIS REST service from the Catalog’s <strong>Portal</strong> tab or with <strong>Add Data &gt; Data From Path</strong> and its address, and add OGC services through a server connection (on the <strong>Insert</strong> tab, under <strong>Connections</strong>). For an analysis you need to reproduce, export the features you used and keep that copy with its date, because a provider can edit or remove a layer at any time.</p>
+<section id="apis" class="level3" data-number="5.8.1">
+<h3 data-number="5.8.1" class="anchored" data-anchor-id="apis"><span class="header-section-number">5.8.1</span> APIs</h3>
+<p>An <strong><span class="glossary-term" aria-describedby="gloss-api" data-term="API">API</span></strong> (application programming interface) is a way for programs to ask a service for data. A web API takes a request as a web address with <strong>parameters</strong> and returns data, usually as <strong>JSON</strong>, a plain text format of names and values; <strong>GeoJSON</strong> is its form for features. Every ArcGIS feature service is an API: a request to a layer’s <code>query</code> endpoint with a where clause and <code>f=geojson</code> returns the matching features. The U.S. Census Bureau’s Data API returns tables <span class="citation" data-cites="censusapi">(U.S. Census Bureau 2024)</span>. This request asks for the number of households, and households with no vehicle, in every tract of Durham County from the 2019 to 2023 American Community Survey:</p>
+<pre><code>https://api.census.gov/data/2023/acs/acs5?get=NAME,B25044_001E,B25044_003E,B25044_010E&amp;for=tract:*&amp;in=state:37&amp;in=county:063</code></pre>
+<p><code>data/2023/acs/acs5</code> names the dataset, <code>get=</code> lists the variables (the <code>E</code> stands for estimate; the matching <code>M</code> variables are margins of error), and <code>for=</code> and <code>in=</code> choose every tract in state 37 (North Carolina) and county 063 (Durham). The answer is a list of rows with the column names first, which you can save as a table in an ArcGIS Notebook and join to tract boundaries by the 11-digit <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid" data-term="geoid">GEOID</span> made from the state, county, and tract codes (a step you can script with the methods of Chapter 17). Because the request is just text, it is a perfect record of what you asked for. Most APIs share a few habits: many ask for a free <strong>key</strong> that you should keep out of scripts you share, most limit how many requests you can make (<strong>rate limits</strong>), and most return large answers in <strong>pages</strong> of a few thousand rows that you request one after another. Cloud-native files skip the service altogether. A <strong>cloud-native</strong> format is a file arranged so that software can read just the part it needs over the web. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cloud-native-format" data-term="cloud-native format">Cloud Optimized GeoTIFF</span></strong> (COG) stores a raster in tiles with an index at the front <span class="citation" data-cites="cog2023">(Open Geospatial Consortium 2023)</span>, so software can show one neighborhood from a 2-gigabyte satellite scene by reading a few tiles. <strong>GeoParquet</strong> does the same for large <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span> tables, and <strong>Zarr</strong> for multidimensional arrays such as climate model output. Cloud archives describe their files in <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-stac" data-term="STAC">STAC</span></strong> catalogs (SpatioTemporal Asset Catalogs), so that you can search millions of scenes by area and date <span class="citation" data-cites="stac2021">(STAC Contributors 2021)</span>, which is useful for the satellite imagery of Chapter 16.</p>
+</section>
+</section>
+<section id="sec-inventory" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-inventory"><span class="header-section-number">5.9</span> Keeping a data inventory</h2>
+<p>Every method in this chapter leaves a trail that someone will need: the scan you <span class="glossary-term" aria-describedby="gloss-georeferencing" data-term="georeferencing">georeferenced</span> and its RMS, the <span class="glossary-term" aria-describedby="gloss-address-locator" data-term="address locator">locator</span> and <span class="glossary-term" aria-describedby="gloss-match-rate" data-term="match rate">match rate</span> behind your <span class="glossary-term" aria-describedby="gloss-geocoding" data-term="geocoding">geocoded</span> points, the receiver and <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> of your field points, the date you exported a <span class="glossary-term" aria-describedby="gloss-web-service" data-term="web service">feature service</span>. Collect them in one <strong><span class="glossary-term" aria-describedby="gloss-data-inventory" data-term="data inventory">data inventory</span></strong>, a table kept in the project’s <code>docs</code> folder with one row per dataset (<a href="#tbl-inventory" class="quarto-xref">Table&nbsp;<span>5.6</span></a>), alongside the data records and folder layout of Chapter 17.</p>
+<div id="tbl-inventory" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.6: Fields in a data inventory, with an example row for a georeferenced map.
+</figcaption>
+<div aria-describedby="tbl-inventory-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field</th>
+<th style="text-align: left;">What to record</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Name</td>
+<td style="text-align: left;">Your short name for the layer</td>
+<td style="text-align: left;"><code>hayti_1910_georef</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Provider</td>
+<td style="text-align: left;">Who made it, or who made the source</td>
+<td style="text-align: left;">UNC Libraries (scan); georeferenced by the project</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Access</td>
+<td style="text-align: left;">File, service, <span class="glossary-term" aria-describedby="gloss-api" data-term="API">API</span>, or field app, with the exact address or request</td>
+<td style="text-align: left;">Item address of the scan; service URL; API request</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Accessed</td>
+<td style="text-align: left;">Date you got it</td>
+<td style="text-align: left;">2027-02-10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Vintage</td>
+<td style="text-align: left;">Date the data describe</td>
+<td style="text-align: left;">About 1910</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Extent and <span class="glossary-term" aria-describedby="gloss-resolution" data-term="resolution">resolution</span></td>
+<td style="text-align: left;">Area, and scale or cell size</td>
+<td style="text-align: left;">Central Durham; 0.5 m pixels</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Coordinate system</td>
+<td style="text-align: left;">As delivered, and as used</td>
+<td style="text-align: left;">None (scan); NC <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> meters, WKID 6542</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">License and citation</td>
+<td style="text-align: left;">Terms, and how to credit it</td>
+<td style="text-align: left;">Library’s terms of use and credit line</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Creation and accuracy</td>
+<td style="text-align: left;">How you made it, and how good it is</td>
+<td style="text-align: left;">12 <span class="glossary-term" aria-describedby="gloss-control-point" data-term="control point">control points</span>, first order, RMS 5.1 m, <span class="glossary-term" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoint</span> error 5.9 m</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fitness notes</td>
+<td style="text-align: left;">What it is good and bad for here</td>
+<td style="text-align: left;">Fine for street layout; not for building edges</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Processing</td>
+<td style="text-align: left;">What you did to it, in order</td>
+<td style="text-align: left;">Georeferenced, rectified with nearest neighbor</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The inventory is the <strong><span class="glossary-term" aria-describedby="gloss-lineage" data-term="lineage">lineage</span></strong> of your project (Chapter 4). It is also the first draft of the data section of a capstone proposal, and the part of a report that readers check first when a result surprises them.</p>
+</section>
+<section id="check-your-understanding" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">5.10</span> Check your understanding</h2>
+<ol type="1">
+<li><p>What is the minimum number of control points for a first order polynomial (affine) transformation? <input class="webex-solveme nospaces" data-tol="0" size="4" data-answer="[&quot;3&quot;]"></p></li>
+<li><p>A third order transformation has a lower RMS than a first order one, but larger errors at independent checkpoints. This means: <select class="webex-select"><option value="blank"></option><option value="answer">It bends the image to fit errors in its own control points</option><option value="">It is the more accurate transformation</option><option value="">The checkpoints are wrong</option><option value="">RMS and checkpoint error always agree</option></select></p></li>
+<li><p>In the output of Geocode Addresses, a Status of T means: <select class="webex-select"><option value="blank"></option><option value="">The address was typed by hand</option><option value="answer">Two or more candidates tied for the best score</option><option value="">The address matched to a ZIP code</option><option value="">The match was perfect</option></select></p></li>
+<li><p>Batch geocoding a table with the ArcGIS World Geocoding Service: <select class="webex-select"><option value="blank"></option><option value="">Is always free</option><option value="answer">Uses ArcGIS Online credits for every address</option><option value="">Works only offline</option><option value="">Needs a GNSS receiver</option></select></p></li>
+<li><p>Why does a GNSS receiver need at least four satellites for a position? <select class="webex-select"><option value="blank"></option><option value="answer">It solves for three coordinates and its own clock error</option><option value="">One satellite is always blocked</option><option value="">Each satellite gives only one coordinate</option><option value="">Four are needed to compute DOP</option></select></p></li>
+<li><p>Differential correction works because: <select class="webex-select"><option value="blank"></option><option value="">Satellites send corrections only to survey receivers</option><option value="answer">A base station at a known location sees nearly the same errors as a nearby rover</option><option value="">Multipath cancels out over time</option><option value="">Phones average many fixes</option></select></p></li>
+<li><p>A WMS sends: <select class="webex-select"><option value="blank"></option><option value="answer">Map images</option><option value="">Features you can select and analyze</option><option value="">Satellite orbits</option><option value="">Address locators</option></select></p></li>
+<li><p>The quality of OpenStreetMap is most likely to vary: <select class="webex-select"><option value="blank"></option><option value="">Not at all, because it is checked by Esri</option><option value="answer">From place to place, with who has mapped there</option><option value="">Only with the season</option><option value="">Only in its license</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 1
+</button>
+<p>The first order polynomial has six coefficients, three for x and three for y. Each control point gives one equation for x and one for y.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.11</span> Summary</h2>
+<ul>
+<li>Start from the question and look for existing data before making your own. Check <strong><span class="glossary-term" aria-describedby="gloss-fitness-for-use" data-term="fitness for use">fitness for use</span></strong>, and read the <strong>license</strong>: federal data are generally <strong><span class="glossary-term" aria-describedby="gloss-public-domain" data-term="public domain">public domain</span></strong>, <strong><span class="glossary-term" aria-describedby="gloss-creative-commons" data-term="Creative Commons">Creative Commons</span></strong> licenses add conditions, and <span class="glossary-term" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>’s <strong><span class="glossary-term" aria-describedby="gloss-open-database-license" data-term="Open Database License">ODbL</span></strong> requires credit and share-alike for derived databases.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-georeferencing" data-term="georeferencing">Georeferencing</span></strong> fits a <strong>transformation</strong> to <strong><span class="glossary-term" aria-describedby="gloss-control-point" data-term="control point">control points</span></strong>. <strong>Residuals</strong> and <strong><span class="glossary-term" aria-describedby="gloss-total-rms-error" data-term="total RMS error">total RMS error</span></strong> measure the fit to those points; independent <strong><span class="glossary-term" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoints</span></strong> measure <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>. Use the simplest transformation that fits, usually <strong>first order (<span class="glossary-term" aria-describedby="gloss-first-order-polynomial" data-term="first order polynomial">affine</span>)</strong>. <strong><span class="glossary-term" aria-describedby="gloss-rectification" data-term="rectification">Rectification</span></strong> resamples the image into a new <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-geocoding" data-term="geocoding">Geocoding</span></strong> matches addresses to reference data with an <strong><span class="glossary-term" aria-describedby="gloss-address-locator" data-term="address locator">address locator</span></strong>. Report the <strong><span class="glossary-term" aria-describedby="gloss-match-rate" data-term="match rate">match rate</span></strong> and match types, <strong>rematch</strong> unmatched and tied addresses, and remember that <strong>street interpolation</strong> puts points tens of meters off in towns and farther in rural areas. <strong>Batch geocoding</strong> with the World Geocoding Service uses <strong><span class="glossary-term" aria-describedby="gloss-credits" data-term="credits">credits</span></strong>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-gnss" data-term="GNSS">GNSS</span></strong> receivers compute positions from four or more satellites. Clock, orbit, atmosphere, <strong><span class="glossary-term" aria-describedby="gloss-multipath" data-term="multipath">multipath</span></strong>, obstructions, and geometry (<strong><span class="glossary-term" aria-describedby="gloss-dilution-of-precision" data-term="dilution of precision">DOP</span></strong>) limit accuracy, and <strong><span class="glossary-term" aria-describedby="gloss-differential-correction" data-term="differential correction">differential correction</span></strong> (<span class="glossary-term" aria-describedby="gloss-sbas" data-term="SBAS">SBAS</span>, <strong><span class="glossary-term" aria-describedby="gloss-rtk" data-term="RTK">RTK</span></strong>, post-processing) improves it, from meters on a phone to centimeters with RTK.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-arcgis-field-maps" data-term="ArcGIS Field Maps">Field Maps</span></strong> and <strong><span class="glossary-term" aria-describedby="gloss-survey123" data-term="Survey123">Survey123</span></strong> send field data to a <strong><span class="glossary-term" aria-describedby="gloss-hosted-feature-layer" data-term="hosted feature layer">hosted feature layer</span></strong>, online or <strong>offline</strong> with sync, that flows into <span class="glossary-term" aria-describedby="gloss-web-map" data-term="web map">web maps</span> and ArcGIS Pro.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">Volunteered geographic information</span></strong>, such as <strong>OpenStreetMap</strong>, is often accurate but uneven in completeness and shaped by who contributes. Test it where you use it.</li>
+<li><strong>Web services</strong> (<span class="glossary-term" aria-describedby="gloss-wms" data-term="WMS">WMS</span>, WMTS, <span class="glossary-term" aria-describedby="gloss-wfs" data-term="WFS">WFS</span>, <strong><span class="glossary-term" aria-describedby="gloss-ogc-api-features" data-term="OGC API Features">OGC API Features</span></strong>, and <strong>ArcGIS REST</strong> map, feature, and image services) and <strong>APIs</strong> deliver data on request; keep dated copies for analyses you must reproduce.</li>
+<li>Record every dataset, and how you made it, in a <strong><span class="glossary-term" aria-describedby="gloss-data-inventory" data-term="data inventory">data inventory</span></strong>.</li>
+</ul>
+<p>Go back to the Hayti project. Which of its sources would you georeference, which would you geocode, and which would you collect in the field, and what number would you report with each to say how accurate it is?</p>
+</section>
+<section id="exercises" class="level2" data-number="5.12">
+<h2 data-number="5.12" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.12</span> Exercises</h2>
+<ol type="1">
+<li><strong>Choose <span class="glossary-term" aria-describedby="gloss-control-point" data-term="control point">control points</span>.</strong> On a scanned historic map of a North Carolina town, mark ten places you would use as control points and three you would avoid. Explain each choice.</li>
+<li><strong>RMS by hand.</strong> Three control points have residuals of (2, 1), (−1, 3), and (0, −2) meters in x and y. Compute the <span class="glossary-term" aria-describedby="gloss-total-rms-error" data-term="total RMS error">total RMS error</span>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-geocoding" data-term="geocoding">Geocoding</span> audit.</strong> Geocode 50 addresses of public buildings in your county with a <span class="glossary-term" aria-describedby="gloss-address-locator" data-term="address locator">locator</span> your instructor provides. Report the <span class="glossary-term" aria-describedby="gloss-match-rate" data-term="match rate">match rate</span>, the number matched to each Addr_type, and the distance from five street-interpolated points to the real buildings.</li>
+<li><strong>Phone or receiver.</strong> Record the same ten points twice with your phone, on different days, and compare the pairs. What does the difference tell you about your phone’s <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>, and what doesn’t it tell you?</li>
+<li><strong>Design a form.</strong> Design a <span class="glossary-term" aria-describedby="gloss-arcgis-field-maps" data-term="ArcGIS Field Maps">Field Maps</span> form or a <span class="glossary-term" aria-describedby="gloss-survey123" data-term="Survey123">Survey123</span> survey for an inventory of campus bike racks. List each field, its type, and its domain, and say how a collector should place each point.</li>
+<li><strong>Read a service.</strong> Find a <span class="glossary-term" aria-describedby="gloss-web-service" data-term="web service">feature service</span> on NC OneMap or a county open data site. Write the query request that returns the number of features, and the one that returns the features in one ZIP code as GeoJSON.</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Quantify geocoding error and its effect.</strong> Geocode a sample of at least 200 addresses for which you have a better reference location, such as address points or building footprints. Report the median and 90th percentile error by match type and for urban and rural areas. Then simulate the error: move each point by a random draw from the error distribution you measured, 100 times, and redo a downstream analysis each time, such as counts by census block group or travel time to the nearest clinic. Report how many points change zone, how much the results vary, and whether the error is large enough to change a conclusion <span class="citation" data-cites="zandbergen2009">(Zandbergen 2009)</span>.</li>
+<li><strong>Critical readings on <span class="glossary-term" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">VGI</span>.</strong> Read Haklay <span class="citation" data-cites="haklay2010">(2010)</span>, Goodchild and Li <span class="citation" data-cites="goodchild2012">(2012)</span>, Elwood, Goodchild, and Sui <span class="citation" data-cites="elwood2012">(2012)</span>, and Stephens <span class="citation" data-cites="stephens2013">(2013)</span>. Write a two-page response on how the quality and the biases of volunteered data would affect a research question in your own field, and what you would do to measure and report them.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="5.13">
+<h2 data-number="5.13" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">5.13</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="5.13.1">
+<h3 data-number="5.13.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">5.13.1</span> Books and papers</h3>
+<ul>
+<li>Michael Goodchild, “Citizens as sensors: the world of volunteered geography” <span class="citation" data-cites="goodchild2007">(2007)</span>, and Mordechai Haklay’s comparison of <span class="glossary-term" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span> with Ordnance Survey data <span class="citation" data-cites="haklay2010">(2010)</span>.</li>
+<li>Michael Goodchild and Linna Li on assuring the quality of <span class="glossary-term" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">VGI</span> <span class="citation" data-cites="goodchild2012">(2012)</span>; Sarah Elwood, Michael Goodchild, and Daniel Sui on researching VGI <span class="citation" data-cites="elwood2012">(2012)</span>; and Monica Stephens on gender and the GeoWeb <span class="citation" data-cites="stephens2013">(2013)</span>.</li>
+<li>Daniel Goldberg, John Wilson, and Craig Knoblock on the state of <span class="glossary-term" aria-describedby="gloss-geocoding" data-term="geocoding">geocoding</span> <span class="citation" data-cites="goldberg2007">(2007)</span>; Paul Zandbergen on geocoding quality and its effects on spatial analysis <span class="citation" data-cites="zandbergen2009">(2009)</span>; and Jerry Ratcliffe on minimum acceptable match rates <span class="citation" data-cites="ratcliffe2004">(2004)</span>.</li>
+<li>Paul Zandbergen and Sean Barbeau on the <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> of phone GPS <span class="citation" data-cites="zandbergen2011">(2011)</span>.</li>
+<li>The OGC <span class="glossary-term" aria-describedby="gloss-cloud-native-format" data-term="cloud-native format">Cloud Optimized GeoTIFF</span> standard <span class="citation" data-cites="cog2023">(2023)</span> and the <span class="glossary-term" aria-describedby="gloss-stac" data-term="STAC">STAC</span> specification <span class="citation" data-cites="stac2021">(2021)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="5.13.2">
+<h3 data-number="5.13.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">5.13.2</span> Online resources</h3>
+<ul>
+<li>UNC Libraries’ North Carolina Maps collection, with thousands of scanned historic maps of the state, including town maps and fire insurance maps.</li>
+<li>GPS.gov, the U.S. government’s site on GPS, which explains how GPS works and what limits its accuracy <span class="citation" data-cites="gpsgov">(National Coordination Office for Space-Based Positioning, Navigation, and Timing, n.d.)</span>.</li>
+<li>The National Geodetic Survey’s pages on CORS, and the North Carolina Geodetic Survey’s pages on its real-time network.</li>
+<li>The Census Data <span class="glossary-term" aria-describedby="gloss-api" data-term="API">API</span> user guide and its list of variables <span class="citation" data-cites="censusapi">(U.S. Census Bureau 2024)</span>, and the OpenStreetMap copyright and license page, which explains the <span class="glossary-term" aria-describedby="gloss-open-database-license" data-term="Open Database License">ODbL</span> and the credit line.</li>
+</ul>
+</section>
+<section id="arcgis-pro-and-arcgis-online-help" class="level3" data-number="5.13.3">
+<h3 data-number="5.13.3" class="anchored" data-anchor-id="arcgis-pro-and-arcgis-online-help"><span class="header-section-number">5.13.3</span> ArcGIS Pro and ArcGIS Online help</h3>
+<ul>
+<li>ArcGIS Pro: “Overview of <span class="glossary-term" aria-describedby="gloss-georeferencing" data-term="georeferencing">georeferencing</span>”, “Georeference a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> to a <span class="glossary-term" aria-describedby="gloss-vector" data-term="vector">vector</span>”, “Geocode a table of addresses”, “Rematch geocoded results”, “Create a <span class="glossary-term" aria-describedby="gloss-address-locator" data-term="address locator">locator</span>”, “Add data from ArcGIS <span class="glossary-term" aria-describedby="gloss-living-atlas" data-term="Living Atlas">Living Atlas</span>”, and “Use web services in ArcGIS Pro”.</li>
+<li>ArcGIS Online: “Understand <span class="glossary-term" aria-describedby="gloss-credits" data-term="credits">credits</span>”, “ArcGIS World Geocoding Service”, “Publish <span class="glossary-term" aria-describedby="gloss-hosted-feature-layer" data-term="hosted feature layer">hosted feature layers</span>”, <span class="glossary-term" aria-describedby="gloss-arcgis-field-maps" data-term="ArcGIS Field Maps">ArcGIS Field Maps</span> “Configure the form” and “Prepare maps for offline use”, and the <span class="glossary-term" aria-describedby="gloss-survey123" data-term="Survey123">Survey123</span> help “Get started with the web designer”.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-georeferencing">Giving a scanned map or image real-world coordinates by matching places
+in it to the same places in data that already have coordinates.</span>
+<span id="gloss-control-point">A place matched in an image and on the map, used to fit the
+transformation in georeferencing.</span>
+<span id="gloss-total-rms-error">The square root of the mean squared residual of the control points in
+georeferencing; it measures how well the transformation fits those
+points, not how accurate the result is elsewhere.</span>
+<span id="gloss-checkpoint">A well-defined point whose position is compared in the test data and in
+a more accurate reference, in a positional accuracy test.</span>
+<span id="gloss-address-locator">The reference data and matching rules that a GIS uses to geocode
+addresses; in ArcGIS Pro simply called a locator.</span>
+<span id="gloss-geocoding">Turning a description of a place, usually a street address, into
+coordinates.</span>
+<span id="gloss-gnss">Satellite positioning systems in general, including the U.S. GPS,
+GLONASS, Galileo, and BeiDou.</span>
+<span id="gloss-accuracy">How close a measurement is to the true value.</span>
+<span id="gloss-differential-correction">Improving GNSS positions with the errors measured at a base station
+whose location is known precisely.</span>
+<span id="gloss-arcgis-field-maps">Esri’s map-centered mobile app for collecting and editing data in hosted
+feature layers, online or offline.</span>
+<span id="gloss-survey123">Esri’s form-centered app for collecting answers to a survey, with a
+location, into a hosted feature layer.</span>
+<span id="gloss-hosted-feature-layer">A layer whose features and attributes are stored on ArcGIS Online, so a
+browser can query, filter, and show pop-ups for them.</span>
+<span id="gloss-volunteered-geographic-information">Geographic data made by members of the public, such as OpenStreetMap.</span>
+<span id="gloss-openstreetmap">A free, editable map of the world made by volunteers and shared under
+the Open Database License.</span>
+<span id="gloss-wms">An OGC standard web service that sends map images for a requested area.</span>
+<span id="gloss-wfs">An OGC standard web service that sends features that can be queried and
+analyzed.</span>
+<span id="gloss-api">A way for programs to request data or actions from a service; a web API
+takes a request with parameters and usually answers in JSON.</span>
+<span id="gloss-data-inventory">A table with one row for each dataset in a project, recording its
+provider, access, dates, license, fitness, and processing; the lineage
+of the project.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-resolution">The size of the smallest feature a data set can show. For a raster, the
+cell size.</span>
+<span id="gloss-fitness-for-use">The idea that data quality is a match between a dataset and a purpose,
+not a property of the data alone.</span>
+<span id="gloss-living-atlas">Esri’s curated collection of ready-to-use layers, maps, and apps, from
+demographics to imagery; some items are free, some need an
+organizational account, and premium items use credits.</span>
+<span id="gloss-credits">The units in which ArcGIS Online charges for services, storage, and
+premium content.</span>
+<span id="gloss-public-domain">Not covered by copyright, so free for any use; most works of the U.S.
+federal government are in the public domain in the United States.</span>
+<span id="gloss-creative-commons">A family of standard licenses that let others use a work under stated
+conditions, such as giving credit (BY), no commercial use (NC), or
+sharing derived work under the same license (SA); CC0 gives up all
+rights.</span>
+<span id="gloss-open-database-license">OpenStreetMap’s license, which allows use and change with credit and
+requires databases derived from it to be shared under the same license.</span>
+<span id="gloss-first-order-polynomial">A georeferencing transformation that can shift, rotate, scale, and skew
+an image, keeping straight lines straight; it needs at least three
+control points.</span>
+<span id="gloss-positional-accuracy">How close the positions in a dataset are to the true positions, usually
+reported as RMSE or as the NSSDA accuracy at 95 percent confidence.</span>
+<span id="gloss-state-plane-coordinate-system">A set of projected coordinate systems, one or more zones per state,
+designed to keep scale error within about 1 part in 10,000. North
+Carolina uses one Lambert conformal conic zone.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-rectification">Writing a georeferenced image to a new raster by resampling its pixels
+onto a grid aligned with the coordinate system.</span>
+<span id="gloss-match-score">A number from 0 to 100 that says how well a geocoding candidate agrees
+with the input address; a candidate matches only if it scores at least
+the locator’s minimum match score.</span>
+<span id="gloss-match-rate">The share of addresses in a table that a locator matched.</span>
+<span id="gloss-multipath">GNSS error from signals that bounce off buildings or other surfaces
+before they reach the receiver.</span>
+<span id="gloss-dilution-of-precision">A measure of how the arrangement of satellites in the sky weakens a GNSS
+position; lower values are better.</span>
+<span id="gloss-datum-transformation">A calculation that moves coordinates from one datum to another, such as
+from WGS 84 to NAD83(2011). Not the same as a projection, which flattens
+coordinates on one datum.</span>
+<span id="gloss-sbas">Satellite-based augmentation systems, such as WAAS over North America,
+that broadcast free regional GNSS corrections from satellites.</span>
+<span id="gloss-rtk">A real-time differential GNSS method that uses a nearby base station or
+network and the phase of the satellite signals to reach accuracy of a
+centimeter or two.</span>
+<span id="gloss-web-map">A saved map on ArcGIS Online or Enterprise that references layers with
+their symbols, pop-ups, and scale ranges.</span>
+<span id="gloss-file-geodatabase">An Esri geodatabase stored as a folder ending in .gdb that holds many
+feature classes, tables, and rasters with their rules; the usual choice
+for a single-user project.</span>
+<span id="gloss-lineage">The history of a dataset: its sources and the processing steps that made
+it.</span>
+<span id="gloss-web-service">A way of delivering data over the web on request. A map image service
+sends pictures of the data; a feature service sends the features
+themselves for query and analysis.</span>
+<span id="gloss-ogc-api-features">The newer OGC standard for serving features through plain web addresses
+that return JSON or GeoJSON.</span>
+<span id="gloss-json">JavaScript Object Notation, a plain text format of names and values used
+by most web APIs; GeoJSON is its form for geographic features.</span>
+<span id="gloss-geoid">The lumpy surface of equal gravity potential that mean sea level would
+follow if the oceans could flow under the continents. Elevations are
+usually measured from it.</span>
+<span id="gloss-cloud-native-format">A file format arranged so that software can read just the parts it needs
+over the web, such as a Cloud Optimized GeoTIFF for rasters or
+GeoParquet for large vector tables.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons.
+Usually used for discrete objects.</span>
+<span id="gloss-stac">A standard for describing images and other files in a cloud archive by
+place, time, and contents, so that a collection can be searched.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/geodatabases-sql.html" class="pagination-link" aria-label="Spatial Databases and Data Management">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../units/unit-3.html" class="pagination-link" aria-label="Unit 3: Vector, raster, and cost distance analysis">
+        <span class="nav-page-text">Unit 3: Vector, raster, and cost distance analysis</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

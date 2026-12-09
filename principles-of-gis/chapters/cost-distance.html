@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Cost Distance Modeling – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../units/unit-4.html" rel="next">
+<link href="../chapters/raster-analysis.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-3.html">Unit 3: Vector, raster, and cost distance analysis</a></li><li class="breadcrumb-item"><a href="../chapters/cost-distance.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-cd-euclid-cost" id="toc-sec-cd-euclid-cost" class="nav-link active" data-scroll-target="#sec-cd-euclid-cost"><span class="header-section-number">8.1</span> Euclidean distance and cost distance</a></li>
+  <li><a href="#sec-cd-cost-surface" id="toc-sec-cd-cost-surface" class="nav-link" data-scroll-target="#sec-cd-cost-surface"><span class="header-section-number">8.2</span> Building a cost surface</a></li>
+  <li><a href="#sec-cd-accumulation" id="toc-sec-cd-accumulation" class="nav-link" data-scroll-target="#sec-cd-accumulation"><span class="header-section-number">8.3</span> Accumulated cost and back direction</a></li>
+  <li><a href="#sec-cd-paths" id="toc-sec-cd-paths" class="nav-link" data-scroll-target="#sec-cd-paths"><span class="header-section-number">8.4</span> Least-cost paths</a></li>
+  <li><a href="#sec-cd-corridors" id="toc-sec-cd-corridors" class="nav-link" data-scroll-target="#sec-cd-corridors"><span class="header-section-number">8.5</span> Least-cost corridors</a></li>
+  <li><a href="#sec-cd-anisotropic" id="toc-sec-cd-anisotropic" class="nav-link" data-scroll-target="#sec-cd-anisotropic"><span class="header-section-number">8.6</span> Direction matters: anisotropic cost</a></li>
+  <li><a href="#sec-cd-allocation" id="toc-sec-cd-allocation" class="nav-link" data-scroll-target="#sec-cd-allocation"><span class="header-section-number">8.7</span> Cost allocation</a></li>
+  <li><a href="#sec-cd-applications" id="toc-sec-cd-applications" class="nav-link" data-scroll-target="#sec-cd-applications"><span class="header-section-number">8.8</span> Applications</a></li>
+  <li><a href="#sec-cd-limits" id="toc-sec-cd-limits" class="nav-link" data-scroll-target="#sec-cd-limits"><span class="header-section-number">8.9</span> Limits and good practice</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">8.10</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">8.11</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">8.12</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">8.13</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">8.13.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">8.13.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">8.13.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-3.html">Unit 3: Vector, raster, and cost distance analysis</a></li><li class="breadcrumb-item"><a href="../chapters/cost-distance.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 23 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cost-distance" data-term="cost distance">cost distance</span> differs from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">Euclidean distance</span>, and build a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surface</span> from land cover, slope, roads, and barriers.</li>
+<li>Describe how an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost surface</span> and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-back-direction-raster" data-term="back direction raster">back direction raster</span> are computed, and use Distance Accumulation and Optimal Path As Line to find a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost path</span>.</li>
+<li>Map a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-least-cost-corridor" data-term="least-cost corridor">least-cost corridor</span> with the Corridor tool, and explain why a band of good options is often more useful than one best path.</li>
+<li>Explain <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-anisotropic" data-term="anisotropic">anisotropic cost</span>, and model it with vertical and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-horizontal-factor" data-term="horizontal factor">horizontal factors</span> such as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-hiking-function" data-term="Tobler’s hiking function">Tobler’s hiking function</span>.</li>
+<li>Assign every place to its cheapest source with Distance Allocation, and apply cost distance to wildlife corridors, routing, travel time, and movement in the past, testing how much the answer depends on the costs.</li>
+</ol>
+</div>
+</div>
+<p>Suppose a land trust in Orange County protects two forests about ten kilometers apart. Between them lie pastures, a growing subdivision, a creek with a wide floodplain, and Interstate 40. Wildlife biologists want to know which way a bobcat or a box turtle would most likely move from one forest to the other, and which parcels the trust should try to protect so that the animals still can. The county’s parks staff have a related question: where could a greenway trail connect the two forests, cheaply and with gentle grades, and where could it get under the interstate?</p>
+<p>A ruler answers neither question. The straight line between the forests runs through houses and across six lanes of traffic. What the biologists and the planners need is a distance that counts how hard it is to cross each place, not only how far it is. That is <strong>cost distance</strong>. This chapter builds on the reclassification and weighted overlay of Chapter 7 to make cost surfaces, then shows how ArcGIS Pro turns a cost surface into accumulated costs, least-cost paths, corridors, and allocations, and where those results can mislead.</p>
+<section id="sec-cd-euclid-cost" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-cd-euclid-cost"><span class="header-section-number">8.1</span> Euclidean distance and cost distance</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">Euclidean distance</span></strong> is straight-line distance on a flat map. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> of Euclidean distance gives each cell its distance to the nearest <strong>source</strong>, the cells or features you measure from, such as a park, a stream, or a clinic. It is the right measure for questions such as how far a house is from a highway for noise, and a fair stand-in for travel across open, even ground.</p>
+<p>Movement is rarely that easy. A hiker climbs slowly, a bear avoids towns, a pipeline costs more to build through a wetland, and nobody walks across a reservoir. <strong><span class="glossary-term" aria-describedby="gloss-cost-distance" data-term="cost distance">Cost distance</span></strong> replaces distance with the <strong><span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost</span></strong> of getting somewhere: at each step, the distance traveled is multiplied by how costly the ground is to cross. The cheapest way to reach a cell may bend far from a straight line.</p>
+<p>Cost distance needs two inputs: the sources, and a <strong><span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surface</span></strong>, also called a <strong>friction surface</strong> or (in ecology) a <strong>resistance surface</strong>. Each cell of a cost surface holds the cost of crossing one unit of distance through it, in real units such as minutes or dollars per meter, or on a relative scale such as 1 (easy) to 10 (hard). In Tomlin’s terms from Chapter 7, cost distance is a global operation: a cell’s result can depend on every cell between it and the source.</p>
+<p><a href="#fig-cd-accumulated" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> shows the difference on a made-up landscape. From point A, Euclidean distance spreads in perfect circles. Accumulated cost spreads quickly along a road and across open fields, slowly through steep forest and development, and not at all across the river except at the bridge. The straight line from A to B is 5.3 km, but it crosses the river where there is no bridge. The <span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost path</span> is 7.6 km, 1.42 times as long, because it goes around costly ground and uses the road and bridge for about 29% of its length.</p>
+<div id="fig-cd-accumulated" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square maps side by side, each with a blue river winding from top to bottom a little right of center, a dark road running from left to right across the lower third and crossing the river on a bridge, and two red points: A near the upper left and B near the right edge, lower than A. The left map, the cost surface, is mostly pale yellow and orange with scattered purple patches of high cost, the largest just east of A and in the middle of the map. The middle map, Euclidean distance from A, shades from white at A to dark blue at the far corners in perfect circles that ignore the river, and a dashed red straight line runs from A to B across the river. The right map, accumulated cost from A, shades from white near A through green to dark green and navy east of the river, with wavy contour lines that bunch up at the river. A solid red least-cost path leaves A to the southeast, runs down the west side of the river to the road, crosses on the bridge, follows the road east, and turns north to B, well south of the dashed straight line.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-accumulated-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/cost-distance/accumulated-cost.png" class="img-fluid figure-img" alt="Three square maps side by side, each with a blue river winding from top to bottom a little right of center, a dark road running from left to right across the lower third and crossing the river on a bridge, and two red points: A near the upper left and B near the right edge, lower than A. The left map, the cost surface, is mostly pale yellow and orange with scattered purple patches of high cost, the largest just east of A and in the middle of the map. The middle map, Euclidean distance from A, shades from white at A to dark blue at the far corners in perfect circles that ignore the river, and a dashed red straight line runs from A to B across the river. The right map, accumulated cost from A, shades from white near A through green to dark green and navy east of the river, with wavy contour lines that bunch up at the river. A solid red least-cost path leaves A to the southeast, runs down the west side of the river to the road, crosses on the bridge, follows the road east, and turns north to B, well south of the dashed straight line.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-accumulated-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: Euclidean distance and cost distance on a made-up landscape of 50 m cells. Left: the cost surface, which rises with slope and is higher in forest and development; the road is cheap, and the river is a barrier except at the bridge. Middle: straight-line distance from A, with the straight line to B. Right: accumulated cost from A, with contours of equal cost, and the least-cost path to B, which detours south to the bridge.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-cd-cost-surface" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-cd-cost-surface"><span class="header-section-number">8.2</span> Building a cost surface</h2>
+<p>Most <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surfaces</span> are built the way Chapter 7 built a suitability surface, with the scale turned around: each cell says how hard it is to cross rather than how good it is. The usual ingredients are:</p>
+<ul>
+<li><strong>Land cover.</strong> Reclassify land cover classes into costs, such as 1 for a park lawn, 3 for forest, and 8 for dense development. The costs depend on who is moving: forest is cheap for a deer and costly for a pipeline crew (<a href="#tbl-cd-costs" class="quarto-xref">Table&nbsp;<span>8.1</span></a>).</li>
+<li><strong>Slope.</strong> Compute slope from a DEM (Chapter 9 explains how) and reclassify it, so that a 15% grade costs more than a 3% one. For a trail, slope is often the most important factor.</li>
+<li><strong>Roads.</strong> Roads can lower costs (a pipeline can follow a right of way, and a sidewalk is an easy walk) or raise them (a busy road is dangerous for a turtle to cross).</li>
+<li><strong>Barriers.</strong> Some places can’t be crossed at all: a reservoir, a fenced interstate, a cliff. Set them to <strong>NoData</strong> in the cost surface and the tools go around them, crossing only where you leave a gap, such as a bridge or an underpass.</li>
+</ul>
+<p>Standardize each factor to a common cost scale with <strong>Reclassify</strong>, add them with <strong>Weighted Sum</strong> or <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span> Calculator as in a weighted overlay, and then make the barriers NoData, for example with <strong>Set Null</strong>. A cost surface of <code>0.5 × land cover cost + 0.3 × slope cost + 0.2 × creek cost</code> says that land cover matters most, and the weights are as much a judgment as they were in Chapter 7.</p>
+<div id="tbl-cd-costs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: Illustrative costs for two purposes. A trail planner and a wildlife biologist give the same land very different costs, and wildlife resistances often span a much wider range. The numbers are judgments to be tested, not standards.
+</figcaption>
+<div aria-describedby="tbl-cd-costs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Land cover or feature</th>
+<th>Greenway trail cost</th>
+<th>Forest wildlife resistance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Park or developed open space</td>
+<td>1 to 2</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Grassland and pasture</td>
+<td>2 to 3</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>Forest</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Cropland</td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr class="odd">
+<td>Low-intensity development</td>
+<td>5</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Medium and high-intensity development</td>
+<td>8 to 10</td>
+<td>100</td>
+</tr>
+<tr class="odd">
+<td>Wetlands and floodplain forest</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Open water</td>
+<td>Barrier</td>
+<td>Barrier, or high for swimmers</td>
+</tr>
+<tr class="odd">
+<td>Interstate</td>
+<td>Barrier, except at underpasses</td>
+<td>Barrier, except at culverts and underpasses</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Three details matter more than they seem. First, <strong>the ratio between costs</strong> is what counts. A cost of 10 next to a cost of 1 says a traveler would go up to ten meters through the cheap land to avoid one meter of the costly land. Multiplying every cost by the same number doesn’t change the best path, but adding the same number to every cost does, because it makes length matter more than the differences between cells. Second, keep costs positive: use NoData for barriers and small positive numbers for easy ground. Third, <strong>thin barriers can leak</strong>. A fence drawn one cell wide on a diagonal leaves gaps between corner-touching cells that a path can slip through, so make barriers at least two cells wide.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A greenway cost surface gives dense development a cost of 10 and a park a cost of 1. Who should choose those numbers: the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> analyst, the parks staff, the people who would use the trail, or the people who live along it? How could you check whether the numbers describe how people actually choose routes?</p>
+</div>
+</div>
+</section>
+<section id="sec-cd-accumulation" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-cd-accumulation"><span class="header-section-number">8.3</span> Accumulated cost and back direction</h2>
+<p>To compute <span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost</span>, the tools treat the <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> as a network: every cell is a node, joined to its neighbors. The classic method uses the eight neighbors of each cell. The cost of a step from one cell to an edge neighbor is the cell size times the average of the two cells’ costs, and a step to a corner neighbor is longer by the square root of 2:</p>
+<p><span class="math display">\[
+a_{\text{edge}} = d \times \frac{c_1 + c_2}{2}, \qquad a_{\text{corner}} = \sqrt{2}\, d \times \frac{c_1 + c_2}{2}
+\]</span></p>
+<p>where <span class="math inline">\(d\)</span> is the cell size and <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> are the costs of the two cells. With 30 m cells, a step from a cell of cost 2 to an edge neighbor of cost 4 costs <span class="math inline">\(30 \times 3 = 90\)</span> units. From there, finding the cheapest total cost to every cell is the shortest-path problem of Chapter 13, solved with a version of <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-dijkstra-s-algorithm" data-term="Dijkstra’s algorithm">Dijkstra’s algorithm</span></strong> <span class="citation" data-cites="dijkstra1959">(Dijkstra 1959)</span>: start at the sources with a cost of zero, repeatedly settle the unsettled cell with the lowest total so far, and update its neighbors <span class="citation" data-cites="douglas1994">(Douglas 1994)</span>. The result is an <strong>accumulated cost surface</strong>, the least total cost from each cell to its nearest source.</p>
+<p>As it settles each cell, the tool can also record which neighbor the cheapest route came from. That is the <strong><span class="glossary-term" aria-describedby="gloss-back-direction-raster" data-term="back direction raster">back direction raster</span></strong> (a backlink raster in older tools). Follow the back directions from any cell and you trace its least-cost route back to the source. Accumulated cost tells you how much it costs to get somewhere; back direction tells you how.</p>
+<p>In ArcGIS Pro, the <strong>Distance Accumulation</strong> tool in the Spatial Analyst Distance toolset computes both: give it the sources (features or a raster) and a <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost raster</span>, and ask for the optional back direction raster. Leave the cost raster out and it returns <span class="glossary-term" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">straight-line distance</span>. Each source can also have its own characteristics, such as a starting cost, a maximum cost, a multiplier (a slower traveler), and whether travel goes away from or toward it. Distance can be measured on a plane or on the curved Earth (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span>). Unlike the older tools, Distance Accumulation is not limited to eight directions of travel, so its results show less of the octagon-shaped distortion that eight directions leave behind (<a href="#tbl-cd-tools" class="quarto-xref">Table&nbsp;<span>8.2</span></a>).</p>
+<div id="tbl-cd-tools" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cd-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.2: Distance tools in the ArcGIS Pro Spatial Analyst Distance toolset. The older tools still run and appear in older tutorials.
+</figcaption>
+<div aria-describedby="tbl-cd-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>What it makes</th>
+<th>Older tool it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Distance Accumulation</td>
+<td>Accumulated distance or cost from sources, with optional back direction, source direction, and source location rasters</td>
+<td>Euclidean Distance, <span class="glossary-term" aria-describedby="gloss-cost-distance" data-term="cost distance">Cost Distance</span>, Cost Back Link, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-path-distance" data-term="path distance">Path Distance</span></td>
+</tr>
+<tr class="even">
+<td>Distance Allocation</td>
+<td>The source each cell can reach most cheaply</td>
+<td>Euclidean Allocation, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cost-allocation" data-term="cost allocation">Cost Allocation</span>, Path Distance Allocation</td>
+</tr>
+<tr class="odd">
+<td>Optimal Path As Line</td>
+<td><span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">Least-cost paths</span> from destinations back to sources, as lines</td>
+<td>Cost Path As Polyline</td>
+</tr>
+<tr class="even">
+<td>Optimal Path As Raster</td>
+<td>The same paths as raster cells</td>
+<td>Cost Path</td>
+</tr>
+<tr class="odd">
+<td>Corridor</td>
+<td>The sum of two accumulated cost surfaces</td>
+<td>(same tool)</td>
+</tr>
+<tr class="even">
+<td>Optimal Region Connections</td>
+<td>A network of least-cost paths connecting many regions</td>
+<td>Cost Connectivity</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-cd-paths" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-cd-paths"><span class="header-section-number">8.4</span> Least-cost paths</h2>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost path</span></strong> is the route between a source and a destination with the lowest <span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost</span>. <strong>Optimal Path As Line</strong> finds it by starting at each destination and following the <span class="glossary-term" aria-describedby="gloss-back-direction-raster" data-term="back direction raster">back direction raster</span> to a source. It takes the destinations, the accumulated cost <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>, and the back direction raster, and you choose a path for every destination or only the single best one. The output lines carry each path’s accumulated cost.</p>
+<p>Two numbers describe a path. Its length divided by the <span class="glossary-term" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">straight-line distance</span> between its ends is a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-detour-index" data-term="detour index">detour index</span></strong>: 1.42 for the path in <a href="#fig-cd-accumulated" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>. Its accumulated cost lets you compare it with other routes, such as one a planner proposes, costed on the same surface.</p>
+<p>A least-cost path is a model result, not a discovery. It is only as good as the <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surface</span>, and it is exactly one cell wide, which suggests far more certainty than the costs deserve. A small change in one weight can move a path hundreds of meters where many routes cost nearly the same. That is why the next tool matters.</p>
+</section>
+<section id="sec-cd-corridors" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-cd-corridors"><span class="header-section-number">8.5</span> Least-cost corridors</h2>
+<p>Run Distance Accumulation twice, once from A and once from B, and add the two surfaces cell by cell. That is what the <strong>Corridor</strong> tool does. At every cell, the sum is the cost of the cheapest route from A to B that is forced to pass through that cell. Along the <span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost path</span>, the sum equals the path’s cost, the minimum of the whole <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span>. Off the path, it rises.</p>
+<p>A <strong><span class="glossary-term" aria-describedby="gloss-least-cost-corridor" data-term="least-cost corridor">least-cost corridor</span></strong> keeps the cells whose sum is within some margin of the minimum, such as 2%, 5%, or 10% (Raster Calculator does it in one line: keep cells where the corridor value is less than or equal to the minimum times 1.05). Instead of one best path, you get a band of good options (<a href="#fig-cd-corridor" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>). The corridor is wide where many routes cost about the same, as in the open land near A, and narrow where every good route has to squeeze through the same place, such as the bridge. Those pinch points are exactly where a land trust should protect land first, and where a trail planner has the least room to move.</p>
+<div id="fig-cd-corridor" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A square map over faint gray terrain shading, with the blue river running from top to bottom, the dark road crossing the lower third, and red points A in the upper left and B on the right. A band of color connects A and B. Dark green cells within 2 percent of the best route form a strip from A down to the road and a wide lens-shaped area from the road up to B. Light green cells from 2 to 5 percent and yellow cells from 5 to 10 percent widen the band, especially in a broad fan west of the least-cost path. The red least-cost path runs inside the darkest band. All three bands narrow sharply where the road crosses the river on the bridge, and the band follows the road just south of it.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-corridor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/cost-distance/corridor.png" class="img-fluid figure-img" alt="A square map over faint gray terrain shading, with the blue river running from top to bottom, the dark road crossing the lower third, and red points A in the upper left and B on the right. A band of color connects A and B. Dark green cells within 2 percent of the best route form a strip from A down to the road and a wide lens-shaped area from the road up to B. Light green cells from 2 to 5 percent and yellow cells from 5 to 10 percent widen the band, especially in a broad fan west of the least-cost path. The red least-cost path runs inside the darkest band. All three bands narrow sharply where the road crosses the river on the bridge, and the band follows the road just south of it.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-corridor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: A least-cost corridor from A to B on the landscape of <a href="#fig-cd-accumulated" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>. Each cell is shaded by how much more the best route through it costs than the least-cost path: within 2% (290 ha), 2 to 5% (726 ha in all), or 5 to 10% (1,122 ha in all). The corridor narrows to the bridge, the one place where every good route crosses the river.
+</figcaption>
+</figure>
+</div>
+<p>For wildlife, corridor width is a question in its own right. A path one cell wide is useless to an animal that avoids edges, and the conservation literature recommends choosing widths for the species that will use a corridor and checking them against what is known of their movement <span class="citation" data-cites="beier2008">(Beier et al. 2008)</span>. The free <strong>Linkage Mapper</strong> toolbox maps corridors between many core habitat areas this way, and the For graduate students box at the end of this chapter returns to it.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A least-cost path for a bobcat between two preserves crosses a subdivision through a 60 m strip of woods behind the houses. The 5% corridor around it is 2 km wide elsewhere but only 60 m wide there. If the land trust can afford to protect one parcel this year, which one should it be, and why does the path alone not tell you?</p>
+</div>
+</div>
+</section>
+<section id="sec-cd-anisotropic" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-cd-anisotropic"><span class="header-section-number">8.6</span> Direction matters: anisotropic cost</h2>
+<p>So far, crossing a cell has cost the same whichever way you go. That is <strong>isotropic</strong> cost. Many costs are <strong><span class="glossary-term" aria-describedby="gloss-anisotropic" data-term="anisotropic">anisotropic</span></strong>: they depend on the direction of travel. Walking uphill is slower than walking down, a boat goes faster with the current, and a fire spreads faster downwind. A <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surface</span> can’t say this, because it gives each cell one number.</p>
+<p>Distance Accumulation handles direction with two optional factors that multiply the cost of each step:</p>
+<ul>
+<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vertical-factor" data-term="vertical factor">vertical factor</span></strong> uses an elevation surface. For each step, the tool passes the slope of that step to a function you choose, such as linear (cost rises with uphill slope), symmetric (uphill and downhill both cost more), or binary (slopes steeper than a limit are impassable).</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-horizontal-factor" data-term="horizontal factor">horizontal factor</span></strong> uses a <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> of directions, such as the direction a wind blows or a current flows, and raises the cost of a step the more it goes against that direction.</li>
+</ul>
+<p>Given an elevation surface, the tool can also measure each step’s true three-dimensional length, so steep ground covers more distance than its map length. In older versions of ArcGIS these options belonged to a separate tool, <span class="glossary-term" aria-describedby="gloss-path-distance" data-term="path distance">Path Distance</span>, which is why anisotropic cost distance is often called <strong>path distance</strong>.</p>
+<p>The best known vertical factor is <strong><span class="glossary-term" aria-describedby="gloss-tobler-s-hiking-function" data-term="Tobler’s hiking function">Tobler’s hiking function</span></strong> <span class="citation" data-cites="tobler1993">(Tobler 1993)</span>, an equation for walking speed on a slope:</p>
+<p><span class="math display">\[
+W = 6\, e^{-3.5\,|S + 0.05|}
+\]</span></p>
+<p>where <span class="math inline">\(W\)</span> is the speed in kilometers per hour and <span class="math inline">\(S\)</span> is the slope as rise over run in the direction of travel (negative downhill). <a href="#fig-cd-tobler" class="quarto-xref">Figure&nbsp;<span>8.3</span></a> plots it. People walk fastest, 6 km/h, going slightly downhill, about 5 km/h on flat ground, and slower on steeper slopes either way: a kilometer at a 10% grade takes about 17 minutes uphill and 12 downhill. Distance Accumulation offers Tobler’s function as a vertical factor (as hiking time), which turns a DEM into walking time.</p>
+<div id="fig-cd-tobler" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two charts. The left chart is a line of walking speed in kilometers per hour against slope from minus 40 percent to plus 40 percent. The line is a peak, highest at 6 kilometers per hour at a 5 percent downhill, marked with a dashed red line and a label, and at 5.04 kilometers per hour on flat ground, also labeled. It falls off on both sides, to about 1.8 kilometers per hour at a 40 percent downhill and 1.2 at a 40 percent uphill. The right chart is grouped bars of minutes to walk 1 kilometer at grades of 0, 5, 10, 20, and 30 percent, orange for uphill and blue for downhill: 12 and 12 at 0 percent, 14 and 10 at 5, 17 and 12 at 10, 24 and 17 at 20, and 34 and 24 at 30.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-tobler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/cost-distance/tobler-hiking.png" class="img-fluid figure-img" alt="Two charts. The left chart is a line of walking speed in kilometers per hour against slope from minus 40 percent to plus 40 percent. The line is a peak, highest at 6 kilometers per hour at a 5 percent downhill, marked with a dashed red line and a label, and at 5.04 kilometers per hour on flat ground, also labeled. It falls off on both sides, to about 1.8 kilometers per hour at a 40 percent downhill and 1.2 at a 40 percent uphill. The right chart is grouped bars of minutes to walk 1 kilometer at grades of 0, 5, 10, 20, and 30 percent, orange for uphill and blue for downhill: 12 and 12 at 0 percent, 14 and 10 at 5, 17 and 12 at 10, 24 and 17 at 20, and 34 and 24 at 30.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-tobler-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: Tobler’s hiking function. Left: walking speed by slope in the direction of travel, fastest on a gentle downhill. Right: minutes to walk one kilometer at five grades, uphill and downhill. The same slope costs different amounts in the two directions, which is what anisotropic means.
+</figcaption>
+</figure>
+</div>
+<p>Anisotropic cost brings one more choice. With isotropic costs, the cost from A to B equals the cost from B to A; with a vertical factor, a route cheap downhill from a ridge may be expensive uphill to it. Set the source direction to match the question: a hike from a trailhead is travel away from the source, and a hike back to it is travel toward it.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Hikers have estimated walking time for well over a century. Naismith’s rule, from the Scottish mountaineer William Naismith in 1892, says to allow an hour for every three miles, plus an hour for every 2,000 feet of climb. A century later, Waldo Tobler, the same geographer as the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">First Law of Geography</span>, wrote down his hiking function, which adds what Naismith’s rule leaves out: going downhill is not free, and steep descents are slow.</p>
+</div>
+</div>
+</section>
+<section id="sec-cd-allocation" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-cd-allocation"><span class="header-section-number">8.7</span> Cost allocation</h2>
+<p>With more than one source, <span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost</span> is the cost to the cheapest source. <strong>Distance Allocation</strong> maps which source that is: each cell gets the identity of the source it can reach at least cost, dividing the land into <strong><span class="glossary-term" aria-describedby="gloss-cost-allocation" data-term="cost allocation">cost allocation</span></strong> zones. With no <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost raster</span>, the zones are straight-line ones, the <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">raster</span> version of Thiessen (Voronoi) polygons.</p>
+<p><a href="#fig-cd-allocation" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> compares the two for three ranger stations. In straight-line terms, station 1 serves some land across the river. In cost terms, that land belongs to station 3, because station 1 would have to go around by the bridge. Station 2, near the bridge, gains a large area to the southeast. In all, 13% of the cells change hands.</p>
+<div id="fig-cd-allocation" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two square maps with the same blue river from top to bottom, the dark road across the lower third, and three red crosses for stations: 1 in the upper left, 2 in the lower left near the road, and 3 on the right. In the left map, Euclidean allocation, three colored zones meet along straight lines: green for station 1 in the upper left, yellow for station 2 across the lower left and a wedge in the lower middle, and light blue for station 3 covering the right side; the boundary between 1 and 3 runs just east of the river at the top. In the right map, cost allocation, the boundary between 1 and 3 follows the river, a gray-shaded sliver east of the river at the top moves to station 3, the yellow zone of station 2 grows north into what was station 1's land and extends across the bridge into a large shaded area in the lower right, and its boundaries are irregular.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cd-allocation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/cost-distance/allocation.png" class="img-fluid figure-img" alt="Two square maps with the same blue river from top to bottom, the dark road across the lower third, and three red crosses for stations: 1 in the upper left, 2 in the lower left near the road, and 3 on the right. In the left map, Euclidean allocation, three colored zones meet along straight lines: green for station 1 in the upper left, yellow for station 2 across the lower left and a wedge in the lower middle, and light blue for station 3 covering the right side; the boundary between 1 and 3 runs just east of the river at the top. In the right map, cost allocation, the boundary between 1 and 3 follows the river, a gray-shaded sliver east of the river at the top moves to station 3, the yellow zone of station 2 grows north into what was station 1's land and extends across the bridge into a large shaded area in the lower right, and its boundaries are irregular.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cd-allocation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: Allocation of a made-up landscape to three ranger stations: by <span class="glossary-term" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">straight-line distance</span> (left) and by accumulated cost on the cost surface of <a href="#fig-cd-accumulated" class="quarto-xref">Figure&nbsp;<span>8.1</span></a> (right). Shading on the right marks cells that are allocated differently. The river and the bridge redraw the zones.
+</figcaption>
+</figure>
+</div>
+<p>Allocation answers questions such as which fire station can reach each part of a county first, or which habitat patch an animal most likely came from. When the cost surface is in minutes per meter, accumulated cost to the nearest facility is a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-travel-time-surface" data-term="travel time surface">travel time surface</span></strong>. Global maps of travel time to cities are made this way: roads get their speeds, open land gets walking speeds, and barriers get NoData <span class="citation" data-cites="weiss2018">(<span class="nocase">Weiss et al.</span> 2018)</span>. Unlike the network analysis of Chapter 13, a raster travel time surface counts the trip from a home to the nearest road, which matters where roads are few. It is less precise about the roads themselves, since one-way streets, turns, and the difference between crossing a highway and driving on it are hard to capture in cells.</p>
+</section>
+<section id="sec-cd-applications" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-cd-applications"><span class="header-section-number">8.8</span> Applications</h2>
+<p><span class="glossary-term" aria-describedby="gloss-cost-distance" data-term="cost distance">Cost distance</span> appears wherever something moves across land rather than along a network:</p>
+<ul>
+<li><strong>Wildlife corridors and habitat connectivity.</strong> Biologists turn habitat maps into <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">resistance surfaces</span> and map <span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost paths</span> and corridors between protected areas <span class="citation" data-cites="adriaensen2003">(Adriaensen et al. 2003)</span>. The resistances are the weak point: they often come from expert opinion, and a review of how they are estimated urged checking them against movement data such as GPS telemetry or genetic differences between populations <span class="citation" data-cites="zeller2012">(Zeller et al. 2012)</span>. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-circuit-theory" data-term="circuit theory">Circuit theory</span></strong> complements least-cost paths by treating the landscape as an electrical circuit and showing where movement is likely to flow along many routes at once <span class="citation" data-cites="mcrae2008">(McRae et al. 2008)</span>.</li>
+<li><strong>Trail, road, and pipeline routing.</strong> A trail planner weighs grade, land cover, ownership, and crossings. A pipeline or transmission line engineer uses real costs in dollars per meter for construction, wetland permits, and land. Grades cost roads and canals differently in each direction, which has led to direction-dependent least-cost methods for them <span class="citation" data-cites="collischonn2000">(Collischonn and Pilar 2000)</span>.</li>
+<li><strong>Travel time to services.</strong> A cost surface of minutes per meter gives travel time to the nearest hospital, school, or market, including the part of the trip off the road network <span class="citation" data-cites="weiss2018">(<span class="nocase">Weiss et al.</span> 2018)</span>.</li>
+<li><strong>Archaeological movement models.</strong> Archaeologists use Tobler’s function and other <span class="glossary-term" aria-describedby="gloss-vertical-factor" data-term="vertical factor">vertical factors</span> to model how people walked between sites, then test the paths against known trails, roads, and finds <span class="citation" data-cites="conolly2006">(Conolly and Lake 2006)</span>.</li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Colonial-era maps and later roads trace an old trading path through the North Carolina Piedmont near present-day Hillsborough. If a least-cost path built with <span class="glossary-term" aria-describedby="gloss-tobler-s-hiking-function" data-term="Tobler’s hiking function">Tobler’s hiking function</span> followed it closely, what would that tell you about why the path ran where it did? What if it didn’t?</p>
+</div>
+</div>
+</section>
+<section id="sec-cd-limits" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="sec-cd-limits"><span class="header-section-number">8.9</span> Limits and good practice</h2>
+<p><span class="glossary-term" aria-describedby="gloss-cost-distance" data-term="cost distance">Cost distance</span> results look precise, and they rest on choices:</p>
+<ul>
+<li><strong>The costs are judgments.</strong> Every cost and weight is a claim about how something moves. Write down where each came from, and test the result with a <strong>sensitivity analysis</strong>, as in Chapter 7: change the weights, rerun the path, and report how much the route moves and how much the original route would cost under the new weights.</li>
+<li><strong>Report corridors, not only lines.</strong> A corridor at a stated margin shows the options and the pinch points. A single path hides them.</li>
+<li><strong>Cell size and edges.</strong> Coarse cells blur narrow features such as an underpass or a stream buffer, and a study area that is too small can cut off routes that leave it and come back. Choose cells small enough for the narrowest feature that matters, and extend the analysis area beyond the sources.</li>
+<li><strong>Validate.</strong> Compare paths with GPS tracks of hikers, telemetry of animals, roadkill locations, or historic routes where you have them. A model that has never been checked is a hypothesis.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level2" data-number="8.10">
+<h2 data-number="8.10" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">8.10</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Each cell of a cost surface holds: <select class="webex-select"><option value="blank"></option><option value="answer">The cost of crossing one unit of distance through that cell</option><option value="">The straight-line distance to the nearest source</option><option value="">The total cost of reaching the cell from the source</option><option value="">The direction to the source</option></select></p></li>
+<li><p>In a cost raster, a cell with NoData acts as: <select class="webex-select"><option value="blank"></option><option value="">A free cell with no cost</option><option value="answer">A barrier that paths go around</option><option value="">A source</option><option value="">A destination</option></select></p></li>
+<li><p>With 30 m cells, what does a step to an edge neighbor cost when the two cells have costs of 2 and 4? <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;90&quot;]"></p></li>
+<li><p>The back direction raster records, for each cell: <select class="webex-select"><option value="blank"></option><option value="">Its accumulated cost</option><option value="">The slope of the ground</option><option value="answer">Which neighbor the least-cost route back to the source goes through</option><option value="">The aspect of the terrain</option></select></p></li>
+<li><p>A cell’s value in the output of the Corridor tool is: <select class="webex-select"><option value="blank"></option><option value="">Its cost in the cost surface</option><option value="answer">The cost of the best route from A to B forced to pass through it</option><option value="">Its distance from the least-cost path</option><option value="">1 if it is in the corridor and 0 if not</option></select></p></li>
+<li><p>Cost is anisotropic when it: <select class="webex-select"><option value="blank"></option><option value="">Is the same in every direction</option><option value="">Is measured in dollars</option><option value="answer">Depends on the direction of travel, such as uphill or downhill</option><option value="">Has no barriers</option></select></p></li>
+<li><p>Distance Allocation assigns each cell to: <select class="webex-select"><option value="blank"></option><option value="">The nearest source in a straight line, always</option><option value="answer">The source it can reach at the least accumulated cost</option><option value="">The largest source</option><option value="">The source with the lowest cost cell</option></select></p></li>
+<li><p>If you multiply every cost in a cost surface by 3, the least-cost path: <select class="webex-select"><option value="blank"></option><option value="answer">Stays the same, and its accumulated cost triples</option><option value="">Becomes three times as long</option><option value="">Moves toward the cheapest land</option><option value="">Becomes a straight line</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 3
+</button>
+<p>A step to an edge neighbor costs the cell size times the average of the two cells’ costs.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="8.11">
+<h2 data-number="8.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.11</span> Summary</h2>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">Euclidean distance</span></strong> measures a straight line. <strong><span class="glossary-term" aria-describedby="gloss-cost-distance" data-term="cost distance">Cost distance</span></strong> accumulates the cost of crossing each cell, from a <strong><span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surface</span></strong> (friction or resistance surface) built by reclassifying and weighting land cover, slope, and roads, with <strong>barriers</strong> set to NoData.</li>
+<li><strong>Distance Accumulation</strong> computes an <strong><span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost surface</span></strong> with a version of <span class="glossary-term" aria-describedby="gloss-dijkstra-s-algorithm" data-term="Dijkstra’s algorithm">Dijkstra’s algorithm</span>, and a <strong><span class="glossary-term" aria-describedby="gloss-back-direction-raster" data-term="back direction raster">back direction raster</span></strong> that records the route back to the source.</li>
+<li><strong>Optimal Path As Line</strong> traces a <strong><span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost path</span></strong>. Its length over the straight-line distance is a <strong><span class="glossary-term" aria-describedby="gloss-detour-index" data-term="detour index">detour index</span></strong>.</li>
+<li>The <strong>Corridor</strong> tool adds the accumulated costs from two ends. A <strong><span class="glossary-term" aria-describedby="gloss-least-cost-corridor" data-term="least-cost corridor">least-cost corridor</span></strong> within a margin of the best cost shows a band of good options and its pinch points.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-anisotropic" data-term="anisotropic">Anisotropic</span></strong> costs depend on direction. <strong><span class="glossary-term" aria-describedby="gloss-vertical-factor" data-term="vertical factor">Vertical factors</span></strong>, such as <strong><span class="glossary-term" aria-describedby="gloss-tobler-s-hiking-function" data-term="Tobler’s hiking function">Tobler’s hiking function</span></strong>, and <strong><span class="glossary-term" aria-describedby="gloss-horizontal-factor" data-term="horizontal factor">horizontal factors</span></strong>, such as wind or current, make up <strong><span class="glossary-term" aria-describedby="gloss-path-distance" data-term="path distance">path distance</span></strong>.</li>
+<li><strong>Distance Allocation</strong> assigns each cell to its cheapest source, and a cost surface in minutes per meter gives a <strong><span class="glossary-term" aria-describedby="gloss-travel-time-surface" data-term="travel time surface">travel time surface</span></strong>.</li>
+<li>Costs are judgments: test them with sensitivity analysis and check paths against real movement.</li>
+</ul>
+<p>Go back to the land trust. How would you build one cost surface for the bobcat and another for the greenway, which parcels would a corridor map point to first, and what would you tell the trust about how sure you are?</p>
+</section>
+<section id="exercises" class="level2" data-number="8.12">
+<h2 data-number="8.12" class="anchored" data-anchor-id="exercises"><span class="header-section-number">8.12</span> Exercises</h2>
+<ol type="1">
+<li><strong><span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">Accumulated cost</span> by hand.</strong> On a 3 × 3 grid of 10 m cells with costs (top row) 1, 1, 4; (middle) 2, 5, 1; (bottom) 3, 1, 1, and a source in the top left cell, compute the accumulated cost of every cell with eight neighbors, and draw the <span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost path</span> to the bottom right cell.</li>
+<li><strong>Straight line or least cost.</strong> For two places in the Triangle, compute the <span class="glossary-term" aria-describedby="gloss-euclidean-distance" data-term="Euclidean distance">Euclidean distance</span> and the length of a least-cost path on a <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surface</span> you build from land cover and slope. What is the <span class="glossary-term" aria-describedby="gloss-detour-index" data-term="detour index">detour index</span>, and what causes most of the detour?</li>
+<li><strong>Add a constant.</strong> Rebuild a cost surface with 5 added to every cell. Does the least-cost path change? Explain with the idea of the ratio between costs.</li>
+<li><strong>How wide is a corridor?</strong> For the same two places, map corridors within 2%, 5%, and 10% of the best cost. Report the area of each, and find the narrowest place in the 5% corridor.</li>
+<li><strong>Uphill and downhill.</strong> Using <span class="glossary-term" aria-describedby="gloss-tobler-s-hiking-function" data-term="Tobler’s hiking function">Tobler’s hiking function</span>, how many minutes does a 2 km trail at a steady 10% grade take to walk up, and to walk down?</li>
+<li><strong>Stations and rivers.</strong> For three fire stations or ranger stations in a county, compare Euclidean allocation with <span class="glossary-term" aria-describedby="gloss-cost-allocation" data-term="cost allocation">cost allocation</span> on a <span class="glossary-term" aria-describedby="gloss-travel-time-surface" data-term="travel time surface">travel time surface</span>. Which areas change station, and why?</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Many patches.</strong> Use <strong>Optimal Region Connections</strong> to connect several protected areas in North Carolina, such as state parks and game lands in the Piedmont, with least-cost paths, and compare the result with the corridors that the <strong>Linkage Mapper</strong> toolbox maps between the same areas. How do a network of single paths and a set of normalized corridors differ, and which would you give a land trust?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-vertical-factor" data-term="vertical factor">Vertical factors</span>.</strong> In a mountain area, such as a stretch of the Blue Ridge, compute walking time from a trailhead with Distance Accumulation using the hiking time (Tobler) vertical factor, then with a linear and a symmetric vertical factor. Compare the least-cost paths with an existing trail. Which factor fits best, and how would you decide on a direction of travel?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span> or network.</strong> For a rural county, compute travel time to the nearest hospital two ways: a raster travel time surface with road speeds and off-road walking, and a network analysis from Chapter 13. Map the difference, and explain where and why the two disagree.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="8.13">
+<h2 data-number="8.13" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">8.13</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="8.13.1">
+<h3 data-number="8.13.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">8.13.1</span> Books and papers</h3>
+<ul>
+<li>David Douglas on <span class="glossary-term" aria-describedby="gloss-least-cost-path" data-term="least-cost path">least-cost paths</span> from <span class="glossary-term" aria-describedby="gloss-accumulated-cost-surface" data-term="accumulated cost surface">accumulated cost surfaces</span> <span class="citation" data-cites="douglas1994">(1994)</span>, and Edsger Dijkstra’s shortest-path paper <span class="citation" data-cites="dijkstra1959">(1959)</span>.</li>
+<li>Frank Adriaensen and colleagues on least-cost modeling as a model of landscape connectivity <span class="citation" data-cites="adriaensen2003">(2003)</span>, and Katherine Zeller, Kevin McGarigal, and Andrew Whiteley’s review of how resistance is estimated <span class="citation" data-cites="zeller2012">(2012)</span>.</li>
+<li>Paul Beier, Daniel Majka, and Wayne Spencer on the choices in designing wildlife linkages <span class="citation" data-cites="beier2008">(2008)</span>, and Brad McRae and colleagues on <span class="glossary-term" aria-describedby="gloss-circuit-theory" data-term="circuit theory">circuit theory</span> <span class="citation" data-cites="mcrae2008">(2008)</span>.</li>
+<li>Waldo Tobler’s report that introduced the hiking function <span class="citation" data-cites="tobler1993">(1993)</span>, and James Conolly and Mark Lake’s book on <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> in archaeology <span class="citation" data-cites="conolly2006">(2006)</span>.</li>
+<li>Walter Collischonn and Jorge Pilar on direction-dependent least-cost paths for roads and canals <span class="citation" data-cites="collischonn2000">(2000)</span>, and Daniel Weiss and colleagues’ global map of travel time to cities <span class="citation" data-cites="weiss2018">(2018)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="8.13.2">
+<h3 data-number="8.13.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">8.13.2</span> Online resources</h3>
+<ul>
+<li>The Linkage Mapper website, from the Circuitscape project, with the toolbox, its user guide, and examples of mapped wildlife linkages.</li>
+<li>The Multi-Resolution Land Characteristics Consortium’s National Land Cover Database, and the USGS 3D Elevation Program, the usual sources of land cover and elevation for <span class="glossary-term" aria-describedby="gloss-cost-surface" data-term="cost surface">cost surfaces</span> in the United States.</li>
+<li>The global travel time maps from Weiss and colleagues, distributed by the Malaria Atlas Project.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="8.13.3">
+<h3 data-number="8.13.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">8.13.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“An overview of the Distance toolset”, “Distance Accumulation”, “Distance Allocation”, “Optimal Path As Line”, “Optimal Path As <span class="glossary-term" aria-describedby="gloss-raster" data-term="raster">Raster</span>”, “Corridor”, and “Optimal Region Connections” in the ArcGIS Pro help, including the pages on the source characteristics and the vertical and <span class="glossary-term" aria-describedby="gloss-horizontal-factor" data-term="horizontal factor">horizontal factors</span> of Distance Accumulation.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-cost-distance">The accumulated cost of reaching a place, adding up distance times the
+cost of the ground crossed, instead of straight-line distance.</span>
+<span id="gloss-euclidean-distance">Straight-line distance on a flat map. A Euclidean distance raster gives
+each cell its distance to the nearest source.</span>
+<span id="gloss-cost-surface">A raster in which each cell holds the cost of crossing one unit of
+distance through it, in units such as minutes per meter or on a relative
+scale. NoData cells are barriers.</span>
+<span id="gloss-accumulated-cost-surface">A raster giving the least total cost from each cell to its nearest
+source across a cost surface, as made by Distance Accumulation.</span>
+<span id="gloss-back-direction-raster">A raster recording, for each cell, which neighbor the least-cost route
+back to the source goes through. Following it traces a least-cost path.</span>
+<span id="gloss-least-cost-path">The route between a source and a destination with the lowest accumulated
+cost across a cost surface.</span>
+<span id="gloss-least-cost-corridor">The cells through which the best route between two places costs no more
+than a set margin, such as 5%, above the least-cost path: a band of good
+options rather than one line.</span>
+<span id="gloss-anisotropic">Depending on direction. Anisotropic cost differs with the direction of
+travel, as when walking uphill is slower than walking down.</span>
+<span id="gloss-horizontal-factor">In cost distance, a function of the angle between the direction of
+travel and a direction raster, such as wind or current, that raises the
+cost of moving against it.</span>
+<span id="gloss-tobler-s-hiking-function">An equation for walking speed on a slope, 6 e^(-3.5 |S + 0.05|) km/h,
+fastest on a gentle downhill (Tobler, 1993).</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-dijkstra-s-algorithm">A shortest-path method that repeatedly settles the unvisited node with
+the lowest total cost so far and updates its neighbors, until it reaches
+the destination or has settled every node.</span>
+<span id="gloss-geodesic-distance">The shortest distance between two points on the ellipsoid. It does not
+depend on any map projection.</span>
+<span id="gloss-path-distance">Anisotropic cost distance that can include surface distance and vertical
+and horizontal factors; named for the older ArcGIS Path Distance tool.</span>
+<span id="gloss-cost-allocation">Assigning each cell to the source it can reach at the least accumulated
+cost, dividing the land into zones for each source.</span>
+<span id="gloss-detour-index">A path’s length divided by the straight-line distance between its ends.</span>
+<span id="gloss-vertical-factor">In cost distance, a function of the slope of each step that raises or
+lowers its cost, so that uphill and downhill can cost different amounts.</span>
+<span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
+related than distant things” (Tobler, 1970).</span>
+<span id="gloss-travel-time-surface">An accumulated cost surface built from costs in units of time, such as
+minutes per meter, giving the travel time to the nearest source.</span>
+<span id="gloss-circuit-theory">A model of landscape connectivity that treats the landscape as an
+electrical circuit to show where movement is likely to flow along many
+routes at once.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/raster-analysis.html" class="pagination-link" aria-label="Raster Analysis and Map Algebra">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../units/unit-4.html" class="pagination-link" aria-label="Unit 4: Surfaces: terrain, 3D, and interpolation">
+        <span class="nav-page-text">Unit 4: Surfaces: terrain, 3D, and interpolation</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

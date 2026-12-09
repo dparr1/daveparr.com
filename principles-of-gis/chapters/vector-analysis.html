@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Vector Analysis – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/raster-analysis.html" rel="next">
+<link href="../units/unit-3.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-3.html">Unit 3: Vector, raster, and cost distance analysis</a></li><li class="breadcrumb-item"><a href="../chapters/vector-analysis.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-va-overlay" id="toc-sec-va-overlay" class="nav-link active" data-scroll-target="#sec-va-overlay"><span class="header-section-number">6.1</span> Overlay as set logic</a></li>
+  <li><a href="#sec-va-slivers" id="toc-sec-va-slivers" class="nav-link" data-scroll-target="#sec-va-slivers"><span class="header-section-number">6.2</span> Slivers and tolerance</a></li>
+  <li><a href="#sec-va-spatial-join" id="toc-sec-va-spatial-join" class="nav-link" data-scroll-target="#sec-va-spatial-join"><span class="header-section-number">6.3</span> Spatial joins and attribute transfer</a></li>
+  <li><a href="#sec-va-areal-interpolation" id="toc-sec-va-areal-interpolation" class="nav-link" data-scroll-target="#sec-va-areal-interpolation"><span class="header-section-number">6.4</span> Areal interpolation and misaligned boundaries</a>
+  <ul class="collapse">
+  <li><a href="#extensive-and-intensive-variables" id="toc-extensive-and-intensive-variables" class="nav-link" data-scroll-target="#extensive-and-intensive-variables"><span class="header-section-number">6.4.1</span> Extensive and intensive variables</a></li>
+  <li><a href="#areal-weighting" id="toc-areal-weighting" class="nav-link" data-scroll-target="#areal-weighting"><span class="header-section-number">6.4.2</span> Areal weighting</a></li>
+  <li><a href="#the-assumption-and-dasymetric-mapping" id="toc-the-assumption-and-dasymetric-mapping" class="nav-link" data-scroll-target="#the-assumption-and-dasymetric-mapping"><span class="header-section-number">6.4.3</span> The assumption, and dasymetric mapping</a></li>
+  </ul></li>
+  <li><a href="#sec-va-proximity" id="toc-sec-va-proximity" class="nav-link" data-scroll-target="#sec-va-proximity"><span class="header-section-number">6.5</span> Proximity: buffers, Thiessen polygons, and near tables</a></li>
+  <li><a href="#sec-va-generalization" id="toc-sec-va-generalization" class="nav-link" data-scroll-target="#sec-va-generalization"><span class="header-section-number">6.6</span> Generalization and simplification</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">6.7</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.8</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">6.9</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">6.10</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">6.10.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">6.10.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">6.10.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-3.html">Unit 3: Vector, raster, and cost distance analysis</a></li><li class="breadcrumb-item"><a href="../chapters/vector-analysis.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 24 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain Intersect, Union, Identity, Erase, and Clip as set operations, and predict which pieces and which attributes each one keeps.</li>
+<li>Recognize <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sliver-polygon" data-term="sliver polygon">sliver polygons</span>, explain how separately digitized boundaries and XY tolerance create or remove them, and clean them up.</li>
+<li>Transfer attributes from one layer to another with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span>, choosing the match option and the merge rule.</li>
+<li>Estimate counts for zones that don’t line up with census units by <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-areal-weighting" data-term="areal weighting">areal weighting</span>, tell <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatially-extensive-variable" data-term="spatially extensive variable">spatially extensive</span> from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatially-intensive-variable" data-term="spatially intensive variable">intensive variables</span>, and explain how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-dasymetric-mapping" data-term="dasymetric mapping">dasymetric mapping</span> relaxes the method’s assumption.</li>
+<li>Answer proximity questions with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-buffer" data-term="buffer">buffers</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-near-table" data-term="near table">near tables</span>.</li>
+<li>Simplify lines and polygons with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-douglas-peucker-algorithm" data-term="Douglas-Peucker algorithm">Douglas-Peucker algorithm</span>, and describe what simplification does to length, area, and shared boundaries.</li>
+</ol>
+</div>
+</div>
+<p>Suppose a watershed group in Orange and Durham counties is planning a stormwater campaign. It wants to knock on doors in each of the small watersheds that drain to the Eno River, so it needs the number of households in each one. It also wants to build a demonstration rain garden on public land: close to a stream, out of the floodplain, big enough to be worth the work, and near a school, so classes can visit. The census counts households in tracts and block groups, whose boundaries mostly follow roads. Watersheds follow ridges. The two sets of lines cut across each other everywhere.</p>
+<p>Both questions are <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span> analysis</strong>: combining layers of points, lines, and polygons to make new ones. This chapter covers the core operations behind them. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay" data-term="overlay">Overlay</span></strong> combines polygons from two layers. A <strong>spatial join</strong> moves attributes between layers by location. <strong>Areal interpolation</strong> moves counts from one set of zones to another that doesn’t line up with it. <strong>Proximity</strong> tools measure what is near what. And <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-generalization" data-term="generalization">generalization</span></strong> decides how much detail a line needs to keep. You met most of the tools in GEOG 370. Here the questions are what each one assumes, and where its answer can quietly go wrong.</p>
+<section id="sec-va-overlay" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-va-overlay"><span class="header-section-number">6.1</span> Overlay as set logic</h2>
+<p>An <strong><span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">overlay</span></strong> combines the geometry of two layers to make a third. Every overlay tool cuts the inputs along each other’s boundaries and then keeps some of the pieces. Which pieces it keeps is a question of set logic, the same AND, OR, and NOT you use in a where clause (Chapter 4). <a href="#fig-va-overlay" class="quarto-xref">Figure&nbsp;<span>6.1</span></a> shows the main tools on one pair of inputs, a layer A with two polygons and a layer B with one, and <a href="#tbl-va-overlay" class="quarto-xref">Table&nbsp;<span>6.1</span></a> sums them up.</p>
+<div id="fig-va-overlay" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six small maps in two rows. The first shows the inputs: two blue rectangles side by side labeled A1 and A2, and a red circle B centered over their shared edge and sticking out above them. Intersect shows only the circle's part inside the rectangles, in green, split into A1 plus B and A2 plus B. Union shows both rectangles and the whole circle: the overlap in green labeled A1 plus B and A2 plus B, the rest of the rectangles in blue labeled A1 only and A2 only, and the part of the circle above the rectangles in yellow labeled B only. Identity shows the two rectangles with the overlap in green and the rest in blue, and the part of the circle outside them only as a dashed outline. Erase shows the two blue rectangles with a white circular hole where B was. Clip shows the overlap only, in blue, labeled A1 and A2, because it keeps A's attributes alone.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-va-overlay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/vector-analysis/overlay-logic.png" class="img-fluid figure-img" alt="Six small maps in two rows. The first shows the inputs: two blue rectangles side by side labeled A1 and A2, and a red circle B centered over their shared edge and sticking out above them. Intersect shows only the circle's part inside the rectangles, in green, split into A1 plus B and A2 plus B. Union shows both rectangles and the whole circle: the overlap in green labeled A1 plus B and A2 plus B, the rest of the rectangles in blue labeled A1 only and A2 only, and the part of the circle above the rectangles in yellow labeled B only. Identity shows the two rectangles with the overlap in green and the rest in blue, and the part of the circle outside them only as a dashed outline. Erase shows the two blue rectangles with a white circular hole where B was. Clip shows the overlap only, in blue, labeled A1 and A2, because it keeps A's attributes alone.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-va-overlay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: The main overlay tools applied to the same inputs: layer A with two polygons (A1 and A2) and layer B, a circle. Color shows whose attributes each output piece carries. Intersect keeps only the overlap, Union keeps everything, Identity keeps all of A, Erase removes B from A, and Clip keeps the overlap with A’s attributes only.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-va-overlay" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-va-overlay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: The main overlay tools in ArcGIS Pro, with input A and overlay layer B.
+</figcaption>
+<div aria-describedby="tbl-va-overlay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tool</th>
+<th>Logic</th>
+<th>Geometry kept</th>
+<th>Attributes in the output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intersect</td>
+<td>A AND B</td>
+<td>Only where both inputs overlap</td>
+<td>Both layers’ fields</td>
+</tr>
+<tr class="even">
+<td>Union</td>
+<td>A OR B</td>
+<td>Everything in either input, cut where they overlap</td>
+<td>Both layers’ fields, blank where a layer is absent</td>
+</tr>
+<tr class="odd">
+<td>Identity</td>
+<td>A, cut by B</td>
+<td>All of A; B only where it overlaps A</td>
+<td>Both layers’ fields, B’s blank outside B</td>
+</tr>
+<tr class="even">
+<td>Erase</td>
+<td>A NOT B</td>
+<td>The parts of A outside B</td>
+<td>A’s fields only</td>
+</tr>
+<tr class="odd">
+<td>Clip</td>
+<td>A, cut to B’s outline</td>
+<td>Only where both overlap</td>
+<td>A’s fields only</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two habits keep overlay results honest. First, <strong>predict the output before you run the tool</strong>: which pieces should exist, how many, and what attributes each should have. If Intersect returns more pieces than you expected, something in the inputs is off. Second, remember that <strong>output attributes are copies, not measurements</strong>. When Intersect cuts a tract in two, both pieces get the tract’s full population. The tool doesn’t divide anything; dividing counts is your job (<a href="#sec-va-areal-interpolation" class="quarto-xref"><span>Section 6.4</span></a>). Area and length fields in a geodatabase, <code>Shape_Area</code> and <code>Shape_Length</code>, are the exception: they are recomputed for every new piece.</p>
+<p>Clip and Intersect give the same shapes. Clip is for cutting data to a study area when you don’t want the study area’s fields; Intersect is for when the combination of attributes is the point (“which tract and which watershed is this piece in?”). Erase is the NOT, the natural tool for removing land that fails a rule, such as the floodplain from a set of candidate sites.</p>
+<p>ArcGIS Pro has two families of these tools: the classic ones in the Analysis toolbox’s Overlay toolset, and faster <strong>Pairwise</strong> versions (<strong>Pairwise Intersect</strong>, <strong>Pairwise Erase</strong>, <strong>Pairwise Clip</strong>) that run in parallel. Their outputs can differ in small ways, so use one family throughout a workflow. Some tools and options need a higher license level; each tool’s help page says which.</p>
+<p>Overlay is how <span class="glossary-term" aria-describedby="gloss-vector" data-term="vector">vector</span> <strong>site screening</strong> works. Each rule becomes a layer, and each layer is kept or removed: Intersect for “must be inside,” Erase for “must be outside.” The result is a <strong>Boolean overlay</strong>, in which land either passes every rule or fails. Chapter 7 does the same with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">rasters</span>, and adds weights for rules that are better or worse rather than yes or no.</p>
+</section>
+<section id="sec-va-slivers" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-va-slivers"><span class="header-section-number">6.2</span> Slivers and tolerance</h2>
+<p><span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">Overlay</span> is exact about geometry, and that causes a familiar problem. Suppose a census tract boundary follows a ridge road, and a watershed divide follows the same ridge. The two lines were digitized by different agencies at different times, so they wobble around each other by a meter or two. Every place where they cross makes a long, thin piece in the overlay: a <strong><span class="glossary-term" aria-describedby="gloss-sliver-polygon" data-term="sliver polygon">sliver polygon</span></strong>. A typical sliver is a few meters wide and hundreds of meters long, with almost no area.</p>
+<p>Slivers barely change totals, because their areas are tiny. They do damage elsewhere. They inflate feature counts, break joins that expect one row per zone, and pair zones that barely touch, such as a tract with a watershed it grazes. In a site screening, a sliver can pass every rule and appear as a “site” two meters wide.</p>
+<p>You can find slivers by their shape as well as their size. A useful measure is <strong>thinness</strong>, the ratio <span class="math inline">\(4\pi A / P^2\)</span> for area <span class="math inline">\(A\)</span> and perimeter <span class="math inline">\(P\)</span>, which is 1 for a circle and close to 0 for a sliver. In practice, select pieces that are both small and thin, and look at them before you delete anything.</p>
+<p>Three ways to deal with slivers, from best to worst:</p>
+<ol type="1">
+<li><strong>Fix the source.</strong> If two layers should share a boundary, make them share it: copy one layer’s line into the other, or build a topology with a rule such as Must Not Have Gaps and validate it (Chapter 3).</li>
+<li><strong>Snap during the overlay.</strong> Chapter 3 explained the <strong>XY tolerance</strong>, the distance within which ArcGIS Pro treats two coordinates as the same. The default is 1 millimeter. Overlay tools such as Intersect and Union have an XY Tolerance parameter (and there is an environment setting of the same name), and a larger tolerance makes vertices that are close together coincide, so slivers narrower than the tolerance disappear. <strong>Integrate</strong> does the same to a layer before an overlay. The price is that every boundary in the data may move by up to the tolerance, so a tolerance large enough to remove a 2 m sliver can also shift real boundaries by 2 m.</li>
+<li><strong>Clean up afterward.</strong> <strong>Eliminate</strong> merges selected polygons, such as slivers, into the neighbor with which they share the longest border or that has the largest area. <strong>Multipart To Singlepart</strong> splits multipart pieces first, so that each sliver is its own feature.</li>
+</ol>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A colleague sets the XY tolerance to 5 m to get rid of slivers between parcels and flood zones, then reports how many square meters of each parcel lie in the flood zone. Why should you be suspicious of the small numbers in that report?</p>
+</div>
+</div>
+</section>
+<section id="sec-va-spatial-join" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-va-spatial-join"><span class="header-section-number">6.3</span> Spatial joins and attribute transfer</h2>
+<p>An attribute join links two tables by a shared key, such as a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid" data-term="geoid">GEOID</span>. A <strong><span class="glossary-term" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> links two layers by location: each feature in the <strong>target</strong> layer gets the attributes of the <strong>join</strong> features that meet a spatial condition. Spatial joins answer questions such as “which watershed is each school in?”, “how many crashes fall in each block group?”, and “what is the nearest fire station to each home, and how far is it?”</p>
+<p>The <strong>Spatial Join</strong> tool in ArcGIS Pro has three choices that decide the answer:</p>
+<ul>
+<li><strong>Match option:</strong> the spatial condition (<a href="#tbl-va-join" class="quarto-xref">Table&nbsp;<span>6.2</span></a>).</li>
+<li><strong>Join operation:</strong> <em>one to one</em> writes one output row per target feature, and <em>one to many</em> writes one row for every matching pair. A school on a watershed boundary might match two watersheds. With one to one, it gets one of them, and with one to many, it appears twice.</li>
+<li><strong>Merge rules:</strong> with one to one, several join features can match one target, and each field’s merge rule in the field map decides what the target receives: the first value, the sum, the mean, the minimum or maximum, a count, or the values joined into one text string. Summing the population of the points that fall in a polygon is a merge rule.</li>
+</ul>
+<div id="tbl-va-join" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-va-join-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.2: Common match options in ArcGIS Pro’s Spatial Join tool.
+</figcaption>
+<div aria-describedby="tbl-va-join-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Match option</th>
+<th>A target matches a join feature when…</th>
+<th>Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intersect</td>
+<td>They touch or overlap at all</td>
+<td>Lines or points that cross zones</td>
+</tr>
+<tr class="even">
+<td>Within / Contains</td>
+<td>One lies entirely inside the other</td>
+<td>Points in polygons, small zones in large ones</td>
+</tr>
+<tr class="odd">
+<td>Have their center in</td>
+<td>The target’s center lies in the join feature</td>
+<td>Assigning polygons to zones, roughly</td>
+</tr>
+<tr class="even">
+<td>Largest overlap</td>
+<td>The join feature covers the largest share of the target</td>
+<td>Assigning a polygon that straddles zones to one of them</td>
+</tr>
+<tr class="odd">
+<td>Closest</td>
+<td>The join feature is nearest, optionally within a search radius</td>
+<td>Nearest facility, with a distance field</td>
+</tr>
+<tr class="even">
+<td>Within a distance</td>
+<td>They are within the search radius</td>
+<td>Everything near something</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The most common mistake is to trust a one to one join for polygons that straddle zones. With the Intersect match option, a parcel that crosses a watershed divide matches both watersheds, and a one to one join quietly keeps one of them. Largest overlap, or a one to many join followed by a look at the duplicates, makes the choice visible. A second mistake is to forget <strong>Keep All Target Features</strong>: if it’s off, targets with no match vanish from the output, and a count of “polygons with zero crashes” comes out as zero polygons.</p>
+<p>For counting points in polygons, <strong>Summarize Within</strong> is often simpler: it returns each polygon with a count and summary statistics of what falls inside it.</p>
+</section>
+<section id="sec-va-areal-interpolation" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-va-areal-interpolation"><span class="header-section-number">6.4</span> Areal interpolation and misaligned boundaries</h2>
+<p>The watershed group’s first question is about counts in zones that the census doesn’t use. This is the problem of <strong><span class="glossary-term" aria-describedby="gloss-areal-weighting" data-term="areal weighting">areal interpolation</span></strong>: estimating values for one set of zones, the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-target-zones" data-term="target zones">target zones</span></strong> (watersheds, school districts, flood zones, walk zones), from data published for another, the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-source-zones" data-term="source zones">source zones</span></strong> (tracts, block groups, counties) <span class="citation" data-cites="goodchild1980">(Goodchild and Lam 1980)</span>. It comes up whenever two agencies draw their own boundaries, which is nearly always. Chapter 4 introduced the simplest method, areal weighting, for one walk zone. This section treats it fully.</p>
+<section id="extensive-and-intensive-variables" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="extensive-and-intensive-variables"><span class="header-section-number">6.4.1</span> Extensive and intensive variables</h3>
+<p>Before you move a variable from one set of zones to another, decide which kind it is (<a href="#tbl-va-variables" class="quarto-xref">Table&nbsp;<span>6.3</span></a>).</p>
+<div id="tbl-va-variables" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-va-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.3: Extensive and <span class="glossary-term" aria-describedby="gloss-spatially-intensive-variable" data-term="spatially intensive variable">intensive variables</span>, and how each is interpolated.
+</figcaption>
+<div aria-describedby="tbl-va-variables-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Kind</th>
+<th>What it is</th>
+<th>Examples</th>
+<th>How to move it to a target zone</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="glossary-term" aria-describedby="gloss-spatially-extensive-variable" data-term="spatially extensive variable">Spatially extensive</span></td>
+<td>A count or total that grows with the size of the zone</td>
+<td>Population, households, children, housing units, acres of forest</td>
+<td>Split it in proportion to area (or a better weight), then add the pieces</td>
+</tr>
+<tr class="even">
+<td>Spatially intensive</td>
+<td>A rate, ratio, average, or median that doesn’t grow with the zone</td>
+<td>Median income, percent in poverty, population density, average house value</td>
+<td>Take a weighted mean of the source values, weighted by the estimated counts the rate refers to</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Splitting a median income by area makes no sense: half of a tract doesn’t have half the income. For an intensive variable, the target’s value is a weighted mean. A watershed’s median household income can be estimated as the mean of the tract medians, each weighted by the estimated households from that tract in the watershed. Strictly, a weighted mean of medians is not a median, so report it as an estimate. When you can, interpolate the counts behind a rate (people in poverty and people for whom poverty status is known) and compute the rate afterward.</p>
+</section>
+<section id="areal-weighting" class="level3" data-number="6.4.2">
+<h3 data-number="6.4.2" class="anchored" data-anchor-id="areal-weighting"><span class="header-section-number">6.4.2</span> Areal weighting</h3>
+<p><strong>Areal weighting</strong> splits each source zone’s count in proportion to the share of its area in each target zone:</p>
+<p><span class="math display">\[\hat{y}_t = \sum_s y_s \frac{A_{st}}{A_s},\]</span></p>
+<p>where <span class="math inline">\(y_s\)</span> is the count in source zone <span class="math inline">\(s\)</span>, <span class="math inline">\(A_s\)</span> is its area, and <span class="math inline">\(A_{st}\)</span> is the area of the piece of <span class="math inline">\(s\)</span> inside target zone <span class="math inline">\(t\)</span>. In ArcGIS Pro, the steps are:</p>
+<ol type="1">
+<li>Save each source zone’s area in a field, such as <code>SRC_AREA</code>, before the <span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">overlay</span>. The overlay will recompute <code>Shape_Area</code> for the pieces, which is what you want for <span class="math inline">\(A_{st}\)</span>, but the original area is lost unless you save it.</li>
+<li><strong>Intersect</strong> the source zones with the target zones.</li>
+<li>Add a field for the weight, <code>Shape_Area / SRC_AREA</code>, and multiply each count by it.</li>
+<li><strong>Summary Statistics</strong> with the target zone’s ID as the case field adds up the pieces.</li>
+</ol>
+<p>The <strong>Apportion Polygon</strong> tool does steps 2 to 4 in one run. It is worth using once you have done the steps by hand and know what it does.</p>
+<p>Areal weighting has a useful property: the pieces of each source zone add back up to its total, so no one is created or lost. Waldo Tobler called this the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-pycnophylactic-property" data-term="pycnophylactic property">pycnophylactic</span></strong> (mass-preserving) property, and built a smooth interpolation method around it <span class="citation" data-cites="tobler1979">(Tobler 1979)</span>. Check it every time: the sum of the estimates over all targets should equal the total population of the source zones they cover. If it doesn’t, some source zones were cut by the study area’s edge, or <span class="glossary-term" aria-describedby="gloss-sliver-polygon" data-term="sliver polygon">slivers</span> and gaps lost area.</p>
+</section>
+<section id="the-assumption-and-dasymetric-mapping" class="level3" data-number="6.4.3">
+<h3 data-number="6.4.3" class="anchored" data-anchor-id="the-assumption-and-dasymetric-mapping"><span class="header-section-number">6.4.3</span> The assumption, and dasymetric mapping</h3>
+<p>Areal weighting assumes that each count is <strong>spread evenly across each source zone</strong>. People never are. They live in neighborhoods and towns, not in forests, farm fields, and reservoirs. <a href="#fig-va-areal" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> shows what that does. The watershed takes a third of Tract 1’s area but almost none of its homes, so areal weighting gives it about 400 of Tract 1’s people, most of whom live outside it.</p>
+<div id="fig-va-areal" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two copies of the same map side by side. Three tall rectangles, Tracts 1 to 3, hold gray dots for simulated people, clustered in rectangular neighborhoods with a few scattered elsewhere. A green outline of a watershed with wavy sides covers the eastern third of Tract 1, all of Tract 2, and the western third of Tract 3. In the left map, the part of each tract inside the watershed is shaded green, and the labels read: Tract 1, 1,190 people, 35 percent of area inside, 416; Tract 2, 1,620 people, 100 percent, 1,620; Tract 3, 980 people, 34 percent, 331. The title gives an estimate of 2,366. In the right map, residential land is shaded light orange and the residential land inside the watershed darker orange. Tract 1's neighborhood lies almost entirely outside the watershed, so its label reads 3 percent of residential land inside, 39. Tract 2 is 100 percent, 1,620, and Tract 3 is 34 percent, 334. The title gives an estimate of 1,993. The legend says 2,028 simulated people actually live inside the watershed.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-va-areal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/vector-analysis/areal-weighting.png" class="img-fluid figure-img" alt="Two copies of the same map side by side. Three tall rectangles, Tracts 1 to 3, hold gray dots for simulated people, clustered in rectangular neighborhoods with a few scattered elsewhere. A green outline of a watershed with wavy sides covers the eastern third of Tract 1, all of Tract 2, and the western third of Tract 3. In the left map, the part of each tract inside the watershed is shaded green, and the labels read: Tract 1, 1,190 people, 35 percent of area inside, 416; Tract 2, 1,620 people, 100 percent, 1,620; Tract 3, 980 people, 34 percent, 331. The title gives an estimate of 2,366. In the right map, residential land is shaded light orange and the residential land inside the watershed darker orange. Tract 1's neighborhood lies almost entirely outside the watershed, so its label reads 3 percent of residential land inside, 39. Tract 2 is 100 percent, 1,620, and Tract 3 is 34 percent, 334. The title gives an estimate of 1,993. The legend says 2,028 simulated people actually live inside the watershed.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-va-areal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: Areal and dasymetric weighting on simulated tracts. Left: each tract’s population is split by the share of its area inside the watershed (green outline), giving 2,366 people. Right: each tract’s population is split by the share of its residential land inside the watershed, giving 1,993. The simulated people (gray dots) show that 2,028 actually live inside.
+</figcaption>
+</figure>
+</div>
+<p><strong><span class="glossary-term" aria-describedby="gloss-dasymetric-mapping" data-term="dasymetric mapping">Dasymetric mapping</span></strong> fixes this by spreading each count only over the land where it can be, such as residential land cover, residential parcels, or building footprints <span class="citation" data-cites="mennis2003 eicher2001">(Mennis 2003; Eicher and Brewer 2001)</span>. In the simplest, binary form, the weight is the share of a source zone’s residential land inside the target, not the share of its total area. In <a href="#fig-va-areal" class="quarto-xref">Figure&nbsp;<span>6.2</span></a> that cuts the error from about 17% to about 2%. Better ancillary data give better estimates, but every dasymetric layer has its own errors and its own date, which may not match the census.</p>
+<p>You don’t always have to estimate. The census publishes basic decennial counts for <strong>blocks</strong>, the smallest census units, which in towns are small enough that adding up the blocks inside a target zone gives a very good estimate. Blocks carry only those basic counts, though, so for income, poverty, and other survey variables you are back to tracts and block groups, and to areal interpolation.</p>
+<p>ArcGIS Online offers another route: <strong>Enrich Layer</strong> estimates demographic variables for any polygon from Esri’s own data and methods, and uses <strong>credits</strong> for every feature it enriches. It is convenient, but you can’t see or change its assumptions, so an interpolation you did yourself is easier to explain and check.</p>
+</section>
+</section>
+<section id="sec-va-proximity" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-va-proximity"><span class="header-section-number">6.5</span> Proximity: buffers, Thiessen polygons, and near tables</h2>
+<p>Many questions are about nearness: what lies within 150 m of a stream, which gauge is closest to each field, how far each home is from the nearest fire station. <a href="#fig-va-proximity" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> shows the three main <span class="glossary-term" aria-describedby="gloss-vector" data-term="vector">vector</span> tools for them.</p>
+<div id="fig-va-proximity" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square panels. The first, Buffers, shows a winding blue stream with a green band 500 meters wide on each side, and three red squares for schools with red circles of 1 kilometer around them; two of the circles overlap and are drawn as one merged outline, with the inner arcs dotted to show where they would be if not dissolved. The second panel, Thiessen polygons, divides the square into nine colored, many-sided polygons, each around one dark triangle for a rain gauge, so that every place falls in the polygon of its nearest gauge. The third panel, Near, shows 28 circles for homes, each joined by a gray line to its nearest gauge and colored from pale yellow for close to dark red for nearly 3 kilometers away, with a color bar labeled NEAR_DIST in kilometers.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-va-proximity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/vector-analysis/proximity.png" class="img-fluid figure-img" alt="Three square panels. The first, Buffers, shows a winding blue stream with a green band 500 meters wide on each side, and three red squares for schools with red circles of 1 kilometer around them; two of the circles overlap and are drawn as one merged outline, with the inner arcs dotted to show where they would be if not dissolved. The second panel, Thiessen polygons, divides the square into nine colored, many-sided polygons, each around one dark triangle for a rain gauge, so that every place falls in the polygon of its nearest gauge. The third panel, Near, shows 28 circles for homes, each joined by a gray line to its nearest gauge and colored from pale yellow for close to dark red for nearly 3 kilometers away, with a color bar labeled NEAR_DIST in kilometers.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-va-proximity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: Three proximity tools on simulated data. A <span class="glossary-term" aria-describedby="gloss-buffer" data-term="buffer">buffer</span> marks the land within a distance of a feature; overlapping buffers can be dissolved into one shape or kept apart. <span class="glossary-term" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span> divide the area so that every place belongs to its nearest point. The Near tool records each feature’s distance to the closest feature in another layer.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>buffer</strong> is the area within a set distance of a feature. Points become circles, lines become bands, and polygons grow outward (or shrink, with a negative distance). Three settings matter. <strong>Dissolve</strong> decides whether overlapping buffers merge into one shape, which is right for “land near any school,” or stay separate, which is right when each school’s area must keep its own attributes. <strong>Multiple Ring Buffer</strong> makes nested rings, such as 100, 200, and 500 m. And the method can be <strong>planar</strong> or <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span></strong> (Chapter 2): in a projected coordinate system such as NC <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span>, planar buffers are accurate at local scales, but buffers of hundreds of kilometers, or on data in latitude and longitude, should be geodesic. <strong>Pairwise Buffer</strong> is the faster parallel version of Buffer.</p>
+<p>Often you don’t need the buffer at all: <strong>Select By Location</strong> with <em>Within a distance</em> finds every parcel within 150 m of a stream directly. Make a buffer when you need its shape, to <span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">overlay</span> it, measure it, or map it.</p>
+<p><strong>Thiessen polygons</strong>, also called <strong>Voronoi polygons</strong>, divide an area so that every location belongs to the point it is nearest to <span class="citation" data-cites="thiessen1911 okabe2000">(Thiessen 1911; Okabe et al. 2000)</span>. The boundary between two neighbors is the perpendicular bisector of the line joining them. They are the vector form of “nearest wins”: the area each rain gauge represents, the approximate territory of each school or store if everyone went to the closest one, or the zone around each well. ArcGIS Pro makes them with <strong>Create Thiessen Polygons</strong>. They also underlie natural neighbor interpolation (Chapter 11). Two cautions: Thiessen polygons are straight-line territories, which may be far from real travel (Chapter 13), and the polygons at the edge of the points stretch out to whatever extent you set.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Thiessen polygons have three names because they were invented at least three times. The mathematician Peter Gustav Lejeune Dirichlet used them in the 1800s, Georgy Voronoi studied them in 1908, and Alfred Thiessen, an American meteorologist, used them in 1911 to average rainfall over large areas from scattered rain gauges <span class="citation" data-cites="thiessen1911">(Thiessen 1911)</span>. Each field still tends to use its own name for the same shapes.</p>
+</div>
+</div>
+<p>The <strong>Near</strong> tool adds the distance from each input feature to the closest feature in another layer, in fields called <code>NEAR_FID</code> and <code>NEAR_DIST</code>, and optionally the coordinates and angle. <strong>Generate <span class="glossary-term" aria-describedby="gloss-near-table" data-term="near table">Near Table</span></strong> writes a separate table instead, and can list several near features for each input, ranked, within a search radius. That table is a distance matrix in long form, one row per pair, much like the origin-destination matrix of Chapter 13 but in straight lines. Distances to a polygon are measured from its nearest edge, so a home inside a park is 0 m from it. <span class="glossary-term" aria-describedby="gloss-spatial-join" data-term="spatial join">Spatial Join</span> with the Closest match option and a distance field name gives the same nearest distance, and is a good check.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A county draws Thiessen polygons around its fire stations and calls them response areas. Name two things in the landscape that would make the real fastest-response areas differ from those polygons.</p>
+</div>
+</div>
+</section>
+<section id="sec-va-generalization" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-va-generalization"><span class="header-section-number">6.6</span> Generalization and simplification</h2>
+<p>A stream digitized from lidar may have a vertex every meter. That detail is right for a site plan, wasteful for a county map, and a burden for a web map that has to send every vertex to a phone. <strong><span class="glossary-term" aria-describedby="gloss-generalization" data-term="generalization">Generalization</span></strong> is the family of operations that reduce detail to fit a scale and purpose: simplifying, smoothing, merging, and leaving features out <span class="citation" data-cites="mcmaster1992">(McMaster and Shea 1992)</span>. Generalization is a cartographic choice about what a map at a given scale should show. Here the question is what it does to analysis.</p>
+<p><strong>Simplification</strong> removes vertices while trying to keep a line’s shape. The best-known method is the <strong><span class="glossary-term" aria-describedby="gloss-douglas-peucker-algorithm" data-term="Douglas-Peucker algorithm">Douglas-Peucker algorithm</span></strong> <span class="citation" data-cites="douglas1973">(Douglas and Peucker 1973)</span>, shown in <a href="#fig-va-dp" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>:</p>
+<ol type="1">
+<li>Join the line’s first and last vertices with a straight segment.</li>
+<li>Find the vertex farthest from that segment.</li>
+<li>If its distance is less than the <strong>tolerance</strong>, drop every vertex between the ends. Otherwise keep that vertex, which splits the line in two, and repeat on each half.</li>
+</ol>
+<div id="fig-va-dp" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top row, three panels on a zigzag line of nine gray vertices. Step 1 draws a dashed red segment between the two end vertices, and an arrow from it to the highest vertex, labeled 282 meters is greater than 60 meters; that vertex is highlighted. Step 2 draws dashed red segments from each end to the highlighted vertex. The result panel shows the simplified line in dark blue through five of the nine vertices over the gray original. Bottom, one wide panel shows the same wiggly stream three times, stacked. With a 5 meter tolerance the simplified line keeps 88 of 2,000 vertices and 96 percent of the length and covers the original closely. With 25 meters it keeps 34 vertices and 95 percent of the length. With 100 meters it keeps 10 vertices and 89 percent of the length, and cuts straight across many small bends.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-va-dp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/vector-analysis/douglas-peucker.png" class="img-fluid figure-img" alt="Top row, three panels on a zigzag line of nine gray vertices. Step 1 draws a dashed red segment between the two end vertices, and an arrow from it to the highest vertex, labeled 282 meters is greater than 60 meters; that vertex is highlighted. Step 2 draws dashed red segments from each end to the highlighted vertex. The result panel shows the simplified line in dark blue through five of the nine vertices over the gray original. Bottom, one wide panel shows the same wiggly stream three times, stacked. With a 5 meter tolerance the simplified line keeps 88 of 2,000 vertices and 96 percent of the length and covers the original closely. With 25 meters it keeps 34 vertices and 95 percent of the length. With 100 meters it keeps 10 vertices and 89 percent of the length, and cuts straight across many small bends.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-va-dp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: The Douglas-Peucker algorithm. Top: on a short line, the farthest vertex from the segment joining the ends is 282 m away, more than the 60 m tolerance, so it is kept and the algorithm repeats on each half; 5 of the 9 vertices survive. Bottom: a simulated 4 km stream with 2,000 vertices simplified with tolerances of 5, 25, and 100 m.
+</figcaption>
+</figure>
+</div>
+<p>The tolerance is a distance in map units: no part of the simplified line is farther than the tolerance from the original. Notice in <a href="#fig-va-dp" class="quarto-xref">Figure&nbsp;<span>6.4</span></a> how much can go before the line looks different. A 5 m tolerance removes 96% of the vertices but keeps 96% of the length. Then notice what does change: <strong>length always shrinks</strong>, because a straight segment is the shortest path between its ends, and the shorter wiggles go first. A stream’s length, a shoreline’s length, and anything computed from them (such as stream density) depend on how the line was simplified. This is the coastline effect from Chapter 1: measured length depends on the scale of measurement <span class="citation" data-cites="mandelbrot1967">(Mandelbrot 1967)</span>.</p>
+<p>Other algorithms keep different things. <strong>Visvalingam-Whyatt</strong> removes, one at a time, the vertex whose triangle with its neighbors has the smallest area <span class="citation" data-cites="visvalingam1993">(Visvalingam and Whyatt 1993)</span>, which tends to look more natural at small scales. <strong>Bend simplification</strong> (Wang-Müller) removes whole small bends rather than individual vertices. In ArcGIS Pro, <strong>Simplify Line</strong> and <strong>Simplify Polygon</strong> in the Cartography toolbox offer these methods, including “Retain critical points (Douglas-Peucker),” and <strong>Generalize</strong> in the Editing toolbox applies Douglas-Peucker to features in place.</p>
+<p>Polygons that share boundaries need care. Simplify two neighboring watersheds one at a time and their shared divide can be simplified two different ways, which opens gaps and overlaps between them: <span class="glossary-term" aria-describedby="gloss-sliver-polygon" data-term="sliver polygon">slivers</span> again. Use the tools’ options for checking and resolving topological errors, or <strong>Simplify Shared Edges</strong>, which simplifies a shared boundary once for every polygon that uses it. And keep the original data: simplify a copy for display or for the web, and run area and length measurements on the detailed version.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>You publish a watershed layer to ArcGIS Online as a hosted feature layer, and it draws slowly on phones. You simplify it with a 50 m tolerance. Which uses of the published layer are now fine, and which should go back to the original?</p>
+</div>
+</div>
+</section>
+<section id="check-your-understanding" class="level2" data-number="6.7">
+<h2 data-number="6.7" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">6.7</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Which overlay tool keeps only the areas where both inputs overlap, with both layers’ attributes? <select class="webex-select"><option value="blank"></option><option value="answer">Intersect</option><option value="">Union</option><option value="">Erase</option><option value="">Clip</option></select></p></li>
+<li><p>You need all of the tracts, each labeled with its watershed where there is one. Which tool fits best? <select class="webex-select"><option value="blank"></option><option value="">Intersect</option><option value="">Erase</option><option value="answer">Identity</option><option value="">Clip</option></select></p></li>
+<li><p>Long, thin overlay pieces along two versions of the same boundary are called: <select class="webex-select"><option value="blank"></option><option value="">Buffers</option><option value="answer">Sliver polygons</option><option value="">Thiessen polygons</option><option value="">Multipart features</option></select></p></li>
+<li><p>A parcel crosses a watershed divide. Which Spatial Join match option assigns it to the watershed that covers most of it? <select class="webex-select"><option value="blank"></option><option value="">Intersect</option><option value="">Closest</option><option value="answer">Largest overlap</option><option value="">Within a distance</option></select></p></li>
+<li><p>Median household income is a spatially ___ variable, so it should not be split by area. <select class="webex-select"><option value="blank"></option><option value="">extensive</option><option value="answer">intensive</option><option value="">topological</option><option value="">geodesic</option></select></p></li>
+<li><p>Tract A has 1,000 people with 50% of its area in a watershed, and tract B has 3,000 people with 20% of its area in it. What is the areal-weighted estimate of the watershed’s population? <input class="webex-solveme nospaces" data-tol="0.5" size="6" data-answer="[&quot;1100&quot;]"></p></li>
+<li><p>Thiessen polygons assign every location to: <select class="webex-select"><option value="blank"></option><option value="">The largest point</option><option value="answer">Its nearest point</option><option value="">The point with the shortest travel time</option><option value="">A random point</option></select></p></li>
+<li><p>Simplifying a line with the Douglas-Peucker algorithm makes its length: <select class="webex-select"><option value="blank"></option><option value="answer">Shorter, or the same</option><option value="">Longer</option><option value="">Exactly the same</option><option value="">Zero</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 6
+</button>
+<p>Multiply each tract’s population by the share of its area inside the watershed, then add the two pieces.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.8</span> Summary</h2>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">Overlay</span></strong> tools are set operations: <strong>Intersect</strong> (AND), <strong>Union</strong> (OR), <strong>Erase</strong> (NOT), <strong>Identity</strong> (all of A, cut by B), and <strong>Clip</strong> (A cut to B’s outline). Output attributes are copies; only the shape fields are recomputed.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-sliver-polygon" data-term="sliver polygon">Sliver polygons</span></strong> appear where two versions of the same boundary cross. Fix the source, snap with the <strong>XY tolerance</strong> or <strong>Integrate</strong>, or clean up with <strong>Eliminate</strong>, knowing that a large tolerance moves real boundaries too.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> transfers attributes by location. The <strong>match option</strong>, one to one or one to many, the <strong>merge rules</strong>, and Keep All Target Features decide the answer.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-areal-weighting" data-term="areal weighting">Areal interpolation</span></strong> moves values from <strong><span class="glossary-term" aria-describedby="gloss-source-zones" data-term="source zones">source zones</span></strong> to <strong><span class="glossary-term" aria-describedby="gloss-target-zones" data-term="target zones">target zones</span></strong>. Split <strong><span class="glossary-term" aria-describedby="gloss-spatially-extensive-variable" data-term="spatially extensive variable">spatially extensive</span></strong> counts by area and add them up; average <strong><span class="glossary-term" aria-describedby="gloss-spatially-intensive-variable" data-term="spatially intensive variable">spatially intensive</span></strong> rates with count weights.</li>
+<li><strong>Areal weighting</strong> assumes counts are spread evenly, and keeps each source zone’s total (the <strong><span class="glossary-term" aria-describedby="gloss-pycnophylactic-property" data-term="pycnophylactic property">pycnophylactic</span></strong> property). <strong><span class="glossary-term" aria-describedby="gloss-dasymetric-mapping" data-term="dasymetric mapping">Dasymetric mapping</span></strong> spreads counts only where people live.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-buffer" data-term="buffer">Buffers</span></strong>, <strong><span class="glossary-term" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span></strong>, and <strong><span class="glossary-term" aria-describedby="gloss-near-table" data-term="near table">near tables</span></strong> answer proximity questions in straight lines; Select By Location often does the job without a new layer.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-douglas-peucker-algorithm" data-term="Douglas-Peucker algorithm">Douglas-Peucker</span></strong> simplification keeps vertices farther than a tolerance from the simplified line. Lines always get shorter, and shared boundaries need to be simplified together.</li>
+</ul>
+<p>Go back to the watershed group. Which overlay, which interpolation, and which proximity tools would you use for its door-knocking counts and its rain garden site, and what would you tell its members about how far to trust the household numbers?</p>
+</section>
+<section id="exercises" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="exercises"><span class="header-section-number">6.9</span> Exercises</h2>
+<ol type="1">
+<li><strong>Predict the pieces.</strong> Two layers each have three polygons. Sketch a case in which Intersect returns 4 features, Union 9, and Identity 6. Then run the tools in ArcGIS Pro on digitized versions and check.</li>
+<li><strong>Hunt the <span class="glossary-term" aria-describedby="gloss-sliver-polygon" data-term="sliver polygon">slivers</span>.</strong> Union a county’s census tracts with its HUC-12 watersheds from the Watershed Boundary Dataset. Run Multipart To Singlepart, add a thinness field (<span class="math inline">\(4\pi A/P^2\)</span>), and map the pieces under 0.1 ha with thinness below 0.1. Where do they come from?</li>
+<li><strong>Extensive or intensive.</strong> For each of these, say which kind it is and how to move it to a school district: total housing units, percent of housing units vacant, median year built, number of children under 5, and population density.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-areal-weighting" data-term="areal weighting">Areal weighting</span> by hand.</strong> A watershed contains 25% of tract A (2,400 households, median income $52,000) and 60% of tract B (1,000 households, median income $80,000). Estimate its households and its household-weighted median income.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-buffer" data-term="buffer">Buffer</span> or select.</strong> Find the public parcels within 300 m of a greenway two ways: with Pairwise Buffer and Intersect, and with Select By Location. Do you get the same parcels? Which would you use in a ModelBuilder model (Chapter 17), and why?</li>
+<li><strong>Simplify and measure.</strong> Download a detailed coastline or stream layer for a North Carolina county. Simplify it with <span class="glossary-term" aria-describedby="gloss-douglas-peucker-algorithm" data-term="Douglas-Peucker algorithm">Douglas-Peucker</span> at 5, 25, and 100 m, and plot the length against the tolerance. At what tolerance does the length drop by 10%?</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong><span class="glossary-term" aria-describedby="gloss-dasymetric-mapping" data-term="dasymetric mapping">Dasymetric mapping</span>.</strong> Interpolate block group population to HUC-12 watersheds three ways: areal weighting, binary dasymetric weighting with developed land cover from the National Land Cover Database, and dasymetric weighting with building footprints. Use the sum of census block counts in each watershed as the reference, and report the error of each method. Where does each method fail, and why? Read Mennis <span class="citation" data-cites="mennis2003">(2003)</span> and Eicher and Brewer <span class="citation" data-cites="eicher2001">(2001)</span> before you design the comparison.</li>
+<li><strong>Sensitivity to slivers and tolerance.</strong> Repeat an <span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">overlay</span> of tracts and watersheds with the XY tolerance set to the default, 0.5 m, 2 m, and 5 m, and with and without Eliminate. For each run, record the number of output features, the number of slivers, the area-weighted estimates, and how far the boundaries moved. Which results are sensitive to the setting, and which are not? Write a short methods paragraph that states the setting you would use and why.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">6.10</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">6.10.1</span> Books and papers</h3>
+<ul>
+<li>Michael Goodchild and Nina Lam’s paper that framed <span class="glossary-term" aria-describedby="gloss-areal-weighting" data-term="areal weighting">areal interpolation</span> as a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> problem <span class="citation" data-cites="goodchild1980">(1980)</span>, and Waldo Tobler’s <span class="glossary-term" aria-describedby="gloss-pycnophylactic-property" data-term="pycnophylactic property">pycnophylactic</span> interpolation <span class="citation" data-cites="tobler1979">(1979)</span>.</li>
+<li>Jeremy Mennis on <span class="glossary-term" aria-describedby="gloss-dasymetric-mapping" data-term="dasymetric mapping">dasymetric mapping</span> of population <span class="citation" data-cites="mennis2003">(2003)</span>, and Cory Eicher and Cynthia Brewer’s comparison of dasymetric methods <span class="citation" data-cites="eicher2001">(2001)</span>.</li>
+<li>Atsuyuki Okabe and colleagues’ book on <span class="glossary-term" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Voronoi diagrams</span> and their uses <span class="citation" data-cites="okabe2000">(2000)</span>, and Alfred Thiessen’s short paper on rainfall averages <span class="citation" data-cites="thiessen1911">(1911)</span>.</li>
+<li>David Douglas and Thomas Peucker’s paper on line simplification <span class="citation" data-cites="douglas1973">(1973)</span>, Maheswari Visvalingam and Duncan Whyatt’s alternative <span class="citation" data-cites="visvalingam1993">(1993)</span>, and Robert McMaster and Stuart Shea’s book on <span class="glossary-term" aria-describedby="gloss-generalization" data-term="generalization">generalization</span> <span class="citation" data-cites="mcmaster1992">(1992)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="6.10.2">
+<h3 data-number="6.10.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">6.10.2</span> Online resources</h3>
+<ul>
+<li>The Census Bureau’s TIGER/Line files and block-level decennial counts, for building your own reference counts.</li>
+<li>The USGS Watershed Boundary Dataset, which publishes HUC-12 watersheds for the whole country.</li>
+<li>ArcGIS Living Atlas of the World, which has American Community Survey layers by tract and watershed boundary layers that you can add to a map in ArcGIS Pro or ArcGIS Online.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="6.10.3">
+<h3 data-number="6.10.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">6.10.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“An overview of the <span class="glossary-term" aria-describedby="gloss-overlay" data-term="overlay">Overlay</span> toolset”, “Intersect (Analysis)”, “Union (Analysis)”, “Identity (Analysis)”, “Erase (Analysis)”, “Pairwise Intersect (Analysis)”, and “Apportion Polygon (Analysis)” in the ArcGIS Pro help.</li>
+<li>“<span class="glossary-term" aria-describedby="gloss-spatial-join" data-term="spatial join">Spatial Join</span> (Analysis)”, “Summarize Within (Analysis)”, and “Select Layer By Location (Data Management)”.</li>
+<li>“<span class="glossary-term" aria-describedby="gloss-buffer" data-term="buffer">Buffer</span> (Analysis)”, “Create Thiessen Polygons (Analysis)”, “Near (Analysis)”, and “Generate <span class="glossary-term" aria-describedby="gloss-near-table" data-term="near table">Near Table</span> (Analysis)”.</li>
+<li>“Eliminate (Data Management)”, “Integrate (Data Management)”, and “XY Tolerance (Environment setting)”.</li>
+<li>“Simplify Line (Cartography)”, “Simplify Polygon (Cartography)”, and “Simplify Shared Edges (Cartography)”.</li>
+<li>In ArcGIS Online help: “Enrich Layer” (Map Viewer analysis, which uses credits) and “Share a hosted feature layer”.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-sliver-polygon">A long, thin polygon made by an overlay where two versions of the same
+boundary, digitized separately, don’t quite match.</span>
+<span id="gloss-spatial-join">Transferring attributes from one layer to another by location: each
+target feature gets the attributes of the join features that meet a
+spatial condition, such as intersecting or being closest.</span>
+<span id="gloss-areal-weighting">Estimating a count for a zone by splitting each source unit’s count in
+proportion to the share of its area inside the zone; it assumes the
+count is spread evenly across each unit.</span>
+<span id="gloss-spatially-extensive-variable">A count or total that grows with the size of the zone, such as
+population or households. It can be split by area and added up.</span>
+<span id="gloss-spatially-intensive-variable">A rate, ratio, average, or median that doesn’t grow with the size of the
+zone, such as median income or population density. It must be averaged
+with weights, not split by area.</span>
+<span id="gloss-dasymetric-mapping">Spreading a count such as population only over the parts of each unit
+where it can be, such as residential land, rather than evenly.</span>
+<span id="gloss-buffer">The area within a set distance of a feature: a circle around a point, a
+band along a line, or a larger (or smaller) polygon.</span>
+<span id="gloss-thiessen-polygons">Polygons that divide an area so that every location belongs to the point
+it is nearest to; also called Voronoi polygons.</span>
+<span id="gloss-near-table">A table of the distances from features in one layer to the nearest
+feature, or several nearest features, in another, as made by Generate
+Near Table.</span>
+<span id="gloss-douglas-peucker-algorithm">A line simplification method that keeps a vertex only if it lies farther
+than a tolerance from a straight segment joining the vertices kept on
+either side of it, working recursively from the line’s ends.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons.
+Usually used for discrete objects.</span>
+<span id="gloss-overlay">Combining the geometry of two layers to make a third, by cutting each
+along the other’s boundaries and keeping some of the pieces, as
+Intersect, Union, Identity, Erase, and Clip do.</span>
+<span id="gloss-generalization">Reducing the detail of geographic data for a smaller map scale: dropping
+small features, smoothing and simplifying lines, and merging nearby
+features.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-geoid">The lumpy surface of equal gravity potential that mean sea level would
+follow if the oceans could flow under the continents. Elevations are
+usually measured from it.</span>
+<span id="gloss-target-zones">In areal interpolation, the units you want estimates for, such as
+watersheds or school districts, whose boundaries don’t match the source
+zones.</span>
+<span id="gloss-source-zones">In areal interpolation, the units the data were published for, such as
+census tracts.</span>
+<span id="gloss-pycnophylactic-property">The property of an areal interpolation method that the estimates from
+each source zone add back up to its total, so nothing is created or
+lost.</span>
+<span id="gloss-geodesic-distance">The shortest distance between two points on the ellipsoid. It does not
+depend on any map projection.</span>
+<span id="gloss-state-plane-coordinate-system">A set of projected coordinate systems, one or more zones per state,
+designed to keep scale error within about 1 part in 10,000. North
+Carolina uses one Lambert conformal conic zone.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../units/unit-3.html" class="pagination-link" aria-label="Unit 3: Vector, raster, and cost distance analysis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Unit 3: Vector, raster, and cost distance analysis</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/raster-analysis.html" class="pagination-link" aria-label="Raster Analysis and Map Algebra">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

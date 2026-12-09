@@ -1,0 +1,2358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Coordinate Systems, Projections, and Geodesy – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/data-models-topology.html" rel="next">
+<link href="../chapters/giscience-foundations.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-1.html">Unit 1: Foundations, coordinates, and data models</a></li><li class="breadcrumb-item"><a href="../chapters/geodesy-datums-projections.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-datum-review" id="toc-sec-datum-review" class="nav-link active" data-scroll-target="#sec-datum-review"><span class="header-section-number">2.1</span> From a model of the Earth to a coordinate</a></li>
+  <li><a href="#sec-realizations" id="toc-sec-realizations" class="nav-link" data-scroll-target="#sec-realizations"><span class="header-section-number">2.2</span> Datums are realized, and realizations change</a>
+  <ul class="collapse">
+  <li><a href="#north-american-datums" id="toc-north-american-datums" class="nav-link" data-scroll-target="#north-american-datums"><span class="header-section-number">2.2.1</span> North American datums</a></li>
+  <li><a href="#wgs-84-and-itrf" id="toc-wgs-84-and-itrf" class="nav-link" data-scroll-target="#wgs-84-and-itrf"><span class="header-section-number">2.2.2</span> WGS 84 and ITRF</a></li>
+  </ul></li>
+  <li><a href="#sec-transformations" id="toc-sec-transformations" class="nav-link" data-scroll-target="#sec-transformations"><span class="header-section-number">2.3</span> Moving between datums: transformations</a>
+  <ul class="collapse">
+  <li><a href="#kinds-of-transformations" id="toc-kinds-of-transformations" class="nav-link" data-scroll-target="#kinds-of-transformations"><span class="header-section-number">2.3.1</span> Kinds of transformations</a></li>
+  <li><a href="#transformations-in-arcgis-pro" id="toc-transformations-in-arcgis-pro" class="nav-link" data-scroll-target="#transformations-in-arcgis-pro"><span class="header-section-number">2.3.2</span> Transformations in ArcGIS Pro</a></li>
+  <li><a href="#sec-geo-mismatch" id="toc-sec-geo-mismatch" class="nav-link" data-scroll-target="#sec-geo-mismatch"><span class="header-section-number">2.3.3</span> How a mismatch silently corrupts analysis</a></li>
+  </ul></li>
+  <li><a href="#sec-heights" id="toc-sec-heights" class="nav-link" data-scroll-target="#sec-heights"><span class="header-section-number">2.4</span> Heights and vertical datums</a>
+  <ul class="collapse">
+  <li><a href="#why-heights-matter-on-the-north-carolina-coast" id="toc-why-heights-matter-on-the-north-carolina-coast" class="nav-link" data-scroll-target="#why-heights-matter-on-the-north-carolina-coast"><span class="header-section-number">2.4.1</span> Why heights matter on the North Carolina coast</a></li>
+  </ul></li>
+  <li><a href="#sec-nsrs" id="toc-sec-nsrs" class="nav-link" data-scroll-target="#sec-nsrs"><span class="header-section-number">2.5</span> The modernized National Spatial Reference System</a></li>
+  <li><a href="#sec-scale-factors" id="toc-sec-scale-factors" class="nav-link" data-scroll-target="#sec-scale-factors"><span class="header-section-number">2.6</span> Distortion you can measure</a>
+  <ul class="collapse">
+  <li><a href="#point-scale-factors" id="toc-point-scale-factors" class="nav-link" data-scroll-target="#point-scale-factors"><span class="header-section-number">2.6.1</span> Point scale factors</a></li>
+  <li><a href="#scale-across-north-carolina" id="toc-scale-across-north-carolina" class="nav-link" data-scroll-target="#scale-across-north-carolina"><span class="header-section-number">2.6.2</span> Scale across North Carolina</a></li>
+  </ul></li>
+  <li><a href="#sec-geo-spcs" id="toc-sec-geo-spcs" class="nav-link" data-scroll-target="#sec-geo-spcs"><span class="header-section-number">2.7</span> State Plane and UTM in North Carolina</a>
+  <ul class="collapse">
+  <li><a href="#the-state-plane-coordinate-system" id="toc-the-state-plane-coordinate-system" class="nav-link" data-scroll-target="#the-state-plane-coordinate-system"><span class="header-section-number">2.7.1</span> The State Plane Coordinate System</a></li>
+  <li><a href="#universal-transverse-mercator" id="toc-universal-transverse-mercator" class="nav-link" data-scroll-target="#universal-transverse-mercator"><span class="header-section-number">2.7.2</span> Universal Transverse Mercator</a></li>
+  <li><a href="#state-plane-utm-and-arcgis-online" id="toc-state-plane-utm-and-arcgis-online" class="nav-link" data-scroll-target="#state-plane-utm-and-arcgis-online"><span class="header-section-number">2.7.3</span> State Plane, UTM, and ArcGIS Online</a></li>
+  </ul></li>
+  <li><a href="#sec-grid-ground" id="toc-sec-grid-ground" class="nav-link" data-scroll-target="#sec-grid-ground"><span class="header-section-number">2.8</span> Grid, ground, and geodesic distances</a>
+  <ul class="collapse">
+  <li><a href="#three-distances" id="toc-three-distances" class="nav-link" data-scroll-target="#three-distances"><span class="header-section-number">2.8.1</span> Three distances</a></li>
+  <li><a href="#grid-to-ground" id="toc-grid-to-ground" class="nav-link" data-scroll-target="#grid-to-ground"><span class="header-section-number">2.8.2</span> Grid to ground</a></li>
+  <li><a href="#measuring-in-arcgis-pro" id="toc-measuring-in-arcgis-pro" class="nav-link" data-scroll-target="#measuring-in-arcgis-pro"><span class="header-section-number">2.8.3</span> Measuring in ArcGIS Pro</a></li>
+  </ul></li>
+  <li><a href="#sec-choosing" id="toc-sec-choosing" class="nav-link" data-scroll-target="#sec-choosing"><span class="header-section-number">2.9</span> Choosing a CRS for analysis</a>
+  <ul class="collapse">
+  <li><a href="#the-projection-audit" id="toc-the-projection-audit" class="nav-link" data-scroll-target="#the-projection-audit"><span class="header-section-number">2.9.1</span> The projection audit</a></li>
+  </ul></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">2.10</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">2.11</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">2.12</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">2.13</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">2.13.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">2.13.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">2.13.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-1.html">Unit 1: Foundations, coordinates, and data models</a></li><li class="breadcrumb-item"><a href="../chapters/geodesy-datums-projections.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 31 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain the difference between an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid" data-term="geoid">geoid</span>, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-datum" data-term="datum">datum</span>, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reference-frame" data-term="reference frame">reference frame</span>, and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-realization" data-term="realization">realization</span>, and why a coordinate is only complete with all of them (and sometimes a date).</li>
+<li>Trace NAD27, the realizations of NAD83, WGS 84, and the coming <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-natrf2022" data-term="NATRF2022">NATRF2022</span>, and estimate how far apart they put the same point.</li>
+<li>Choose a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span> in ArcGIS Pro, and diagnose the quiet errors that come from a wrong label, a wrong unit, or no transformation at all.</li>
+<li>Read distortion from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s indicatrix</span> and from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factors</span>, and choose a projection for an analysis of area, distance, or direction.</li>
+<li>Use North Carolina <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span>, and tell apart the codes you will meet for them (2264, 32119, 6543, 6542, and the UTM zones).</li>
+<li>Tell grid, ground, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> distances apart, and write a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projection-audit" data-term="projection audit">projection audit</span> that records and justifies every coordinate choice in a project.</li>
+</ol>
+</div>
+</div>
+<p>A county <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> office is building a map of fire hydrants. A summer intern walks the streets with a phone and collects 4,000 hydrant locations. Back in the office, the points are dropped onto the county’s parcel layer, and nearly every hydrant sits a meter or two off the curb, a few in people’s front yards. A colleague then adds an old sewer map, digitized in the 1980s, and its manholes land tens of meters away from the streets they serve. Nothing was “wrong” with the phone, the parcels, or the old map. Each one was right in its own datum. The software simply did not know, or was not told, how to move between them.</p>
+<p>GEOG 370 introduced the shape of the Earth, datums, and map projections, and gave you a rule of thumb: measure in a projected coordinate system, and pick one that suits your area. That rule will carry you through most map-making. This chapter is about the cases where it isn’t enough: when two layers disagree by a meter or by fifty, when a distance has to be right to the centimeter, or when you need to defend a coordinate choice in a report. It looks at datums as living things that are updated over time, at the transformations that move data between them, and at distortion as a number you can calculate rather than a picture you look at.</p>
+<section id="sec-datum-review" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-datum-review"><span class="header-section-number">2.1</span> From a model of the Earth to a coordinate</h2>
+<p>Recall the three surfaces from your introductory course. The <strong><span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span></strong> is a smooth mathematical model of the Earth’s shape, flattened at the poles. The <strong><span class="glossary-term" aria-describedby="gloss-geoid" data-term="geoid">geoid</span></strong> is the lumpy surface of equal gravity potential that mean sea level would follow if the oceans could flow under the continents. The terrain is the ground you stand on. Latitude and longitude are measured on the ellipsoid; elevations are usually measured from the geoid.</p>
+<p>An ellipsoid alone is not enough to give a place coordinates. You also have to say where the ellipsoid sits: where its center is, how it is turned, and what scale it uses. That is a <strong><span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datum</span></strong>. Geodesists split the idea into two parts, and the split explains most of the trouble in this chapter.</p>
+<ul>
+<li>A <strong>reference system</strong> is the set of rules: which ellipsoid, where the origin should be (for example, at the Earth’s center of mass), and how the axes should point.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-reference-frame" data-term="reference frame">reference frame</span></strong> is how those rules are made real on the ground: a network of physical marks, and now GPS stations, whose coordinates have been measured and published. Every time the network is measured again and its coordinates are recomputed, the result is a new <strong><span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realization</span></strong> of the frame.</li>
+</ul>
+<p>So “NAD83” is not one thing. It names a system that has been realized several times, and each realization gives the same brass disk a slightly different coordinate. A complete coordinate says which realization it is in, such as NAD83(2011), and for the most precise work, which <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-epoch" data-term="epoch">epoch</span></strong>: the date the coordinate refers to.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A survey marker on the UNC campus has not moved, yet its published latitude and longitude have changed several times since the 1980s. How can a fixed object have changing coordinates? What has changed instead?</p>
+</div>
+</div>
+</section>
+<section id="sec-realizations" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-realizations"><span class="header-section-number">2.2</span> Datums are realized, and realizations change</h2>
+<section id="north-american-datums" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="north-american-datums"><span class="header-section-number">2.2.1</span> North American datums</h3>
+<p><strong>NAD27</strong>, the North American <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">Datum</span> of 1927, used the Clarke 1866 <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> and was fixed to one survey station, Meades Ranch in Kansas. Its coordinates came from triangulation: chains of angle measurements across the continent. It was a fine achievement for its time, but errors built up with distance from Kansas, and its ellipsoid was not centered on the Earth.</p>
+<p><strong>NAD83</strong>, first published in 1986, used the new GRS 80 ellipsoid with its center placed close to the Earth’s center of mass. Moving from NAD27 to NAD83 shifted latitudes and longitudes in the conterminous United States by 10 to 100 meters on the ground, and <span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> coordinates by around 200 meters <span class="citation" data-cites="usgsnad">(U.S. Geological Survey, n.d.)</span>. That is why the old sewer map in our opening example lands so far from the streets.</p>
+<p>Since 1986, NAD83 has been re-realized as GPS made measurements far better than the triangulation they replaced:</p>
+<div id="tbl-nad83" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-nad83-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: The main <span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realizations</span> of NAD83 and its replacement.
+</figcaption>
+<div aria-describedby="tbl-nad83-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Realization</th>
+<th style="text-align: left;">Year</th>
+<th style="text-align: left;">What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NAD83(1986)</td>
+<td style="text-align: left;">1986</td>
+<td style="text-align: left;">Original adjustment of triangulation networks on the GRS 80 ellipsoid</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NAD83(HARN)</td>
+<td style="text-align: left;">1990s</td>
+<td style="text-align: left;">State-by-state high-accuracy GPS networks; shifts of up to about a meter</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NAD83(NSRS2007)</td>
+<td style="text-align: left;">2007</td>
+<td style="text-align: left;">One national adjustment of GPS marks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NAD83(2011)</td>
+<td style="text-align: left;">2012</td>
+<td style="text-align: left;">Readjustment tied to continuously operating GPS stations; <span class="glossary-term" aria-describedby="gloss-epoch" data-term="epoch">epoch</span> 2010.00</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-natrf2022" data-term="NATRF2022">NATRF2022</span></td>
+<td style="text-align: left;">beta, 2026</td>
+<td style="text-align: left;">Replaces NAD83 in the modernized National Spatial Reference System</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>NAD83 is fixed to the North American tectonic plate. As the plate drifts a couple of centimeters a year, the whole frame drifts with it, so a point on stable ground in North Carolina keeps the same NAD83(2011) coordinates year after year. For most <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> work, that is exactly what you want.</p>
+</section>
+<section id="wgs-84-and-itrf" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="wgs-84-and-itrf"><span class="header-section-number">2.2.2</span> WGS 84 and ITRF</h3>
+<p><strong>WGS 84</strong> is the datum of the GPS satellites, maintained by the U.S. Department of Defense. <strong>ITRF</strong>, the International Terrestrial <span class="glossary-term" aria-describedby="gloss-reference-frame" data-term="reference frame">Reference Frame</span>, is the scientific frame that geodesists around the world maintain. Neither is fixed to a plate. Both are tied to the Earth as a whole, so the coordinates of a building in Chapel Hill change slowly in them as North America moves.</p>
+<p>WGS 84 has its own realizations, named after the GPS week they began, such as G1762. Recent WGS 84 realizations and the matching ITRF agree to a few centimeters at the same epoch. NAD83(2011) and WGS 84 (G1762), however, differ by up to one or two meters in the conterminous United States <span class="citation" data-cites="vansickle_psu">(Van Sickle, n.d.)</span>. That is the meter-or-two error in the hydrant example. Your phone reports positions close to WGS 84 (or ITRF); the county’s parcels are in NAD83(2011).</p>
+<div id="fig-realizations" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A timeline from 1927 to 2026. The upper row shows NAD27, NAD83(1986), NAD83(HARN), NAD83(NSRS2007), NAD83(2011), and NATRF2022. Between NAD27 and NAD83(1986) the shift is labeled 10 to 100 meters; between later NAD83 realizations it is labeled centimeters to about a meter. The lower row shows WGS 84 and ITRF realizations, with NAD83(2011) and WGS 84 differing by 1 to 2 meters.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-realizations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/geodesy-datums-projections/realizations-timeline.png" class="img-fluid figure-img" alt="A timeline from 1927 to 2026. The upper row shows NAD27, NAD83(1986), NAD83(HARN), NAD83(NSRS2007), NAD83(2011), and NATRF2022. Between NAD27 and NAD83(1986) the shift is labeled 10 to 100 meters; between later NAD83 realizations it is labeled centimeters to about a meter. The lower row shows WGS 84 and ITRF realizations, with NAD83(2011) and WGS 84 differing by 1 to 2 meters.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-realizations-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: The realizations of NAD83 and WGS 84 over time. Arrows show the typical size of the shift when moving data from one to the next.
+</figcaption>
+</figure>
+</div>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Because ITRF and WGS 84 are not fixed to any plate, the published WGS 84 coordinates of a point in North Carolina change by a couple of centimeters every year. A GPS position from 2010 and one from 2030 of the same, unmoving survey marker would differ by several tens of centimeters in those frames, but not in NAD83(2011).</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-transformations" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-transformations"><span class="header-section-number">2.3</span> Moving between datums: transformations</h2>
+<p>A <strong>projection</strong> turns latitude and longitude into flat x and y coordinates on the same <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datum</span>. A <strong><span class="glossary-term" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span></strong> (ArcGIS Pro calls it a <em>geographic transformation</em>) moves latitude and longitude from one datum to another. They are separate steps, and a common workflow uses both: transform from WGS 84 to NAD83(2011), then project to North Carolina <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span>.</p>
+<section id="kinds-of-transformations" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="kinds-of-transformations"><span class="header-section-number">2.3.1</span> Kinds of transformations</h3>
+<ul>
+<li>A <strong>geocentric translation</strong> shifts the <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>’s center by three distances (x, y, and z). It is simple, and good to a few meters at best.</li>
+<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-helmert-transformation" data-term="Helmert transformation">Helmert transformation</span></strong> adds three rotations and a scale change, for seven parameters in all. Time-dependent versions add the rate of each, for fourteen. These link global frames such as ITRF and WGS 84 to NAD83.</li>
+<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-grid-based-transformation" data-term="grid-based transformation">grid-based transformation</span></strong> interpolates shifts from a grid of measured differences. NADCON and its successor NADCON 5 do this for NAD27 to NAD83 and between NAD83 <span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realizations</span>, because the differences between those datums vary irregularly from place to place and no formula can capture them.</li>
+</ul>
+</section>
+<section id="transformations-in-arcgis-pro" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="transformations-in-arcgis-pro"><span class="header-section-number">2.3.2</span> Transformations in ArcGIS Pro</h3>
+<p>ArcGIS Pro will draw layers in different datums together on one map. When it does, it applies a transformation on the fly, chosen in the map’s <strong>Properties &gt; Transformation</strong> tab. When you run the <strong>Project</strong> tool, you choose the transformation in its <strong>Geographic Transformation</strong> parameter. Pro suggests one, and the suggestion is usually sensible, but it is a suggestion. Check it against your data’s real datum.</p>
+<p>Two mistakes cause most datum errors:</p>
+<ol type="1">
+<li><strong>Mislabeling.</strong> Data in one datum is <em>defined</em> as another, so no transformation is ever applied. Defining NAD27 data as NAD83 moves every feature by the full NAD27 to NAD83 shift.</li>
+<li><strong>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-null-transformation" data-term="null transformation">null transformation</span>.</strong> Treating WGS 84 and NAD83 as identical, which some software does by default, ignores the one-to-two-meter difference between them. For a statewide map that is invisible. For a hydrant layer at the curb, or a parcel boundary, it is not.</li>
+</ol>
+<div id="tbl-shifts" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-shifts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: Typical shifts between datums in the conterminous United States, and how to make them <span class="citation" data-cites="usgsnad vansickle_psu">(U.S. Geological Survey, n.d.; Van Sickle, n.d.)</span>.
+</figcaption>
+<div aria-describedby="tbl-shifts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Moving data from</th>
+<th style="text-align: left;">To</th>
+<th style="text-align: left;">Typical shift</th>
+<th style="text-align: left;">A good method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NAD27</td>
+<td style="text-align: left;">NAD83(1986)</td>
+<td style="text-align: left;">10 to 100 m</td>
+<td style="text-align: left;">Grid-based (NADCON)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NAD83(1986)</td>
+<td style="text-align: left;">NAD83(HARN)</td>
+<td style="text-align: left;">up to about 1 m</td>
+<td style="text-align: left;">Grid-based</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">NAD83(HARN)</td>
+<td style="text-align: left;">NAD83(2011)</td>
+<td style="text-align: left;">centimeters</td>
+<td style="text-align: left;">Grid-based (NADCON 5)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">WGS 84 (recent)</td>
+<td style="text-align: left;">NAD83(2011)</td>
+<td style="text-align: left;">1 to 2 m</td>
+<td style="text-align: left;">Time-dependent Helmert</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">WGS 84 (recent)</td>
+<td style="text-align: left;">ITRF2014</td>
+<td style="text-align: left;">centimeters</td>
+<td style="text-align: left;">Usually treated as equal</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-geo-mismatch" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="sec-geo-mismatch"><span class="header-section-number">2.3.3</span> How a mismatch silently corrupts analysis</h3>
+<p>A datum error rarely announces itself. ArcGIS Pro draws the layers, the tools run, and the numbers come out with as many decimal places as ever. The error shows up only in the answers:</p>
+<ul>
+<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">spatial join</span></strong> of phone-collected hydrants to 15 m parcels, made with the null transformation, attaches some hydrants to the neighbor’s parcel. Nothing fails; a few percent of the records are simply wrong.</li>
+<li>A <strong>buffer</strong> around NAD27 wells that were defined as NAD83 counts the homes within 300 m of each well, but every buffer is drawn 20 or 30 m from where the well really is, so the counts are wrong for the homes near the edge.</li>
+<li>A <strong>change analysis</strong> that subtracts a 1990s land cover layer from a recent one finds a thin band of “change” along every road and stream. That band is the datum shift, not new development.</li>
+</ul>
+<p>A wrong <em>unit</em> is louder. If State Plane coordinates in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-us-survey-foot" data-term="US survey foot">US survey feet</span> are labeled as meters, every number is read as 3.28 times too large, and the layer lands hundreds of kilometers away, often in the ocean. A wrong <em>datum</em> is quiet, because the shift is meters, not kilometers. To find either kind of bug, check four things: the layer’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span> or delivery note, the size of its coordinates (State Plane meters in North Carolina run from about 120,000 to 950,000 in x; the same places in feet are about 3.28 times larger), its position against a layer you trust, such as a basemap or survey control, and whether the offset is the same size and direction everywhere, which points to a datum or unit problem rather than careless digitizing. Then fix it with <strong>Define Projection</strong> if the label is wrong, or <strong>Project</strong> if the label is right and you need the data in another system. Never use Project to fix a wrong label: it would carry the error into the new coordinates.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A colleague says, “WGS 84 and NAD83 are the same thing, so I never bother with transformations.” For which of these projects would that be fine, and for which would it cause trouble: a statewide map of COVID-19 rates by county; a map of tree canopy for a city park; a survey of a property line for a legal dispute?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-heights" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-heights"><span class="header-section-number">2.4</span> Heights and vertical datums</h2>
+<p>Horizontal coordinates are only half the story. A GPS receiver measures <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ellipsoid-height" data-term="ellipsoid height">ellipsoid height</span></strong> (<em>h</em>), the height above the <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>. Maps and flood studies need <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-orthometric-height" data-term="orthometric height">orthometric height</span></strong> (<em>H</em>), roughly the height above mean sea level, measured from the <span class="glossary-term" aria-describedby="gloss-geoid" data-term="geoid">geoid</span>. The difference between the two surfaces is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid-height" data-term="geoid height">geoid height</span></strong> (<em>N</em>), and the three are related by:</p>
+<p><span class="math display">\[
+h = H + N
+\]</span></p>
+<p>In North Carolina, as across the conterminous United States, the geoid lies below the ellipsoid, so <em>N</em> is negative and a point’s ellipsoid height is several tens of meters <em>less</em> than its elevation above sea level. A drone survey processed with ellipsoid heights, and then compared with a lidar elevation model in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span>, can be off by that much: enough to put a whole neighborhood underwater on a flood map.</p>
+<p>The current vertical <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datum</span> in the United States is <strong>NAVD 88</strong>, the North American Vertical Datum of 1988, and geoid models such as GEOID18 convert between ellipsoid heights and NAVD 88. In ArcGIS Pro, a layer’s vertical coordinate system is set separately from its horizontal one, and the Project tool has its own <strong>Vertical</strong> option. You will use this in Chapter 9, when you combine lidar and GPS elevations and when a few centimeters of elevation decide where water flows.</p>
+<section id="why-heights-matter-on-the-north-carolina-coast" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="why-heights-matter-on-the-north-carolina-coast"><span class="header-section-number">2.4.1</span> Why heights matter on the North Carolina coast</h3>
+<p>On the coastal plain and the Outer Banks, much of the land is only one to three meters above sea level, so vertical datum mistakes that would be invisible in the mountains decide who is in a flood zone. Three habits keep coastal work honest:</p>
+<ul>
+<li><strong>Know which height you have.</strong> State lidar elevation models, FEMA flood elevations, and the North Carolina Floodplain Mapping Program’s products are in NAVD 88. A drone or GPS survey may be in ellipsoid heights, and a phone’s “altitude” may be either. Mixing them shifts every elevation by the geoid height, tens of meters.</li>
+<li><strong>Don’t confuse land datums with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidal-datum" data-term="tidal datum">tidal datums</span>.</strong> Shorelines, marsh boundaries, and navigation charts use <strong>tidal datums</strong> such as mean higher high water (MHHW) or mean lower low water, which are defined by local tide gauges and differ from NAVD 88 by different amounts along the coast. NOAA’s VDatum software converts between NAVD 88, ellipsoid heights, and tidal datums. A sea-level-rise map that adds 0.5 m to the wrong datum can be off by a large share of the rise it claims to show.</li>
+<li><strong>Expect the coast to change under the datum.</strong> Parts of the coast are slowly sinking (subsidence), so a benchmark’s NAVD 88 height from decades ago may no longer be right. This is one reason NGS is replacing NAVD 88 (see below).</li>
+</ul>
+</section>
+</section>
+<section id="sec-nsrs" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-nsrs"><span class="header-section-number">2.5</span> The modernized National Spatial Reference System</h2>
+<p>The National Geodetic Survey (NGS) is replacing NAD83 and <span class="glossary-term" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span>. The new <strong><span class="glossary-term" aria-describedby="gloss-natrf2022" data-term="NATRF2022">North American Terrestrial Reference Frame of 2022</span> (NATRF2022)</strong> will replace NAD83, and the <strong>North American-Pacific Geopotential <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">Datum</span> of 2022 (NAPGD2022)</strong> will replace NAVD 88. Three things will change for <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> users:</p>
+<ul>
+<li><strong>Coordinates will shift.</strong> In North Carolina, the move from NAD83(2011) to NATRF2022 will be on the order of one to two meters horizontally, about the same as today’s gap between NAD83(2011) and WGS 84, because NATRF2022 is aligned with ITRF instead of the old NAD83 origin. Elevations will change too, because NAVD 88 is known to be tilted and biased by around half a meter to a meter across the country.</li>
+<li><strong>Time will become part of a coordinate.</strong> NATRF2022 is still fixed to the North American plate, but it will model the small motions that NAD83 ignores, so precise coordinates will carry an <span class="glossary-term" aria-describedby="gloss-epoch" data-term="epoch">epoch</span>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> will be redesigned.</strong> New zones, the State Plane Coordinate System of 2022, are being defined to go with the new datum.</li>
+</ul>
+<p>As of late 2026, NGS had released beta versions of both new datums for public testing, with official status to follow after a period of public review <span class="citation" data-cites="ngs2026update">(NOAA National Geodetic Survey 2026)</span>. Check the NGS website for the current status before you start a long project. For now, NAD83(2011) and NAVD 88 remain the official datums, and they are what North Carolina’s state and county data use.</p>
+</section>
+<section id="sec-scale-factors" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-scale-factors"><span class="header-section-number">2.6</span> Distortion you can measure</h2>
+<p>GEOG 370 showed that every flat map distorts shape, area, distance, or direction. In this course you need to know <em>how much</em>, at the places you are studying.</p>
+<section id="point-scale-factors" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="point-scale-factors"><span class="header-section-number">2.6.1</span> Point scale factors</h3>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span></strong> (<em>k</em>) at a point is the ratio of a tiny distance on the map (in projected units) to the same distance on the <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>. A scale factor of 1 means no distortion. A scale factor of 1.0002 means distances are 0.02 percent too long, or 20 centimeters per kilometer. On many projections the scale factor depends on direction: along a meridian it is called <em>h</em>, and along a parallel <em>k</em>. The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-areal-scale-factor" data-term="areal scale factor">areal scale factor</span></strong> is the product of the two. On a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-conformal-projection" data-term="conformal projection">conformal projection</span>, <em>h</em> equals <em>k</em>, so shapes are kept locally but area is not. On an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equal-area-projection" data-term="equal-area projection">equal-area projection</span>, <em>h</em> × <em>k</em> is always 1, so area is kept but shapes and distances are not.</p>
+<p>The 19th-century French mathematician Nicolas Auguste Tissot showed that a tiny circle on the ellipsoid always becomes an ellipse on a map: <strong><span class="glossary-term" aria-describedby="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s indicatrix</span></strong>. The ellipse’s size and shape summarize the distortion at that point. Its two axes are the largest and smallest scale factors there; if they are equal, the ellipse is a circle and angles are kept (the projection is conformal); if their product is 1, the ellipse has the same area everywhere (the projection is equal-area). No projection can do both. <a href="#fig-geo-tissot" class="quarto-xref">Figure&nbsp;<span>2.2</span></a> draws the same set of circles, each 150 km across on the ellipsoid, in three projections.</p>
+<div id="fig-geo-tissot" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels of a 10-degree graticule from 20 to 70 degrees north and 130 to 60 degrees west, with an ellipse at each intersection. In the Mercator panel all ellipses are circles, small at 20 degrees north and very large at 70 degrees north, with labels area times 1.33 at 30 degrees and area times 3.98 at 60 degrees. In the Albers equal-area panel the graticule fans out like a cone and the ellipses are all about the same size, slightly flattened at the top and bottom, with labels area times 1.00. In the equirectangular panel the graticule is a rectangular grid and the ellipses get wider but not taller toward the north, with labels area times 1.15 at 30 degrees and 1.99 at 60 degrees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-geo-tissot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/geodesy-datums-projections/tissot.png" class="img-fluid figure-img" alt="Three panels of a 10-degree graticule from 20 to 70 degrees north and 130 to 60 degrees west, with an ellipse at each intersection. In the Mercator panel all ellipses are circles, small at 20 degrees north and very large at 70 degrees north, with labels area times 1.33 at 30 degrees and area times 3.98 at 60 degrees. In the Albers equal-area panel the graticule fans out like a cone and the ellipses are all about the same size, slightly flattened at the top and bottom, with labels area times 1.00. In the equirectangular panel the graticule is a rectangular grid and the ellipses get wider but not taller toward the north, with labels area times 1.15 at 30 degrees and 1.99 at 60 degrees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-geo-tissot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: Tissot’s indicatrix over North America. Each ellipse is a circle with a 150 km radius on the GRS 80 ellipsoid, computed with <span class="glossary-term" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesics</span> and projected point by point. Mercator keeps every circle round but enlarges it toward the pole; Albers keeps every area the same but stretches shapes away from its standard parallels; the equirectangular projection keeps north-south scale and lets east-west scale grow.
+</figcaption>
+</figure>
+</div>
+<p>Projection software can compute these factors for you; <a href="#tbl-old-well" class="quarto-xref">Table&nbsp;<span>2.3</span></a> lists them at the Old Well in Chapel Hill.</p>
+<div id="tbl-old-well" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-old-well-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.3: Scale factors at the Old Well, Chapel Hill (35.912° N, 79.051° W), calculated with the PROJ library. For Albers the first factor is along the meridian and the one in parentheses along the parallel.
+</figcaption>
+<div aria-describedby="tbl-old-well-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">CRS</th>
+<th style="text-align: left;">EPSG</th>
+<th style="text-align: left;">Scale factor</th>
+<th style="text-align: left;">Areal scale</th>
+<th style="text-align: left;">What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Web Mercator</td>
+<td style="text-align: left;">3857</td>
+<td style="text-align: left;">1.2347</td>
+<td style="text-align: left;">1.5245</td>
+<td style="text-align: left;">Distances 23% too long, areas 52% too large</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">NC <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> (meters)</td>
+<td style="text-align: left;">32119</td>
+<td style="text-align: left;">0.99994</td>
+<td style="text-align: left;">0.99988</td>
+<td style="text-align: left;">6 cm short per kilometer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conus Albers</td>
+<td style="text-align: left;">5070</td>
+<td style="text-align: left;">1.0092 (east-west 0.9909)</td>
+<td style="text-align: left;">1.0000</td>
+<td style="text-align: left;">Area exact; distances off by about 1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 17N</td>
+<td style="text-align: left;">26917</td>
+<td style="text-align: left;">0.99998</td>
+<td style="text-align: left;">0.99996</td>
+<td style="text-align: left;">2 cm short per kilometer</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="scale-across-north-carolina" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="scale-across-north-carolina"><span class="header-section-number">2.6.2</span> Scale across North Carolina</h3>
+<p>A single point hides how distortion changes across a study area. North Carolina State Plane is a Lambert Conformal Conic projection with standard parallels at 34°20′ N and 36°10′ N, where the scale factor is exactly 1. Between them the map is slightly too small, and outside them slightly too large. Across the whole state its scale factor stays between 0.99987 and 1.00017, an error of at most about 1.3 parts in 10,000. UTM zone 17N is even better near its central meridian at 81° W, but its error grows toward the coast, and east of 78° W the state falls into zone 18N. Conus Albers keeps area exactly everywhere, but its east-west scale is 0.7 to 0.9 percent short across the state, and its north-south scale the same amount too long.</p>
+<div id="fig-scale-error" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three map panels covering latitude 33.8 to 36.6 degrees north and longitude 84.3 to 75.5 degrees west, colored by scale error in parts per million, with Murphy, Asheville, Charlotte, Chapel Hill, Raleigh, Wilmington, and Manteo marked. The State Plane panel is nearly uniform, with bands of zero error along the two standard parallels. The UTM 17N panel is near zero around 81 degrees west and grows steadily toward the east. The Albers panel shows east-west scale 0.7 to 0.9 percent short everywhere, worst in the north.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scale-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/geodesy-datums-projections/scale-error-nc.png" class="img-fluid figure-img" alt="Three map panels covering latitude 33.8 to 36.6 degrees north and longitude 84.3 to 75.5 degrees west, colored by scale error in parts per million, with Murphy, Asheville, Charlotte, Chapel Hill, Raleigh, Wilmington, and Manteo marked. The State Plane panel is nearly uniform, with bands of zero error along the two standard parallels. The UTM 17N panel is near zero around 81 degrees west and grows steadily toward the east. The Albers panel shows east-west scale 0.7 to 0.9 percent short everywhere, worst in the north.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scale-error-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: Scale error across North Carolina in three projected coordinate systems, in parts per million. Zero means no distortion. State Plane stays between about −130 and +170 ppm everywhere; UTM zone 17N is nearly perfect in the west but reaches over 2,500 ppm on the Outer Banks; Conus Albers, which keeps area, is 7,000 to 9,500 ppm short east to west everywhere.
+</figcaption>
+</figure>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>North Carolina is wide from east to west and narrow from north to south. Why does that make a conic projection with two standard parallels such a good fit for the whole state, when a single UTM zone is not?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-geo-spcs" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-geo-spcs"><span class="header-section-number">2.7</span> State Plane and UTM in North Carolina</h2>
+<p>Two families of projected coordinate systems do most of the everyday work in the United States, and both were designed with the scale-factor thinking above.</p>
+<section id="the-state-plane-coordinate-system" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="the-state-plane-coordinate-system"><span class="header-section-number">2.7.1</span> The State Plane Coordinate System</h3>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane Coordinate System</span></strong> was created in the 1930s so that surveyors could work on a flat grid without their distances drifting more than about 1 part in 10,000 from the truth. Each state is divided into one or more zones. A state that is long from east to west, like North Carolina, uses the Lambert <span class="glossary-term" aria-describedby="gloss-conformal-projection" data-term="conformal projection">Conformal</span> Conic projection; a state that is long from north to south, like Vermont, uses Transverse Mercator. North Carolina fits in a single zone (FIPS code 3200), with the standard parallels you met above, a central meridian at 79° W, and a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-easting" data-term="false easting">false easting</span></strong> of 609,601.22 m (2,000,000 <span class="glossary-term" aria-describedby="gloss-us-survey-foot" data-term="US survey foot">US survey feet</span>), added so that every x coordinate in the state is positive.</p>
+<p>The same zone appears under several codes, because each code pins down a <span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">datum realization</span> <em>and</em> a unit (<a href="#tbl-geo-codes" class="quarto-xref">Table&nbsp;<span>2.4</span></a>):</p>
+<div id="tbl-geo-codes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-geo-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.4: North Carolina State Plane and <span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> codes. The projection is identical within each family; only the datum realization and the unit differ.
+</figcaption>
+<div aria-describedby="tbl-geo-codes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Code (EPSG or Esri WKID)</th>
+<th style="text-align: left;"><span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">Datum</span></th>
+<th style="text-align: left;">Units</th>
+<th style="text-align: left;">Where you will see it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2264</td>
+<td style="text-align: left;">NAD83 (unspecified realization)</td>
+<td style="text-align: left;">US survey feet</td>
+<td style="text-align: left;">Older county and city data; the parcels in Chapter 3’s lab</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">32119</td>
+<td style="text-align: left;">NAD83 (unspecified realization)</td>
+<td style="text-align: left;">Meters</td>
+<td style="text-align: left;">Older state data; most textbooks</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6543</td>
+<td style="text-align: left;">NAD83(2011)</td>
+<td style="text-align: left;">US survey feet</td>
+<td style="text-align: left;">Current county parcels, planimetrics, and engineering work</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6542</td>
+<td style="text-align: left;">NAD83(2011)</td>
+<td style="text-align: left;">Meters</td>
+<td style="text-align: left;">Current state data, and the labs in this book</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">26917 or 6346</td>
+<td style="text-align: left;">NAD83 or NAD83(2011)</td>
+<td style="text-align: left;">Meters</td>
+<td style="text-align: left;">UTM zone 17N, west of 78° W</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">26918 or 6347</td>
+<td style="text-align: left;">NAD83 or NAD83(2011)</td>
+<td style="text-align: left;">Meters</td>
+<td style="text-align: left;">UTM zone 18N, east of 78° W</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A layer in 6543 and a layer in 6542 are in the same projection on the same datum, so moving between them is just a change of units and needs no <span class="glossary-term" aria-describedby="gloss-datum-transformation" data-term="datum transformation">geographic transformation</span>. A layer in 2264 and one in 6542 differ in realization as well, so ArcGIS Pro will offer a transformation between NAD83 and NAD83(2011) when you project one to the other. The shift is centimeters, which matters for parcels and engineering but not for a county map.</p>
+<p>Feet bring one more trap. North Carolina’s State Plane feet are <strong>US survey feet</strong> (exactly 1200/3937 m), not the slightly shorter international foot (exactly 0.3048 m). They differ by 2 parts per million, which sounds trivial until you multiply it by a coordinate of 2,000,000 feet: about 4 feet. NIST and the National Geodetic Survey deprecated the US survey foot at the start of 2023, and the new State Plane zones of 2022 will use meters, or the international foot where a state wants feet. Data already in NAD83 State Plane feet, like North Carolina’s, keep the US survey foot, so always check which foot a file uses.</p>
+</section>
+<section id="universal-transverse-mercator" class="level3" data-number="2.7.2">
+<h3 data-number="2.7.2" class="anchored" data-anchor-id="universal-transverse-mercator"><span class="header-section-number">2.7.2</span> Universal Transverse Mercator</h3>
+<p><strong>UTM</strong> divides the world into 60 zones, each 6° of longitude wide, numbered eastward from 180°. Each zone uses a Transverse Mercator projection with a <span class="glossary-term" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span> of 0.9996 on its central meridian, so scale is a little too small near the middle of the zone and a little too large near its edges, and a false easting of 500,000 m. North Carolina straddles two zones: 17N (84° W to 78° W, central meridian 81° W) and 18N (78° W to 72° W), with the boundary a little east of Raleigh. That split is why UTM is a fine choice for a project in the mountains or the Triangle, and an awkward one for a statewide analysis: data in two zones can’t simply be combined, and forcing the whole state into zone 17N pushes the Outer Banks far outside the zone, where its error reaches the 2,500 ppm shown in <a href="#fig-scale-error" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>.</p>
+</section>
+<section id="state-plane-utm-and-arcgis-online" class="level3" data-number="2.7.3">
+<h3 data-number="2.7.3" class="anchored" data-anchor-id="state-plane-utm-and-arcgis-online"><span class="header-section-number">2.7.3</span> State Plane, UTM, and ArcGIS Online</h3>
+<p>ArcGIS Online’s basemaps, and most web maps, are in Web Mercator. When you share a layer in NC State Plane to ArcGIS Online, Map Viewer reprojects it on the fly to match the basemap, so it lines up and looks right. But a distance or area computed from Web Mercator coordinates near Chapel Hill is too large by about 23 percent in length and 52 percent in area (<a href="#tbl-old-well" class="quarto-xref">Table&nbsp;<span>2.3</span></a>), unless the tool measures <span class="glossary-term" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesically</span>. Treat Web Mercator as a display projection, and do your measuring in ArcGIS Pro in a coordinate system you chose, or with geodesic methods.</p>
+</section>
+</section>
+<section id="sec-grid-ground" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-grid-ground"><span class="header-section-number">2.8</span> Grid, ground, and geodesic distances</h2>
+<section id="three-distances" class="level3" data-number="2.8.1">
+<h3 data-number="2.8.1" class="anchored" data-anchor-id="three-distances"><span class="header-section-number">2.8.1</span> Three distances</h3>
+<p>When you measure between two points, you can mean three different things:</p>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">Geodesic distance</span></strong> is the shortest path on the <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>. It is the “true” distance for most <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> purposes, and it does not depend on any projection.</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-grid-distance" data-term="grid distance">Grid distance</span></strong> is the straight-line distance in a projected coordinate system, using the x and y coordinates. It equals the geodesic distance times the <span class="glossary-term" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factor</span> along the line.</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ground-distance" data-term="ground distance">Ground distance</span></strong> is what a tape measure or a total station measures on the terrain. On a mountain, the ground is farther from the Earth’s center than the ellipsoid is, so the same angle spans a longer distance.</li>
+</ul>
+<p><a href="#tbl-murphy-manteo" class="quarto-xref">Table&nbsp;<span>2.5</span></a> shows how much the choice matters for the longest east-west line in the state, from Murphy in the far west to Manteo on the Outer Banks.</p>
+<div id="tbl-murphy-manteo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-murphy-manteo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.5: Murphy to Manteo, measured six ways. Calculated with the PROJ library from approximate town-center coordinates.
+</figcaption>
+<div aria-describedby="tbl-murphy-manteo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: right;">Distance (km)</th>
+<th style="text-align: right;">Difference from geodesic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Geodesic on GRS 80</td>
+<td style="text-align: right;">763.30</td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Planar, NC <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> (32119)</td>
+<td style="text-align: right;">763.22</td>
+<td style="text-align: right;">−0.01%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Planar, <span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone 17N (26917)</td>
+<td style="text-align: right;">763.54</td>
+<td style="text-align: right;">+0.03%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Planar, UTM zone 18N (26918)</td>
+<td style="text-align: right;">765.28</td>
+<td style="text-align: right;">+0.26%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Planar, Conus Albers (5070)</td>
+<td style="text-align: right;">756.74</td>
+<td style="text-align: right;">−0.86%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Planar, Web Mercator (3857)</td>
+<td style="text-align: right;">936.85</td>
+<td style="text-align: right;">+22.7%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The <span class="glossary-term" aria-describedby="gloss-equal-area-projection" data-term="equal-area projection">equal-area projection</span>, a good choice for measuring county areas, gives the worst distance of the four “sensible” coordinate systems. No projection is best for everything.</p>
+</section>
+<section id="grid-to-ground" class="level3" data-number="2.8.2">
+<h3 data-number="2.8.2" class="anchored" data-anchor-id="grid-to-ground"><span class="header-section-number">2.8.2</span> Grid to ground</h3>
+<p>For a surveyor, even State Plane’s small error matters. To turn a grid distance into a ground distance, divide by the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-combined-scale-factor" data-term="combined scale factor">combined scale factor</span></strong>, the product of the grid scale factor and an <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-elevation-factor" data-term="elevation factor">elevation factor</span></strong>. The elevation factor is <em>R</em> / (<em>R</em> + <em>h</em>), where <em>R</em> is the Earth’s radius (about 6,371 km) and <em>h</em> the <span class="glossary-term" aria-describedby="gloss-ellipsoid-height" data-term="ellipsoid height">ellipsoid height</span>. At Chapel Hill, about 150 m up, the elevation factor is 0.99998; on the summit of Mount Mitchell, at 2,037 m, it is 0.99968. Combined with State Plane’s scale factor there (0.99991), a 1,000-meter line on the ground measures only 999.59 meters on the grid: 41 centimeters short. That is why surveyors in the mountains, and the engineers who use their work, always state whether a distance is grid or ground.</p>
+<div id="fig-grid-ground" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A cross-section showing a curved ellipsoid, a straight projection surface that cuts through it at two standard lines, and a hilly terrain line above. Two points are projected onto each surface, and the distances between them are labeled ground, geodesic, and grid, with ground the longest and grid the shortest between the standard lines.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-grid-ground-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/geodesy-datums-projections/grid-ground.png" class="img-fluid figure-img" alt="A cross-section showing a curved ellipsoid, a straight projection surface that cuts through it at two standard lines, and a hilly terrain line above. Two points are projected onto each surface, and the distances between them are labeled ground, geodesic, and grid, with ground the longest and grid the shortest between the standard lines.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-grid-ground-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: Geodesic, grid, and ground distance. A projection’s surface cuts through the ellipsoid along two standard lines; between them, grid distances are shorter than geodesic ones. Ground distances on high terrain are longer than both.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="measuring-in-arcgis-pro" class="level3" data-number="2.8.3">
+<h3 data-number="2.8.3" class="anchored" data-anchor-id="measuring-in-arcgis-pro"><span class="header-section-number">2.8.3</span> Measuring in ArcGIS Pro</h3>
+<p>ArcGIS Pro measures in two ways. <strong>Planar</strong> measurement uses the layer’s or map’s projected coordinates, and is only as good as the projection. <strong>Geodesic</strong> measurement works on the ellipsoid whatever the projection, and is the safe choice for long distances or large areas. You will find the choice in:</p>
+<ul>
+<li>The <strong>Measure</strong> tool on the Map tab, which has Planar and Geodesic modes.</li>
+<li><strong>Calculate Geometry</strong>, which offers both <em>Length</em> and <em>Length (geodesic)</em>, <em>Area</em> and <em>Area (geodesic)</em>.</li>
+<li><strong>Pairwise Buffer</strong>, <strong>Generate Near Table</strong>, and other proximity tools, which have a method parameter (Planar or Geodesic).</li>
+</ul>
+<p>Geodesic measurement is slower and cannot be used with every tool, and in a well-chosen local projection the two agree to a few parts in 10,000. For anything statewide or larger, or in a projection you did not choose yourself, measure geodesically.</p>
+</section>
+</section>
+<section id="sec-choosing" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="sec-choosing"><span class="header-section-number">2.9</span> Choosing a CRS for analysis</h2>
+<p>In GEOG 370 you chose a projection for a map. In analysis the question is sharper: which property does <em>this</em> calculation depend on, and how much error can it tolerate? Projections are usually sorted by the one property they keep:</p>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-equal-area-projection" data-term="equal-area projection">Equal-area</span></strong> projections (Albers, Lambert <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuthal-projection" data-term="azimuthal projection">azimuthal</span> equal-area) keep area everywhere. Use them for areas, densities, and land cover totals.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-conformal-projection" data-term="conformal projection">Conformal</span></strong> projections (Lambert conformal conic, Transverse Mercator, Mercator) keep angles and local shape, so scale is the same in every direction at a point. Over a small area, such as a state, a well-placed conformal projection also keeps distances within a few parts in 10,000, which is why <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> and <span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> are conformal.</li>
+<li><strong>Equidistant</strong> projections keep true distance along certain lines only, such as every line from the center of an azimuthal equidistant projection.</li>
+<li><strong>Azimuthal</strong> projections keep true direction (azimuth) from their center to every other point. An azimuthal equidistant projection centered on a radio tower or an airport shows both the true distance and the true direction to everything around it.</li>
+</ul>
+<p>For direction there is one more distinction. The shortest route between two places is a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-great-circle" data-term="great circle">great circle</span></strong> (on the <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>, a <span class="glossary-term" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span>), and its compass bearing changes as you travel along it. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rhumb-line" data-term="rhumb line">rhumb line</span></strong> keeps one compass bearing the whole way, and is longer. On Mercator, and only on Mercator, every rhumb line is straight, which is why it was made for navigation and why it is a poor choice for almost anything else.</p>
+<div id="tbl-choosing" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-choosing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.6: Matching a coordinate system to an analysis.
+</figcaption>
+<div aria-describedby="tbl-choosing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Property that matters</th>
+<th style="text-align: left;">A good choice in North Carolina</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">County or watershed areas, land cover totals</td>
+<td style="text-align: left;">Area</td>
+<td style="text-align: left;">Conus Albers (5070), or geodesic area</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Buffers, distances, nearest facility within the state</td>
+<td style="text-align: left;">Distance</td>
+<td style="text-align: left;">State Plane (6542 or 32119)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Network travel times</td>
+<td style="text-align: left;">Distance along roads</td>
+<td style="text-align: left;">State Plane (6542 or 32119)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">Raster</span> terrain analysis (slope, flow)</td>
+<td style="text-align: left;">Shape and distance, in meters</td>
+<td style="text-align: left;">State Plane or UTM 17N/18N</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Directions and distances from one site (a tower, a spill, an airport)</td>
+<td style="text-align: left;">Direction</td>
+<td style="text-align: left;">Azimuthal equidistant centered on the site, or geodesic azimuths</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Plotting a constant compass bearing</td>
+<td style="text-align: left;">Direction (rhumb line)</td>
+<td style="text-align: left;">Mercator, <em>for that purpose only</em></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Multistate or national analysis</td>
+<td style="text-align: left;">Area or distance, depending on task</td>
+<td style="text-align: left;">Albers for area; geodesic for distance</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Web map display</td>
+<td style="text-align: left;">Matching a tiled basemap</td>
+<td style="text-align: left;">Web Mercator (3857), <em>display only</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="the-projection-audit" class="level3" data-number="2.9.1">
+<h3 data-number="2.9.1" class="anchored" data-anchor-id="the-projection-audit"><span class="header-section-number">2.9.1</span> The projection audit</h3>
+<p>Professional analysts document their coordinate choices so that someone else can check them. A <strong><span class="glossary-term" aria-describedby="gloss-projection-audit" data-term="projection audit">projection audit</span></strong> is a short table and paragraph that records, for every layer in a project:</p>
+<ol type="1">
+<li>Its source and its coordinate system as received, including the <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datum</span> <em><span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realization</span></em> (not just “NAD83”).</li>
+<li>Any transformation applied, by name, and why.</li>
+<li>The coordinate system used for analysis, and the property it preserves.</li>
+<li>Whether each measurement was planar or geodesic.</li>
+<li>The largest scale error in the study area, from a scale-factor check like the one in <a href="#fig-scale-error" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>.</li>
+</ol>
+<p>You will write one in this chapter’s lab, and again for your capstone project. It takes fifteen minutes, and it is the first thing a careful reviewer looks for.</p>
+</section>
+</section>
+<section id="check-your-understanding" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">2.10</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Each time a datum’s network of marks is measured again and its coordinates recomputed, the result is a new: <select class="webex-select"><option value="blank"></option><option value="">ellipsoid</option><option value="answer">realization</option><option value="">projection</option><option value="">geoid</option></select></p></li>
+<li><p>Roughly how far apart are NAD83(2011) and recent WGS 84 positions in the conterminous United States? <select class="webex-select"><option value="blank"></option><option value="">A few millimeters</option><option value="answer">One to two meters</option><option value="">10 to 100 meters</option><option value="">About 200 meters</option></select></p></li>
+<li><p>A point in Durham has the coordinates x = 2,028,921 and y = 810,589. Which coordinate system are they most likely in? <select class="webex-select"><option value="blank"></option><option value="">NC State Plane, meters (6542)</option><option value="answer">NC State Plane, US survey feet (6543)</option><option value="">UTM zone 17N (6346)</option><option value="">Latitude and longitude (6318)</option></select></p></li>
+<li><p>Which kind of transformation interpolates shifts from a grid of measured differences, and is used between NAD27 and NAD83? <select class="webex-select"><option value="blank"></option><option value="">Geocentric translation</option><option value="">Seven-parameter Helmert</option><option value="answer">Grid-based (NADCON)</option><option value="">Null transformation</option></select></p></li>
+<li><p>Ellipsoid height equals orthometric height plus geoid height. If <em>H</em> = 200 m and <em>N</em> = −35 m, what is <em>h</em> in meters? <input class="webex-solveme nospaces" size="6" data-answer="[&quot;165&quot;]"></p></li>
+<li><p>A projection’s scale factor at a point is 1.0002. How many centimeters too long is a 1-kilometer grid distance there? <input class="webex-solveme nospaces" size="4" data-answer="[&quot;20&quot;]"></p></li>
+<li><p>On a conformal projection, Tissot’s indicatrix is a circle at every point, so areas are kept too. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
+<li><p>For a statewide analysis of travel distance to the nearest hospital in North Carolina, which coordinate system is the best choice? <select class="webex-select"><option value="blank"></option><option value="">Web Mercator (3857)</option><option value="">Conus Albers (5070)</option><option value="answer">NC State Plane (32119)</option><option value="">NAD83 latitude and longitude (4269)</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 5
+</button>
+<p>Rearrange <em>h</em> = <em>H</em> + <em>N</em>. A negative geoid height means the geoid is below the ellipsoid.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">2.11</span> Summary</h2>
+<ul>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datum</span></strong> places an <span class="glossary-term" aria-describedby="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> relative to the Earth. A <strong><span class="glossary-term" aria-describedby="gloss-reference-frame" data-term="reference frame">reference frame</span></strong> makes it real with measured marks, and each new adjustment is a <strong><span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realization</span></strong>. A complete coordinate names the realization, and for precise work, its <strong><span class="glossary-term" aria-describedby="gloss-epoch" data-term="epoch">epoch</span></strong>.</li>
+<li><strong>NAD27</strong> to <strong>NAD83</strong> moved positions 10 to 100 m. Later NAD83 realizations moved them by centimeters to about a meter. <strong>NAD83(2011)</strong> and recent <strong>WGS 84</strong> differ by 1 to 2 m, which matters for anything at the scale of a street or a parcel.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span></strong> moves coordinates between datums; a projection flattens them. Grid-based methods such as <span class="glossary-term" aria-describedby="gloss-grid-based-transformation" data-term="grid-based transformation">NADCON</span> handle irregular datum differences; <span class="glossary-term" aria-describedby="gloss-helmert-transformation" data-term="Helmert transformation">Helmert transformations</span> link global and regional frames. Mislabeled data and the <span class="glossary-term" aria-describedby="gloss-null-transformation" data-term="null transformation">null transformation</span> are the two most common datum errors.</li>
+<li>Datum mistakes are quiet: joins, buffers, and change maps just come out a little wrong. A wrong <strong>unit</strong> (feet read as meters) is loud. Fix a wrong label with <strong>Define Projection</strong>, never with Project.</li>
+<li><span class="glossary-term" aria-describedby="gloss-ellipsoid-height" data-term="ellipsoid height">Ellipsoid height</span>, <span class="glossary-term" aria-describedby="gloss-orthometric-height" data-term="orthometric height">orthometric height</span>, and <span class="glossary-term" aria-describedby="gloss-geoid-height" data-term="geoid height">geoid height</span> are related by <em>h</em> = <em>H</em> + <em>N</em>. <strong><span class="glossary-term" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span></strong> is the current U.S. vertical datum; on the low-lying North Carolina coast, mixing it with ellipsoid heights or <strong><span class="glossary-term" aria-describedby="gloss-tidal-datum" data-term="tidal datum">tidal datums</span></strong> can redraw a flood map. <strong><span class="glossary-term" aria-describedby="gloss-natrf2022" data-term="NATRF2022">NATRF2022</span></strong> and <strong>NAPGD2022</strong> will replace NAD83 and NAVD 88.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s indicatrix</span></strong> and <strong><span class="glossary-term" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factors</span></strong> turn distortion into pictures and numbers. Choose an <strong><span class="glossary-term" aria-describedby="gloss-equal-area-projection" data-term="equal-area projection">equal-area</span></strong> projection for area, a <strong><span class="glossary-term" aria-describedby="gloss-conformal-projection" data-term="conformal projection">conformal</span></strong> local projection or <span class="glossary-term" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> measurement for distance, and an <strong><span class="glossary-term" aria-describedby="gloss-azimuthal-projection" data-term="azimuthal projection">azimuthal</span></strong> projection for direction from a point. North Carolina <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> keeps scale within about 1.3 parts in 10,000 across the state; Web Mercator inflates distances by more than 20 percent and areas by about half.</li>
+<li><strong>State Plane</strong> (one Lambert zone for North Carolina, in meters or <strong><span class="glossary-term" aria-describedby="gloss-us-survey-foot" data-term="US survey foot">US survey feet</span></strong>) and <strong><span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span></strong> (zones 17N and 18N) are the everyday projected systems. Codes 2264, 32119, 6543, and 6542 are the same projection with different realizations and units.</li>
+<li><strong>Geodesic</strong>, <strong>grid</strong>, and <strong>ground</strong> distances differ. Use geodesic measurement for long distances or unfamiliar projections, and record which you used in a <strong><span class="glossary-term" aria-describedby="gloss-projection-audit" data-term="projection audit">projection audit</span></strong>.</li>
+</ul>
+<p>Now go back to the fire hydrants at the start of the chapter. Which layer would you transform, with which transformation, and how would you check that the hydrants now sit on the curb?</p>
+</section>
+<section id="exercises" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="exercises"><span class="header-section-number">2.12</span> Exercises</h2>
+<ol type="1">
+<li><strong>Read the <span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realization</span>.</strong> Download a layer from NC OneMap or your county’s <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> website and find its full coordinate system in ArcGIS Pro (<strong>Properties &gt; Source &gt; Spatial Reference</strong>). Which datum realization does it name? If it only says “NAD83,” what else could you check to find out which realization it is?</li>
+<li><strong>The cost of the <span class="glossary-term" aria-describedby="gloss-null-transformation" data-term="null transformation">null transformation</span>.</strong> Collect five points around campus with ArcGIS Field Maps or your phone’s GPS. Add them to a map in NC <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span>, once with a WGS 84 to NAD83(2011) transformation and once with none. How far apart are the two versions of each point? Would the difference matter for a map of building entrances?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-scale-factor" data-term="scale factor">Scale factor</span> by hand.</strong> Using the Murphy to Manteo table, calculate the average scale factor along the line for each projection. Which projection has the smallest error, and why does that make sense given where its standard lines are?</li>
+<li><strong>Grid to ground.</strong> A surveyor measures a 2,500.000 m <span class="glossary-term" aria-describedby="gloss-grid-distance" data-term="grid distance">grid distance</span> in NC State Plane near Boone, where the grid scale factor is 1.00001 and the <span class="glossary-term" aria-describedby="gloss-ellipsoid-height" data-term="ellipsoid height">ellipsoid height</span> is about 1,000 m. Calculate the <span class="glossary-term" aria-describedby="gloss-elevation-factor" data-term="elevation factor">elevation factor</span>, the <span class="glossary-term" aria-describedby="gloss-combined-scale-factor" data-term="combined scale factor">combined factor</span>, and the <span class="glossary-term" aria-describedby="gloss-ground-distance" data-term="ground distance">ground distance</span>.</li>
+<li><strong>Check a published map.</strong> Find a news or government web map that reports a distance or an area (for example, “the fire covered 12,000 acres”). Can you tell whether it was measured planar or <span class="glossary-term" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span>, and in which coordinate system? Write two sentences explaining how you would check it.</li>
+<li><strong>Your own audit.</strong> For a project from GEOG 370 or another course, write a <span class="glossary-term" aria-describedby="gloss-projection-audit" data-term="projection audit">projection audit</span>: a table of every layer’s source CRS and realization, the transformation used, the analysis CRS, and the measurement method, and a paragraph defending your choices.</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Geodesic versus planar in ArcGIS Pro.</strong> Make a table of four city pairs, from Raleigh to Wilmington up to Raleigh-Durham to London and to Tokyo. Use <strong>XY To Line</strong> with the Line Type set to <em>Geodesic</em>, then <em><span class="glossary-term" aria-describedby="gloss-great-circle" data-term="great circle">Great circle</span></em>, then <em><span class="glossary-term" aria-describedby="gloss-rhumb-line" data-term="rhumb line">Rhumb line</span></em>, and draw the results in a map in Web Mercator and again in an <span class="glossary-term" aria-describedby="gloss-azimuthal-projection" data-term="azimuthal projection">azimuthal</span> equidistant projection centered on Raleigh. Use <strong>Calculate Geometry</strong> to record each line’s planar length (in each projection) and its geodesic length. Then run <strong>Buffer</strong> around Raleigh with a 1,000 km distance, once with the Method set to Planar and once to Geodesic, in Web Mercator. Explain where and why the results differ, and write rules of thumb for when planar measurement is safe.</li>
+<li><strong>The 2022 <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datums</span> and long-term data.</strong> Read the NGS material on <span class="glossary-term" aria-describedby="gloss-natrf2022" data-term="NATRF2022">NATRF2022</span> and NAPGD2022 and write a two-page memo to the manager of a long-running North Carolina dataset (a parcel fabric, a 30-year shoreline or stream monitoring record, repeated lidar collections, or a flood study). What will shift, by how much, and when? How should old and new data be kept comparable (<span class="glossary-term" aria-describedby="gloss-metadata" data-term="metadata">metadata</span> with realization and <span class="glossary-term" aria-describedby="gloss-epoch" data-term="epoch">epoch</span>, transformation records, archived originals)? What should they do first, and what can wait?</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">2.13</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="2.13.1">
+<h3 data-number="2.13.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">2.13.1</span> Books and papers</h3>
+<ul>
+<li><em>Map Projections: A Working Manual</em>, by John P. Snyder <span class="citation" data-cites="snyder1987">(Snyder 1987)</span>. The standard reference on how projections work and how to calculate their <span class="glossary-term" aria-describedby="gloss-scale-factor" data-term="scale factor">scale factors</span>. Free from the USGS.</li>
+<li><em>Basic <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Coordinates</em>, by Jan Van Sickle <span class="citation" data-cites="vansickle2017">(Van Sickle 2017)</span>. A clear, practical guide to <span class="glossary-term" aria-describedby="gloss-datum" data-term="datum">datums</span>, <span class="glossary-term" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span>, <span class="glossary-term" aria-describedby="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span>, and heights, written for GIS users.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="2.13.2">
+<h3 data-number="2.13.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">2.13.2</span> Online resources</h3>
+<ul>
+<li>The NGS page on the <a href="https://geodesy.noaa.gov/datums/newdatums/index.shtml">new datums</a>, with news and frequently asked questions about <span class="glossary-term" aria-describedby="gloss-natrf2022" data-term="NATRF2022">NATRF2022</span> and NAPGD2022.</li>
+<li>Penn State’s <a href="https://courses.ems.psu.edu/geog862/">GEOG 862: GPS and GNSS for Geospatial Professionals</a> explains <span class="glossary-term" aria-describedby="gloss-reference-frame" data-term="reference frame">reference frames</span>, <span class="glossary-term" aria-describedby="gloss-realization" data-term="realization">realizations</span>, and transformations in more depth <span class="citation" data-cites="vansickle_psu">(Van Sickle, n.d.)</span>.</li>
+<li>The USGS FAQ on <a href="https://www.usgs.gov/faqs/how-large-north-american-datum-nad-27-nad-83-shift">the size of the NAD27 to NAD83 shift</a> <span class="citation" data-cites="usgsnad">(U.S. Geological Survey, n.d.)</span>.</li>
+<li>NOAA’s VDatum software and documentation, which convert between <span class="glossary-term" aria-describedby="gloss-navd-88" data-term="NAVD 88">NAVD 88</span>, <span class="glossary-term" aria-describedby="gloss-ellipsoid-height" data-term="ellipsoid height">ellipsoid heights</span>, and <span class="glossary-term" aria-describedby="gloss-tidal-datum" data-term="tidal datum">tidal datums</span> along the coast.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="2.13.3">
+<h3 data-number="2.13.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">2.13.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“<span class="glossary-term" aria-describedby="gloss-datum-transformation" data-term="datum transformation">Geographic transformations</span>”, “Project (Data Management)”, “Define Projection (Data Management)”, “Calculate Geometry Attributes (Data Management)”, “XY To Line (Data Management)”, and “Buffer (Analysis)” in the ArcGIS Pro help.</li>
+<li>For ArcGIS Online, the Map Viewer help on measuring distances and areas.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-ellipsoid">A smooth mathematical model of the Earth’s shape, flattened at the
+poles, such as GRS 80. Latitude and longitude are measured on it.</span>
+<span id="gloss-geoid">The lumpy surface of equal gravity potential that mean sea level would
+follow if the oceans could flow under the continents. Elevations are
+usually measured from it.</span>
+<span id="gloss-datum">A model that places an ellipsoid relative to the Earth (its center,
+orientation, and scale) so that places can be given latitude, longitude,
+and height. NAD83 and WGS 84 are datums.</span>
+<span id="gloss-reference-frame">The way a datum is made real on the ground: a network of marks and GPS
+stations whose coordinates have been measured and published.</span>
+<span id="gloss-realization">One published version of a reference frame. Each time the network is
+measured again and its coordinates recomputed, the result is a new
+realization, such as NAD83(2011).</span>
+<span id="gloss-natrf2022">The new horizontal reference frame that will replace NAD83 in the
+modernized National Spatial Reference System.</span>
+<span id="gloss-datum-transformation">A calculation that moves coordinates from one datum to another, such as
+from WGS 84 to NAD83(2011). Not the same as a projection, which flattens
+coordinates on one datum.</span>
+<span id="gloss-tissot-s-indicatrix">The ellipse that a tiny circle on the ellipsoid becomes on a map. Its
+size and shape summarize the distortion at that point.</span>
+<span id="gloss-scale-factor">The ratio of a short distance on a projected map to the same distance on
+the ellipsoid. A value of 1 means no distortion; 1.0002 means distances
+are 20 cm per kilometer too long.</span>
+<span id="gloss-state-plane-coordinate-system">A set of projected coordinate systems, one or more zones per state,
+designed to keep scale error within about 1 part in 10,000. North
+Carolina uses one Lambert conformal conic zone.</span>
+<span id="gloss-universal-transverse-mercator-utm">A worldwide system of 60 Transverse Mercator zones, each 6 degrees of
+longitude wide. North Carolina lies in zones 17N and 18N.</span>
+<span id="gloss-geodesic-distance">The shortest distance between two points on the ellipsoid. It does not
+depend on any map projection.</span>
+<span id="gloss-projection-audit">A short record of every layer’s coordinate system, datum realization,
+transformation, analysis CRS, and measurement method, with the reasons
+for each choice.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-epoch">The date that a precise coordinate refers to, such as 2010.00 for
+NAD83(2011). It matters because points slowly move in frames that are
+not fixed to a tectonic plate.</span>
+<span id="gloss-helmert-transformation">A datum transformation with three shifts, three rotations, and a scale
+change (seven parameters), or fourteen if each changes over time.</span>
+<span id="gloss-grid-based-transformation">A datum transformation that interpolates shifts from a grid of measured
+differences. NADCON uses one between NAD27 and NAD83.</span>
+<span id="gloss-null-transformation">Treating two datums as identical, so no shift is applied. Between WGS 84
+and NAD83 it ignores a difference of one to two meters.</span>
+<span id="gloss-spatial-join">Transferring attributes from one layer to another by location: each
+target feature gets the attributes of the join features that meet a
+spatial condition, such as intersecting or being closest.</span>
+<span id="gloss-us-survey-foot">A foot of exactly 1200/3937 m, used by North Carolina State Plane, two
+parts per million longer than the international foot.</span>
+<span id="gloss-metadata">Data about data: who made a data set, when, how, at what scale and
+accuracy, and in what coordinate system.</span>
+<span id="gloss-ellipsoid-height">Height above the ellipsoid (<em>h</em>), as a GPS receiver measures it.</span>
+<span id="gloss-orthometric-height">Height above the geoid (<em>H</em>), roughly height above mean sea
+level, as used on maps and in flood studies.</span>
+<span id="gloss-geoid-height">The height of the geoid above the ellipsoid (<em>N</em>), so that
+<em>h</em> = <em>H</em> + <em>N</em>. It is negative across the
+conterminous United States.</span>
+<span id="gloss-navd-88">The current vertical datum of the United States, used for elevations in
+lidar, flood maps, and surveys. NAPGD2022 will replace it.</span>
+<span id="gloss-tidal-datum">A height reference defined by local tide gauges, such as mean higher
+high water (MHHW), used for shorelines and nautical charts.</span>
+<span id="gloss-areal-scale-factor">The ratio of a small area on a projected map to the same area on the
+ellipsoid. It is always 1 on an equal-area projection.</span>
+<span id="gloss-conformal-projection">A projection that keeps angles and local shapes, so scale is the same in
+every direction at a point. Areas are not kept.</span>
+<span id="gloss-equal-area-projection">A projection that keeps areas everywhere, at the cost of shapes and
+distances.</span>
+<span id="gloss-false-easting">A constant added to every x coordinate of a projection so that all x
+values in its area are positive.</span>
+<span id="gloss-grid-distance">The straight-line distance between two points in a projected coordinate
+system, using their x and y coordinates.</span>
+<span id="gloss-ground-distance">The distance measured on the terrain, as with a tape or a total station.
+On high ground it is longer than the grid distance.</span>
+<span id="gloss-combined-scale-factor">The grid scale factor times the elevation factor. Divide a grid distance
+by it to get a ground distance.</span>
+<span id="gloss-elevation-factor">R / (R + h), where R is the Earth’s radius and h the ellipsoid height.
+It accounts for high ground being farther from the Earth’s center.</span>
+<span id="gloss-azimuthal-projection">A projection that shows true direction from its center point to every
+other point.</span>
+<span id="gloss-great-circle">The shortest route between two points on a sphere; on the ellipsoid the
+equivalent is a geodesic. Its compass bearing changes along the way.</span>
+<span id="gloss-rhumb-line">A line of constant compass bearing. It is longer than the great circle
+and is straight only on Mercator.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/giscience-foundations.html" class="pagination-link" aria-label="Foundations: Geographic Information Science">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/data-models-topology.html" class="pagination-link" aria-label="Data Models and Data Structures">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

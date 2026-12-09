@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Ethics, Privacy, and Critical GIS – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../capstone.html" rel="next">
+<link href="../chapters/web-gis.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-7.html">Unit 7: Automation, communication, and ethics</a></li><li class="breadcrumb-item"><a href="../chapters/ethics-geoai.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-location-privacy" id="toc-sec-location-privacy" class="nav-link active" data-scroll-target="#sec-location-privacy"><span class="header-section-number">20.1</span> Location is personal</a></li>
+  <li><a href="#sec-geomasking" id="toc-sec-geomasking" class="nav-link" data-scroll-target="#sec-geomasking"><span class="header-section-number">20.2</span> Sharing results without exposing people</a>
+  <ul class="collapse">
+  <li><a href="#sec-eth-tradeoff" id="toc-sec-eth-tradeoff" class="nav-link" data-scroll-target="#sec-eth-tradeoff"><span class="header-section-number">20.2.1</span> The privacy and accuracy trade-off</a></li>
+  </ul></li>
+  <li><a href="#sec-ethics" id="toc-sec-ethics" class="nav-link" data-scroll-target="#sec-ethics"><span class="header-section-number">20.3</span> Critical GIS and counter-mapping</a></li>
+  <li><a href="#sec-eth-redlining" id="toc-sec-eth-redlining" class="nav-link" data-scroll-target="#sec-eth-redlining"><span class="header-section-number">20.4</span> Redlining and the HOLC maps</a>
+  <ul class="collapse">
+  <li><a href="#sec-eth-overlay" id="toc-sec-eth-overlay" class="nav-link" data-scroll-target="#sec-eth-overlay"><span class="header-section-number">20.4.1</span> Reading an overlay with care</a></li>
+  </ul></li>
+  <li><a href="#sec-eth-sovereignty" id="toc-sec-eth-sovereignty" class="nav-link" data-scroll-target="#sec-eth-sovereignty"><span class="header-section-number">20.5</span> Indigenous data sovereignty</a></li>
+  <li><a href="#sec-eth-codes" id="toc-sec-eth-codes" class="nav-link" data-scroll-target="#sec-eth-codes"><span class="header-section-number">20.6</span> Professional ethics</a></li>
+  <li><a href="#sec-eth-licensing" id="toc-sec-eth-licensing" class="nav-link" data-scroll-target="#sec-eth-licensing"><span class="header-section-number">20.7</span> Licenses, open data, and attribution</a></li>
+  <li><a href="#sec-genai" id="toc-sec-genai" class="nav-link" data-scroll-target="#sec-genai"><span class="header-section-number">20.8</span> AI-made results</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">20.9</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">20.10</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">20.11</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">20.12</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">20.12.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">20.12.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">20.12.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-7.html">Unit 7: Automation, communication, and ethics</a></li><li class="breadcrumb-item"><a href="../chapters/ethics-geoai.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 25 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Explain why location data can identify people, and recognize the ways a map or a linked data set can reveal more than its maker intended.</li>
+<li>Protect people in point data with aggregation, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-suppression" data-term="suppression">suppression</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-masking" data-term="geographic masking">geographic masking</span>, and measure the trade-off between privacy and analytic <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span>.</li>
+<li>Describe <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-critical-gis" data-term="critical GIS">critical GIS</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-counter-mapping" data-term="counter-mapping">counter-mapping</span>, and use them to ask whom a map serves and whom it leaves out.</li>
+<li>Explain what the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-home-owners-loan-corporation" data-term="Home Owners’ Loan Corporation">HOLC</span> “<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-redlining" data-term="redlining">redlining</span>” maps were, and overlay them with present-day data while saying clearly what the overlay can and can’t show.</li>
+<li>Apply <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-indigenous-data-sovereignty" data-term="Indigenous data sovereignty">Indigenous data sovereignty</span> (the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-care-principles" data-term="CARE principles">CARE principles</span>, with FAIR for contrast), professional codes of ethics, and data licenses to a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> project, including your own.</li>
+</ol>
+</div>
+</div>
+<p>Suppose the Orange County Health Department has the home addresses of the children who tested high for lead in their blood last year, and wants a public map that shows neighborhoods where testing should be expanded. A staff member suggests plotting each case as a dot, moved a little so no dot sits on a house. Can a dot that was moved a little still point to a child’s home? And how far can you move it before the map stops showing where testing is needed?</p>
+<p>The same month, a neighborhood group in Durham asks for help with a presentation to the city council. They have heard that the federal government graded Durham’s neighborhoods in the 1930s, and they want to lay that old map over today’s tree canopy and summer heat. The overlay may well show a pattern. What would it prove, what wouldn’t it, and how should the map say so?</p>
+<p>This chapter is about the responsibilities that come with spatial analysis: why location is personal, how to share results about people without exposing them, what critics of GIS have taught the field, how to read the history in old maps, whose data you are using, and the codes and licenses that set the rules. Each part asks for the same habit: check what your map reveals, whom it serves, and what it can’t show, before anyone relies on it.</p>
+<section id="sec-location-privacy" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="sec-location-privacy"><span class="header-section-number">20.1</span> Location is personal</h2>
+<p>A home address identifies a household almost as well as a name. Locations over time say even more: where someone sleeps, works, worships, and seeks medical care. In a study of mobile phone records for 1.5 million people, four places and times were enough to single out 95% of them <span class="citation" data-cites="demontjoye2013">(Montjoye et al. 2013)</span>. Sweeney showed that a few ordinary facts, such as a ZIP code, a birth date, and sex, are unique for most Americans, so removing names from a data set doesn’t make it anonymous <span class="citation" data-cites="sweeney2002">(Sweeney 2002)</span>. Working out who a record belongs to is called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-re-identification" data-term="re-identification">re-identification</span></strong>.</p>
+<p>Maps reveal locations in ways their makers may not notice:</p>
+<ul>
+<li><strong>Point maps.</strong> A dot placed at a geocoded address can be read back to the address, even from a printed map. Researchers recovered the homes behind a published map of Hurricane Katrina deaths by georeferencing the map image and matching the dots to buildings <span class="citation" data-cites="curtis2006">(Curtis et al. 2006)</span>.</li>
+<li><strong>Small areas.</strong> A rate for a block group with three cases, or a table that crosses a small area with age and sex, can point to one family.</li>
+<li><strong>Linked data.</strong> Data that are safe alone can identify people when joined to other data by location, such as a list of cases joined to parcel records or a voter file.</li>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-precision" data-term="false precision">False precision</span>.</strong> Coordinates to six decimal places of a degree (about 10 cm) claim far more than a case record needs.</li>
+</ul>
+<p>Laws set minimums for some kinds of data. Under the HIPAA Privacy Rule, health data are “de-identified” by the Safe Harbor method only if every geographic unit smaller than a state is removed, except the first three digits of a ZIP code when those digits cover more than 20,000 people. FERPA protects student records. Research with people needs approval from an Institutional Review Board (IRB), which will ask how locations are stored, who sees them, and how results are shared. Meeting the law is the floor, not the goal: data can be legal to publish and still harmful.</p>
+</section>
+<section id="sec-geomasking" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="sec-geomasking"><span class="header-section-number">20.2</span> Sharing results without exposing people</h2>
+<p>There are four main ways to share results about people while protecting them (<a href="#tbl-privacy-methods" class="quarto-xref">Table&nbsp;<span>20.1</span></a>). Each gives up some detail for privacy, so the right choice depends on what the result is for.</p>
+<div id="tbl-privacy-methods" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-privacy-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;20.1: Ways to share results about people. Aggregation and <span class="glossary-term" aria-describedby="gloss-suppression" data-term="suppression">suppression</span> are the most common in public health reports; <span class="glossary-term" aria-describedby="gloss-geographic-masking" data-term="geographic masking">masking</span> keeps point patterns for analysis; <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-differential-privacy" data-term="differential privacy">differential privacy</span> protected the 2020 Census.
+</figcaption>
+<div aria-describedby="tbl-privacy-methods-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>What it does</th>
+<th>What it protects</th>
+<th>What it costs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Aggregation</td>
+<td>Counts cases by area, such as tract or ZIP code</td>
+<td>Individual locations</td>
+<td>Patterns smaller than the areas; the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span> (Chapters 1 and 12)</td>
+</tr>
+<tr class="even">
+<td>Suppression</td>
+<td>Hides counts below a threshold, such as fewer than 11</td>
+<td>People in small areas</td>
+<td>Gaps in the map, often in rural areas</td>
+</tr>
+<tr class="odd">
+<td>Geographic masking</td>
+<td>Moves each point a random distance and direction</td>
+<td>Exact addresses, while keeping points</td>
+<td>Location error up to the maximum distance</td>
+</tr>
+<tr class="even">
+<td>Differential privacy</td>
+<td>Adds calibrated random noise to published counts</td>
+<td>Anyone, against any outside data</td>
+<td>Noise in small counts</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Aggregation</strong> reports counts or rates by area rather than points. <strong>Suppression</strong> hides small counts, because a count of 1 or 2 in a small area can point to a person; the Centers for Medicare and Medicaid Services, for example, suppresses counts below 11. The Census Bureau protected the 2020 Census with <strong>differential privacy</strong>, adding random noise to every published count so that no outside data can confirm who is in it.</p>
+<p><strong>Geographic masking</strong> moves each point before it is shared <span class="citation" data-cites="armstrong1999">(Armstrong et al. 1999)</span>. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-random-displacement" data-term="random displacement">Random displacement</span></strong> moves each point a random distance, from zero up to a maximum, in a random direction, so a few points barely move. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-donut-geomasking" data-term="donut geomasking">Donut geomasking</span></strong> also sets a minimum, so every point moves at least, say, 50 m and at most 250 m <span class="citation" data-cites="hampton2010">(Hampton et al. 2010)</span>.</p>
+<p>How do you know a mask works? Ask how an attacker would undo it. The simplest attack takes each masked point and finds the nearest address; if that is the true home, the mask failed for that case. A second measure, borrowed from <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-k-anonymity" data-term="k-anonymity">k-anonymity</span></strong> <span class="citation" data-cites="sweeney2002">(Sweeney 2002)</span>, counts the addresses within the maximum displacement of each case: if the mask could have come from any of <em>k</em> homes, an attacker who knows the method can at best guess among <em>k</em>. A common goal is a <em>k</em> of at least 20 to 50.</p>
+<div id="fig-geomasking" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left panel: rows of small gray squares for homes along five horizontal streets. A red dot marks a true case location, surrounded by a white circle 50 meters across and a pale green circle 250 meters across. An arrow leads from the red dot to a dark blue diamond, the masked location, inside the green ring. Right panel: a line chart of the percentage of cases whose nearest address is the true one against maximum displacement from 10 to 300 meters. Both lines start near 100 percent at 10 meters and fall steeply, to about 60 percent at 25 meters, 25 percent at 50 meters, under 10 percent at 100 meters, and near zero by 300 meters. The donut line is slightly below the random line.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-geomasking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/ethics-geoai/geomasking.png" class="img-fluid figure-img" alt="Left panel: rows of small gray squares for homes along five horizontal streets. A red dot marks a true case location, surrounded by a white circle 50 meters across and a pale green circle 250 meters across. An arrow leads from the red dot to a dark blue diamond, the masked location, inside the green ring. Right panel: a line chart of the percentage of cases whose nearest address is the true one against maximum displacement from 10 to 300 meters. Both lines start near 100 percent at 10 meters and fall steeply, to about 60 percent at 25 meters, 25 percent at 50 meters, under 10 percent at 100 meters, and near zero by 300 meters. The donut line is slightly below the random line.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-geomasking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.1: A donut mask for synthetic cases on a suburban street grid with an address every 30 m. Left: one case moved 170 m, inside a donut from 50 to 250 m that holds 93 addresses. Right: the share of 102 cases whose nearest address is the true home, averaged over 20 random masks, falls from 61% with a 25 m maximum to 8% with 100 m and under 2% with 200 m. The donut does a little better than random displacement with the same maximum, because no case stays near its home.
+</figcaption>
+</figure>
+</div>
+<section id="sec-eth-tradeoff" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="sec-eth-tradeoff"><span class="header-section-number">20.2.1</span> The privacy and accuracy trade-off</h3>
+<p>A mask that protects more also blurs more. In the dense suburb of <a href="#fig-geomasking" class="quarto-xref">Figure&nbsp;<span>20.1</span></a>, a 100 m maximum defeats the nearest-address attack for nine cases in ten, but only about 13 addresses lie within 100 m of a typical case. A larger mask raises <em>k</em>, and it also moves more cases out of the block group or grid cell they belong to and can spread a cluster smaller than the displacement until it vanishes <span class="citation" data-cites="kwan2004">(Kwan et al. 2004)</span>.</p>
+<p><a href="#fig-eth-tradeoff" class="quarto-xref">Figure&nbsp;<span>20.2</span></a> measures both sides for a simulated town and the countryside around it. As the maximum grows, fewer cases are <span class="glossary-term" aria-describedby="gloss-re-identification" data-term="re-identification">re-identified</span>, and fewer stay in their own 500 m grid cell, which is what a count by area would need. The right panel shows the catch: the same distance that hides a town case among 80 homes leaves a rural case with two or three. A fixed distance protects people in town far more than people in the country. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-adaptive-masking" data-term="adaptive masking">Adaptive masking</span></strong> fixes this by setting each case’s displacement from the density of homes around it, larger where homes are sparse, often aiming for a target <em>k</em>.</p>
+<div id="fig-eth-tradeoff" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two line charts with maximum displacement from 25 to 2,000 meters on a log scale. Left, titled privacy rises as accuracy falls: solid lines for the percent of cases re-identified and dashed lines for the percent still in their 500 meter cell, dark blue for town cases and orange for rural cases. The town re-identification line drops from about 60 percent at 25 meters to 6 percent at 100 meters and near zero after 250 meters. The rural re-identification line stays high, near 88 percent at 100 meters and 57 percent at 250 meters, and falls to about 5 percent at 1,000 meters. Both dashed lines fall together from about 94 percent at 25 meters to about 60 percent at 250 meters, 30 percent at 500 meters, and near zero at 2,000 meters. Right, titled the same distance protects rural cases less: median k on a log scale. The town line rises from 2 at 25 meters to 13 at 100 meters, 86 at 250 meters, and nearly 900 at 2,000 meters. The rural line stays at 1 until 100 meters and reaches 20, marked by a dotted red line, only at 1,000 meters.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eth-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/ethics-geoai/privacy-accuracy.png" class="img-fluid figure-img" alt="Two line charts with maximum displacement from 25 to 2,000 meters on a log scale. Left, titled privacy rises as accuracy falls: solid lines for the percent of cases re-identified and dashed lines for the percent still in their 500 meter cell, dark blue for town cases and orange for rural cases. The town re-identification line drops from about 60 percent at 25 meters to 6 percent at 100 meters and near zero after 250 meters. The rural re-identification line stays high, near 88 percent at 100 meters and 57 percent at 250 meters, and falls to about 5 percent at 1,000 meters. Both dashed lines fall together from about 94 percent at 25 meters to about 60 percent at 250 meters, 30 percent at 500 meters, and near zero at 2,000 meters. Right, titled the same distance protects rural cases less: median k on a log scale. The town line rises from 2 at 25 meters to 13 at 100 meters, 86 at 250 meters, and nearly 900 at 2,000 meters. The rural line stays at 1 until 100 meters and reaches 20, marked by a dotted red line, only at 1,000 meters.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eth-tradeoff-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.2: The privacy and <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> trade-off for a donut mask whose minimum is a fifth of its maximum, with 120 simulated town cases and 60 rural cases, averaged over 20 masks. Left: re-identification by the nearest address falls fast for town cases (6% at a 100 m maximum) but slowly for rural cases (88% at 100 m, 20% at 500 m), while the share of cases still in their 500 m grid cell falls for both, to about 60% at 250 m and 5% at 1,000 m. Right: the median k within the maximum reaches 20 at about 120 m in town but only at 1,000 m in the countryside.
+</figcaption>
+</figure>
+</div>
+<p>So test both sides. Check the protection with the nearest-address and <em>k</em> measures, separately for town and country, and check that the analysis you need still works on the masked data, for example by running the hot spot analysis of Chapter 12 on true and masked points and comparing them. A few practices go with any mask. Never publish the true and masked points together, or two different masks of the same data, since averaging them undoes the mask. State the method in the map’s notes, without the random seed, so readers know the dots are not homes.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The health department’s lead map would show where to expand testing. Would you share masked points, counts by block group, or counts by tract? What would each choice show, who could be identified by each, and which children would a single fixed displacement protect least?</p>
+</div>
+</div>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In January 2018, observers noticed that the fitness app Strava’s public heat map, which aggregated the GPS tracks of millions of users’ runs and rides, outlined military bases in remote parts of the world, where soldiers were among the few people recording their exercise. No one’s name was on the map, but the aggregate still revealed what its users never meant to share. Aggregation protects people only where there are enough of them to hide among.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ethics" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="sec-ethics"><span class="header-section-number">20.3</span> Critical GIS and counter-mapping</h2>
+<p>Privacy is the most concrete ethical question in <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>, but not the only one. In the 1990s, geographers argued about what GIS does to the people it maps. The essays in <em>Ground Truth</em> asked whose view of the world a GIS encodes, who can afford to use one, and how it serves surveillance and the military as well as planning <span class="citation" data-cites="pickles1995">(Pickles 1995)</span>. Schuurman traced how that debate moved from mutual suspicion toward a field now called <strong><span class="glossary-term" aria-describedby="gloss-critical-gis" data-term="critical GIS">critical GIS</span></strong>: using GIS while questioning its assumptions, its uses, and its silences <span class="citation" data-cites="schuurman2000">(Schuurman 2000)</span>. Harley’s earlier argument that every map is a statement of power, not a neutral mirror, runs through it <span class="citation" data-cites="harley1989">(Harley 1989)</span>.</p>
+<p>Critical GIS changed practice as well as theory. Kwan used GIS to draw the daily paths of individual women through space and time, showing constraints that maps of where people live leave out, and argued that GIS could serve feminist research rather than oppose it <span class="citation" data-cites="kwan2002">(Kwan 2002)</span>. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-participatory-gis" data-term="participatory GIS">Participatory GIS</span></strong> puts mapping in the hands of the people mapped, and Elwood showed both its promise and its limits: who takes part, whose knowledge is recorded, and who keeps control of the result <span class="citation" data-cites="elwood2006">(Elwood 2006)</span>. <strong><span class="glossary-term" aria-describedby="gloss-counter-mapping" data-term="counter-mapping">Counter-mapping</span></strong>, a term from Peluso’s work with forest communities in Indonesia, means making maps that challenge official ones, often to claim land, resources, or recognition <span class="citation" data-cites="peluso1995">(Peluso 1995)</span>. In North Carolina, the 1982 protests against a PCB landfill in Warren County helped start the environmental justice movement, and communities and researchers since have mapped hazards such as industrial hog operations against where people live.</p>
+<p>From this work come questions worth asking of any project, including your capstone:</p>
+<ul>
+<li><strong>Purpose and consent.</strong> Were the data collected for this use? People who gave their address to get a blood test didn’t agree to appear on a map, even a masked one. Data collected for one purpose, such as permits or 911 calls, can harm people when reused for another, such as enforcement.</li>
+<li><strong>Who benefits, and who bears the risk?</strong> Maps have been used to deny loans, to target neighborhoods, and to track people, as well as to direct help. Ask who will use your map, for what, and what a misuse would cost the people in it <span class="citation" data-cites="dignazio2020">(D’Ignazio and Klein 2020)</span>.</li>
+<li><strong>Who is missing?</strong> Data reflect who was counted. Renters, rural households, people without phones, and people who avoid government may be undercounted, and a map built on their absence can steer resources away from them.</li>
+<li><strong>Honesty.</strong> Chapter 18 showed how classification and color can mislead. Presenting a model’s output as observed fact, or a masked point as a location, misleads too.</li>
+</ul>
+</section>
+<section id="sec-eth-redlining" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="sec-eth-redlining"><span class="header-section-number">20.4</span> Redlining and the HOLC maps</h2>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-home-owners-loan-corporation" data-term="Home Owners’ Loan Corporation">Home Owners’ Loan Corporation</span></strong> (HOLC), a New Deal agency created in 1933 to refinance home mortgages, made “residential security” maps of about two hundred American cities in the late 1930s. Each map graded neighborhoods from A, “Best” (green), through B, “Still Desirable” (blue), and C, “Definitely Declining” (yellow), to D, “Hazardous” (red). The area descriptions that went with the maps recorded the race, ethnicity, and class of residents, and neighborhoods where Black families lived were almost always graded D. Marking areas as too risky for lending is called <strong><span class="glossary-term" aria-describedby="gloss-redlining" data-term="redlining">redlining</span></strong>, after the red shading.</p>
+<p>The University of Richmond’s <strong>Mapping Inequality</strong> project scanned, georeferenced, and digitized these maps and their area descriptions, and shares them as an online atlas with downloadable polygons <span class="citation" data-cites="mappinginequality">(<span class="nocase">Nelson et al.</span> 2016)</span>. North Carolina cities in it include Asheville, Charlotte, Durham, Greensboro, and Winston-Salem. In Durham you can set the grades beside what happened later, such as the urban renewal and the Durham Freeway that cleared much of Hayti, the city’s historic Black business district, in the 1960s.</p>
+<p>Historians stress that the HOLC maps were one part of a larger system. The Federal Housing Administration’s underwriting rules, private lenders, and local zoning did much of the excluding, and some scholars argue that the HOLC maps recorded lenders’ existing racist standards more than they created them <span class="citation" data-cites="hillier2003 rothstein2017">(Hillier 2003; Rothstein 2017)</span>. Whatever the mechanism, the graded areas are a useful record of how official judgments sorted neighborhoods by race. Researchers have overlaid them with present-day data: in a study of 108 U.S. urban areas, formerly D-graded neighborhoods were hotter in summer, measured by <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-land-surface-temperature" data-term="land surface temperature">land surface temperature</span> from satellites, than A-graded ones in most cities <span class="citation" data-cites="hoffman2020">(Hoffman et al. 2020)</span>.</p>
+<section id="sec-eth-overlay" class="level3" data-number="20.4.1">
+<h3 data-number="20.4.1" class="anchored" data-anchor-id="sec-eth-overlay"><span class="header-section-number">20.4.1</span> Reading an overlay with care</h3>
+<p>An overlay of HOLC grades and a present-day indicator is easy to make in ArcGIS Pro:</p>
+<ol type="1">
+<li>Add the graded polygons for your city from Mapping Inequality, and project them to the coordinate system of your other layers (NC <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span> for North Carolina work).</li>
+<li>Add a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> of the indicator, such as tree canopy percent or summer land surface temperature, at 30 m.</li>
+<li>Run <strong>Zonal Statistics as Table</strong> with the grade field as the zones, for the mean of each grade, and again with each area’s ID as the zones, to see the spread within each grade.</li>
+<li>For an indicator published by tract, such as the CDC’s <strong>PLACES</strong> health estimates, use <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-join" data-term="spatial join">Spatial Join</span></strong> to give each graded area the value of the tract it overlaps most, then summarize by grade.</li>
+</ol>
+<p>Saying what the result means is harder. Four cautions go with every such map:</p>
+<ul>
+<li><strong>Units that don’t line up.</strong> Graded areas, tracts, and 30 m raster cells were drawn for different purposes, so a tract’s value is spread over several grades and a graded area is split among tracts (<a href="#fig-eth-overlay" class="quarto-xref">Figure&nbsp;<span>20.3</span></a>). This is the <span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span> of Chapter 12, and results can change with the units you choose.</li>
+<li><strong>Ecological inference.</strong> A higher asthma rate in tracts that overlap D areas describes areas, not people. It doesn’t show that any resident’s asthma came from redlining, or even that the residents with asthma live in the D areas. Reading it that way is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span> (Chapter 12).</li>
+<li><strong>Other explanations.</strong> D areas were often older, denser, and closer to downtown, rail lines, and industry, and many later drew highways and public housing. Some of today’s difference may come from those things, and much of it arose after the 1930s. An overlay shows an association, not a cause.</li>
+<li><strong>What the data measure.</strong> PLACES values are modeled estimates, not counts of patients. Land surface temperature is how hot the ground and roofs are from above, not the air temperature people feel. And the HOLC maps covered only the 1930s city, so the areas outside them aren’t a fair “ungraded” comparison.</li>
+</ul>
+<div id="fig-eth-overlay" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A map of a made-up city divided into about 35 irregular four-sided areas shaded green for grade A, blue for grade B, yellow for grade C, and pink for grade D, each with its letter. Four D areas sit together in the center on both sides of a horizontal rail line, with C and B areas around them and A areas mostly at the top and corners. Dark dashed wavy lines for present-day tract boundaries cut across the areas, three running roughly north to south and two east to west. One tract at the lower left of center is outlined in red and contains parts of B, C, and D areas. Labels at the right say the D areas fall in 4 different tracts, and that one tract has one modeled health value spread over areas of grades B, C, and D.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-eth-overlay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/ethics-geoai/overlay-mismatch.png" class="img-fluid figure-img" alt="A map of a made-up city divided into about 35 irregular four-sided areas shaded green for grade A, blue for grade B, yellow for grade C, and pink for grade D, each with its letter. Four D areas sit together in the center on both sides of a horizontal rail line, with C and B areas around them and A areas mostly at the top and corners. Dark dashed wavy lines for present-day tract boundaries cut across the areas, three running roughly north to south and two east to west. One tract at the lower left of center is outlined in red and contains parts of B, C, and D areas. Labels at the right say the D areas fall in 4 different tracts, and that one tract has one modeled health value spread over areas of grades B, C, and D.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eth-overlay-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;20.3: A made-up city, not a real HOLC map: graded areas shaded A to D around a rail line, with present-day tract boundaries drawn over them. The tract outlined in red contains parts of B, C, and D areas but has one modeled health value, and the four D areas fall in four different tracts. Simulated for illustration.
+</figcaption>
+</figure>
+</div>
+<p>Good practice follows from the cautions. Compare areas at more than one scale. Show the spread within each grade, not just the mean. Credit the historians and archive whose work you are using, and give the people who live there now a voice in how their neighborhood is described.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose the Durham overlay shows that formerly D-graded areas have less tree canopy today than A-graded ones. Write one sentence the neighborhood group could say with confidence, and one they shouldn’t. What other map would help them make their case?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-eth-sovereignty" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="sec-eth-sovereignty"><span class="header-section-number">20.5</span> Indigenous data sovereignty</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-indigenous-data-sovereignty" data-term="Indigenous data sovereignty">Indigenous data sovereignty</span></strong> is the right of Indigenous peoples to govern the collection, ownership, and use of data about their communities, lands, and resources. Much of what <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> holds about Indigenous places was collected by outsiders: archaeological sites, sacred places, burial grounds, and harvest areas. Published, such locations can be looted or disturbed, which is why archaeological site locations are usually restricted to qualified researchers. North Carolina recognizes eight tribes, including the Eastern Band of Cherokee Indians in the mountains, which is also federally recognized, and the Lumbee Tribe in Robeson County, so this is a question for GIS work in the state, not only elsewhere.</p>
+<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fair-principles" data-term="FAIR principles">FAIR principles</span></strong> ask that research data be Findable, Accessible, Interoperable, and Reusable <span class="citation" data-cites="wilkinson2016">(<span class="nocase">Wilkinson et al.</span> 2016)</span>. They are about data as objects and say nothing about who should benefit or decide. The <strong><span class="glossary-term" aria-describedby="gloss-care-principles" data-term="CARE principles">CARE principles</span></strong> were written to go with them, not against them: Collective benefit, Authority to control, Responsibility, and Ethics <span class="citation" data-cites="carroll2020">(Carroll et al. 2020)</span>. <a href="#tbl-eth-fair-care" class="quarto-xref">Table&nbsp;<span>20.2</span></a> sets them side by side.</p>
+<div id="tbl-eth-fair-care" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eth-fair-care-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;20.2: FAIR and CARE. FAIR makes data easier to share and reuse; CARE asks who benefits and who decides. The two are meant to be used together.
+</figcaption>
+<div aria-describedby="tbl-eth-fair-care-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>FAIR (about the data)</th>
+<th>CARE (about people and purpose)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Findable:</strong> data have identifiers and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span> so others can find them</td>
+<td><strong>Collective benefit:</strong> data are used in ways that benefit Indigenous peoples</td>
+</tr>
+<tr class="even">
+<td><strong>Accessible:</strong> data can be retrieved by standard methods, with clear access rules</td>
+<td><strong>Authority to control:</strong> Indigenous peoples decide how data about them are governed</td>
+</tr>
+<tr class="odd">
+<td><strong>Interoperable:</strong> data use shared formats and vocabularies</td>
+<td><strong>Responsibility:</strong> those who use the data are accountable to the people it describes</td>
+</tr>
+<tr class="even">
+<td><strong>Reusable:</strong> data have clear licenses and provenance</td>
+<td><strong>Ethics:</strong> the rights and wellbeing of Indigenous peoples come first at every stage</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In practice, CARE means asking the nation, not only the data portal, before you map its places; agreeing on what may be published and at what <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-precision" data-term="precision">precision</span>; sharing results back; and following tribal research rules and review boards where they exist. Some communities attach Traditional Knowledge labels, from the Local Contexts project, to records to say how they may be used. “Open by default” is a good rule for government data, but it isn’t the right rule for every data set.</p>
+</section>
+<section id="sec-eth-codes" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="sec-eth-codes"><span class="header-section-number">20.6</span> Professional ethics</h2>
+<p><span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> is a profession as well as a science, and it has written down what it expects. The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span></strong>, first published by the University Consortium for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">Geographic Information Science</span> (UCGIS) and the Association of American Geographers in 2006 <span class="citation" data-cites="dibiase2006">(DiBiase et al. 2006)</span> and now an online, peer-reviewed reference kept by UCGIS, maps the field’s topics and learning outcomes. Its area on GIS&amp;T and society covers ethics, privacy, and <span class="glossary-term" aria-describedby="gloss-critical-gis" data-term="critical GIS">critical GIS</span>, and it is a good place to check what a GIS professional is expected to know.</p>
+<p>URISA, the association of GIS professionals in government, adopted a <strong>GIS Code of Ethics</strong>, and the GIS Certification Institute (GISCI) asks everyone who holds its GISP certification to follow it. The code is organized around the people a GIS professional owes something to:</p>
+<ul>
+<li><strong>Society:</strong> do the best work you can, be honest about what the data and results can support, and consider the effects of your work on people and the environment.</li>
+<li><strong>Employers and funders:</strong> be competent, keep confidences, and disclose conflicts of interest.</li>
+<li><strong>Colleagues and the profession:</strong> credit others’ work, share knowledge, and help the field improve.</li>
+<li><strong>Individuals in society:</strong> respect privacy, avoid harm, and treat people fairly whatever their circumstances.</li>
+</ul>
+<p>None of these has a formula, and they can pull against each other, as when an employer wants a point map that would expose patients. The habit the codes ask for is the one this chapter has practiced: ask the questions early, write down the answers, and revisit them when the project changes.</p>
+</section>
+<section id="sec-eth-licensing" class="level2" data-number="20.7">
+<h2 data-number="20.7" class="anchored" data-anchor-id="sec-eth-licensing"><span class="header-section-number">20.7</span> Licenses, open data, and attribution</h2>
+<p>Chapter 5 explained data licenses: federal data are generally in the public domain, Creative Commons licenses add conditions such as credit or no commercial use, OpenStreetMap’s Open Database License requires credit and share-alike, and archives may add their own terms. Ethics adds three points. First, <strong>credit is owed</strong> even when a license doesn’t demand it: the <span class="glossary-term" aria-describedby="gloss-home-owners-loan-corporation" data-term="Home Owners’ Loan Corporation">HOLC</span> polygons exist because historians digitized them, and a map that uses them should say so. In ArcGIS Online, an item’s credits (attribution) field and the map’s own credit line are where this goes. Second, <strong>open data isn’t consequence-free</strong>: data that are legal to share can still expose people when joined with something else. Third, <strong>your derived data carry the terms of their sources</strong>. A layer you build from a licensed or restricted source can’t be published more openly than the source allows, so record every source and its terms in your data record.</p>
+<p>A credit line names each source in a few words, in a place readers will see it, such as the bottom of a layout or the web map’s credits. For the Durham overlay, it might read:</p>
+<ul>
+<li><span class="glossary-term" aria-describedby="gloss-redlining" data-term="redlining">Redlining</span> areas: Mapping Inequality, University of Richmond Digital Scholarship Lab.</li>
+<li>Tree canopy: NLCD Tree Canopy Cover, USDA Forest Service.</li>
+<li>Health estimates: CDC PLACES (modeled estimates).</li>
+<li>Analysis: your name, with the date and a note that the overlay shows associations among areas.</li>
+</ul>
+</section>
+<section id="sec-genai" class="level2" data-number="20.8">
+<h2 data-number="20.8" class="anchored" data-anchor-id="sec-genai"><span class="header-section-number">20.8</span> AI-made results</h2>
+<p>AI tools are now part of <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> work, and they raise the same questions as any other source. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-large-language-model" data-term="large language model">large language model</span> can draft an ArcPy script, an Arcade expression, or a SQL query in seconds, and it can also be confidently wrong: it may call a tool that doesn’t exist or compute the wrong thing in code that runs. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoai" data-term="GeoAI">GeoAI</span> model that finds buildings or trees in imagery (Chapter 19) can miss some kinds of homes more than others, so its errors fall unevenly on people. In both cases you are responsible for the result. Check AI output against something you know, record what you used and how you checked it in your AI-use log (Chapter 17), and say in your methods when a result came from a model. Don’t paste addresses, health data, or anything your data agreement or IRB protocol restricts into an AI service, since the company that runs it may keep what you send.</p>
+</section>
+<section id="check-your-understanding" class="level2" data-number="20.9">
+<h2 data-number="20.9" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">20.9</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Removing names from a data set of addresses and diagnoses: <select class="webex-select"><option value="blank"></option><option value="answer">Doesn’t make it anonymous, because addresses identify households</option><option value="">Makes it anonymous under any law</option><option value="">Is the same as geographic masking</option><option value="">Is required before any analysis</option></select></p></li>
+<li><p>Donut geomasking differs from random displacement because it: <select class="webex-select"><option value="blank"></option><option value="">Moves points along streets only</option><option value="answer">Sets a minimum distance, so no point stays near its true location</option><option value="">Aggregates points to areas</option><option value="">Adds noise to counts</option></select></p></li>
+<li><p>A mask could have placed a case’s dot from any of 8 homes. In k-anonymity terms, k is: <input class="webex-solveme nospaces" size="4" data-answer="[&quot;8&quot;]"></p></li>
+<li><p>Why does the same displacement distance protect rural cases less? <select class="webex-select"><option value="blank"></option><option value="">Rural maps are drawn at smaller scales</option><option value="answer">Homes are farther apart, so few homes lie within the distance</option><option value="">Rural addresses are less accurate</option><option value="">HIPAA requires it</option></select></p></li>
+<li><p>Counter-mapping is: <select class="webex-select"><option value="blank"></option><option value="">Checking a map against ground control points</option><option value="answer">Making maps that challenge official ones, often by the people mapped</option><option value="">Mapping counts instead of rates</option><option value="">Removing points from a map to protect privacy</option></select></p></li>
+<li><p>On the HOLC maps, grade D neighborhoods were: <select class="webex-select"><option value="blank"></option><option value="">Green and labeled “Best”</option><option value="">Yellow and labeled “Definitely Declining”</option><option value="answer">Red and labeled “Hazardous”</option><option value="">Blue and labeled “Still Desirable”</option></select></p></li>
+<li><p>Tracts that overlap D-graded areas have higher modeled asthma rates today. This shows: <select class="webex-select"><option value="blank"></option><option value="">That redlining caused each resident’s asthma</option><option value="answer">An association among areas, which may have other explanations</option><option value="">That residents of D areas have asthma</option><option value="">Nothing, because the data are modeled</option></select></p></li>
+<li><p>The A in the CARE principles stands for: <select class="webex-select"><option value="blank"></option><option value="">Accessible</option><option value="">Accuracy</option><option value="answer">Authority to control</option><option value="">Attribution</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 3
+</button>
+<p><em>k</em> is the number of homes a case could have come from, the homes within the mask’s maximum distance. An attacker can at best guess among them.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="20.10">
+<h2 data-number="20.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">20.10</span> Summary</h2>
+<ul>
+<li><strong>Location identifies people.</strong> Addresses, small areas, and linked data allow <strong><span class="glossary-term" aria-describedby="gloss-re-identification" data-term="re-identification">re-identification</span></strong>, and published maps can be read back to homes. Laws such as <strong>HIPAA</strong> and <strong>FERPA</strong>, and <strong>IRB</strong> review, set minimums.</li>
+<li><strong>Aggregation</strong>, <strong><span class="glossary-term" aria-describedby="gloss-suppression" data-term="suppression">suppression</span></strong>, <strong><span class="glossary-term" aria-describedby="gloss-geographic-masking" data-term="geographic masking">geographic masking</span></strong>, and <strong><span class="glossary-term" aria-describedby="gloss-differential-privacy" data-term="differential privacy">differential privacy</span></strong> each trade detail for privacy. <strong><span class="glossary-term" aria-describedby="gloss-donut-geomasking" data-term="donut geomasking">Donut geomasking</span></strong> sets a minimum and a maximum displacement.</li>
+<li>Test a mask both ways: protection with the <strong>nearest-address attack</strong> and <strong><span class="glossary-term" aria-describedby="gloss-k-anonymity" data-term="k-anonymity">k-anonymity</span></strong>, and usefulness by rerunning the analysis on masked data. A fixed distance protects rural people less; <strong><span class="glossary-term" aria-describedby="gloss-adaptive-masking" data-term="adaptive masking">adaptive masking</span></strong> sets the distance from the density of homes.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-critical-gis" data-term="critical GIS">Critical GIS</span></strong> questions whose view a <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> encodes and whom it serves; <strong><span class="glossary-term" aria-describedby="gloss-participatory-gis" data-term="participatory GIS">participatory GIS</span></strong> and <strong><span class="glossary-term" aria-describedby="gloss-counter-mapping" data-term="counter-mapping">counter-mapping</span></strong> put mapping in the hands of the people mapped.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-home-owners-loan-corporation" data-term="Home Owners’ Loan Corporation">HOLC</span></strong> maps graded neighborhoods A to D in the 1930s, and Black neighborhoods were almost always graded D. <strong>Mapping Inequality</strong> shares them for Durham and other North Carolina cities. An overlay with present-day data shows an <strong>association among areas</strong>, subject to the <strong><span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span></strong>, the <strong><span class="glossary-term" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span></strong>, and other explanations.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-indigenous-data-sovereignty" data-term="Indigenous data sovereignty">Indigenous data sovereignty</span></strong> and the <strong><span class="glossary-term" aria-describedby="gloss-care-principles" data-term="CARE principles">CARE principles</span></strong> ask who benefits and who decides; <strong>FAIR</strong> makes data reusable. Use them together.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span></strong> and the <strong>URISA/GISCI Code of Ethics</strong> set out what the profession expects. Follow <strong>licenses</strong> (Chapter 5), give <strong>credit</strong>, and remember that open data can still harm.</li>
+<li>You are responsible for <strong>AI-made results</strong>: check them, log them (Chapter 17), and keep protected data out of AI services.</li>
+</ul>
+<p>Go back to the health department and the neighborhood group. How far would you move each case on the lead map, and how would you show that the mask protects the rural children as well as the town ones while the map still shows where to test? And what one sentence would you put under the Durham overlay so the council reads it for what it is?</p>
+</section>
+<section id="exercises" class="level2" data-number="20.11">
+<h2 data-number="20.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">20.11</span> Exercises</h2>
+<ol type="1">
+<li><strong>What a map reveals.</strong> Find a published map of points about people, such as crimes, cases, or complaints. Could a dot be read back to a home? What would you change?</li>
+<li><strong>Mask and test.</strong> Generate 50 random points among your county’s address points, apply a <span class="glossary-term" aria-describedby="gloss-donut-geomasking" data-term="donut geomasking">donut mask</span>, and compute the share whose nearest address is the true one and the median <em>k</em>, separately for towns and rural areas. Repeat with two other distances.</li>
+<li><strong>Your city in Mapping Inequality.</strong> Open the Mapping Inequality atlas for Asheville, Charlotte, Durham, Greensboro, or Winston-Salem. Read the area descriptions for one A area and one D area. What did the surveyors record, and what language did they use?</li>
+<li><strong>A <span class="glossary-term" aria-describedby="gloss-counter-mapping" data-term="counter-mapping">counter-map</span>.</strong> Find a map made by a community group in North Carolina about a hazard, a history, or a place that official maps leave out. What does it show that an official map doesn’t, and how was it made?</li>
+<li><strong>Ethics memo.</strong> Write a one-page memo on your capstone project’s data: what they were collected for, who could be harmed, who might be missing, whose data they are, and which part of the <span class="glossary-term" aria-describedby="gloss-geographic-information-science-giscience" data-term="geographic information science (GIScience)">GISCI</span> code applies most.</li>
+<li><strong>Credit lines.</strong> Write the credit line for a map that uses OpenStreetMap streets, the Mapping Inequality polygons, NLCD tree canopy, and CDC PLACES estimates. Check each source’s terms (Chapter 5).</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>Seminar on <span class="glossary-term" aria-describedby="gloss-critical-gis" data-term="critical GIS">critical GIS</span>.</strong> Read Schuurman on <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> and its critics <span class="citation" data-cites="schuurman2000">(2000)</span>, Kwan on feminist visualization <span class="citation" data-cites="kwan2002">(2002)</span>, and Elwood on <span class="glossary-term" aria-describedby="gloss-participatory-gis" data-term="participatory GIS">participatory GIS</span> <span class="citation" data-cites="elwood2006">(2006)</span>. Lead a 30-minute discussion: what each author criticizes and proposes, how the field’s practice has changed since, and which critique applies most to your own research. Prepare three discussion questions and a one-page summary for the class.</li>
+<li><strong>Ethics review of a published spatial study.</strong> Choose a published study that maps people, such as a <span class="glossary-term" aria-describedby="gloss-redlining" data-term="redlining">redlining</span> and health study or a study in your own area. Review it as a referee would for ethics: how the data were collected and with what consent, how locations are shown and protected, whether the units support its conclusions (<span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span> and ecological inference), who benefits and who bears the risk, and, where relevant, how it meets the <span class="glossary-term" aria-describedby="gloss-care-principles" data-term="CARE principles">CARE principles</span>. Write two pages, ending with what you would ask the authors to change.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="20.12">
+<h2 data-number="20.12" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">20.12</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="20.12.1">
+<h3 data-number="20.12.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">20.12.1</span> Books and papers</h3>
+<ul>
+<li>Marc Armstrong and colleagues on <span class="glossary-term" aria-describedby="gloss-geographic-masking" data-term="geographic masking">geographic masking</span> of health data <span class="citation" data-cites="armstrong1999">(1999)</span>, Kristen Hampton and colleagues on <span class="glossary-term" aria-describedby="gloss-donut-geomasking" data-term="donut geomasking">donut geomasking</span> <span class="citation" data-cites="hampton2010">(2010)</span>, and Mei-Po Kwan and colleagues on how well masks balance privacy and <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> <span class="citation" data-cites="kwan2004">(2004)</span>.</li>
+<li>Latanya Sweeney on <span class="glossary-term" aria-describedby="gloss-k-anonymity" data-term="k-anonymity">k-anonymity</span> <span class="citation" data-cites="sweeney2002">(2002)</span>, Yves-Alexandre de Montjoye and colleagues on how few locations identify a person <span class="citation" data-cites="demontjoye2013">(2013)</span>, and Andrew Curtis and colleagues on recovering locations from published maps <span class="citation" data-cites="curtis2006">(2006)</span>.</li>
+<li>John Pickles, ed., <em>Ground Truth</em> <span class="citation" data-cites="pickles1995">(1995)</span>; Nadine Schuurman on <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> and its critics <span class="citation" data-cites="schuurman2000">(2000)</span>; J. B. Harley, “Deconstructing the map” <span class="citation" data-cites="harley1989">(1989)</span>.</li>
+<li>Mei-Po Kwan on feminist visualization <span class="citation" data-cites="kwan2002">(2002)</span>, Sarah Elwood on <span class="glossary-term" aria-describedby="gloss-participatory-gis" data-term="participatory GIS">participatory GIS</span> <span class="citation" data-cites="elwood2006">(2006)</span>, and Nancy Peluso on <span class="glossary-term" aria-describedby="gloss-counter-mapping" data-term="counter-mapping">counter-mapping</span> <span class="citation" data-cites="peluso1995">(1995)</span>.</li>
+<li>Catherine D’Ignazio and Lauren Klein, <em>Data Feminism</em> <span class="citation" data-cites="dignazio2020">(2020)</span>.</li>
+<li>Richard Rothstein, <em>The Color of Law</em> <span class="citation" data-cites="rothstein2017">(2017)</span>; Amy Hillier on the <span class="glossary-term" aria-describedby="gloss-home-owners-loan-corporation" data-term="Home Owners’ Loan Corporation">HOLC</span> maps <span class="citation" data-cites="hillier2003">(2003)</span>; Jeremy Hoffman and colleagues on <span class="glossary-term" aria-describedby="gloss-redlining" data-term="redlining">redlining</span> and urban heat <span class="citation" data-cites="hoffman2020">(2020)</span>.</li>
+<li>Stephanie Russo Carroll and colleagues on the <span class="glossary-term" aria-describedby="gloss-care-principles" data-term="CARE principles">CARE principles</span> <span class="citation" data-cites="carroll2020">(2020)</span>, and Mark Wilkinson and colleagues on the <span class="glossary-term" aria-describedby="gloss-fair-principles" data-term="FAIR principles">FAIR principles</span> <span class="citation" data-cites="wilkinson2016">(2016)</span>.</li>
+<li>David DiBiase and colleagues, the first edition of the <span class="glossary-term" aria-describedby="gloss-gis-t-body-of-knowledge" data-term="GIS&amp;T Body of Knowledge">GIS&amp;T Body of Knowledge</span> <span class="citation" data-cites="dibiase2006">(2006)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="20.12.2">
+<h3 data-number="20.12.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">20.12.2</span> Online resources</h3>
+<ul>
+<li>Mapping Inequality, from the University of Richmond’s Digital Scholarship Lab: the HOLC maps, area descriptions, and downloadable polygons, with its terms of use and how to credit it.</li>
+<li>The Global Indigenous Data Alliance, which publishes the CARE principles, and the Local Contexts project’s Traditional Knowledge labels.</li>
+<li>The UCGIS GIS&amp;T Body of Knowledge, online and free.</li>
+<li>The GIS Certification Institute’s Code of Ethics and Rules of Conduct.</li>
+<li>The U.S. Department of Health and Human Services guidance on de-identifying health data under HIPAA, and the Census Bureau’s pages on disclosure avoidance in the 2020 Census.</li>
+<li>The CDC’s PLACES data (model-based local health estimates) and the NLCD tree canopy cover data from the USDA Forest Service.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="20.12.3">
+<h3 data-number="20.12.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">20.12.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“<span class="glossary-term" aria-describedby="gloss-spatial-join" data-term="spatial join">Spatial Join</span>”, “Calculate Field”, “XY Table To Point”, “Summary Statistics”, and “Zonal Statistics as Table” in the ArcGIS Pro help.</li>
+<li>In the ArcGIS Online help, “Item details” (the credits field) and “Share your content”, for crediting sources and choosing who can see a layer.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-suppression">Hiding counts below a threshold, such as fewer than 11, so a small
+area’s count can’t point to a person.</span>
+<span id="gloss-geographic-masking">Moving each point a random distance and direction before sharing it, so
+the point no longer marks an address.</span>
+<span id="gloss-accuracy">How close a measurement is to the true value.</span>
+<span id="gloss-critical-gis">Using GIS while questioning its assumptions, its uses, and whom it
+serves or leaves out; a field that grew out of debates about GIS and
+society in the 1990s.</span>
+<span id="gloss-counter-mapping">Making maps that challenge official ones, often by the people mapped, to
+claim land, resources, or recognition.</span>
+<span id="gloss-home-owners-loan-corporation">A New Deal agency, created in 1933 to refinance home mortgages, that
+graded the neighborhoods of about two hundred U.S. cities from A to D in
+the late 1930s.</span>
+<span id="gloss-redlining">Marking neighborhoods as too risky for lending, often because of the
+race of their residents; named for the red shading of grade D areas on
+the HOLC maps.</span>
+<span id="gloss-indigenous-data-sovereignty">The right of Indigenous peoples to govern the collection, ownership, and
+use of data about their communities, lands, and resources.</span>
+<span id="gloss-care-principles">Principles for Indigenous data governance: Collective benefit, Authority
+to control, Responsibility, and Ethics.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-re-identification">Working out who a record or a mapped point belongs to, for example by
+matching a dot on a map to the nearest home.</span>
+<span id="gloss-false-precision">Reporting more digits than the data can support, which makes a result
+look more certain than it is.</span>
+<span id="gloss-differential-privacy">A way of protecting published statistics by adding calibrated random
+noise, used for the 2020 Census.</span>
+<span id="gloss-modifiable-areal-unit-problem-maup">The finding that results can change when the same data are grouped into
+different zones, such as tracts instead of counties (Openshaw, 1984).</span>
+<span id="gloss-random-displacement">Geographic masking that moves each point a random distance, from zero up
+to a maximum, in a random direction.</span>
+<span id="gloss-donut-geomasking">Geographic masking with both a minimum and a maximum displacement, so no
+point stays near its true location.</span>
+<span id="gloss-k-anonymity">A privacy measure: a record is protected if it can’t be told apart from
+at least k − 1 others. For a mask, k is the number of homes within reach
+of a case.</span>
+<span id="gloss-adaptive-masking">Geographic masking that sets each point’s displacement from the density
+of homes around it, larger where homes are sparse, often to reach a
+target k.</span>
+<span id="gloss-participatory-gis">GIS practice that puts mapping in the hands of the people and
+communities being mapped.</span>
+<span id="gloss-land-surface-temperature">The temperature of the ground and roofs as measured from above by a
+satellite’s thermal band, which can differ from the air temperature
+people feel.</span>
+<span id="gloss-state-plane-coordinate-system">A set of projected coordinate systems, one or more zones per state,
+designed to keep scale error within about 1 part in 10,000. North
+Carolina uses one Lambert conformal conic zone.</span>
+<span id="gloss-raster">A data model that stores the world as a grid of cells, each holding a
+value. Usually used for fields.</span>
+<span id="gloss-spatial-join">Transferring attributes from one layer to another by location: each
+target feature gets the attributes of the join features that meet a
+spatial condition, such as intersecting or being closest.</span>
+<span id="gloss-ecological-fallacy">The mistake of concluding something about individuals from a
+relationship observed among areas or groups.</span>
+<span id="gloss-fair-principles">Principles that research data be Findable, Accessible, Interoperable,
+and Reusable.</span>
+<span id="gloss-metadata">Data about data: who made a data set, when, how, at what scale and
+accuracy, and in what coordinate system.</span>
+<span id="gloss-precision">How finely a measurement is reported, or how consistent repeated
+measurements are. Precise values are not necessarily accurate.</span>
+<span id="gloss-gis-t-body-of-knowledge">A reference, kept online by UCGIS, that maps the topics and learning
+outcomes of geographic information science and technology.</span>
+<span id="gloss-geographic-information-science-giscience">The science behind GIS: how geographic information is collected,
+represented, analyzed, and communicated, and how true the results are.
+Named by Michael Goodchild in 1992.</span>
+<span id="gloss-large-language-model">An AI model trained on large amounts of text that answers questions and
+writes text and code.</span>
+<span id="gloss-geoai">The use of artificial intelligence methods, such as deep learning, with
+geographic data.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/web-gis.html" class="pagination-link" aria-label="Web GIS, Cloud, and Emerging Technologies">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../capstone.html" class="pagination-link" aria-label="Capstone Project Guide">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

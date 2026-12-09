@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>17&nbsp; Automation, Scripting, and Reproducible GIS – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/cartography.html" rel="next">
+<link href="../units/unit-7.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-7.html">Unit 7: Automation, communication, and ethics</a></li><li class="breadcrumb-item"><a href="../chapters/automation-reproducibility.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-reproducibility" id="toc-sec-reproducibility" class="nav-link active" data-scroll-target="#sec-reproducibility"><span class="header-section-number">17.1</span> Reproducibility and replicability</a>
+  <ul class="collapse">
+  <li><a href="#why-gis-work-is-hard-to-reproduce" id="toc-why-gis-work-is-hard-to-reproduce" class="nav-link" data-scroll-target="#why-gis-work-is-hard-to-reproduce"><span class="header-section-number">17.1.1</span> Why GIS work is hard to reproduce</a></li>
+  </ul></li>
+  <li><a href="#sec-project" id="toc-sec-project" class="nav-link" data-scroll-target="#sec-project"><span class="header-section-number">17.2</span> A reproducible ArcGIS Pro project</a>
+  <ul class="collapse">
+  <li><a href="#folders-and-paths" id="toc-folders-and-paths" class="nav-link" data-scroll-target="#folders-and-paths"><span class="header-section-number">17.2.1</span> Folders and paths</a></li>
+  <li><a href="#records" id="toc-records" class="nav-link" data-scroll-target="#records"><span class="header-section-number">17.2.2</span> Records</a></li>
+  <li><a href="#the-geoprocessing-history" id="toc-the-geoprocessing-history" class="nav-link" data-scroll-target="#the-geoprocessing-history"><span class="header-section-number">17.2.3</span> The geoprocessing history</a></li>
+  <li><a href="#sec-auto-ai" id="toc-sec-auto-ai" class="nav-link" data-scroll-target="#sec-auto-ai"><span class="header-section-number">17.2.4</span> Recording AI help</a></li>
+  </ul></li>
+  <li><a href="#sec-modelbuilder" id="toc-sec-modelbuilder" class="nav-link" data-scroll-target="#sec-modelbuilder"><span class="header-section-number">17.3</span> ModelBuilder: a bridge to code</a>
+  <ul class="collapse">
+  <li><a href="#the-parts-of-a-model" id="toc-the-parts-of-a-model" class="nav-link" data-scroll-target="#the-parts-of-a-model"><span class="header-section-number">17.3.1</span> The parts of a model</a></li>
+  <li><a href="#inline-variable-substitution-and-iterators" id="toc-inline-variable-substitution-and-iterators" class="nav-link" data-scroll-target="#inline-variable-substitution-and-iterators"><span class="header-section-number">17.3.2</span> Inline variable substitution and iterators</a></li>
+  <li><a href="#documenting-a-model" id="toc-documenting-a-model" class="nav-link" data-scroll-target="#documenting-a-model"><span class="header-section-number">17.3.3</span> Documenting a model</a></li>
+  <li><a href="#from-model-to-script" id="toc-from-model-to-script" class="nav-link" data-scroll-target="#from-model-to-script"><span class="header-section-number">17.3.4</span> From model to script</a></li>
+  </ul></li>
+  <li><a href="#sec-why-script" id="toc-sec-why-script" class="nav-link" data-scroll-target="#sec-why-script"><span class="header-section-number">17.4</span> Why script?</a>
+  <ul class="collapse">
+  <li><a href="#where-python-runs" id="toc-where-python-runs" class="nav-link" data-scroll-target="#where-python-runs"><span class="header-section-number">17.4.1</span> Where Python runs</a></li>
+  </ul></li>
+  <li><a href="#sec-arcpy" id="toc-sec-arcpy" class="nav-link" data-scroll-target="#sec-arcpy"><span class="header-section-number">17.5</span> ArcPy basics</a></li>
+  <li><a href="#sec-describe" id="toc-sec-describe" class="nav-link" data-scroll-target="#sec-describe"><span class="header-section-number">17.6</span> Describing, listing, and batch processing</a>
+  <ul class="collapse">
+  <li><a href="#sec-auto-batch" id="toc-sec-auto-batch" class="nav-link" data-scroll-target="#sec-auto-batch"><span class="header-section-number">17.6.1</span> Batch processing a folder</a></li>
+  </ul></li>
+  <li><a href="#sec-cursors" id="toc-sec-cursors" class="nav-link" data-scroll-target="#sec-cursors"><span class="header-section-number">17.7</span> Cursors</a></li>
+  <li><a href="#sec-errors" id="toc-sec-errors" class="nav-link" data-scroll-target="#sec-errors"><span class="header-section-number">17.8</span> When things go wrong</a></li>
+  <li><a href="#sec-arcpy-mp" id="toc-sec-arcpy-mp" class="nav-link" data-scroll-target="#sec-arcpy-mp"><span class="header-section-number">17.9</span> Making maps with arcpy.mp</a></li>
+  <li><a href="#sec-auto-notebooks" id="toc-sec-auto-notebooks" class="nav-link" data-scroll-target="#sec-auto-notebooks"><span class="header-section-number">17.10</span> Notebooks in ArcGIS Pro and ArcGIS Online</a></li>
+  <li><a href="#sec-auto-api" id="toc-sec-auto-api" class="nav-link" data-scroll-target="#sec-auto-api"><span class="header-section-number">17.11</span> Managing ArcGIS Online content with the ArcGIS API for Python</a></li>
+  <li><a href="#sec-auto-schedule" id="toc-sec-auto-schedule" class="nav-link" data-scroll-target="#sec-auto-schedule"><span class="header-section-number">17.12</span> Scheduling notebook tasks</a></li>
+  <li><a href="#sec-packaging" id="toc-sec-packaging" class="nav-link" data-scroll-target="#sec-packaging"><span class="header-section-number">17.13</span> Packaging and sharing a reproducible analysis</a>
+  <ul class="collapse">
+  <li><a href="#sec-sharing" id="toc-sec-sharing" class="nav-link" data-scroll-target="#sec-sharing"><span class="header-section-number">17.13.1</span> Sharing a script</a></li>
+  </ul></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">17.14</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">17.15</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">17.16</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">17.17</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">17.17.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">17.17.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">17.17.3</span> ArcGIS Pro help</a></li>
+  <li><a href="#arcgis-online-help" id="toc-arcgis-online-help" class="nav-link" data-scroll-target="#arcgis-online-help"><span class="header-section-number">17.17.4</span> ArcGIS Online help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-7.html">Unit 7: Automation, communication, and ethics</a></li><li class="breadcrumb-item"><a href="../chapters/automation-reproducibility.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 30 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Define <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-reproducibility" data-term="reproducibility">reproducibility</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-replicability" data-term="replicability">replicability</span>, explain why <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> work is often hard to repeat, and organize an ArcGIS Pro project so that someone else can rerun it.</li>
+<li>Build a model in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-modelbuilder" data-term="ModelBuilder">ModelBuilder</span> with parameters, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inline-variable-substitution" data-term="inline variable substitution">inline variable substitution</span>, and an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-iterator" data-term="iterator">iterator</span>, document it, and export it to Python.</li>
+<li>Run geoprocessing tools from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span>, describe and list data, read and change attributes with cursors, and handle errors, including in a loop over a folder of datasets.</li>
+<li>Use notebooks in ArcGIS Pro and ArcGIS Online, and use the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span> to search, publish, and share ArcGIS Online content.</li>
+<li>Schedule a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-notebook-task" data-term="notebook task">notebook task</span> in ArcGIS Online, and judge when a scheduled workflow is worth its credits and its risks.</li>
+<li>Package a finished analysis, with its data, model or notebook, and documentation, so that it can be checked, shared, and archived.</li>
+</ol>
+</div>
+</div>
+<p>Suppose an analyst at the Durham County Department of Public Health has done two of the analyses from this book by hand: which census tracts are far from a supermarket (the proximity tools of Chapter 6) and how long people drive to a primary care clinic (Chapter 13). The director likes the maps and asks for more. Can they cover Orange, Wake, and Chatham Counties too? Can they be updated every quarter, when the state sends a new list of food retailers? And can the results go on the department’s ArcGIS Online dashboard without someone exporting them by hand each time?</p>
+<p>Each request is easy to say and slow to do by clicking. Worse, the analyst can’t quite remember which settings they used the first time, so a new run may not match the old one for reasons that have nothing to do with stores or clinics. This chapter is about turning work like that into a record that runs again: a model in ModelBuilder, a Python script with ArcPy, a notebook in ArcGIS Pro or ArcGIS Online, and finally a task that runs on a schedule. It is also where the book’s thread on reproducibility comes together. Every lab so far has asked you to record your data and steps; here you will see why, and how to make that record do the work for you.</p>
+<section id="sec-reproducibility" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="sec-reproducibility"><span class="header-section-number">17.1</span> Reproducibility and replicability</h2>
+<p>Scientists use two words for repeating a study, and they mean different things. In the definitions of the U.S. National Academies <span class="citation" data-cites="nasem2019">(National Academies of Sciences, Engineering, and Medicine 2019)</span>:</p>
+<ul>
+<li>A result is <strong><span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">reproducible</span></strong> if someone using the <em>same data and the same methods</em> gets the same result.</li>
+<li>A result is <strong><span class="glossary-term" aria-describedby="gloss-replicability" data-term="replicability">replicable</span></strong> if someone using <em>new data</em> and the same methods, to answer the same question, gets a consistent result.</li>
+</ul>
+<p>Reproducibility is the minimum: if your own steps on your own data can’t produce your own answer twice, nothing else about the result can be trusted. Replicability is the scientific test: does the finding hold in another place or time? The Turing Way project adds two more cases, shown in <a href="#fig-repro-matrix" class="quarto-xref">Figure&nbsp;<span>17.1</span></a>: a result is <strong>robust</strong> if other reasonable methods on the same data agree, and <strong>generalizable</strong> if it holds with both new data and new methods <span class="citation" data-cites="turingway2022">(The Turing Way Community 2022)</span>.</p>
+<div id="fig-repro-matrix" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A two-by-two grid. Columns are labeled same data and different data; rows are labeled same methods and different methods. The four cells read: reproducible (same data, same methods), replicable (different data, same methods), robust (same data, different methods), and generalizable (different data, different methods). Each cell has a one-line food access example, such as rerunning a Durham analysis with its own files, or running it on Wake County.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-repro-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/automation-reproducibility/repro-matrix.png" class="img-fluid figure-img" alt="A two-by-two grid. Columns are labeled same data and different data; rows are labeled same methods and different methods. The four cells read: reproducible (same data, same methods), replicable (different data, same methods), robust (same data, different methods), and generalizable (different data, different methods). Each cell has a one-line food access example, such as rerunning a Durham analysis with its own files, or running it on Wake County.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-repro-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: Four ways to repeat an analysis, by whether the data and the methods are the same as the original’s. Adapted from The Turing Way.
+</figcaption>
+</figure>
+</div>
+<p>Geography makes replication especially interesting. Because of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-heterogeneity" data-term="spatial heterogeneity">spatial heterogeneity</span> (Chapter 1), a relationship found in Durham may honestly not hold in Asheville, and a failure to replicate may be a finding rather than a mistake. Kedron and colleagues <span class="citation" data-cites="kedron2021">(2021)</span> argue that geographers should expect this, and should design and report studies so that others can tell a real difference between places from a difference in methods. That starts with reproducibility.</p>
+<section id="why-gis-work-is-hard-to-reproduce" class="level3" data-number="17.1.1">
+<h3 data-number="17.1.1" class="anchored" data-anchor-id="why-gis-work-is-hard-to-reproduce"><span class="header-section-number">17.1.1</span> Why GIS work is hard to reproduce</h3>
+<ul>
+<li><strong>Clicks leave no trace.</strong> A tool run from a dialog box, with three parameters changed from their defaults, is easy to forget.</li>
+<li><strong>Defaults and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-environment-setting" data-term="environment setting">environments</span> matter.</strong> The output coordinate system, the processing extent, the XY tolerance (Chapter 3), and the planar or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> method (Chapter 2) can all change a result, and they may be set in a place you don’t see.</li>
+<li><strong>Data change.</strong> OpenStreetMap, a county’s parcels, and a Living Atlas layer can all be edited after you use them. A link to a web service is not a copy of the data.</li>
+<li><strong>Software changes.</strong> Tools gain parameters and change defaults between versions of ArcGIS Pro, and the <span class="glossary-term" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span> changes too.</li>
+<li><strong>Paths break.</strong> A project that points to <code>C:\Users\Jordan\Desktop\final_FINAL\data.gdb</code> works on one computer.</li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Think of the last lab in this book that you finished. If you had to rerun it from scratch today, which step would you have the most trouble repeating exactly? What would you have needed to write down at the time?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-project" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="sec-project"><span class="header-section-number">17.2</span> A reproducible ArcGIS Pro project</h2>
+<p>You don’t need special software to make most of your work <span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">reproducible</span>. You need habits, and <a href="#fig-auto-ladder" class="quarto-xref">Figure&nbsp;<span>17.2</span></a> shows where they lead: from clicks that leave only a history, through models and scripts, to notebooks that run in the cloud and tasks that run on a timetable. Each step up records more of the work and lets it run with less of you, and each asks a little more setup and checking.</p>
+<div id="fig-auto-ladder" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Five boxes in a row joined by arrows: Clicks, Model, Script or Pro notebook, ArcGIS Online notebook, and Scheduled task. Under each box, a line says where it lives (tool dialogs in Pro; ModelBuilder in a .atbx toolbox; ArcPy in a .py file or an .ipynb; a notebook item in ArcGIS Online; a notebook task on a timetable) and what it records (the History pane lists what you ran; a diagram with parameters; plain-text steps, loops, and checks; runs in the cloud and is shared like any item; reruns with no one at the keyboard). The last two boxes are marked may use credits. A long arrow underneath reads: more repeatable and easier to share, but more to set up, document, and check.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-auto-ladder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/automation-reproducibility/ladder.png" class="img-fluid figure-img" alt="Five boxes in a row joined by arrows: Clicks, Model, Script or Pro notebook, ArcGIS Online notebook, and Scheduled task. Under each box, a line says where it lives (tool dialogs in Pro; ModelBuilder in a .atbx toolbox; ArcPy in a .py file or an .ipynb; a notebook item in ArcGIS Online; a notebook task on a timetable) and what it records (the History pane lists what you ran; a diagram with parameters; plain-text steps, loops, and checks; runs in the cloud and is shared like any item; reruns with no one at the keyboard). The last two boxes are marked may use credits. A long arrow underneath reads: more repeatable and easier to share, but more to set up, document, and check.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-auto-ladder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: From clicks to a <span class="glossary-term" aria-describedby="gloss-notebook-task" data-term="notebook task">scheduled task</span>. Each step records more of the workflow and can run it with less effort, at the cost of more to set up and check. The two ArcGIS Online steps may use credits.
+</figcaption>
+</figure>
+</div>
+<section id="folders-and-paths" class="level3" data-number="17.2.1">
+<h3 data-number="17.2.1" class="anchored" data-anchor-id="folders-and-paths"><span class="header-section-number">17.2.1</span> Folders and paths</h3>
+<p>Keep everything for a project in one folder, with a structure you use every time:</p>
+<pre><code>food_access/
+├── README.md             what this is, how to rerun it, who made it
+├── food_access.aprx      the ArcGIS Pro project
+├── data/
+│   ├── raw/              downloads, never edited
+│   └── processed/        outputs you can always remake
+├── food_access.gdb       the project geodatabase
+├── models/               toolboxes (.atbx) and scripts (.py)
+├── notebooks/            notebooks (.ipynb)
+├── docs/                 data records, decision log, AI-use log
+└── output/               maps, tables, and figures</code></pre>
+<p>Treat <code>data/raw</code> as read-only: if you need to change a downloaded file, write the changed version somewhere else. In ArcGIS Pro, check that the project stores <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-relative-path" data-term="relative path">relative paths</span></strong> to its data (a setting in Pro’s options), so the project still finds its data when the whole folder moves to another computer.</p>
+</section>
+<section id="records" class="level3" data-number="17.2.2">
+<h3 data-number="17.2.2" class="anchored" data-anchor-id="records"><span class="header-section-number">17.2.2</span> Records</h3>
+<p>Three short records make a project much easier to repeat. A <strong>README</strong> says what the project does, what software and version it used, and the order to run things in. A <strong>data record</strong> for every input gives its source, the address or catalog it came from, the date you downloaded it, the version or vintage (for example, “ACS 2019–2023 5-year estimates”), its coordinate system, and its license; this is the lineage from Chapter 4. A <strong>log of decisions</strong> lists the choices you made and why (“used 1 mile, following the USDA’s urban definition”).</p>
+</section>
+<section id="the-geoprocessing-history" class="level3" data-number="17.2.3">
+<h3 data-number="17.2.3" class="anchored" data-anchor-id="the-geoprocessing-history"><span class="header-section-number">17.2.3</span> The geoprocessing history</h3>
+<p>ArcGIS Pro records every geoprocessing tool you run in the <strong>History</strong> pane (Analysis tab &gt; History), with its parameters and environment settings. You can right-click an entry to open the tool again with the same settings, or to <strong>copy the Python command</strong> that would run it. Pro can also write each operation into the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span> of the dataset it creates, a setting in the geoprocessing options. The history is a good place to recover what you did, but it is a list of everything you tried, mistakes included. The next step is to turn the parts that worked into a model or a script.</p>
+</section>
+<section id="sec-auto-ai" class="level3" data-number="17.2.4">
+<h3 data-number="17.2.4" class="anchored" data-anchor-id="sec-auto-ai"><span class="header-section-number">17.2.4</span> Recording AI help</h3>
+<p>AI tools can explain an error message or draft <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span> code, and they are also a source of steps that may not repeat: the same prompt can give different code on different days. Follow the course <a href="../ai-policy.qmd">AI policy</a>, check anything an AI tool gives you against the help pages and a case where you know the answer, and record it in an <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ai-use-log" data-term="AI-use log">AI-use log</span></strong> in the <code>docs</code> folder (<a href="#tbl-ai-log" class="quarto-xref">Table&nbsp;<span>17.1</span></a>). Chapter 20 looks at AI in <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> more broadly.</p>
+<div id="tbl-ai-log" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ai-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.1: An example row from an AI-use log.
+</figcaption>
+<div aria-describedby="tbl-ai-log-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Date</th>
+<th style="text-align: left;">Tool and version</th>
+<th style="text-align: left;">What I asked</th>
+<th style="text-align: left;">What I used</th>
+<th style="text-align: left;">How I checked it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Feb 3</td>
+<td style="text-align: left;">(chatbot name)</td>
+<td style="text-align: left;">Why does Near return 0 for some points?</td>
+<td style="text-align: left;">Its explanation that points inside a polygon get 0</td>
+<td style="text-align: left;">Checked the Near tool’s help page; confirmed on two test points</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-modelbuilder" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="sec-modelbuilder"><span class="header-section-number">17.3</span> ModelBuilder: a bridge to code</h2>
+<p><strong><span class="glossary-term" aria-describedby="gloss-modelbuilder" data-term="ModelBuilder">ModelBuilder</span></strong> is ArcGIS Pro’s visual programming tool. You drag tools and data into a diagram and connect them, and the model runs them in order. A saved model is a record of your workflow that can be rerun, changed, shared, and run on new data, and it is the easiest way to move from clicks toward code: you build with the same tool dialogs you already know, and the diagram shows the logic that a script will later spell out in text.</p>
+<div id="fig-model" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A flow diagram drawn left to right. A blue oval, Tracts folder, marked P, flows into an orange box, Iterate Files with the wildcard tracts_*.csv, which has two outputs: a green oval, File, and a purple oval, Name. File flows into a yellow box, XY Table To Point, then a green oval, Tract points. Below, a blue oval, Stores, marked P, flows into a yellow box, Select, that keeps supermarkets, then a green oval, Supermarkets. Tract points and Supermarkets both flow into a yellow box, Near, whose output is Points with NEAR_DIST. That flows into a yellow box, Calculate Field, which sets DIST_MI and LOW_ACC, with two purple value ovals feeding it, urban_mi equals 1 and rural_mi equals 10, each marked P. Its output is a green oval, low_access_%Name%, marked P. A dashed line runs from Name to the output, labeled %Name% fills in the output name.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/automation-reproducibility/model-diagram.png" class="img-fluid figure-img" alt="A flow diagram drawn left to right. A blue oval, Tracts folder, marked P, flows into an orange box, Iterate Files with the wildcard tracts_*.csv, which has two outputs: a green oval, File, and a purple oval, Name. File flows into a yellow box, XY Table To Point, then a green oval, Tract points. Below, a blue oval, Stores, marked P, flows into a yellow box, Select, that keeps supermarkets, then a green oval, Supermarkets. Tract points and Supermarkets both flow into a yellow box, Near, whose output is Points with NEAR_DIST. That flows into a yellow box, Calculate Field, which sets DIST_MI and LOW_ACC, with two purple value ovals feeding it, urban_mi equals 1 and rural_mi equals 10, each marked P. Its output is a green oval, low_access_%Name%, marked P. A dashed line runs from Name to the output, labeled %Name% fills in the output name.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.3: A food access model with an <span class="glossary-term" aria-describedby="gloss-iterator" data-term="iterator">iterator</span>, in ModelBuilder style. Blue ovals are input data, yellow boxes are tools, the orange box is an iterator, green ovals are derived data, and purple ovals are values. A P marks a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-model-parameter" data-term="model parameter">model parameter</span>. The iterator’s Name value is put into the output’s name by inline substitution, so each county gets its own output.
+</figcaption>
+</figure>
+</div>
+<section id="the-parts-of-a-model" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="the-parts-of-a-model"><span class="header-section-number">17.3.1</span> The parts of a model</h3>
+<ul>
+<li><strong>Data variables</strong> hold inputs, such as a feature class or a folder (blue ovals in <a href="#fig-model" class="quarto-xref">Figure&nbsp;<span>17.3</span></a>).</li>
+<li><strong>Tools</strong> do the work (yellow boxes). Each tool’s output is <strong>derived data</strong> (green ovals), which the next tool can use.</li>
+<li><strong>Value variables</strong> hold numbers, strings, or other settings, such as a distance of 1 mile, that you want to see and change in the diagram.</li>
+<li><strong>Parameters</strong> (marked P) are the variables that appear in the model’s dialog when someone runs it as a tool. Making the inputs, key settings, and final output into parameters turns a one-off diagram into a reusable tool. (A <strong>precondition</strong> makes one tool wait for another when no data flows between them.)</li>
+</ul>
+</section>
+<section id="inline-variable-substitution-and-iterators" class="level3" data-number="17.3.2">
+<h3 data-number="17.3.2" class="anchored" data-anchor-id="inline-variable-substitution-and-iterators"><span class="header-section-number">17.3.2</span> Inline variable substitution and iterators</h3>
+<p>A model can put the value of one variable inside another by wrapping its name in percent signs, which is called <strong><span class="glossary-term" aria-describedby="gloss-inline-variable-substitution" data-term="inline variable substitution">inline variable substitution</span></strong>. If a variable called <code>Name</code> holds “durham”, an output named <code>%scratchGDB%\low_access_%Name%</code> becomes <code>low_access_durham</code> in the scratch geodatabase. Values work the same way in expressions: a Calculate Field expression can use <code>%urban_mi%</code> so that the distance stays a parameter.</p>
+<p><strong>Iterators</strong> run a model once for each item in a list: each file in a folder (Iterate Files), each feature class in a geodatabase (Iterate Feature Classes), each row of a table (Iterate Row Selection), each value of a field (Iterate Field Values), or each number in a range (For). Combined with inline substitution, an iterator lets one model process every county’s file, each with its own output name, as in <a href="#fig-model" class="quarto-xref">Figure&nbsp;<span>17.3</span></a>. A model can hold only one iterator, so a common pattern is a small model with the iterator that calls a larger model as a tool.</p>
+</section>
+<section id="documenting-a-model" class="level3" data-number="17.3.3">
+<h3 data-number="17.3.3" class="anchored" data-anchor-id="documenting-a-model"><span class="header-section-number">17.3.3</span> Documenting a model</h3>
+<p>A model is only a record if someone else can read it. Give every tool and variable a plain label (“Supermarkets only” rather than “Output Feature Class (2)”), use <strong>groups</strong> to box related steps, and add <strong>labels</strong> to the canvas that say why a step is there. In the model’s properties, write a summary and a description of each parameter; they appear in the tool’s dialog and help, and in the toolbox’s <span class="glossary-term" aria-describedby="gloss-metadata" data-term="metadata">metadata</span>. <strong>Validate</strong> the model before you save it, so that it doesn’t carry results from an old run.</p>
+</section>
+<section id="from-model-to-script" class="level3" data-number="17.3.4">
+<h3 data-number="17.3.4" class="anchored" data-anchor-id="from-model-to-script"><span class="header-section-number">17.3.4</span> From model to script</h3>
+<p>Save a model in a toolbox (<code>.atbx</code>) in the project’s <code>models</code> folder, and it behaves like any other geoprocessing tool: it has a dialog, it shows up in the History pane, and other models can use it. On the ModelBuilder tab, <strong>Export</strong> can also write the model as a Python script. The exported script is a good start on the code in the rest of this chapter, because it shows the <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span> form of every tool with the values you chose. It is not always ready to run: it may have paths written out in full, it may not carry an iterator’s logic over, and it has none of the checks a good script needs. Read it, fix its paths, and test it on a small dataset before you trust it.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Models and ArcGIS Pro projects are stored in binary files that version control systems such as Git can’t compare line by line. Python scripts, the README, and your records are plain text, which Git handles well. That is one reason analysts move a finished workflow from a model into a script: every change to a script can be tracked, compared, and undone. Notebooks are text too, although their stored outputs make the differences harder to read.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-why-script" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="sec-why-script"><span class="header-section-number">17.4</span> Why script?</h2>
+<p>A model is a good record and a good tool, but a script does three things better.</p>
+<ul>
+<li><strong>Scale.</strong> A loop runs the same steps over four counties or four hundred, with no limit of one <span class="glossary-term" aria-describedby="gloss-iterator" data-term="iterator">iterator</span> per model.</li>
+<li><strong>Logic.</strong> Code can make decisions (skip a county with no stores, warn when a count looks wrong), compute values, and use Python’s own modules, such as <code>os</code>, <code>glob</code>, and <code>csv</code>.</li>
+<li><strong>Record.</strong> A script is plain text that can be read on any computer and tracked with Git.</li>
+</ul>
+<p>A script is not always the right choice. For a one-off analysis that you will never repeat, clicking through the tools is faster. For a workflow that colleagues who don’t code will run and change, a model with clear parameters may serve them better. Many analysts build a workflow as a model, check it, and then move it to Python once it is stable <span class="citation" data-cites="zandbergen2020">(Zandbergen 2020)</span>.</p>
+<section id="where-python-runs" class="level3" data-number="17.4.1">
+<h3 data-number="17.4.1" class="anchored" data-anchor-id="where-python-runs"><span class="header-section-number">17.4.1</span> Where Python runs</h3>
+<p>ArcGIS Pro installs its own copy of Python 3, with <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span> and a few hundred other packages, in a <strong>conda</strong> environment named <code>arcgispro-py3</code>. ArcGIS Online runs Python too, in notebooks hosted in the cloud (<a href="#tbl-where-python" class="quarto-xref">Table&nbsp;<span>17.2</span></a>).</p>
+<div id="tbl-where-python" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-where-python-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.2: Places to run Python with ArcGIS.
+</figcaption>
+<div aria-describedby="tbl-where-python-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Where</th>
+<th style="text-align: left;">What it is good for</th>
+<th style="text-align: left;">How to open it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Python window in Pro</td>
+<td style="text-align: left;">Trying one tool or a few lines</td>
+<td style="text-align: left;">Analysis tab &gt; Python &gt; Python Window</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Notebook in ArcGIS Pro</td>
+<td style="text-align: left;">Building and documenting a workflow step by step, with notes, code, and output together</td>
+<td style="text-align: left;">Insert tab &gt; New Notebook (saved as <code>.ipynb</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Standalone script</td>
+<td style="text-align: left;">Running a finished workflow outside Pro, on many files</td>
+<td style="text-align: left;">A <code>.py</code> file run with Pro’s Python</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-script-tool" data-term="script tool">Script tool</span></td>
+<td style="text-align: left;">Sharing a script as a geoprocessing tool with a dialog</td>
+<td style="text-align: left;">Right-click a toolbox &gt; New &gt; Script</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Notebook in ArcGIS Online</td>
+<td style="text-align: left;">Working with web content, sharing a workflow, and running it on a schedule</td>
+<td style="text-align: left;">Notebook in the ArcGIS Online app launcher or Content page</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The default environment in Pro is read-only. To install a package that is not in it, clone the environment in <strong>Package Manager</strong> (Project &gt; Package Manager) and install into the clone. Record the clone’s name and packages in your README, because a script that needs them won’t run on a computer that lacks them.</p>
+<p>This chapter assumes you have seen Python variables, lists, dictionaries, loops, functions, and f-strings (<code>f"low_access_{name}"</code>), perhaps in an earlier course. Indentation is part of the language: the lines indented under <code>for</code> or <code>def</code> belong to it. In Windows paths, use a raw string (<code>r"C:\GIS\food_access"</code>) or, better, build paths with <code>os.path.join</code>, because a single backslash starts an escape code such as <code>\t</code>.</p>
+</section>
+</section>
+<section id="sec-arcpy" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="sec-arcpy"><span class="header-section-number">17.5</span> ArcPy basics</h2>
+<p>Every geoprocessing tool is a function in <strong><span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span></strong>, named by its toolbox and its tool name without spaces: Select is <code>arcpy.analysis.Select</code>, Add Field is <code>arcpy.management.AddField</code>, and Near is <code>arcpy.analysis.Near</code>. Arguments come in the same order as the boxes in the tool’s dialog, and you can name them to skip the optional ones. The easiest way to learn a tool’s ArcPy form is to run it once from its dialog and copy its Python command from the History pane, or to read the model you exported.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> arcpy</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>arcpy.env.workspace <span class="op">=</span> <span class="vs">r"C:</span><span class="dv">\G</span><span class="vs">IS</span><span class="ch">\f</span><span class="vs">ood_access</span><span class="ch">\f</span><span class="vs">ood_access</span><span class="dv">.</span><span class="vs">gdb"</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>arcpy.env.overwriteOutput <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>arcpy.analysis.Select(<span class="st">"stores"</span>, <span class="st">"supermarkets"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>                      <span class="st">"STORE_TYPE IN ('Supermarket', 'Super Store')"</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>arcpy.analysis.Near(<span class="st">"tract_points"</span>, <span class="st">"supermarkets"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Environment settings</strong> are the defaults that every tool reads. In ArcPy they are properties of <code>arcpy.env</code>: <code>workspace</code> sets where tools find inputs and write outputs given by name alone; <code>overwriteOutput = True</code> lets a tool replace an output that already exists, without which a script stops the second time you run it; <code>outputCoordinateSystem</code> projects every output on the fly, which should be a decision you can defend (Chapter 2); and <code>scratchGDB</code> gives a geodatabase for temporary outputs. The <code>memory</code> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-workspace" data-term="workspace">workspace</span> keeps temporary outputs in RAM, which is faster but lost when Pro closes. A standalone script starts from the defaults, not from the settings in your Pro session, which is one more reason to set every environment you rely on at the top of the script.</p>
+<p>A tool returns a <strong>Result</strong> object. Its first item is usually the output’s path, and <code>result.getMessages()</code> returns the messages you see in the tool’s details in Pro. GetCount’s first item is the count as text, so <code>int(arcpy.management.GetCount("tract_points")[0])</code> gives a number.</p>
+</section>
+<section id="sec-describe" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="sec-describe"><span class="header-section-number">17.6</span> Describing, listing, and batch processing</h2>
+<p>A script often has to ask questions about data before it acts on it. <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span>’s <strong>Describe</strong>, <strong>List</strong>, and <strong>Exists</strong> functions answer them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>desc <span class="op">=</span> arcpy.Describe(<span class="st">"tract_points"</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(desc.shapeType, desc.spatialReference.name, desc.spatialReference.factoryCode)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="st">"URBAN"</span> <span class="kw">not</span> <span class="kw">in</span> [f.name <span class="cf">for</span> f <span class="kw">in</span> arcpy.ListFields(<span class="st">"tract_points"</span>)]:</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"tract_points has no URBAN field"</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="kw">not</span> arcpy.Exists(<span class="st">"supermarkets"</span>):</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">"Run the Select step first"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>These checks catch the silent problems from Chapter 2: two layers in different coordinate systems, a field that was never added, or an input that isn’t there. A few lines that print the coordinate system and the feature count of each input at the start of a script are cheap insurance.</p>
+<section id="sec-auto-batch" class="level3" data-number="17.6.1">
+<h3 data-number="17.6.1" class="anchored" data-anchor-id="sec-auto-batch"><span class="header-section-number">17.6.1</span> Batch processing a folder</h3>
+<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-batch-processing" data-term="batch processing">Batch processing</span></strong> means running the same steps on many inputs. In ArcPy, <code>arcpy.ListFeatureClasses</code> and <code>arcpy.ListRasters</code> list datasets in the <span class="glossary-term" aria-describedby="gloss-workspace" data-term="workspace">workspace</span>, and <code>arcpy.ListFiles</code> lists files in a folder; Python’s own <code>glob</code> module does the same for any folder. Suppose a state agency sends one CSV of tract population centers per county, named <code>tracts_durham.csv</code>, <code>tracts_orange.csv</code>, and so on. A loop turns each into points and runs the same function, <code>low_access</code>, on each one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> glob, os</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>folder <span class="op">=</span> os.path.join(home, <span class="st">"data"</span>, <span class="st">"raw"</span>, <span class="st">"tracts"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> path <span class="kw">in</span> <span class="bu">sorted</span>(glob.glob(os.path.join(folder, <span class="st">"tracts_*.csv"</span>))):</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    name <span class="op">=</span> os.path.basename(path)[<span class="bu">len</span>(<span class="st">"tracts_"</span>):<span class="op">-</span><span class="bu">len</span>(<span class="st">".csv"</span>)]   <span class="co"># "durham"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    out <span class="op">=</span> low_access(path, <span class="ss">f"low_access_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name, arcpy.management.GetCount(out)[<span class="dv">0</span>], <span class="st">"tracts"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Test the function on one input, and check it against the model or a case you can work out by hand, before you run it on all of them, and name every output after its input so that you can trace each result back to its file.</p>
+</section>
+</section>
+<section id="sec-cursors" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="sec-cursors"><span class="header-section-number">17.7</span> Cursors</h2>
+<p>Tools work on whole datasets. When you need to read or change values row by row, use a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cursor" data-term="cursor">cursor</span></strong>, from the data access module <code>arcpy.da</code>. A cursor walks through a table one row at a time and hands you the values of the fields you asked for, in that order (<a href="#fig-cursor" class="quarto-xref">Figure&nbsp;<span>17.4</span></a>).</p>
+<div id="fig-cursor" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A table of five tract rows with columns TRACT_ID, URBAN, DIST_MI, and LOW_ACC. An arrow labeled cursor points at the third row, which is highlighted. To the right, three labeled boxes: a search cursor reads (URBAN, DIST_MI) from the row as a tuple such as (1, 1.42); an update cursor reads the same row and writes LOW_ACC = 1 back with updateRow; an insert cursor adds a new row below the table with insertRow.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cursor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/automation-reproducibility/cursor.png" class="img-fluid figure-img" alt="A table of five tract rows with columns TRACT_ID, URBAN, DIST_MI, and LOW_ACC. An arrow labeled cursor points at the third row, which is highlighted. To the right, three labeled boxes: a search cursor reads (URBAN, DIST_MI) from the row as a tuple such as (1, 1.42); an update cursor reads the same row and writes LOW_ACC = 1 back with updateRow; an insert cursor adds a new row below the table with insertRow.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cursor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.4: A cursor moves through a table one row at a time. A search cursor reads the fields you list; an update cursor can also change them; an insert cursor adds new rows at the end.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-cursors" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cursors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;17.3: The three data access cursors.
+</figcaption>
+<div aria-describedby="tbl-cursors-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cursor</th>
+<th style="text-align: left;">What it does</th>
+<th style="text-align: left;">Key method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>arcpy.da.SearchCursor</code></td>
+<td style="text-align: left;">Reads rows</td>
+<td style="text-align: left;">iterate with <code>for</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>arcpy.da.UpdateCursor</code></td>
+<td style="text-align: left;">Reads rows and changes or deletes them</td>
+<td style="text-align: left;"><code>updateRow(row)</code>, <code>deleteRow()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>arcpy.da.InsertCursor</code></td>
+<td style="text-align: left;">Adds new rows</td>
+<td style="text-align: left;"><code>insertRow(values)</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><a href="#tbl-cursors" class="quarto-xref">Table&nbsp;<span>17.3</span></a> lists the three kinds. Always open a cursor in a <code>with</code> block, which closes it and releases its lock on the data even if something goes wrong. Ask only for the fields you need, and let a where clause filter rows inside the database, which is faster than testing every row in Python.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> arcpy.da.SearchCursor(<span class="st">"low_access_durham"</span>, [<span class="st">"DIST_MI"</span>], <span class="st">"URBAN = 1"</span>) <span class="im">as</span> cur:</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    dists <span class="op">=</span> [d <span class="cf">for</span> (d,) <span class="kw">in</span> cur]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">round</span>(<span class="bu">sum</span>(dists) <span class="op">/</span> <span class="bu">len</span>(dists), <span class="dv">2</span>), <span class="st">"miles"</span>)      <span class="co"># mean distance, urban tracts</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> arcpy.da.UpdateCursor(<span class="st">"low_access_durham"</span>, [<span class="st">"DIST_MI"</span>, <span class="st">"DIST_CLASS"</span>]) <span class="im">as</span> cur:</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> row <span class="kw">in</span> cur:</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        row[<span class="dv">1</span>] <span class="op">=</span> <span class="st">"under 1 mi"</span> <span class="cf">if</span> row[<span class="dv">0</span>] <span class="op">&lt;</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">"1 to 10 mi"</span> <span class="cf">if</span> row[<span class="dv">0</span>] <span class="op">&lt;=</span> <span class="dv">10</span> <span class="cf">else</span> <span class="st">"over 10 mi"</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>        cur.updateRow(row)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Besides field names, cursors accept <strong>tokens</strong> that stand for parts of a feature: <code>OID@</code> for the object ID, <code>SHAPE@XY</code> for a point’s coordinates, <code>SHAPE@AREA</code> and <code>SHAPE@LENGTH</code> for measures in the data’s units, and <code>SHAPE@</code> for the whole geometry object. Field names in where clauses need different delimiters in different databases; <code>arcpy.AddFieldDelimiters(dataset, "URBAN")</code> adds the right ones, so a script still works when the data move.</p>
+</section>
+<section id="sec-errors" class="level2" data-number="17.8">
+<h2 data-number="17.8" class="anchored" data-anchor-id="sec-errors"><span class="header-section-number">17.8</span> When things go wrong</h2>
+<p>Every script eventually meets an error. Read the last line of the message first: <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span> errors carry a number and a description, such as <strong>ERROR 000732: Dataset does not exist or is not supported</strong> (a misspelled name, or the wrong <span class="glossary-term" aria-describedby="gloss-workspace" data-term="workspace">workspace</span>) or <strong>ERROR 000725: Dataset already exists</strong> (set <code>overwriteOutput</code>). The tool’s help page and Esri’s error reference explain each number.</p>
+<p>A script that runs many times, or unattended, should catch errors so that one bad file doesn’t stop the rest, and so that the message says which input failed. Inside the batch loop above, the call becomes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>        low_access(path, <span class="ss">f"low_access_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> arcpy.ExecuteError:                         <span class="co"># a geoprocessing tool failed</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(name, <span class="st">"failed:"</span>, arcpy.GetMessages(<span class="dv">2</span>))   <span class="co"># severity 2 means errors</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">Exception</span> <span class="im">as</span> e:                             <span class="co"># anything else, such as a typo</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(name, <span class="st">"failed:"</span>, e)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The quietest errors raise nothing at all. Select with a where clause that matches nothing makes an empty output and succeeds, and every tool after it succeeds on nothing. Check counts after the steps that can come up empty, and raise your own error (<code>raise ValueError("No supermarkets selected")</code>) when a count is impossible. Then decide, for each workflow, whether a failure should stop the whole run, as it should when a later merge or report needs every input, or be reported while the loop goes on.</p>
+</section>
+<section id="sec-arcpy-mp" class="level2" data-number="17.9">
+<h2 data-number="17.9" class="anchored" data-anchor-id="sec-arcpy-mp"><span class="header-section-number">17.9</span> Making maps with arcpy.mp</h2>
+<p>Automating analysis is only half the job if someone still has to export a map for each county by hand. The <strong><code>arcpy.mp</code></strong> module (mp for mapping) opens an ArcGIS Pro project and changes its maps, layers, and layouts. It replaced the ArcMap module <code>arcpy.mapping</code>, which is why code that uses <code>arcpy.mapping</code> won’t run in Pro. A script starts from the project, lists the map and layout it needs, and changes a layer’s query, the map frame’s extent, or a text element before exporting:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>aprx <span class="op">=</span> arcpy.mp.ArcGISProject(<span class="st">"CURRENT"</span>)       <span class="co"># the open project; use a path outside Pro</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> aprx.listMaps(<span class="st">"Food Access"</span>)[<span class="dv">0</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>lyr <span class="op">=</span> m.listLayers(<span class="st">"triangle_low_access"</span>)[<span class="dv">0</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>lyt <span class="op">=</span> aprx.listLayouts(<span class="st">"Food Access Layout"</span>)[<span class="dv">0</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>mf <span class="op">=</span> lyt.listElements(<span class="st">"MAPFRAME_ELEMENT"</span>)[<span class="dv">0</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>title <span class="op">=</span> lyt.listElements(<span class="st">"TEXT_ELEMENT"</span>, <span class="st">"Title"</span>)[<span class="dv">0</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name <span class="kw">in</span> [<span class="st">"Chatham"</span>, <span class="st">"Durham"</span>, <span class="st">"Orange"</span>, <span class="st">"Wake"</span>]:</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    lyr.definitionQuery <span class="op">=</span> <span class="ss">f"COUNTY = '</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">'"</span>             <span class="co"># show one county</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    mf.camera.setExtent(mf.getLayerExtent(lyr))            <span class="co"># zoom to it</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    title.text <span class="op">=</span> <span class="ss">f"Low food access, </span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> County"</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    lyt.exportToPDF(os.path.join(out_dir, <span class="ss">f"low_access_</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss">.pdf"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <code>list</code> functions take a name or a wildcard and return a list, which is why each line ends in <code>[0]</code>; if the element is named differently, <code>[0]</code> fails with an IndexError, so name your layout elements in the <strong>Element</strong> pane before you script them. <code>"CURRENT"</code> works only inside Pro, in the Python window or a notebook. For a set of maps that differ only in their extent, a <strong>map series</strong> may be simpler than a script; scripts earn their place when each page needs its own query, symbology, text, or file name.</p>
+</section>
+<section id="sec-auto-notebooks" class="level2" data-number="17.10">
+<h2 data-number="17.10" class="anchored" data-anchor-id="sec-auto-notebooks"><span class="header-section-number">17.10</span> Notebooks in ArcGIS Pro and ArcGIS Online</h2>
+<p>A <strong>notebook</strong> is a Jupyter document (<code>.ipynb</code>) that mixes text cells, written in Markdown, with code cells and their output. A good notebook reads like a lab report that can rerun itself: a title and purpose at the top, a cell that sets every path and environment, one step per cell with a sentence above it that says why, and a check after each step that prints a count or a value you can verify. Before you share one, restart it and run every cell in order, top to bottom. A notebook whose cells were run out of order can show results that its code, run fresh, would not produce.</p>
+<p>Notebooks in <strong>ArcGIS Pro</strong> run against the open project, with <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span> and the project’s maps at hand. Notebooks in <strong>ArcGIS Online</strong> are items in your account, like a web map or a hosted layer, that run in a container in Esri’s cloud. They can be shared with a group or your organization, and others can open a copy and run it. ArcGIS Online offers more than one <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-notebook-runtime" data-term="notebook runtime">runtime</span></strong>, the set of packages a notebook runs with. The Standard runtime has the <span class="glossary-term" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span> and many common packages, but not ArcPy. The Advanced runtime adds ArcPy, and it uses <strong>credits</strong> for every minute the notebook runs, as do the runtimes with a GPU. Your organization’s administrator decides who may create notebooks and which runtimes they may use. That difference shapes the design of a cloud workflow. Analysis that needs ArcPy can run in Pro on your computer, or in an Advanced notebook if your organization pays for it. Work with web content, such as finding items, updating a hosted layer, or sharing results, needs only the ArcGIS API for Python, which runs in the Standard runtime.</p>
+</section>
+<section id="sec-auto-api" class="level2" data-number="17.11">
+<h2 data-number="17.11" class="anchored" data-anchor-id="sec-auto-api"><span class="header-section-number">17.11</span> Managing ArcGIS Online content with the ArcGIS API for Python</h2>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span></strong>, imported as <code>arcgis</code>, works with web <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>. <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span> works with data on your computer through ArcGIS Pro; the ArcGIS API for Python works with items in a portal such as ArcGIS Online: it can search for them, add and publish them, update hosted layers, and share them. It is installed in Pro’s <code>arcgispro-py3</code> environment as well as in ArcGIS Online notebooks, so many workflows use both, with ArcPy for the analysis and the API for the sharing.</p>
+<p>Everything starts from a <code>GIS</code> object, which signs you in. In an ArcGIS Online notebook, <code>GIS("home")</code> uses the account that is running the notebook; in ArcGIS Pro, <code>GIS("pro")</code> uses the portal you are signed in to in Pro. Neither puts a password in your code, which matters, because a notebook is easy to share.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> arcgis.gis <span class="im">import</span> GIS</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>gis <span class="op">=</span> GIS(<span class="st">"home"</span>)                     <span class="co"># GIS("pro") in an ArcGIS Pro notebook</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>me <span class="op">=</span> gis.users.me.username</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Search: my feature layers about food access</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> item <span class="kw">in</span> gis.content.search(query<span class="op">=</span><span class="ss">f"food access owner:</span><span class="sc">{</span>me<span class="sc">}</span><span class="ss">"</span>, item_type<span class="op">=</span><span class="st">"Feature Layer"</span>):</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(item.title, <span class="st">"|"</span>, item.<span class="bu">type</span>, <span class="st">"|"</span>, item.access, <span class="st">"|"</span>, item.<span class="bu">id</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Add and publish: a zipped file geodatabase becomes a hosted feature layer</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>folder <span class="op">=</span> gis.content.folders.get()    <span class="co"># your root folder</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>gdb_item <span class="op">=</span> folder.add({<span class="st">"title"</span>: <span class="st">"Triangle food access"</span>, <span class="st">"type"</span>: <span class="st">"File Geodatabase"</span>,</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>                       <span class="st">"tags"</span>: <span class="st">"GEOG 491, food access"</span>}, <span class="bu">file</span><span class="op">=</span><span class="st">"triangle_food_access.gdb.zip"</span>).result()</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>layer_item <span class="op">=</span> gdb_item.publish()</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Share: with a group, not with everyone</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>group <span class="op">=</span> gis.groups.search(<span class="st">"title:GEOG 491"</span>)[<span class="dv">0</span>]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a>layer_item.sharing.groups.add(group)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Three cautions go with that power. First, every item the API makes is real: publishing creates a hosted layer that uses storage <strong>credits</strong>, and a loop with a mistake can make a hundred of them, so test on one item and print what a loop is about to do before you let it act. Second, sharing is a decision about who can see data, and the same rules apply as in the ArcGIS Online interface: share with the smallest group that needs the item, and never share data about people more widely than their owner allows. Third, the API changes. Version 2.3, released in 2024, moved adding and sharing items to the folder and sharing objects used above, and many examples on the web still use the older <code>gis.content.add</code> and <code>item.share</code>. Print <code>arcgis.__version__</code> and record it in your README, along with your ArcGIS Pro version.</p>
+</section>
+<section id="sec-auto-schedule" class="level2" data-number="17.12">
+<h2 data-number="17.12" class="anchored" data-anchor-id="sec-auto-schedule"><span class="header-section-number">17.12</span> Scheduling notebook tasks</h2>
+<p>The health department’s last request was for results that update themselves. An ArcGIS Online notebook can do that with a <strong><span class="glossary-term" aria-describedby="gloss-notebook-task" data-term="notebook task">notebook task</span></strong>: a schedule, set in the notebook’s Tasks pane, that runs the notebook once, or every hour, day, week, or month, with no one at the keyboard. A typical task reads a new file or a web service, updates a hosted feature layer, and writes a line to a log, so that the department’s dashboard always shows the latest store list.</p>
+<p>A scheduled notebook is the most automatic step in <a href="#fig-auto-ladder" class="quarto-xref">Figure&nbsp;<span>17.2</span></a>, and it needs the most care.</p>
+<ul>
+<li><strong>Credits.</strong> A task that runs on the Advanced <span class="glossary-term" aria-describedby="gloss-notebook-runtime" data-term="notebook runtime">runtime</span> uses credits every time it runs, and any task uses credits for the services it calls and the storage it fills. A daily task runs 365 times a year, so estimate the cost before you schedule it, and choose the least frequent schedule that meets the need.</li>
+<li><strong>Failure.</strong> No one is watching at 2 a.m. The notebook should check its inputs and its outputs (did the new file arrive, are the counts plausible), raise an error rather than publish an empty layer, and write what it did to a log or a table that someone reads. Check the task’s run history after the first few runs.</li>
+<li><strong>Ownership.</strong> A task runs as the notebook’s owner. If that person leaves the organization, or their account loses a privilege, the task stops. Document who owns it, where it writes, and how to turn it off.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">Reproducibility</span>.</strong> A scheduled run uses whatever data are there that day. Keep a dated copy, or at least a dated summary, of each run’s inputs and outputs if anyone may ask later why last March’s map looked different.</li>
+</ul>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The health department wants its food access layer refreshed every night, but the state sends a new store list four times a year. What schedule would you set, what would the notebook check before it overwrites the layer, and who should hear about it when a run fails?</p>
+</div>
+</div>
+</section>
+<section id="sec-packaging" class="level2" data-number="17.13">
+<h2 data-number="17.13" class="anchored" data-anchor-id="sec-packaging"><span class="header-section-number">17.13</span> Packaging and sharing a reproducible analysis</h2>
+<p>When a project is done, package it so it can be checked, shared, or picked up again a year later.</p>
+<ul>
+<li><strong>Package Project</strong> (Share tab &gt; Package &gt; Project, or the Package Project tool) bundles an ArcGIS Pro project with its maps, layouts, toolboxes, and local data into one <code>.ppkx</code> file. Include the toolboxes and, with the tool’s option for additional files, the README, the data records, and the notebooks. Layers from web services are included as links, not copies, so keep your own copy of downloaded data in <code>data/raw</code>, with its data record. A <strong>map package</strong> (<code>.mpkx</code>) holds a single map and its data.</li>
+<li>A documented model, with labels, parameter descriptions, and a summary, travels in its toolbox and can be run by someone who never opens <span class="glossary-term" aria-describedby="gloss-modelbuilder" data-term="ModelBuilder">ModelBuilder</span>. Write the README last, after you have checked that its steps run, in that order, on the packaged copy.</li>
+</ul>
+<section id="sec-sharing" class="level3" data-number="17.13.1">
+<h3 data-number="17.13.1" class="anchored" data-anchor-id="sec-sharing"><span class="header-section-number">17.13.1</span> Sharing a script</h3>
+<p>A script that only you can run is half shared. A <strong>notebook</strong> in the project, with notes between the code cells, is the easiest for a reader to follow. A <strong><span class="glossary-term" aria-describedby="gloss-script-tool" data-term="script tool">script tool</span></strong> wraps a <code>.py</code> file in a geoprocessing dialog: in the script, <code>arcpy.GetParameterAsText(0)</code> reads the first box in the dialog, and <code>arcpy.AddMessage</code> writes to the tool’s messages. A <strong>Python toolbox</strong> (<code>.pyt</code>) defines tools and their parameters entirely in Python, which makes the whole toolbox plain text. An ArcGIS Online notebook item shares a workflow with your organization. Whichever you choose, use <span class="glossary-term" aria-describedby="gloss-relative-path" data-term="relative path">relative paths</span> (<code>aprx.homeFolder</code> gives the project’s folder), say in the README which versions of Pro and the API it needs, and test it on a case you can check by hand. Good practice for scientific code is less about clever programming than about these small, steady habits <span class="citation" data-cites="wilson2017">(Wilson et al. 2017)</span>.</p>
+<p>The test of a <span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">reproducible</span> project is simple: could a classmate, given only your folder or package, rerun your analysis and get your numbers? If they could, you have done the most important thing a <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> analyst can do to make their work trustworthy.</p>
+</section>
+</section>
+<section id="check-your-understanding" class="level2" data-number="17.14">
+<h2 data-number="17.14" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">17.14</span> Check your understanding</h2>
+<ol type="1">
+<li><p>Getting the same result from the same data and the same methods is called: <select class="webex-select"><option value="blank"></option><option value="answer">Reproducibility</option><option value="">Replicability</option><option value="">Robustness</option><option value="">Generalizability</option></select></p></li>
+<li><p>Which ArcGIS Pro pane lets you copy the Python command for a tool you ran from its dialog? <select class="webex-select"><option value="blank"></option><option value="answer">History</option><option value="">Catalog</option><option value="">Contents</option><option value="">Element</option></select></p></li>
+<li><p>If a model variable <code>Name</code> holds “orange”, the output name <code>low_access_%Name%</code> becomes: <select class="webex-select"><option value="blank"></option><option value="">low_access_%Name%</option><option value="answer">low_access_orange</option><option value="">low_access_Name</option><option value="">orange</option></select></p></li>
+<li><p>Near reports a distance of 3218.688 meters. How many miles is that? <input class="webex-solveme nospaces" data-tol="0.01" size="6" data-answer="[&quot;2&quot;]"></p></li>
+<li><p>To change a value in every row of a table, row by row, you would use: <select class="webex-select"><option value="blank"></option><option value="">arcpy.da.SearchCursor</option><option value="answer">arcpy.da.UpdateCursor</option><option value="">arcpy.da.InsertCursor</option><option value="">arcpy.Describe</option></select></p></li>
+<li><p>Which exception does a failed geoprocessing tool raise? <select class="webex-select"><option value="blank"></option><option value="">IndexError</option><option value="answer">arcpy.ExecuteError</option><option value="">ValueError</option><option value="">arcpy.ToolError</option></select></p></li>
+<li><p>In an ArcGIS Online notebook, which line signs in as the account running the notebook without a password in the code? <select class="webex-select"><option value="blank"></option><option value="answer">gis = GIS(“home”)</option><option value="">gis = arcpy.SignIn()</option><option value="">gis = GIS(“CURRENT”)</option><option value="">gis = GIS(“anonymous”)</option></select></p></li>
+<li><p>An ArcGIS Online notebook that needs ArcPy must use: <select class="webex-select"><option value="blank"></option><option value="">The Standard runtime, which uses no credits</option><option value="answer">The Advanced runtime, which uses credits while it runs</option><option value="">Any runtime; all include ArcPy</option><option value="">ArcGIS Pro only; ArcPy never runs in ArcGIS Online</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 4
+</button>
+<p>A mile is 1,609.344 meters.</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="17.15">
+<h2 data-number="17.15" class="anchored" data-anchor-id="summary"><span class="header-section-number">17.15</span> Summary</h2>
+<ul>
+<li>A result is <strong><span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">reproducible</span></strong> if the same data and methods give the same answer, and <strong><span class="glossary-term" aria-describedby="gloss-replicability" data-term="replicability">replicable</span></strong> if new data and the same methods give a consistent one. In geography, a failure to replicate can be a real difference between places, but only if the original is reproducible.</li>
+<li>A reproducible project has one folder with a standard structure, <strong><span class="glossary-term" aria-describedby="gloss-relative-path" data-term="relative path">relative paths</span></strong>, untouched raw data, a <strong>README</strong>, a <strong>data record</strong> for each input, a decision log, an <strong><span class="glossary-term" aria-describedby="gloss-ai-use-log" data-term="AI-use log">AI-use log</span></strong>, and the <strong>History</strong> pane as a backup.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-modelbuilder" data-term="ModelBuilder">ModelBuilder</span></strong> records a workflow as data, tools, derived data, and <strong>parameters</strong>. <strong><span class="glossary-term" aria-describedby="gloss-inline-variable-substitution" data-term="inline variable substitution">Inline variable substitution</span></strong> and <strong>iterators</strong> run one model over many inputs, and a documented model can be <strong>exported to Python</strong> as a start on a script.</li>
+<li>In <strong><span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span></strong>, each tool is a function and <code>arcpy.env</code> holds the <strong><span class="glossary-term" aria-describedby="gloss-environment-setting" data-term="environment setting">environments</span></strong>. <strong>Describe</strong>, the <strong>List</strong> functions, and <strong>Exists</strong> check inputs; a loop over a folder does <strong><span class="glossary-term" aria-describedby="gloss-batch-processing" data-term="batch processing">batch processing</span></strong>; <strong>cursors</strong> read, change, and add rows; catching <strong>arcpy.ExecuteError</strong> reports which input failed; and <strong><code>arcpy.mp</code></strong> exports maps.</li>
+<li><strong>Notebooks</strong> in ArcGIS Pro and ArcGIS Online keep notes, code, and output together. In ArcGIS Online, ArcPy needs the <strong>Advanced <span class="glossary-term" aria-describedby="gloss-notebook-runtime" data-term="notebook runtime">runtime</span></strong>, which uses credits.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span></strong> searches, publishes, and shares ArcGIS Online items, starting from <code>GIS("home")</code> or <code>GIS("pro")</code>. Its changes are real, use credits, and decide who sees data.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-notebook-task" data-term="notebook task">notebook task</span></strong> runs a notebook on a schedule. Plan for its credits, its failures, its owner, and a record of each run.</li>
+<li><strong>Package Project</strong> bundles a project, its toolboxes, and its documentation for sharing and archiving; keep your own copies of web data, and write the README last.</li>
+</ul>
+<p>Go back to the analyst in Durham. Which of the director’s three requests would you meet with a model, which with a script, and which with a scheduled notebook, and what would you write down so that next quarter’s map can be compared with this one?</p>
+</section>
+<section id="exercises" class="level2" data-number="17.16">
+<h2 data-number="17.16" class="anchored" data-anchor-id="exercises"><span class="header-section-number">17.16</span> Exercises</h2>
+<ol type="1">
+<li><strong>Audit a project.</strong> Open the project from an earlier lab in this book. List every input, where it came from, and whether you could download the same version today. Write the data record you wish you had kept.</li>
+<li><strong>From history to model.</strong> Run three tools by hand, then rebuild them as a model with the input, one setting, and the output as parameters. Run the model with two different settings, and compare its History entries with your original ones.</li>
+<li><strong>Iterate.</strong> Add Iterate Feature Classes or Iterate Files to the model from Exercise 2, and use inline substitution to give each output its input’s name. Then export the model to Python. What did the export keep, and what would you have to add by hand?</li>
+<li><strong>Describe everything.</strong> Write a loop that prints the name, geometry type, coordinate system, and feature count of every feature class in a geodatabase from an earlier lab, and flags any that are not in NC <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-state-plane-coordinate-system" data-term="State Plane Coordinate System">State Plane</span>.</li>
+<li><strong>Find your content.</strong> In an ArcGIS Online notebook, use the <span class="glossary-term" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span> to list every item you own, with its type, its sharing level, and when it was last modified. Which items are shared more widely than they need to be?</li>
+<li><strong>Plan a schedule.</strong> Write a one-page plan for a <span class="glossary-term" aria-describedby="gloss-notebook-task" data-term="notebook task">notebook task</span> that refreshes a hosted layer from Chapter 13’s clinic access analysis: the schedule, the <span class="glossary-term" aria-describedby="gloss-notebook-runtime" data-term="notebook runtime">runtime</span>, an estimate of the credits it would use from your organization’s credit page, what it checks, where it logs, and who owns it.</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Package a <span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">reproducible</span> analysis from your own research, or from one of this book’s labs, as an ArcGIS Pro <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-project-package" data-term="project package">project package</span>. Include a notebook that runs the analysis from raw data to final numbers, a documented model or <span class="glossary-term" aria-describedby="gloss-script-tool" data-term="script tool">script tool</span>, a README with software versions, and data records. Give the package to a classmate, ask them to reproduce your numbers without your help, and write up what they could and couldn’t do.</li>
+<li>Read Kedron and colleagues on reproducibility and <span class="glossary-term" aria-describedby="gloss-replicability" data-term="replicability">replicability</span> in geospatial research <span class="citation" data-cites="kedron2021">(2021)</span> and in geographical analysis <span class="citation" data-cites="kedron2021ga">(2021)</span>, and Nüst and Pebesma on practical reproducibility <span class="citation" data-cites="nust2021">(2021)</span>. Choose a published <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> study in your field and assess whether you could reproduce it from what the paper and its supplements provide. Then say what a replication in another place would test, and how you would tell a real difference between places from a difference in methods.</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="17.17">
+<h2 data-number="17.17" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">17.17</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="17.17.1">
+<h3 data-number="17.17.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">17.17.1</span> Books and papers</h3>
+<ul>
+<li>National Academies of Sciences, Engineering, and Medicine, <em><span class="glossary-term" aria-describedby="gloss-reproducibility" data-term="reproducibility">Reproducibility</span> and <span class="glossary-term" aria-describedby="gloss-replicability" data-term="replicability">Replicability</span> in Science</em> <span class="citation" data-cites="nasem2019">(National Academies of Sciences, Engineering, and Medicine 2019)</span>, the source of the definitions used here.</li>
+<li>Peter Kedron and colleagues, “Reproducibility and replicability: opportunities and challenges for geospatial research” <span class="citation" data-cites="kedron2021">(Kedron, Li, et al. 2021)</span>, and “Reproducibility and replicability in geographical analysis” <span class="citation" data-cites="kedron2021ga">(Kedron, Frazier, et al. 2021)</span>.</li>
+<li>Daniel Nüst and Edzer Pebesma, “Practical reproducibility in geography and geosciences” <span class="citation" data-cites="nust2021">(Nüst and Pebesma 2021)</span>.</li>
+<li>Paul Zandbergen, <em>Python Scripting for ArcGIS Pro</em> <span class="citation" data-cites="zandbergen2020">(Zandbergen 2020)</span>, a full introduction to <span class="glossary-term" aria-describedby="gloss-arcpy" data-term="ArcPy">ArcPy</span>, from tools and cursors to geometry and script tools.</li>
+<li>Greg Wilson and colleagues, “Good enough practices in scientific computing” <span class="citation" data-cites="wilson2017">(Wilson et al. 2017)</span>, short, practical advice on data, code, and collaboration.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="17.17.2">
+<h3 data-number="17.17.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">17.17.2</span> Online resources</h3>
+<ul>
+<li><em>The Turing Way</em> <span class="citation" data-cites="turingway2022">(The Turing Way Community 2022)</span>, a free, community-written handbook on reproducible research, with chapters on project structure, version control, and data management.</li>
+<li>Esri’s guide and reference for the <span class="glossary-term" aria-describedby="gloss-arcgis-api-for-python" data-term="ArcGIS API for Python">ArcGIS API for Python</span>, with sample notebooks for managing content, publishing layers, and administering an organization.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="17.17.3">
+<h3 data-number="17.17.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">17.17.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“What is <span class="glossary-term" aria-describedby="gloss-modelbuilder" data-term="ModelBuilder">ModelBuilder</span>?” and the ModelBuilder pages on model parameters, <span class="glossary-term" aria-describedby="gloss-inline-variable-substitution" data-term="inline variable substitution">inline variable substitution</span>, iterators, and exporting a model to Python.</li>
+<li>“What is ArcPy?”, “Accessing data using cursors”, “Error handling with Python”, the <code>arcpy.mp</code> introduction, “ArcGIS Notebooks in ArcGIS Pro”, “Create a <span class="glossary-term" aria-describedby="gloss-script-tool" data-term="script tool">script tool</span>”, and “Package Project”.</li>
+</ul>
+</section>
+<section id="arcgis-online-help" class="level3" data-number="17.17.4">
+<h3 data-number="17.17.4" class="anchored" data-anchor-id="arcgis-online-help"><span class="header-section-number">17.17.4</span> ArcGIS Online help</h3>
+<ul>
+<li>The ArcGIS Notebooks pages in the ArcGIS Online help, on creating and sharing notebooks, <span class="glossary-term" aria-describedby="gloss-notebook-runtime" data-term="notebook runtime">notebook runtimes</span> and their credits, and scheduling <span class="glossary-term" aria-describedby="gloss-notebook-task" data-term="notebook task">notebook tasks</span>.</li>
+<li>The ArcGIS Online help on credits, on publishing hosted feature layers, and on sharing items with groups.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-reproducibility">Getting the same result from the same data and the same methods.</span>
+<span id="gloss-replicability">Getting a consistent result when the same question is studied with new
+data and the same methods.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-modelbuilder">ArcGIS Pro’s visual programming tool, which links data and tools into a
+diagram that can be saved, rerun, and shared as a tool.</span>
+<span id="gloss-inline-variable-substitution">Using a variable’s value inside another value in ModelBuilder by
+wrapping its name in percent signs, as in %County%.</span>
+<span id="gloss-iterator">A ModelBuilder element that runs a model once for each item in a list,
+such as each feature class or each value of a field.</span>
+<span id="gloss-arcpy">The Python package that comes with ArcGIS Pro, through which scripts run
+geoprocessing tools, read and change data, and work with maps and
+layouts.</span>
+<span id="gloss-arcgis-api-for-python">Esri’s Python package (imported as <code>arcgis</code>) for working with
+web GIS: searching, publishing, updating, and sharing items in ArcGIS
+Online or another portal.</span>
+<span id="gloss-notebook-task">A schedule that runs an ArcGIS Online notebook once or at regular
+intervals, with no one at the keyboard.</span>
+<span id="gloss-spatial-heterogeneity">Variation from place to place: a relationship or average that holds in
+one area may be different, or reversed, in another.</span>
+<span id="gloss-environment-setting">A default that geoprocessing tools read, such as the workspace, whether
+outputs may be overwritten, or the output coordinate system; in ArcPy, a
+property of arcpy.env.</span>
+<span id="gloss-geodesic-distance">The shortest distance between two points on the ellipsoid. It does not
+depend on any map projection.</span>
+<span id="gloss-relative-path">A file location given from the project’s own folder, so the project
+still works when the whole folder moves.</span>
+<span id="gloss-metadata">Data about data: who made a data set, when, how, at what scale and
+accuracy, and in what coordinate system.</span>
+<span id="gloss-ai-use-log">A record of each use of an AI tool in a project: the date, the tool,
+what was asked, what was used, and how it was checked.</span>
+<span id="gloss-model-parameter">A model variable that appears in the model’s dialog when it is run as a
+tool.</span>
+<span id="gloss-script-tool">A geoprocessing tool, stored in a toolbox, that runs a Python script and
+gives it a dialog with parameters.</span>
+<span id="gloss-workspace">The folder or geodatabase where tools look for inputs and write outputs
+that are given by name alone.</span>
+<span id="gloss-batch-processing">Running the same steps on many inputs, such as every file in a folder,
+with a loop in a script or an iterator in a model.</span>
+<span id="gloss-cursor">An object that moves through a table one row at a time; a search cursor
+reads rows, an update cursor changes or deletes them, and an insert
+cursor adds them.</span>
+<span id="gloss-notebook-runtime">The set of Python packages an ArcGIS Online notebook runs with. The
+Standard runtime has no ArcPy; the Advanced runtime adds ArcPy and uses
+credits while it runs.</span>
+<span id="gloss-state-plane-coordinate-system">A set of projected coordinate systems, one or more zones per state,
+designed to keep scale error within about 1 part in 10,000. North
+Carolina uses one Lambert conformal conic zone.</span>
+<span id="gloss-project-package">A single file (.ppkx) that bundles an ArcGIS Pro project with its maps,
+toolboxes, and local data.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../units/unit-7.html" class="pagination-link" aria-label="Unit 7: Automation, communication, and ethics">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Unit 7: Automation, communication, and ethics</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/cartography.html" class="pagination-link" aria-label="Cartography and Geovisualization: Beyond the Basics">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

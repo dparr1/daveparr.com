@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Spatial Statistics and Pattern Analysis – Principles of GIS</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/network-analysis.html" rel="next">
+<link href="../units/unit-5.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-ebb58cfc2c0cc903b00b246007c1be77.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7d38b91239eb2f17713982617b1cf97.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
+<link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!--
+  Reading settings, part 1 of 2: applies the reader's saved font and text size
+  before the page draws, so it doesn't flash in the default font first.
+  The menu itself is in assets/reader-settings.html; styles are in
+  assets/reader-settings.css.
+-->
+<script>
+  (function () {
+    try {
+      var font = localStorage.getItem("sds-reader-font");
+      var size = localStorage.getItem("sds-reader-size");
+      if (font) document.documentElement.setAttribute("data-reader-font", font);
+      // Lexend and Cardo come from Google Fonts, loaded only for readers who pick them.
+      var webFonts = {
+        lexend: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap",
+        cardo: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap"
+      };
+      if (webFonts[font]) {
+        var link = document.createElement("link");
+        link.rel = "stylesheet"; link.href = webFonts[font]; link.id = "sds-reader-webfont-" + font;
+        document.head.appendChild(link);
+      }
+      if (size) document.documentElement.setAttribute("data-reader-size", size);
+    } catch (e) { /* storage blocked: keep the defaults */ }
+  })();
+</script>
+<!--
+  Embed mode, for showing a textbook page inside Canvas (or any other page)
+  in an iframe. Add ?embed=1 to a page's address, for example
+    https://geog491.org/chapters/giscience-foundations.html?embed=1
+    https://daveparr.com/principles-of-gis/chapters/giscience-foundations.html?embed=1
+  and the page drops the top menu, the left sidebar, the table of contents on
+  the right and the footer, so the text fills the frame. The Previous / Next
+  links at the bottom stay.
+
+  Links to other pages of the book keep ?embed=1, so students stay in the
+  clean view as they click around. Links to other websites open in a new tab,
+  because most sites refuse to load inside a frame. A small "Open in new tab"
+  link at the top right opens the same page in the full site.
+
+  Without ?embed=1 nothing changes. Loaded on every page of both copies of the
+  site (include-in-header in _quarto.yml). Instructions for Canvas are in
+  README.md ("Embedding pages in Canvas").
+-->
+<script>
+(function () {
+  "use strict";
+  var on = false;
+  try { on = new URLSearchParams(location.search).get("embed") === "1"; } catch (_) { /* old browser */ }
+  window.SDS_EMBED = on;
+  // Shown inside someone else's page (Canvas). Used by the sign-in gate.
+  var framed = false;
+  try { framed = window.self !== window.top; } catch (_) { framed = true; }
+  window.SDS_FRAMED = framed;
+  if (!on) return;
+  document.documentElement.classList.add("sds-embed");
+
+  // Same site and a page of the book (not a download, data file or image).
+  function isBookPage(url) {
+    if (url.origin !== location.origin) return false;
+    var last = url.pathname.split("/").pop();
+    return last === "" || /\.html?$/i.test(last);
+  }
+
+  function fixLink(a) {
+    var raw = a.getAttribute("href");
+    if (!raw || raw.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(raw)) return;
+    if (a.hasAttribute("download")) return;
+    var url;
+    try { url = new URL(raw, location.href); } catch (_) { return; }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return;
+    if (isBookPage(url)) {
+      // Same page, different section: leave it as a plain #link.
+      if (url.pathname === location.pathname && url.search === location.search && url.hash) return;
+      if (url.searchParams.get("embed") !== "1") {
+        url.searchParams.set("embed", "1");
+        a.setAttribute("href", url.href);
+      }
+    } else if (url.origin !== location.origin && !a.target) {
+      a.target = "_blank";
+      a.rel = (a.rel ? a.rel + " " : "") + "noopener";
+    }
+  }
+
+  function fixAll(root) {
+    var links = (root || document).querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) fixLink(links[i]);
+  }
+
+  // Links added later (glossary pop-ups, quiz feedback, search) are fixed as
+  // they are clicked.
+  document.addEventListener("click", function (event) {
+    var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+    if (a) fixLink(a);
+  }, true);
+
+  function addOpenLink() {
+    var full = new URL(location.href);
+    full.searchParams.delete("embed");
+    var a = document.createElement("a");
+    a.className = "sds-embed-open";
+    a.href = full.href;
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Open in new tab";
+    a.setAttribute("aria-label", "Open this page in a new tab, with the full site menu");
+    document.body.appendChild(a);
+  }
+
+  function ready() {
+    fixAll(document);
+    addOpenLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready);
+  else ready();
+})();
+</script>
+<style>
+  /* Everything here applies only with ?embed=1 (class set above). */
+  html.sds-embed #quarto-header,
+  html.sds-embed #quarto-sidebar,
+  html.sds-embed #quarto-sidebar-glass,
+  html.sds-embed #quarto-margin-sidebar,
+  html.sds-embed .quarto-secondary-nav,
+  html.sds-embed footer.footer,
+  html.sds-embed .nav-footer,
+  html.sds-embed #quarto-back-to-top {
+    display: none !important;
+  }
+  /* The fixed header is gone, so drop the space Quarto keeps for it. */
+  html.sds-embed body {
+    padding-top: 0 !important;
+  }
+  html.sds-embed #quarto-content {
+    margin-top: 0 !important;
+  }
+  /* One full-width column: no sidebar or table-of-contents columns. */
+  html.sds-embed #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] 1rem
+      [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start]
+      minmax(0, 1fr)
+      [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset]
+      1rem [screen-end] !important;
+  }
+  html.sds-embed main.content {
+    margin-top: 0.75rem !important;
+    padding-top: 0;
+  }
+  /* Notes and figures Quarto puts in the right margin go under the text. */
+  html.sds-embed .column-margin,
+  html.sds-embed .margin-caption,
+  html.sds-embed aside {
+    grid-column: body-content-start / body-content-end !important;
+    float: none !important;
+    width: auto !important;
+  }
+  html.sds-embed .sds-embed-open {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.4rem;
+    z-index: 1100;
+    padding: 0.35rem 0.7rem;
+    min-height: 24px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    background: #fff;
+    color: #4E3C98;
+    border: 1px solid #4E3C98;
+    border-radius: 0.3rem;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+  html.sds-embed .sds-embed-open:hover,
+  html.sds-embed .sds-embed-open:focus {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @media print {
+    html.sds-embed .sds-embed-open { display: none; }
+  }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../include/webex.css">
+<link rel="stylesheet" href="../assets/sidebar.css">
+<link rel="stylesheet" href="../assets/grade-table.css">
+<link rel="stylesheet" href="../assets/schedule.css">
+<link rel="stylesheet" href="../assets/checklist.css">
+<link rel="stylesheet" href="../assets/reader-settings.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-5.html">Unit 5: Spatial statistics and networks</a></li><li class="breadcrumb-item"><a href="../chapters/spatial-statistics.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Principles of GIS</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Unit 1: Foundations, coordinates, and data models</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: Unit 1: Foundations, coordinates, and data models">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/giscience-foundations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations: Geographic Information Science</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodesy-datums-projections.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Coordinate Systems, Projections, and Geodesy</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-models-topology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Data Models and Data Structures</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Unit 2: Spatial databases and data acquisition</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Unit 2: Spatial databases and data acquisition">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/geodatabases-sql.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Spatial Databases and Data Management</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/data-acquisition.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data Acquisition and Creation</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Unit 3: Vector, raster, and cost distance analysis</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Unit 3: Vector, raster, and cost distance analysis">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/vector-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Vector Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/raster-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Raster Analysis and Map Algebra</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cost-distance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Cost Distance Modeling</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Unit 4: Surfaces: terrain, 3D, and interpolation</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: Unit 4: Surfaces: terrain, 3D, and interpolation">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/terrain-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Terrain and Surface Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/modeling-3d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">3D Modeling and Visualization</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/interpolation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Spatial Interpolation and Geostatistics</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Unit 5: Spatial statistics and networks</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Toggle section: Unit 5: Spatial statistics and networks">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-statistics.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/network-analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Unit 6: Modeling processes and remote sensing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true" aria-label="Toggle section: Unit 6: Modeling processes and remote sensing">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/spatial-diffusion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Spatial Diffusion and Spread Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/agent-based-modeling.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Agent-Based Modeling</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/remote-sensing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Remote Sensing Integration</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../units/unit-7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Unit 7: Automation, communication, and ethics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true" aria-label="Toggle section: Unit 7: Automation, communication, and ethics">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/automation-reproducibility.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Automation, Scripting, and Reproducible GIS</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/cartography.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Cartography and Geovisualization: Beyond the Basics</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/web-gis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Web GIS, Cloud, and Emerging Technologies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ethics-geoai.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Ethics, Privacy, and Critical GIS</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../capstone.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Capstone Project Guide</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-what" id="toc-sec-what" class="nav-link active" data-scroll-target="#sec-what"><span class="header-section-number">12.1</span> Patterns and spatial dependence</a></li>
+  <li><a href="#sec-points" id="toc-sec-points" class="nav-link" data-scroll-target="#sec-points"><span class="header-section-number">12.2</span> Point patterns</a>
+  <ul class="collapse">
+  <li><a href="#sec-ss-quadrat" id="toc-sec-ss-quadrat" class="nav-link" data-scroll-target="#sec-ss-quadrat"><span class="header-section-number">12.2.1</span> Quadrat analysis</a></li>
+  <li><a href="#sec-nn" id="toc-sec-nn" class="nav-link" data-scroll-target="#sec-nn"><span class="header-section-number">12.2.2</span> Nearest neighbor analysis</a></li>
+  <li><a href="#sec-ripley" id="toc-sec-ripley" class="nav-link" data-scroll-target="#sec-ripley"><span class="header-section-number">12.2.3</span> Ripley’s K function</a></li>
+  <li><a href="#sec-kde" id="toc-sec-kde" class="nav-link" data-scroll-target="#sec-kde"><span class="header-section-number">12.2.4</span> Kernel density estimation</a></li>
+  </ul></li>
+  <li><a href="#sec-ss-weights" id="toc-sec-ss-weights" class="nav-link" data-scroll-target="#sec-ss-weights"><span class="header-section-number">12.3</span> Spatial weights: who is a neighbor?</a>
+  <ul class="collapse">
+  <li><a href="#sec-choices" id="toc-sec-choices" class="nav-link" data-scroll-target="#sec-choices"><span class="header-section-number">12.3.1</span> How the choice changes results</a></li>
+  </ul></li>
+  <li><a href="#sec-moran" id="toc-sec-moran" class="nav-link" data-scroll-target="#sec-moran"><span class="header-section-number">12.4</span> Global spatial autocorrelation</a>
+  <ul class="collapse">
+  <li><a href="#morans-i" id="toc-morans-i" class="nav-link" data-scroll-target="#morans-i"><span class="header-section-number">12.4.1</span> Moran’s I</a></li>
+  <li><a href="#the-moran-scatterplot" id="toc-the-moran-scatterplot" class="nav-link" data-scroll-target="#the-moran-scatterplot"><span class="header-section-number">12.4.2</span> The Moran scatterplot</a></li>
+  <li><a href="#gearys-c-and-general-g" id="toc-gearys-c-and-general-g" class="nav-link" data-scroll-target="#gearys-c-and-general-g"><span class="header-section-number">12.4.3</span> Geary’s C and General G</a></li>
+  <li><a href="#sec-pro" id="toc-sec-pro" class="nav-link" data-scroll-target="#sec-pro"><span class="header-section-number">12.4.4</span> Running global Moran’s I in ArcGIS Pro</a></li>
+  </ul></li>
+  <li><a href="#sec-local" id="toc-sec-local" class="nav-link" data-scroll-target="#sec-local"><span class="header-section-number">12.5</span> Local indicators and hot spots</a>
+  <ul class="collapse">
+  <li><a href="#sec-local-moran" id="toc-sec-local-moran" class="nav-link" data-scroll-target="#sec-local-moran"><span class="header-section-number">12.5.1</span> Local Moran’s I: clusters and outliers</a></li>
+  <li><a href="#getis-ord-gi-hot-spots-and-cold-spots-sec-gi" id="toc-getis-ord-gi-hot-spots-and-cold-spots-sec-gi" class="nav-link" data-scroll-target="#getis-ord-gi-hot-spots-and-cold-spots-sec-gi"><span class="header-section-number">12.5.2</span> Getis-Ord Gi*: hot spots and cold spots {#sec-gi}</a></li>
+  <li><a href="#sec-point-hot" id="toc-sec-point-hot" class="nav-link" data-scroll-target="#sec-point-hot"><span class="header-section-number">12.5.3</span> Hot spots of points</a></li>
+  <li><a href="#sec-multiple" id="toc-sec-multiple" class="nav-link" data-scroll-target="#sec-multiple"><span class="header-section-number">12.5.4</span> The multiple testing problem</a></li>
+  <li><a href="#sec-care" id="toc-sec-care" class="nav-link" data-scroll-target="#sec-care"><span class="header-section-number">12.5.5</span> Reading a cluster map with care</a></li>
+  <li><a href="#sec-exposure" id="toc-sec-exposure" class="nav-link" data-scroll-target="#sec-exposure"><span class="header-section-number">12.5.6</span> Exposure and networks</a></li>
+  </ul></li>
+  <li><a href="#sec-ss-maup" id="toc-sec-ss-maup" class="nav-link" data-scroll-target="#sec-ss-maup"><span class="header-section-number">12.6</span> The modifiable areal unit problem and the ecological fallacy</a>
+  <ul class="collapse">
+  <li><a href="#the-ecological-fallacy" id="toc-the-ecological-fallacy" class="nav-link" data-scroll-target="#the-ecological-fallacy"><span class="header-section-number">12.6.1</span> The ecological fallacy</a></li>
+  </ul></li>
+  <li><a href="#sec-ols" id="toc-sec-ols" class="nav-link" data-scroll-target="#sec-ols"><span class="header-section-number">12.7</span> Regression with spatial data</a>
+  <ul class="collapse">
+  <li><a href="#sec-residuals" id="toc-sec-residuals" class="nav-link" data-scroll-target="#sec-residuals"><span class="header-section-number">12.7.1</span> Residuals that cluster</a></li>
+  <li><a href="#sec-spatial-models" id="toc-sec-spatial-models" class="nav-link" data-scroll-target="#sec-spatial-models"><span class="header-section-number">12.7.2</span> Spatial lag and spatial error models</a></li>
+  <li><a href="#sec-gwr" id="toc-sec-gwr" class="nav-link" data-scroll-target="#sec-gwr"><span class="header-section-number">12.7.3</span> Geographically weighted regression</a></li>
+  <li><a href="#sec-regression-care" id="toc-sec-regression-care" class="nav-link" data-scroll-target="#sec-regression-care"><span class="header-section-number">12.7.4</span> What regression on area data can show</a></li>
+  </ul></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">12.8</span> Check your understanding</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.9</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">12.10</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">12.11</span> Further reading and online resources</a>
+  <ul class="collapse">
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">12.11.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">12.11.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">12.11.3</span> ArcGIS Pro help</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../units/unit-5.html">Unit 5: Spatial statistics and networks</a></li><li class="breadcrumb-item"><a href="../chapters/spatial-statistics.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Spatial Statistics and Pattern Analysis</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Estimated reading time: about 43 minutes.</em></p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Learning objectives
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By the end of this chapter you should be able to:</p>
+<ol type="1">
+<li>Describe a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-point-pattern" data-term="point pattern">point pattern</span> against <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-complete-spatial-randomness" data-term="complete spatial randomness">complete spatial randomness</span> with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-quadrat-analysis" data-term="quadrat analysis">quadrat</span> counts, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">nearest neighbor ratio</span>, Ripley’s K, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">kernel density</span>, and say what each can and can’t show.</li>
+<li>Build a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights matrix</span>, and explain how the choice of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-contiguity" data-term="contiguity">contiguity</span>, distance, or nearest-neighbor weights changes a result.</li>
+<li>Compute and interpret <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">global Moran’s I</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span>, with their expected values, z-scores, and p-values.</li>
+<li>Map clusters, outliers, and hot spots with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-local-moran-s-i" data-term="Local Moran’s I">Local Moran’s I</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Getis-Ord Gi*</span>, and correct for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-multiple-testing" data-term="multiple testing">multiple testing</span> with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-false-discovery-rate" data-term="false discovery rate">false discovery rate</span>.</li>
+<li>Explain the modifiable areal unit problem and the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span>, and show how both arise when data are counted into zones.</li>
+<li>Fit and check a regression on spatial data, recognize when residuals call for a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-lag" data-term="spatial lag">spatial lag</span> or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-error-model" data-term="spatial error model">spatial error model</span>, and read the local coefficients of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographically-weighted-regression" data-term="geographically weighted regression">GWR</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-multiscale-geographically-weighted-regression" data-term="multiscale geographically weighted regression">MGWR</span>.</li>
+</ol>
+</div>
+</div>
+<p>Suppose you are the one <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> analyst shared by Durham’s health department and its transportation department. On Monday the transportation staff send you ten years of pedestrian crashes, a few thousand dots that seem to bunch along certain roads. On Tuesday the health staff send you diabetes estimates for every census tract in the Triangle and ask where two new prevention programs should go. On Wednesday a nonprofit asks whether tracts with more tree canopy really have less asthma. Each request comes with a map that already seems to show the answer.</p>
+<p>Maps are good at showing patterns that aren’t there, and at hiding the choices behind the ones that are. This chapter gives you the tools to test what a map seems to say: whether points or values are clustered more than chance would give, where the clusters are, how much the answer depends on what you called “nearby” and on the zones you counted into, and how to model a relationship when neighbors are not independent. It is the longest chapter in the book because these methods belong together. They share one idea, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span>, and one habit: report the choices along with the result.</p>
+<section id="sec-what" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-what"><span class="header-section-number">12.1</span> Patterns and spatial dependence</h2>
+<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law</span> (Chapter 1) says that near things are more related than distant things. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> measures how true that is for one variable in one place. It takes three broad forms:</p>
+<ul>
+<li><strong>Positive spatial autocorrelation</strong>, or <strong>clustering</strong>: neighbors have similar values, or events bunch together. This is by far the most common pattern in geographic data.</li>
+<li><strong>No spatial autocorrelation</strong>: values or events are arranged as if at random.</li>
+<li><strong>Negative spatial autocorrelation</strong>, or <strong>dispersion</strong>: neighbors are unlike each other, or events are spaced out, as on a checkerboard or among stores that keep their distance to share a market.</li>
+</ul>
+<p>The methods in this chapter ask about these forms in two kinds of data. In <strong><span class="glossary-term" aria-describedby="gloss-point-pattern" data-term="point pattern">point pattern</span> analysis</strong>, the locations themselves are the data: where crashes, cases, or trees occurred. In <strong>area</strong> (or <strong>lattice</strong>) <strong>data</strong>, the features are fixed, such as tracts, and the question is about their values. A measure is <strong>global</strong> when it gives one number for the whole study area, and <strong>local</strong> when it gives a number for each place, showing where the clusters are. <a href="#tbl-ss-patterns" class="quarto-xref">Table&nbsp;<span>12.1</span></a> previews the global measures you will meet, computed on three made-up arrangements.</p>
+<div id="tbl-ss-patterns" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ss-patterns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: Three global measures for clustered, random, and dispersed arrangements of synthetic data. The grid values use <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">rook contiguity</span> with row-standardized weights. <span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> rises with clustering, while <span class="glossary-term" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span> and the <span class="glossary-term" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">nearest neighbor ratio</span> fall below 1.
+</figcaption>
+<div aria-describedby="tbl-ss-patterns-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Arrangement</th>
+<th style="text-align: left;">Moran’s I (100 grid cells)</th>
+<th style="text-align: left;">Geary’s C (100 grid cells)</th>
+<th style="text-align: left;">Nearest neighbor ratio <em>R</em> (100 points)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Clustered</td>
+<td style="text-align: left;">0.83</td>
+<td style="text-align: left;">0.17</td>
+<td style="text-align: left;">0.41</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Random</td>
+<td style="text-align: left;">−0.02</td>
+<td style="text-align: left;">1.01</td>
+<td style="text-align: left;">1.06</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Dispersed</td>
+<td style="text-align: left;">−0.73</td>
+<td style="text-align: left;">1.72</td>
+<td style="text-align: left;">1.74</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Value expected with no pattern</td>
+<td style="text-align: left;">−0.01</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Spatial autocorrelation matters in two ways. Sometimes it is the finding: crashes are clustered, income is clustered, and that tells you something about the processes behind them. And sometimes it is a problem. Most statistics you learned in an introductory course assume that observations are independent. Neighboring tracts are not, so a regression that ignores autocorrelation is more confident than it should be (<a href="#sec-residuals" class="quarto-xref"><span>Section 12.7.1</span></a>).</p>
+</section>
+<section id="sec-points" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-points"><span class="header-section-number">12.2</span> Point patterns</h2>
+<p>Each point in a <span class="glossary-term" aria-describedby="gloss-point-pattern" data-term="point pattern">point pattern</span> is an <strong>event</strong>. Two ideas describe how events are arranged <span class="citation" data-cites="baddeley2015">(Baddeley et al. 2015)</span>:</p>
+<ul>
+<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-intensity" data-term="intensity">Intensity</span></strong> is the expected number of events per unit area. It can be the same everywhere (<strong>homogeneous</strong>) or vary from place to place (<strong>inhomogeneous</strong>). Pedestrian crashes are more intense downtown simply because more people and cars are there. Intensity is a <strong>first-order</strong> property.</li>
+<li><strong>Interaction</strong> is whether events attract or repel each other at short distances. Trees may grow in clumps where seeds fall, while stores may space themselves out. Interaction is a <strong>second-order</strong> property.</li>
+</ul>
+<p>The baseline for comparison is <strong><span class="glossary-term" aria-describedby="gloss-complete-spatial-randomness" data-term="complete spatial randomness">complete spatial randomness</span></strong> (<strong>CSR</strong>): every location is equally likely to have an event, and events don’t affect each other. A clustered pattern can come from either property, from intensity that varies or from interaction, and the methods here can’t tell the two apart from the points alone. For crashes, diseases, and crimes, a test against CSR almost always says “clustered.” The more useful question is usually whether events are more clustered than the things that produce them.</p>
+<section id="sec-ss-quadrat" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="sec-ss-quadrat"><span class="header-section-number">12.2.1</span> Quadrat analysis</h3>
+<p>The oldest test of a point pattern lays a grid of equal cells, called <strong><span class="glossary-term" aria-describedby="gloss-quadrat-analysis" data-term="quadrat analysis">quadrats</span></strong>, over the study area and counts the events in each. Under CSR, the counts follow a Poisson distribution, whose variance equals its mean. So the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variance-to-mean-ratio" data-term="variance-to-mean ratio">variance-to-mean ratio</span></strong> (<strong>VMR</strong>) of the counts is about 1 for a random pattern, well above 1 for a clustered one (many empty cells and a few crowded ones), and below 1 for a dispersed one (nearly every cell has about the same count). A chi-square test, with (<em>m</em> − 1) × VMR compared with a chi-square distribution on <em>m</em> − 1 degrees of freedom for <em>m</em> quadrats, says whether the ratio differs from 1 by more than chance.</p>
+<p>Quadrat analysis is easy to explain and easy to do in ArcGIS Pro: make the grid with <strong>Generate Tessellation</strong>, count the points with <strong>Summarize Within</strong>, and compute the mean and variance of the counts with <strong>Summary Statistics</strong>. Its weakness is the one that runs through this whole chapter. The answer depends on the cell size. Cells much smaller than the clusters hold mostly zeros and ones, and cells much larger than the clusters average them away. Quadrat analysis also uses only the counts, not where the crowded cells are, so a map of clusters and a checkerboard of crowded and empty cells can give the same VMR.</p>
+</section>
+<section id="sec-nn" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="sec-nn"><span class="header-section-number">12.2.2</span> Nearest neighbor analysis</h3>
+<p>A test that doesn’t need a grid uses the distance from each point to its nearest neighbor <span class="citation" data-cites="clark1954">(Clark and Evans 1954)</span>. Compute the mean of those distances, <em>d̄<sub>obs</sub></em>, and compare it with the mean you would expect under CSR for the same number of points <em>n</em> in the same area <em>A</em>:</p>
+<p><span class="math display">\[
+\bar{d}_{exp} = \frac{0.5}{\sqrt{n/A}}, \qquad R = \frac{\bar{d}_{obs}}{\bar{d}_{exp}}
+\]</span></p>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">nearest neighbor ratio</span></strong> <em>R</em> is 1 for a random pattern, less than 1 for a clustered one, and greater than 1 for a dispersed one, up to about 2.15 for a perfect hexagonal lattice. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-z-score" data-term="z-score">z-score</span> tests whether <em>R</em> differs from 1 by more than chance. In ArcGIS Pro, the <strong>Average Nearest Neighbor</strong> tool reports <em>R</em>, the observed and expected mean distances, the z-score, and the p-value.</p>
+<p>The catch is the area. If you don’t give one, the tool uses the smallest rectangle that encloses the points. Draw the study area larger, and the same points look more clustered; draw it tighter, and they look less so. Always give the area explicitly, such as the city limits, and report it. And because <em>R</em> uses only the nearest neighbor, it says nothing about larger scales: crashes could be clustered at the scale of an intersection and random at the scale of the city.</p>
+</section>
+<section id="sec-ripley" class="level3" data-number="12.2.3">
+<h3 data-number="12.2.3" class="anchored" data-anchor-id="sec-ripley"><span class="header-section-number">12.2.3</span> Ripley’s K function</h3>
+<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ripley-s-k-function" data-term="Ripley’s K function">Ripley’s K function</span></strong> looks at all distances at once <span class="citation" data-cites="ripley1977">(Ripley 1977)</span>. For a distance <em>d</em>, count, for each point, how many other points lie within <em>d</em> of it, average those counts, and divide by the overall intensity. Under CSR, the expected value is the area of a circle, <em>K</em>(<em>d</em>) = π<em>d</em>². It is easier to read as the <strong>L function</strong>, <em>L</em>(<em>d</em>) = √(<em>K</em>(<em>d</em>)/π), which under CSR is simply <em>d</em>, a straight diagonal line. Where the observed <em>L</em>(<em>d</em>) is above the line, points have more neighbors within <em>d</em> than random points would, and are clustered at that distance. Where it is below, they are dispersed.</p>
+<p>To judge whether a difference is more than chance, the tool simulates many random patterns in the same area and draws a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-confidence-envelope" data-term="confidence envelope">confidence envelope</span></strong> from the highest and lowest <em>L</em>(<em>d</em>) at each distance. Where the observed line leaves the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bounding-box" data-term="bounding box">envelope</span>, the pattern differs from CSR at that distance. A line above the envelope from 0 to 400 m and inside it beyond, for example, describes points that are clustered at short distances and random at longer ones.</p>
+<p>In ArcGIS Pro, the <strong>Multi-Distance Spatial Cluster Analysis (Ripley’s K Function)</strong> tool computes the L function (labeled ObservedK in its output table) at a series of distances, with an envelope from 9 or 99 permutations. It also offers <strong>boundary corrections</strong>, because points near the edge of the study area have part of their circle outside it, where no points can be counted. Without a correction, <em>L</em>(<em>d</em>) is biased low at large distances. As with nearest neighbor analysis, give the study area explicitly.</p>
+</section>
+<section id="sec-kde" class="level3" data-number="12.2.4">
+<h3 data-number="12.2.4" class="anchored" data-anchor-id="sec-kde"><span class="header-section-number">12.2.4</span> Kernel density estimation</h3>
+<p>Quadrats, nearest neighbors, and Ripley’s K say whether and at what scale points cluster. To see <em>where</em>, the most common tool is <strong><span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">kernel density estimation</span></strong> (<strong>KDE</strong>), which turns points into a smooth surface of intensity. Place a small mound, the <strong>kernel</strong>, over each point, highest at the point and falling to zero at a set distance, the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-search-radius" data-term="search radius">search radius</span></strong> or <strong>bandwidth</strong>. Add up the mounds, and every cell of the result holds the estimated number of events per unit area <span class="citation" data-cites="silverman1986">(Silverman 1986)</span>.</p>
+<p>The kernel’s shape matters little. The bandwidth matters a great deal (<a href="#fig-kde" class="quarto-xref">Figure&nbsp;<span>12.1</span></a>). A small bandwidth makes a spiky surface with a peak at every small group of points, which shows detail but also noise. A large bandwidth shows regional patterns but blurs separate clusters together. There is no single correct bandwidth: choose one that matches the scale of your question (an intersection, a corridor, a district), try more than one, and report what you used.</p>
+<div id="fig-kde" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two squares showing the same clustered points over a density surface shaded from white through yellow and orange to purple. In the left square, with search radius 0.5, small tight patches of color surround each group of points, with white between them. In the right square, with search radius 2, the color spreads in wide soft blobs, and two groups in the middle merge into one large purple area. A bar at the bottom right of each square shows the length of the radius.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kde-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/spatial-statistics/kde-bandwidth.png" class="img-fluid figure-img" alt="Two squares showing the same clustered points over a density surface shaded from white through yellow and orange to purple. In the left square, with search radius 0.5, small tight patches of color surround each group of points, with white between them. In the right square, with search radius 2, the color spreads in wide soft blobs, and two groups in the middle merge into one large purple area. A bar at the bottom right of each square shows the length of the radius.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kde-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Kernel density of 100 clustered points (nearest neighbor ratio 0.41) with two search radii. With a small radius (left), each group of points makes its own sharp peak. With a large radius (right), nearby groups merge into broad areas, and isolated points add a faint glow. Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>In ArcGIS Pro, the <strong>Kernel Density</strong> tool (Spatial Analyst) uses a quartic kernel. If you leave the search radius blank, it computes a default from the data with a spatial version of Silverman’s rule, a reasonable start but not a decision. An optional <strong>population field</strong> lets each point count more than once, such as a crash with several people hit. A KDE surface is a description, not a test: it shows where points are dense, not whether that density is more than chance. For that, count the points into cells and use the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-hot-spot" data-term="hot spot">hot spot</span> methods later in this chapter (<a href="#sec-point-hot" class="quarto-xref"><span>Section 12.5.3</span></a>).</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A kernel density map of pedestrian crashes in Durham shows its highest peak downtown. Does that mean downtown streets are the most dangerous for people walking? What other map would you want beside it?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ss-weights" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-ss-weights"><span class="header-section-number">12.3</span> Spatial weights: who is a neighbor?</h2>
+<p>For area data, every measure of <span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span> compares each feature with its neighbors, so the first step is to say who the neighbors are. A <strong><span class="glossary-term" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights matrix</span></strong> does that. For <em>n</em> features, it is a table with <em>n</em> rows and <em>n</em> columns, in which the value <strong>w<sub>ij</sub></strong> says how much feature <em>j</em> counts as a neighbor of feature <em>i</em>. A weight of 0 means not a neighbor, and most weights are 0. There are three main families (<a href="#fig-weights" class="quarto-xref">Figure&nbsp;<span>12.2</span></a>).</p>
+<div id="fig-weights" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four panels. The first two show a 5 by 5 grid of squares with the center square dark. In the rook panel, the four squares sharing an edge with it are orange. In the queen panel, all eight surrounding squares are orange. The third panel shows scattered points with a dark square in the middle and a shaded circle around it; the four points inside the circle are orange. The fourth panel shows the same points, with lines from the dark square to its six nearest points, which are orange, one of them well outside where the circle was.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/spatial-statistics/weights.png" class="img-fluid figure-img" alt="Four panels. The first two show a 5 by 5 grid of squares with the center square dark. In the rook panel, the four squares sharing an edge with it are orange. In the queen panel, all eight surrounding squares are orange. The third panel shows scattered points with a dark square in the middle and a shaded circle around it; the four points inside the circle are orange. The fourth panel shows the same points, with lines from the dark square to its six nearest points, which are orange, one of them well outside where the circle was.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: Four ways to define neighbors for the dark square. <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">Rook contiguity</span> counts cells that share an edge. Queen contiguity also counts cells that touch at a corner. A fixed distance band counts every feature within a set distance. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-k-nearest-neighbors" data-term="k nearest neighbors">K nearest neighbors</span> counts a set number of the closest features, however far away they are.
+</figcaption>
+</figure>
+</div>
+<p><strong>Contiguity weights</strong> use shared boundaries and suit polygons such as tracts or counties. With <strong>rook</strong> contiguity, polygons are neighbors if they share an edge; with <strong>queen</strong> contiguity, if they share an edge or even a single corner. Contiguity gives no neighbors at all to a feature that touches nothing, such as an island or a tract cut off by water. Those <strong>islands</strong> have to be handled, or most tools will stop or warn you.</p>
+<p><strong>Distance weights</strong> use the distance between features, usually between polygon centroids. With a <strong>fixed distance band</strong>, every feature within the distance is a neighbor with a weight of 1. With <strong>inverse distance</strong>, every feature is a neighbor, but the weight falls as distance grows (1/<em>d</em>, or 1/<em>d</em>² for a faster fall). A <strong>zone of indifference</strong> gives full weight within a distance and falling weight beyond it.</p>
+<p><strong>K nearest neighbors</strong> gives every feature exactly <em>k</em> neighbors, the <em>k</em> closest, however far away. That fixes a problem with distance bands when density varies. In North Carolina, a 5 km band around a Raleigh tract takes in dozens of tracts, while the same band in rural Hyde County may take in none. With <em>k</em> = 8, every tract has eight neighbors. ArcGIS Pro calls this choice the <strong>Conceptualization of Spatial Relationships</strong> (<a href="#tbl-weights" class="quarto-xref">Table&nbsp;<span>12.2</span></a>).</p>
+<div id="tbl-weights" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.2: Ways to define neighbors in ArcGIS Pro’s spatial statistics tools.
+</figcaption>
+<div aria-describedby="tbl-weights-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Conceptualization in ArcGIS Pro</th>
+<th style="text-align: left;">Neighbors and weights</th>
+<th style="text-align: left;">Good for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Contiguity edges only</td>
+<td style="text-align: left;">Polygons sharing an edge (rook)</td>
+<td style="text-align: left;">Polygons with tidy boundaries</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contiguity edges corners</td>
+<td style="text-align: left;">Polygons sharing an edge or a corner (queen)</td>
+<td style="text-align: left;">Most polygon data, such as tracts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fixed distance band</td>
+<td style="text-align: left;">Every feature within the distance, weight 1</td>
+<td style="text-align: left;">Features of similar size and spacing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Inverse distance (or squared)</td>
+<td style="text-align: left;">Every feature, weight falling with distance</td>
+<td style="text-align: left;">Processes that fade with distance</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zone of indifference</td>
+<td style="text-align: left;">Full weight within the distance, then falling</td>
+<td style="text-align: left;">A mix of the two above</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">K nearest neighbors</td>
+<td style="text-align: left;">The <em>k</em> closest features</td>
+<td style="text-align: left;">Features that vary in density</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Get spatial weights from file</td>
+<td style="text-align: left;">Weights you build yourself, such as with Generate Spatial Weights Matrix or Generate Network Spatial Weights</td>
+<td style="text-align: left;">Travel time on a network (Chapter 13), or any custom rule</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Most tools offer to <strong>row-standardize</strong> the weights: each row is divided by its sum, so that every feature’s weights add to 1. A feature with eight neighbors gives each a weight of 1/8; one with three gives each 1/3. The weighted sum of a feature’s neighbors is then their average, called the <strong><span class="glossary-term" aria-describedby="gloss-spatial-lag" data-term="spatial lag">spatial lag</span></strong>. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-row-standardization" data-term="row standardization">Row standardization</span> is the usual choice for polygons, where the number of neighbors depends on how the zones were drawn. It is less useful for distance weights on points, where the number of neighbors may itself be meaningful.</p>
+<section id="sec-choices" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="sec-choices"><span class="header-section-number">12.3.1</span> How the choice changes results</h3>
+<p>The choice of weights is a model of how the process works across space, and it should come from your question, not from habit. If neighborhoods influence each other where they meet, contiguity fits. If influence fades with travel distance, inverse distance or network weights fit. If features vary greatly in size or density, k nearest neighbors keeps the comparison fair.</p>
+<p>The choice changes the answer. For median household income across North Carolina’s tracts, <span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> will be positive and very significant almost whatever you choose, but its size will move. Queen contiguity compares a tract with the tracts it touches. A 20 km band compares it with a whole metro area, mixing city and suburb, and usually gives a smaller I. Inverse distance makes every tract in the state a neighbor and usually gives a smaller one still. For local statistics the effect is even larger: a small neighborhood finds small, local hot spots, and a large one finds broad regions. <strong>Incremental Spatial Autocorrelation</strong>, described below, helps choose a distance, but no tool can choose the idea of “nearby” for you. Run your analysis with two or three reasonable weights, and report whether the answer holds.</p>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose the Outer Banks were split into a string of long, thin tracts, each touching only the next one up the island. With queen contiguity, how many neighbors does each have, and how would that affect a statewide measure? What would k nearest neighbors do instead?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-moran" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-moran"><span class="header-section-number">12.4</span> Global spatial autocorrelation</h2>
+<section id="morans-i" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="morans-i"><span class="header-section-number">12.4.1</span> Moran’s I</h3>
+<p>The most widely used measure of <span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span> is <strong><span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span></strong> <span class="citation" data-cites="moran1950 cliff1981">(Moran 1950; Cliff and Ord 1981)</span>. It is like a correlation coefficient, but it correlates one variable with itself at neighboring places:</p>
+<p><span class="math display">\[
+I = \frac{n}{S_0}\,\frac{\sum_i \sum_j w_{ij}\,(x_i - \bar{x})(x_j - \bar{x})}{\sum_i (x_i - \bar{x})^2}
+\]</span></p>
+<p>Here <em>x<sub>i</sub></em> is the value at feature <em>i</em>, <em>x̄</em> is the mean, <em>w<sub>ij</sub></em> are the weights, and <em>S<sub>0</sub></em> is the sum of all the weights. For each pair of neighbors, multiply how far each is from the mean. If both are above the mean, or both below, the product is positive; if one is above and one below, it is negative. Moran’s I adds those products, weighted, and scales them by the variance.</p>
+<ul>
+<li><strong>I near +1</strong>: strong clustering, neighbors alike.</li>
+<li><strong>I near its expected value</strong>: no pattern. The expected value is not 0 but <strong>−1/(<em>n</em> − 1)</strong>, close to 0 for large <em>n</em>.</li>
+<li><strong>I below the expected value, toward −1</strong>: dispersion, neighbors unlike.</li>
+</ul>
+<p>A value of I means little on its own, because even values placed at random give an I a little above or below the expected value. The <strong>null hypothesis</strong> is <span class="glossary-term" aria-describedby="gloss-complete-spatial-randomness" data-term="complete spatial randomness">CSR</span> applied to values: they could have been shuffled among the features with no change. The tool computes how far the observed I is from the expected value in standard deviations, the <strong><span class="glossary-term" aria-describedby="gloss-z-score" data-term="z-score">z-score</span></strong>, and from it a <strong>p-value</strong>. A z-score above 1.96 means clustering stronger than chance at p &lt; 0.05; a large negative one means dispersion. Some tools test by <strong>permutation</strong> instead, shuffling the values many times and seeing where the real I falls among the shuffles.</p>
+<p>Two cautions. With thousands of tracts, almost any clustering is “significant.” The z-score says whether a pattern is there; the value of I says how strong it is, so report both. And a significant result says the values are not arranged at random. It does not say why.</p>
+</section>
+<section id="the-moran-scatterplot" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="the-moran-scatterplot"><span class="header-section-number">12.4.2</span> The Moran scatterplot</h3>
+<p>To see what lies behind the number, plot each feature’s value against its <span class="glossary-term" aria-describedby="gloss-spatial-lag" data-term="spatial lag">spatial lag</span>, both as z-scores <span class="citation" data-cites="anselin1996">(Anselin 1996)</span>. That is a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-moran-scatterplot" data-term="Moran scatterplot">Moran scatterplot</span></strong> (<a href="#fig-moran-scatter" class="quarto-xref">Figure&nbsp;<span>12.3</span></a>). With row-standardized weights, the slope of the line through the points is Moran’s I.</p>
+<div id="fig-moran-scatter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A scatterplot with value as a z-score on the horizontal axis and spatial lag on the vertical axis, both from about -2 to 2, divided into four quarters by lines at zero. The upper right quarter is labeled High-High and has many red points; the lower left is labeled Low-Low and has many blue points. The upper left (Low-High) and lower right (High-Low) quarters have only a few gray points near the center. A straight line rises from lower left to upper right, and the title says its slope is 0.83, equal to Moran's I.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-moran-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/spatial-statistics/moran-scatter.png" class="img-fluid figure-img" alt="A scatterplot with value as a z-score on the horizontal axis and spatial lag on the vertical axis, both from about -2 to 2, divided into four quarters by lines at zero. The upper right quarter is labeled High-High and has many red points; the lower left is labeled Low-Low and has many blue points. The upper left (Low-High) and lower right (High-Low) quarters have only a few gray points near the center. A straight line rises from lower left to upper right, and the title says its slope is 0.83, equal to Moran's I.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-moran-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: A Moran scatterplot of the clustered grid in <a href="#tbl-ss-patterns" class="quarto-xref">Table&nbsp;<span>12.1</span></a>. Each point is one cell: its value across the bottom, and the average of its neighbors’ values up the side. Most points fall in the High-High and Low-Low quarters, and the slope of the line is 0.83, the same as Moran’s I.
+</figcaption>
+</figure>
+</div>
+<p>The four quarters have names you will use again for local statistics. <strong>High-High</strong> points are high values among high neighbors, and <strong>Low-Low</strong> are low among low; both add to positive autocorrelation. <strong>High-Low</strong> and <strong>Low-High</strong> points are unlike their neighbors, the <strong>spatial outliers</strong>. A few points far from the line can pull Moran’s I up or down, so look at the plot before you trust the number. ArcGIS Pro doesn’t draw this plot from the Moran’s I tool, but you can make one: compute each feature’s spatial lag with <strong>Neighborhood Summary Statistics</strong> (the mean of its neighbors, excluding itself), standardize both fields, and make a scatter plot chart.</p>
+</section>
+<section id="gearys-c-and-general-g" class="level3" data-number="12.4.3">
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="gearys-c-and-general-g"><span class="header-section-number">12.4.3</span> Geary’s C and General G</h3>
+<p><strong><span class="glossary-term" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span></strong> <span class="citation" data-cites="geary1954">(Geary 1954)</span> is built on the squared <em>differences</em> between neighbors rather than on products of deviations from the mean:</p>
+<p><span class="math display">\[
+C = \frac{(n-1)\,\sum_i \sum_j w_{ij}\,(x_i - x_j)^2}{2\,S_0\,\sum_i (x_i - \bar{x})^2}
+\]</span></p>
+<p>Its scale runs the other way from Moran’s I. The expected value with no pattern is <strong>1</strong>. Values <strong>below 1</strong>, toward 0, mean neighbors are alike (positive autocorrelation), and values <strong>above 1</strong> mean they are unlike (negative autocorrelation). In <a href="#tbl-ss-patterns" class="quarto-xref">Table&nbsp;<span>12.1</span></a>, the clustered grid gives C = 0.17 and the checkerboard gives C = 1.72. Because it compares neighbors directly with each other, Geary’s C is more sensitive to differences between particular pairs of neighbors, while Moran’s I is more sensitive to the overall pattern of values above and below the mean. The two usually agree on whether a pattern is clustered, and when they disagree it is worth looking for a few sharp local differences. ArcGIS Pro’s Spatial Statistics toolbox has no Geary’s C tool. The free GeoDa software and the PySAL library for Python compute it, and PySAL can run in a Pro notebook with a cloned Python environment (Chapter 17).</p>
+<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-getis-ord-general-g" data-term="Getis-Ord General G">Getis-Ord General G</span></strong>, the <strong>High/Low Clustering</strong> tool in ArcGIS Pro, asks a different question: are the <em>high</em> values clustered, or the <em>low</em> ones <span class="citation" data-cites="getis1992">(Getis and Ord 1992)</span>? Moran’s I gives the same value for a map with clusters of rich tracts and for one with clusters of poor tracts; General G tells them apart.</p>
+<div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Did you know..?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Patrick Moran was an Australian statistician who devised his measure in 1950 while studying random processes on a surface, not maps of people. It sat mostly unused by geographers until Andrew Cliff and Keith Ord worked out its tests and showed how to use it on irregular regions in the 1970s <span class="citation" data-cites="cliff1981">(Cliff and Ord 1981)</span>. Their work is why every <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> now has a Moran’s I tool.</p>
+</div>
+</div>
+</section>
+<section id="sec-pro" class="level3" data-number="12.4.4">
+<h3 data-number="12.4.4" class="anchored" data-anchor-id="sec-pro"><span class="header-section-number">12.4.4</span> Running global Moran’s I in ArcGIS Pro</h3>
+<p>The <strong>Spatial Autocorrelation (Global Moran’s I)</strong> tool, in the Spatial Statistics toolbox, takes a layer, a numeric field, a conceptualization of spatial relationships, a distance method, a standardization, and, for distance-based choices, a distance or a number of neighbors. It reports Moran’s index, the expected index, the variance, the z-score, and the p-value in its messages, and <strong>Generate Report</strong> adds an HTML report. Read the messages: the tool warns when features have no neighbors, when some have very many, or when the distance band is too small. Several practical rules follow <span class="citation" data-cites="mitchell2020">(Mitchell and Griffin 2020)</span>:</p>
+<ul>
+<li><strong>Use a projected coordinate system</strong> in meters for any distance-based weights (Chapter 2).</li>
+<li><strong>Aim for at least about 30 features</strong>, and give every feature at least one neighbor, ideally about eight.</li>
+<li><strong>Watch for rates from small numbers.</strong> Rates from tracts with few people jump around by chance and can create or hide clusters. Map the denominators too.</li>
+<li><strong>Remove or fix codes for missing values.</strong> A median income stored as −666,666,666 (Chapter 5) will dominate every product in the formula.</li>
+</ul>
+<p>To choose a distance band, <strong>Incremental Spatial Autocorrelation</strong> runs global Moran’s I at a series of distances and plots the z-score against distance. A <strong>peak</strong> in the z-score marks a distance at which clustering is most pronounced, often a sign of the scale at which the process works, and the first peak is usually a good choice for later analysis. If the curve keeps rising with no peak, a distance that gives every feature about eight neighbors is a reasonable choice.</p>
+<p>Moran’s I is the area-data cousin of the semivariogram, which measures the same idea for a continuous surface sampled at points (Chapter 11).</p>
+</section>
+</section>
+<section id="sec-local" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-local"><span class="header-section-number">12.5</span> Local indicators and hot spots</h2>
+<p>A global statistic can hide a great deal: a strong cluster of high values in one corner, a cluster of low values in another, and a lot of nothing in between add up to one moderate <span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span>. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-local-indicators-of-spatial-association" data-term="local indicators of spatial association">Local indicators of spatial association</span></strong> (<strong>LISA</strong>) break a global statistic into a value for each feature, each with its own test, so you can map where the association is <span class="citation" data-cites="anselin1995">(Anselin 1995)</span>. Two are used far more than any others, and they answer different questions (<a href="#fig-lisa-gi" class="quarto-xref">Figure&nbsp;<span>12.4</span></a>).</p>
+<div id="fig-lisa-gi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three 20 by 20 grids. The left grid shows values in yellow to purple, with a purple patch in the upper right, a pale patch in the lower left, and two outlined cells: a pale cell inside the purple patch, and a purple cell in the lower right among orange ones. The middle grid, labeled Local Moran's I, shows a red High-High cluster in the upper right, a blue Low-Low cluster in the lower left, a light blue Low-High outlier at the outlined pale cell inside the red cluster, and the lower outlined cell as not significant. The right grid, labeled Getis-Ord Gi star, shows dark red hot spots at 99 percent confidence in the upper right, fading to lighter reds at the edges, including the outlined pale cell, dark blue cold spots in the lower left, and a few pale red 90 percent hot spot cells around the lower outlined cell.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lisa-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/spatial-statistics/lisa-vs-gi.png" class="img-fluid figure-img" alt="Three 20 by 20 grids. The left grid shows values in yellow to purple, with a purple patch in the upper right, a pale patch in the lower left, and two outlined cells: a pale cell inside the purple patch, and a purple cell in the lower right among orange ones. The middle grid, labeled Local Moran's I, shows a red High-High cluster in the upper right, a blue Low-Low cluster in the lower left, a light blue Low-High outlier at the outlined pale cell inside the red cluster, and the lower outlined cell as not significant. The right grid, labeled Getis-Ord Gi star, shows dark red hot spots at 99 percent confidence in the upper right, fading to lighter reds at the edges, including the outlined pale cell, dark blue cold spots in the lower left, and a few pale red 90 percent hot spot cells around the lower outlined cell.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lisa-gi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: The same 400 synthetic values analyzed two ways, with <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">queen contiguity</span>. <span class="glossary-term" aria-describedby="gloss-local-moran-s-i" data-term="Local Moran’s I">Local Moran’s I</span> (middle) finds a cluster of high values, a cluster of low values, and an outlier: a low value inside the high cluster (outlined, top). <span class="glossary-term" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Gi*</span> (right) finds hot and cold spots, and marks the outlier as part of the <span class="glossary-term" aria-describedby="gloss-hot-spot" data-term="hot spot">hot spot</span>. It also marks a lone high value (outlined, bottom) as a weak hot spot that Local Moran’s I does not flag.
+</figcaption>
+</figure>
+</div>
+<section id="sec-local-moran" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="sec-local-moran"><span class="header-section-number">12.5.1</span> Local Moran’s I: clusters and outliers</h3>
+<p><strong>Local Moran’s I</strong> for feature <em>i</em> multiplies its value by its <span class="glossary-term" aria-describedby="gloss-spatial-lag" data-term="spatial lag">spatial lag</span>, both as z-scores: <em>I<sub>i</sub></em> = <em>z<sub>i</sub></em> Σ<sub><em>j</em></sub> <em>w<sub>ij</sub> z<sub>j</sub></em>. The global Moran’s I is, apart from a constant, the average of the local values. A large positive <em>I<sub>i</sub></em> means the feature is like its neighbors; a large negative one means it is unlike them. Combining the sign with whether the feature is above or below the mean puts the quarters of the <span class="glossary-term" aria-describedby="gloss-moran-scatterplot" data-term="Moran scatterplot">Moran scatterplot</span> on a map: <strong>High-High</strong> and <strong>Low-Low</strong> clusters, and <strong>High-Low</strong> and <strong>Low-High</strong> outliers.</p>
+<p>ArcGIS Pro’s <strong>Cluster and Outlier Analysis (Anselin Local Moran’s I)</strong> tool tests each feature by <strong>conditional permutation</strong>: it holds the feature’s own value fixed, shuffles the other values among its neighbors many times (499 by default), and sees how unusual the real <em>I<sub>i</sub></em> is. Only significant features get a class, in the <code>COType</code> field; the rest are left blank. Outliers are often the most interesting result. A tract with low diabetes estimates surrounded by high ones might be a university campus, a new development, or a data error. Look at it before you draw a conclusion.</p>
+</section>
+<section id="getis-ord-gi-hot-spots-and-cold-spots-sec-gi" class="level3" data-number="12.5.2">
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="getis-ord-gi-hot-spots-and-cold-spots-sec-gi"><span class="header-section-number">12.5.2</span> Getis-Ord Gi*: hot spots and cold spots {#sec-gi}</h3>
+<p>The <strong>Getis-Ord Gi*</strong> statistic asks whether the sum of the values around a feature, <em>including the feature itself</em>, is much higher or lower than you would expect if values were spread at random <span class="citation" data-cites="getis1992 ord1995">(Getis and Ord 1992; Ord and Getis 1995)</span>. A large positive <span class="glossary-term" aria-describedby="gloss-z-score" data-term="z-score">z-score</span> marks a <strong>hot spot</strong>, a large negative one a <strong>cold spot</strong>. (The star means the feature is included in its own neighborhood; <strong>Gi</strong> without the star leaves it out.) ArcGIS Pro’s <strong>Hot Spot Analysis (Getis-Ord Gi*)</strong> tool writes the z-score (<code>GiZScore</code>), the p-value (<code>GiPValue</code>), and a confidence bin (<code>Gi_Bin</code>) from −3 to +3: ±3 for 99% confidence, ±2 for 95%, ±1 for 90%, and 0 for not significant.</p>
+<p>Because Gi* sums over a neighborhood, it smooths. In <a href="#fig-lisa-gi" class="quarto-xref">Figure&nbsp;<span>12.4</span></a>, the low outlier inside the high cluster is a 99% hot spot, because its neighbors are so high. Gi* can’t find outliers. On the other hand, a single very high value among ordinary ones can make a small hot spot by itself, as the lone high cell does. <a href="#tbl-local-tools" class="quarto-xref">Table&nbsp;<span>12.3</span></a> matches tools to questions.</p>
+<div id="tbl-local-tools" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-local-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.3: Choosing a local statistics tool in ArcGIS Pro.
+</figcaption>
+<div aria-describedby="tbl-local-tools-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Tool</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Where are the areas of unusually high (or low) values?</td>
+<td style="text-align: left;">Hot Spot Analysis (Getis-Ord Gi*)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Where are clusters, and which features are unlike their neighbors?</td>
+<td style="text-align: left;">Cluster and Outlier Analysis (Anselin Local Moran’s I)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">I have points (such as crashes), not values, and want hot spots of their density</td>
+<td style="text-align: left;">Optimized Hot Spot Analysis, which counts them into a grid first</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">I don’t know what distance to use</td>
+<td style="text-align: left;">Optimized Hot Spot Analysis or Optimized Outlier Analysis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How have hot spots changed over time?</td>
+<td style="text-align: left;">Emerging Hot Spot Analysis on a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-space-time-cube" data-term="space-time cube">space-time cube</span> (Chapter 14)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Optimized Hot Spot Analysis</strong> runs Gi* after making choices for you: it uses Incremental <span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial Autocorrelation</span> to pick a distance, applies a correction for <span class="glossary-term" aria-describedby="gloss-multiple-testing" data-term="multiple testing">multiple testing</span>, and, for points without values, aggregates them into a grid or polygons first. Its messages explain each choice, so read them. If your data are a hosted feature layer, ArcGIS Online’s Map Viewer offers the same method as its <strong>Find Hot Spots</strong> analysis tool; like other Map Viewer analysis, it uses credits from your organization’s account.</p>
+</section>
+<section id="sec-point-hot" class="level3" data-number="12.5.3">
+<h3 data-number="12.5.3" class="anchored" data-anchor-id="sec-point-hot"><span class="header-section-number">12.5.3</span> Hot spots of points</h3>
+<p>To test where points cluster, combine aggregation with Gi*. Count the points into a regular grid, most often hexagons from <strong>Generate Tessellation</strong>, and run Hot Spot Analysis on the counts. Hexagons are preferred because each has six neighbors at the same distance, with no corner neighbors to argue about. Optimized Hot Spot Analysis does all of this in one step. The cell size is another scale choice, like the <span class="glossary-term" aria-describedby="gloss-search-radius" data-term="search radius">bandwidth</span> and the <span class="glossary-term" aria-describedby="gloss-quadrat-analysis" data-term="quadrat analysis">quadrat</span> size: cells too small hold mostly zeros and ones, and cells too large blur distinct places together.</p>
+<p>Points that share a location are common, as when crashes are recorded at the center of an intersection. <strong>Collect Events</strong> combines them into one point with a count (<code>ICOUNT</code>). For finding the shapes of groups of points without a grid, <strong>Density-based Clustering</strong> offers the DBSCAN, HDBSCAN, and OPTICS methods, which label points as members of clusters or as noise. They describe clusters; they are not tests against chance.</p>
+</section>
+<section id="sec-multiple" class="level3" data-number="12.5.4">
+<h3 data-number="12.5.4" class="anchored" data-anchor-id="sec-multiple"><span class="header-section-number">12.5.4</span> The multiple testing problem</h3>
+<p>Every local statistic comes with a test, and a map of 2,000 tracts is 2,000 tests. At a significance level of 0.05, about one test in twenty comes out “significant” when nothing is there, so a map with no real pattern would still show about 100 false hot and cold spots. Because neighboring tests share neighbors, the false ones sit together and look like clusters. When Gi* is run on 400 cells of pure random noise with queen contiguity, 12 cells come out hot or cold at p &lt; 0.05, in small groups, and every one of them is false.</p>
+<p>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bonferroni-correction" data-term="Bonferroni correction">Bonferroni correction</span></strong> divides the significance level by the number of tests (with 2,000 tests, a feature must reach p &lt; 0.000025). That almost eliminates false positives but also hides most real clusters. The <strong><span class="glossary-term" aria-describedby="gloss-false-discovery-rate" data-term="false discovery rate">false discovery rate</span></strong> (<strong>FDR</strong>) correction <span class="citation" data-cites="benjamini1995">(Benjamini and Hochberg 1995)</span> instead controls the <em>share</em> of significant results that are false. It sorts the p-values and lowers the threshold step by step, so that at a 5% FDR about 5% of the features it calls significant are expected to be false. On the 400 random cells, it leaves none. Hot Spot Analysis and Cluster and Outlier Analysis offer it as <strong>Apply False Discovery Rate (FDR) Correction</strong>, and Optimized Hot Spot Analysis applies it automatically. Use it whenever you report a local result, and when you don’t, say so.</p>
+</section>
+<section id="sec-care" class="level3" data-number="12.5.5">
+<h3 data-number="12.5.5" class="anchored" data-anchor-id="sec-care"><span class="header-section-number">12.5.5</span> Reading a cluster map with care</h3>
+<p>A hot spot map is persuasive, and its reds and blues look like conclusions. Before you report one, check these things.</p>
+<ul>
+<li><strong>A hot spot is not where the highest values are.</strong> It is where high values cluster more than chance would give. A tract in a hot spot may itself be only a little above average.</li>
+<li><strong>Rates from small numbers mislead.</strong> A tract with 200 adults and 30 cases has a rate of 15%, and one case more or less moves it half a point. Map the denominators, combine small units, or smooth the rates. ArcGIS Pro’s <strong>Calculate Rates</strong> tool can apply <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-empirical-bayes-smoothing" data-term="empirical Bayes smoothing">empirical Bayes smoothing</span></strong>, which pulls rates from small populations toward the average.</li>
+<li><strong>Know what the data are.</strong> Many tract health data sets, including the CDC’s PLACES estimates <span class="citation" data-cites="greenlund2022">(Greenlund et al. 2022)</span>, are <strong>model-based estimates</strong>: a model predicts each tract’s rate from survey responses and the tract’s population characteristics, such as age, race, and income. A hot spot of modeled diabetes may partly be a hot spot of the characteristics the model used.</li>
+<li><strong>Edges.</strong> Features at the edge of the study area have fewer neighbors and less reliable statistics. Include a band of surrounding areas, and report only the study area.</li>
+<li><strong>Significance is not importance.</strong> A 99% hot spot of a rate 1 point above average is certain and small. Report values as well as bins.</li>
+</ul>
+</section>
+<section id="sec-exposure" class="level3" data-number="12.5.6">
+<h3 data-number="12.5.6" class="anchored" data-anchor-id="sec-exposure"><span class="header-section-number">12.5.6</span> Exposure and networks</h3>
+<p>Two more problems run through every analysis of crashes, crimes, and cases. The first is <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-exposure" data-term="exposure">exposure</span></strong>. Events happen where there are people or things to have them, so a map of pedestrian crashes is partly a map of where people walk and cars drive. A corridor with 40 crashes and 20,000 people walking a day may be safer per person than a road with 10 crashes and 500 people walking. A count says where harm happened, which matters for spending money; a <strong>rate</strong> per unit of exposure says where walking is most dangerous, which matters for understanding why.</p>
+<p>The second is the <strong>network</strong>. Crashes happen on roads, not in the spaces between them. <span class="glossary-term" aria-describedby="gloss-complete-spatial-randomness" data-term="complete spatial randomness">CSR</span> assumes events could happen anywhere, so a test against CSR will always find crashes clustered, because roads are, and <span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">kernel density</span> spreads crash <span class="glossary-term" aria-describedby="gloss-intensity" data-term="intensity">intensity</span> into blocks where no one drives. Methods that measure distance along the network, such as the network K function and network kernel density, avoid both problems <span class="citation" data-cites="okabe2001">(Okabe and Yamada 2001)</span>. ArcGIS Pro doesn’t have them as standard tools, but counting crashes per road segment or per intersection gets part of the way, and network distance itself is the subject of Chapter 13.</p>
+</section>
+</section>
+<section id="sec-ss-maup" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-ss-maup"><span class="header-section-number">12.6</span> The modifiable areal unit problem and the ecological fallacy</h2>
+<p>Chapter 1 introduced the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">modifiable areal unit problem</span></strong> (<strong>MAUP</strong>): results can change, sometimes dramatically, when the same data are grouped into different zones <span class="citation" data-cites="openshaw1984">(Openshaw 1984)</span>. Almost everything in this chapter that uses areas, from <span class="glossary-term" aria-describedby="gloss-quadrat-analysis" data-term="quadrat analysis">quadrat</span> counts to <span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> to hot spots to regression, is exposed to it, because the zones are a choice. Census tracts, ZIP codes, counties, and hexagons are drawn for reasons that have nothing to do with your question, and the numbers you compute are properties of the people or events <em>and</em> of the zones.</p>
+<p>The MAUP has two parts <span class="citation" data-cites="fotheringham1991">(Fotheringham and Wong 1991)</span>:</p>
+<ul>
+<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-scale-effect" data-term="scale effect">scale effect</span></strong> is the change you see when zones get bigger or smaller: block groups, tracts, counties. Larger zones average more households together, which cancels the variation between individuals and leaves the shared pattern of places. Rates spread less, and relationships between rates usually look stronger.</li>
+<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zoning-effect" data-term="zoning effect">zoning effect</span></strong> is the change you see when zones stay about the same size but their boundaries move, as when the same county is split into tracts along different lines, or a grid is shifted.</li>
+</ul>
+<p><a href="#fig-ss-maup" class="quarto-xref">Figure&nbsp;<span>12.5</span></a> shows both with 8,000 simulated households, each marked for whether it is in poverty and whether it has no car. The two traits depend on the neighborhood, but within a neighborhood they are almost independent. Household by household, R² is 0.01. Counted into 1 km squares, the poverty rate and the no-car rate have an R² of 0.42; in 3 km squares, 0.47; in 6 km squares, 0.91. Shift the 6 km grid by 3 km, with the same households and the same size of zone, and R² falls to 0.43.</p>
+<div id="fig-ss-maup" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four scatterplots side by side, each with households with no car in percent on the horizontal axis from 0 to 45 and households in poverty in percent on the vertical axis from 0 to 75, with a dark trend line. The first, 1 kilometer squares, 128 zones, R squared 0.42, has a wide cloud of green points from 0 to about 35 percent no car and 0 to about 53 percent poverty. The second, 3 kilometer squares, 64 zones, R squared 0.47, has a tighter cloud. The third, 6 kilometer squares, 16 zones, R squared 0.91, has a few points lying almost exactly on a steep line. The fourth, 6 kilometer squares shifted 3 kilometers, 25 zones, R squared 0.43, has orange points in a loose cluster with a flatter line. A note at the bottom says the household-by-household R squared is 0.01.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ss-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/spatial-statistics/maup.png" class="img-fluid figure-img" alt="Four scatterplots side by side, each with households with no car in percent on the horizontal axis from 0 to 45 and households in poverty in percent on the vertical axis from 0 to 75, with a dark trend line. The first, 1 kilometer squares, 128 zones, R squared 0.42, has a wide cloud of green points from 0 to about 35 percent no car and 0 to about 53 percent poverty. The second, 3 kilometer squares, 64 zones, R squared 0.47, has a tighter cloud. The third, 6 kilometer squares, 16 zones, R squared 0.91, has a few points lying almost exactly on a steep line. The fourth, 6 kilometer squares shifted 3 kilometers, 25 zones, R squared 0.43, has orange points in a loose cluster with a flatter line. A note at the bottom says the household-by-household R squared is 0.01.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ss-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.5: The scale and zoning effects. The same 8,000 simulated households, counted into 1, 3, and 6 km squares, and into 6 km squares shifted 3 km. Each point is a zone with 20 or more households, and R² measures how closely the poverty rate follows the no-car rate. As the squares grow, R² rises from 0.42 to 0.91; moving the 6 km boundaries drops it to 0.43. Household by household, R² is 0.01. Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>Neither the 0.91 nor the 0.43 is wrong. Each is a true description of those zones. The problem comes when a number like 0.91 is read as a fact about the households, which leads to the second trap.</p>
+<section id="the-ecological-fallacy" class="level3" data-number="12.6.1">
+<h3 data-number="12.6.1" class="anchored" data-anchor-id="the-ecological-fallacy"><span class="header-section-number">12.6.1</span> The ecological fallacy</h3>
+<p>The <strong><span class="glossary-term" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span></strong> is concluding something about individuals from a relationship among areas or groups. In the households of <a href="#fig-ss-maup" class="quarto-xref">Figure&nbsp;<span>12.5</span></a>, zones with more car-free households have much more poverty, but that does not mean that the poor households are the ones without cars. Most poor households have a car, and most car-free households are not poor. Both rates are high in the same places because both depend on the place: its jobs, its housing, and its bus routes.</p>
+<p>The classic demonstration came from the sociologist William Robinson <span class="citation" data-cites="robinson1950">(Robinson 1950)</span>, who used the 1930 census to compare correlations computed across states with correlations computed across individuals. Across states, places with more immigrants had higher literacy, though immigrants themselves were somewhat more likely than native-born people to be unable to read. Immigrants had settled in states with good schools. The relationship among areas didn’t just differ in strength from the one among people; it pointed the other way.</p>
+<p>The ecological fallacy doesn’t make area data useless. Many questions are about places: which neighborhoods should get a new bus route, which tracts have the most diabetes. The mistake is to slide from “places with more X have more Y” to “people with X have Y.” Several habits keep you on the right side:</p>
+<ul>
+<li><strong>Say what the units are.</strong> “Tracts with more canopy have lower asthma estimates,” not “people who live near trees have less asthma.”</li>
+<li><strong>Try more than one zoning.</strong> Rerun a key result at a second scale or with shifted zones (for example hexagons of two sizes), and report whether it holds.</li>
+<li><strong>Use the smallest units whose rates are stable</strong>, and combine or smooth units with small counts rather than reading their noise as pattern.</li>
+<li><strong>Pool counts, don’t average rates.</strong> The rate for a whole region is the sum of the cases divided by the sum of the population. An average of zone rates gives a small rural zone the same weight as a large urban one.</li>
+<li><strong>Get individual data when the question is about people</strong>, such as a survey or records with each person’s own traits, used under the privacy limits that come with them (Chapter 20).</li>
+</ul>
+<p><a href="#tbl-ss-maup" class="quarto-xref">Table&nbsp;<span>12.4</span></a> sums up which questions zone data can answer.</p>
+<div id="tbl-ss-maup" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ss-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.4: What zone-level data can and can’t tell you.
+</figcaption>
+<div aria-describedby="tbl-ss-maup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Zone data can answer it?</th>
+<th style="text-align: left;">What to say or do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Which tracts have high rates of both poverty and car-free households?</td>
+<td style="text-align: left;">Yes</td>
+<td style="text-align: left;">Map both rates, with their counts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Is the relationship between the two rates strong among tracts?</td>
+<td style="text-align: left;">Yes, for these tracts</td>
+<td style="text-align: left;">Report the units, and check another zoning</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Are poor households the ones without cars?</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Needs household data; zone data can mislead in either direction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Who should get a bus pass?</td>
+<td style="text-align: left;">Only partly</td>
+<td style="text-align: left;">Decide by each household’s need, or target places with both, and say which</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Think about it
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A news story reports that North Carolina counties with more dollar stores have higher rates of diabetes. Write one sentence that the data support and one that commits the ecological fallacy. What would you need to test the second?</p>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-ols" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-ols"><span class="header-section-number">12.7</span> Regression with spatial data</h2>
+<p>The questions so far ask whether and where one variable is clustered. Regression asks how one variable changes with others. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ordinary-least-squares" data-term="ordinary least squares">Ordinary least squares</span></strong> (<strong>OLS</strong>) regression models a <strong>dependent variable</strong> <em>y</em>, such as asthma prevalence, as a weighted sum of <strong>explanatory variables</strong>, such as poverty and tree canopy, plus an error:</p>
+<p><span class="math display">\[
+y_i = \beta_0 + \beta_1 x_{1i} + \beta_2 x_{2i} + \cdots + \varepsilon_i
+\]</span></p>
+<p>Each <strong>coefficient</strong> β says how much <em>y</em> changes for a one-unit change in that <em>x</em>, holding the others constant. The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-residual" data-term="residual">residual</span></strong> for each feature is its observed value minus its predicted value. <strong>Adjusted R²</strong> is the share of the variation in <em>y</em> that the model explains, penalized for variables that don’t help, and a lower <strong>AICc</strong> means a better balance of fit and simplicity when you compare models of the same <em>y</em>. In ArcGIS Pro, the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-generalization" data-term="generalization">Generalized</span> Linear Regression</strong> tool (and the older <strong>Ordinary Least Squares</strong> tool) fits the model and reports diagnostics (<a href="#tbl-ols-diag" class="quarto-xref">Table&nbsp;<span>12.5</span></a>).</p>
+<div id="tbl-ols-diag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ols-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.5: Diagnostics for an OLS model in ArcGIS Pro.
+</figcaption>
+<div aria-describedby="tbl-ols-diag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Diagnostic</th>
+<th>What it checks</th>
+<th>What you want</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Coefficient p-values (robust)</td>
+<td>Whether each variable adds to the model</td>
+<td>Small for the variables you rely on</td>
+</tr>
+<tr class="even">
+<td><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variance-inflation-factor" data-term="variance inflation factor">Variance inflation factor</span> (VIF)</td>
+<td>Whether explanatory variables measure the same thing (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-multicollinearity" data-term="multicollinearity">multicollinearity</span>)</td>
+<td>Below about 7.5</td>
+</tr>
+<tr class="odd">
+<td>Koenker statistic</td>
+<td>Whether relationships vary across the study area (<span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nonstationarity" data-term="nonstationarity">nonstationarity</span>)</td>
+<td>If significant, use robust p-values and consider <span class="glossary-term" aria-describedby="gloss-geographically-weighted-regression" data-term="geographically weighted regression">GWR</span></td>
+</tr>
+<tr class="even">
+<td>Jarque-Bera statistic</td>
+<td>Whether residuals are normally distributed</td>
+<td>Not significant; if it is, a variable or a transformation may be missing</td>
+</tr>
+<tr class="odd">
+<td><span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span> of residuals</td>
+<td>Whether errors cluster on the map</td>
+<td>Not significant</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="sec-residuals" class="level3" data-number="12.7.1">
+<h3 data-number="12.7.1" class="anchored" data-anchor-id="sec-residuals"><span class="header-section-number">12.7.1</span> Residuals that cluster</h3>
+<p>OLS assumes that its errors are independent. With spatial data, that is often false. If the model leaves out something that varies smoothly across the map, such as an old industrial area, a highway, or a difference between two counties’ health systems, the features near it will all be off in the same direction, and the residuals will cluster. In a simulated example with 400 grid cells, a model that leaves out one spatially patterned variable has residuals with a <span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> of 0.63; once the variable is included, Moran’s I of the residuals is 0.00.</p>
+<p>Clustered residuals matter for two reasons. They are a clue that the model is missing something: map them and ask what the clusters have in common. And they make the model overconfident. With dependent errors, the effective number of independent observations is smaller than the number of features, so standard errors and p-values are too small, and variables look significant when they may not be. To check, run <strong>Spatial Autocorrelation (Global Moran’s I)</strong> on the residuals that the regression tool writes to its output, with the same kind of weights you would use for the data.</p>
+</section>
+<section id="sec-spatial-models" class="level3" data-number="12.7.2">
+<h3 data-number="12.7.2" class="anchored" data-anchor-id="sec-spatial-models"><span class="header-section-number">12.7.2</span> Spatial lag and spatial error models</h3>
+<p>When clustered residuals remain after you have added the variables you can find, spatial econometrics builds the dependence into the model <span class="citation" data-cites="anselin1988">(Anselin 1988)</span>. The two most common models use a <span class="glossary-term" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights matrix</span> <em>W</em>:</p>
+<ul>
+<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-lag-model" data-term="spatial lag model">spatial lag model</span></strong> adds the neighbors’ values of <em>y</em> as an explanatory variable: <em>y</em> = ρ<em>Wy</em> + <em>X</em>β + ε. It fits when the outcome itself spills over, such as house prices that depend on the prices next door, or a disease that spreads.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-spatial-error-model" data-term="spatial error model">spatial error model</span></strong> lets the errors be autocorrelated: <em>y</em> = <em>X</em>β + <em>u</em>, with <em>u</em> = λ<em>Wu</em> + ε. It fits when something unmeasured varies smoothly across the map and affects neighbors alike, the usual case when variables are missing.</li>
+</ul>
+<p><strong>Lagrange multiplier</strong> tests on the OLS residuals help choose between the two. In a lag model, a change in one place also changes its neighbors’ outcomes through the lag, so results are reported as <strong>direct</strong> and <strong>indirect effects</strong> rather than as plain coefficients. ArcGIS Pro’s standard regression tools don’t fit these models; GeoDa and PySAL’s <code>spreg</code> module, both free, do, and they read data exported from Pro. For an ArcGIS Pro user, the point is to recognize when a model needs one, and to say so rather than report an OLS model whose residuals cluster.</p>
+</section>
+<section id="sec-gwr" class="level3" data-number="12.7.3">
+<h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-gwr"><span class="header-section-number">12.7.3</span> Geographically weighted regression</h3>
+<p>OLS gives one coefficient for each variable across the whole study area. But a relationship can itself vary from place to place, which is called <strong>nonstationarity</strong>. The link between tree canopy and asthma might be strong in dense neighborhoods with heavy traffic and weak in suburbs where canopy is plentiful everywhere. A significant Koenker statistic is a hint.</p>
+<p><strong>Geographically weighted regression</strong> (<strong>GWR</strong>) fits a separate regression at every feature, using its neighbors weighted by distance, so each feature gets its own coefficients <span class="citation" data-cites="fotheringham2002">(Fotheringham et al. 2002)</span>. Nearby neighbors get the most weight, and the weight falls to zero at the edge of the <strong><span class="glossary-term" aria-describedby="gloss-search-radius" data-term="search radius">bandwidth</span></strong>, which can be a distance or a number of neighbors. A number of neighbors adapts to density, so it usually works better for tracts. A small bandwidth lets coefficients change quickly; a large one approaches OLS. ArcGIS Pro’s <strong>Geographically Weighted Regression (GWR)</strong> tool can choose the bandwidth that minimizes AICc with a golden search. <a href="#fig-gwr" class="quarto-xref">Figure&nbsp;<span>12.6</span></a> shows GWR recovering a relationship that strengthens from west to east, which OLS reports as one average coefficient.</p>
+<div id="fig-gwr" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square maps colored from pale yellow for low coefficients to dark navy for high. The left map, True coefficient, has vertical stripes that darken steadily from left to right. The middle map, OLS one coefficient 1.20, is a single flat medium green. The right map, GWR local coefficients with 90 nearest neighbors, is pale on the left and dark on the right like the true map, with blotchy edges.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gwr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../images/spatial-statistics/gwr-coefficients.png" class="img-fluid figure-img" alt="Three square maps colored from pale yellow for low coefficients to dark navy for high. The left map, True coefficient, has vertical stripes that darken steadily from left to right. The middle map, OLS one coefficient 1.20, is a single flat medium green. The right map, GWR local coefficients with 90 nearest neighbors, is pale on the left and dark on the right like the true map, with blotchy edges.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gwr-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.6: A relationship whose coefficient rises from 0.5 in the west to 2.0 in the east (left), estimated by OLS as one coefficient of 1.20 (middle) and by GWR with a bandwidth of 90 nearest neighbors chosen by AICc (right). GWR recovers the west-to-east change, with some noise and smoothing, and its AICc (477) is much lower than OLS’s (767). Synthetic data.
+</figcaption>
+</figure>
+</div>
+<p>GWR’s outputs include local coefficients, a <strong>local R²</strong>, and residuals. Read them with care. Each local coefficient rests on a small sample, and testing hundreds of them raises the <span class="glossary-term" aria-describedby="gloss-multiple-testing" data-term="multiple testing">multiple testing</span> problem again, so look for broad patterns and show where coefficients differ from zero rather than coloring every value. Watch for <strong>local multicollinearity</strong>: two variables only mildly correlated overall can be nearly the same within a small neighborhood, and the coefficients then swing wildly. GWR is best as a way to explore where a relationship changes, and weaker as proof that it does.</p>
+<p><strong><span class="glossary-term" aria-describedby="gloss-multiscale-geographically-weighted-regression" data-term="multiscale geographically weighted regression">Multiscale GWR</span></strong> (<strong>MGWR</strong>) relaxes GWR’s assumption that every relationship varies at the same scale <span class="citation" data-cites="fotheringham2017">(Fotheringham et al. 2017)</span>. It finds a separate bandwidth for each variable: one might work at the scale of a neighborhood, another across the whole region, nearly as in OLS. Those bandwidths are themselves findings about the scale of each process. ArcGIS Pro’s <strong>Multiscale Geographically Weighted Regression (MGWR)</strong> tool fits it, and it usually gives more stable coefficients than GWR.</p>
+</section>
+<section id="sec-regression-care" class="level3" data-number="12.7.4">
+<h3 data-number="12.7.4" class="anchored" data-anchor-id="sec-regression-care"><span class="header-section-number">12.7.4</span> What regression on area data can show</h3>
+<ul>
+<li><strong>Association, not cause.</strong> A coefficient says two variables go together, holding the others in the model constant. Trees, asthma, and poverty all follow the history of where housing was built and who could live there.</li>
+<li><strong>Know where the data came from.</strong> PLACES estimates are themselves predicted from age, sex, race and ethnicity, and poverty. Regress them on census demographics, and part of what you find is the PLACES model coming back to you.</li>
+<li><strong>The units are areas.</strong> Results describe tracts, not people (the <span class="glossary-term" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span>), and they may change with the units (the <span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span>).</li>
+<li><strong>Check residuals every time.</strong> A map of residuals and a Moran’s I of residuals belong in every report of a regression on spatial data.</li>
+</ul>
+</section>
+</section>
+<section id="check-your-understanding" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="check-your-understanding"><span class="header-section-number">12.8</span> Check your understanding</h2>
+<ol type="1">
+<li><p>In quadrat analysis, a variance-to-mean ratio well above 1 suggests the points are: <select class="webex-select"><option value="blank"></option><option value="answer">Clustered</option><option value="">Random</option><option value="">Dispersed</option><option value="">On a network</option></select></p></li>
+<li><p>Making the study area larger, with the same points, makes the nearest neighbor ratio: <select class="webex-select"><option value="blank"></option><option value="answer">Smaller (more clustered)</option><option value="">Larger (more dispersed)</option><option value="">Unchanged</option><option value="">Exactly 1</option></select></p></li>
+<li><p>For 101 features, what is the expected value of Moran’s I with no spatial pattern? (Give a decimal.) <input class="webex-solveme nospaces" data-tol="0.001" size="6" data-answer="[&quot;-0.01&quot;]"></p></li>
+<li><p>A Geary’s C of 0.2 means: <select class="webex-select"><option value="blank"></option><option value="answer">Neighbors are alike (positive autocorrelation)</option><option value="">Neighbors are unlike (negative autocorrelation)</option><option value="">No pattern</option><option value="">The test failed</option></select></p></li>
+<li><p>Which tool can find spatial outliers? <select class="webex-select"><option value="blank"></option><option value="answer">Cluster and Outlier Analysis (Local Moran’s I)</option><option value="">Hot Spot Analysis (Gi*)</option><option value="">Kernel Density</option><option value="">Average Nearest Neighbor</option></select></p></li>
+<li><p>The false discovery rate correction controls: <select class="webex-select"><option value="blank"></option><option value="">The chance of any false positive at all</option><option value="answer">The share of significant results that are expected to be false</option><option value="">The number of neighbors</option><option value="">The search radius</option></select></p></li>
+<li><p>Moving zone boundaries while keeping the zones the same size, and getting a different result, is the: <select class="webex-select"><option value="blank"></option><option value="">Scale effect</option><option value="answer">Zoning effect</option><option value="">Edge effect</option><option value="">Ecological fallacy</option></select></p></li>
+<li><p>Concluding that people with asthma live without trees, from a tract-level regression, is an example of: <select class="webex-select"><option value="blank"></option><option value="">Nonstationarity</option><option value="">Multicollinearity</option><option value="answer">The ecological fallacy</option><option value="">The zoning effect</option></select></p></li>
+</ol>
+<div class="webex-solution">
+<button>
+Show hint for question 3
+</button>
+<p>The expected value of Moran’s I is −1/(<em>n</em> − 1).</p>
+</div>
+</section>
+<section id="summary" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.9</span> Summary</h2>
+<ul>
+<li><strong><span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> can be positive (clustered), absent (random), or negative (dispersed). It is a finding in its own right, and a problem for statistics that assume independence.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-point-pattern" data-term="point pattern">point pattern</span></strong> is described by <strong><span class="glossary-term" aria-describedby="gloss-intensity" data-term="intensity">intensity</span></strong> and <strong>interaction</strong> and compared with <strong><span class="glossary-term" aria-describedby="gloss-complete-spatial-randomness" data-term="complete spatial randomness">complete spatial randomness</span></strong>. <strong><span class="glossary-term" aria-describedby="gloss-quadrat-analysis" data-term="quadrat analysis">Quadrat analysis</span></strong> compares count variance with the mean; the <strong><span class="glossary-term" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">nearest neighbor ratio</span></strong> compares distances with the CSR expectation; <strong>Ripley’s K</strong> (read as the <strong><span class="glossary-term" aria-describedby="gloss-ripley-s-k-function" data-term="Ripley’s K function">L function</span></strong> with a <strong><span class="glossary-term" aria-describedby="gloss-confidence-envelope" data-term="confidence envelope">confidence envelope</span></strong>) tests every distance. <strong><span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density</span></strong> describes where points are dense; its <strong><span class="glossary-term" aria-describedby="gloss-search-radius" data-term="search radius">search radius</span></strong> sets the scale. Each depends on the study area or a size you choose.</li>
+<li>A <strong><span class="glossary-term" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights matrix</span></strong> says who the neighbors are: <strong><span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">contiguity</span></strong>, <strong>distance</strong>, or <strong><span class="glossary-term" aria-describedby="gloss-k-nearest-neighbors" data-term="k nearest neighbors">k nearest neighbors</span></strong>, often <strong>row-standardized</strong> into a <strong><span class="glossary-term" aria-describedby="gloss-spatial-lag" data-term="spatial lag">spatial lag</span></strong>. The choice changes the result, so try more than one and report it.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Global Moran’s I</span></strong> compares neighbors’ deviations from the mean (expected value −1/(<em>n</em> − 1)); <strong><span class="glossary-term" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span></strong> compares their differences (expected value 1, lower for clustering). Test each with a <strong><span class="glossary-term" aria-describedby="gloss-z-score" data-term="z-score">z-score</span></strong> and report strength as well as significance. <strong><span class="glossary-term" aria-describedby="gloss-getis-ord-general-g" data-term="Getis-Ord General G">General G</span></strong> tells high clusters from low.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-local-moran-s-i" data-term="Local Moran’s I">Local Moran’s I</span></strong> maps <strong>High-High</strong> and <strong>Low-Low</strong> clusters and <strong>High-Low</strong> and <strong>Low-High</strong> outliers; <strong><span class="glossary-term" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Getis-Ord Gi*</span></strong> maps <strong>hot</strong> and <strong>cold spots</strong>. Correct for <strong><span class="glossary-term" aria-describedby="gloss-multiple-testing" data-term="multiple testing">multiple testing</span></strong> with the <strong><span class="glossary-term" aria-describedby="gloss-false-discovery-rate" data-term="false discovery rate">false discovery rate</span></strong>, and read hot spots with attention to small numbers, modeled data, edges, <strong><span class="glossary-term" aria-describedby="gloss-exposure" data-term="exposure">exposure</span></strong>, and networks.</li>
+<li>The <strong><span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">modifiable areal unit problem</span></strong> has a <strong><span class="glossary-term" aria-describedby="gloss-scale-effect" data-term="scale effect">scale effect</span></strong> and a <strong><span class="glossary-term" aria-describedby="gloss-zoning-effect" data-term="zoning effect">zoning effect</span></strong>: relationships among zones change with their size and boundaries. The <strong><span class="glossary-term" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span></strong> reads a relationship among areas as one among people.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-ordinary-least-squares" data-term="ordinary least squares">OLS</span></strong> on spatial data often leaves <strong>clustered residuals</strong>, which point to missing variables and make p-values too small. <strong>Spatial lag</strong> and <strong>spatial error</strong> models build dependence in; <strong><span class="glossary-term" aria-describedby="gloss-geographically-weighted-regression" data-term="geographically weighted regression">GWR</span></strong> and <strong><span class="glossary-term" aria-describedby="gloss-multiscale-geographically-weighted-regression" data-term="multiscale geographically weighted regression">MGWR</span></strong> let relationships vary across space.</li>
+</ul>
+<p>Go back to the three requests at the start of the chapter. For the crashes, the diabetes estimates, and the trees, which method would you start with, what choices would you have to report, and what would you warn each department that its map can’t show?</p>
+</section>
+<section id="exercises" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">12.10</span> Exercises</h2>
+<ol type="1">
+<li><strong>Compute R.</strong> Fifty points in a 4 km² study area have a mean nearest neighbor distance of 120 m. Compute the expected distance and <em>R</em>. Are the points clustered or dispersed?</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> and <span class="glossary-term" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span> by hand.</strong> Four cells in a row have values 1, 2, 3, and 4, with <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">rook contiguity</span> and weights of 1. Compute Moran’s I, its expected value, and Geary’s C, and say whether they agree.</li>
+<li><strong>Choose weights.</strong> For each of these, choose a conceptualization of spatial relationships and explain why: (a) home sale prices at points across a county, (b) county voting results in North Carolina, (c) water quality at stream gauges.</li>
+<li><strong>Bonferroni and <span class="glossary-term" aria-describedby="gloss-false-discovery-rate" data-term="false discovery rate">FDR</span>.</strong> For 500 tests at α = 0.05, what p-value threshold does the <span class="glossary-term" aria-describedby="gloss-bonferroni-correction" data-term="Bonferroni correction">Bonferroni correction</span> use? Explain in a sentence why the FDR correction usually finds more significant features.</li>
+<li><strong>Two zonings.</strong> Count the same point data (such as crashes or simulated households) into hexagons of two sizes and compute a rate or a correlation for each. Describe the <span class="glossary-term" aria-describedby="gloss-scale-effect" data-term="scale effect">scale effect</span> you see, and write one sentence about the result that avoids the <span class="glossary-term" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span>.</li>
+<li><strong>Lag or error.</strong> For each question, say whether a <span class="glossary-term" aria-describedby="gloss-spatial-lag" data-term="spatial lag">spatial lag</span> or <span class="glossary-term" aria-describedby="gloss-spatial-error-model" data-term="spatial error model">spatial error model</span> fits better, and why: crime that spreads along a street; air pollution from a highway not in the model; adoption of rooftop solar among neighbors.</li>
+</ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For graduate students
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><strong>The full regression workflow in ArcGIS Pro.</strong> For a tract outcome of your choice, run <strong>Exploratory Regression</strong> on a set of candidate variables chosen for reasons you can state, and note which models pass its checks. Fit your chosen model with <strong><span class="glossary-term" aria-describedby="gloss-generalization" data-term="generalization">Generalized</span> Linear Regression</strong>, report its coefficients, VIFs, and AICc, and test its residuals with Global Moran’s I. If they cluster, export the data and fit spatial lag and error models in GeoDa or PySAL, using the Lagrange multiplier tests to choose. Write a page on how much the conclusions changed from Exploratory Regression to the final model, and why Exploratory Regression’s search is itself a <span class="glossary-term" aria-describedby="gloss-multiple-testing" data-term="multiple testing">multiple testing</span> problem.</li>
+<li><strong>Multiple testing in local statistics.</strong> Run <span class="glossary-term" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Hot Spot Analysis</span> and <span class="glossary-term" aria-describedby="gloss-local-moran-s-i" data-term="Local Moran’s I">Cluster and Outlier Analysis</span> on the same variable with and without <strong>Apply False Discovery Rate (FDR) Correction</strong>. Count the features in each class both ways, read the “How Hot Spot Analysis works” help topic on how Pro applies the correction, and explain how the correction interacts with the <span class="glossary-term" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span> among neighboring tests <span class="citation" data-cites="benjamini1995 ord1995">(Benjamini and Hochberg 1995; Ord and Getis 1995)</span>.</li>
+<li><strong><span class="glossary-term" aria-describedby="gloss-multiscale-geographically-weighted-regression" data-term="multiscale geographically weighted regression">Multiscale GWR</span>.</strong> Fit <span class="glossary-term" aria-describedby="gloss-geographically-weighted-regression" data-term="geographically weighted regression">GWR</span> and <strong>Multiscale Geographically Weighted Regression (MGWR)</strong> to the same data, and read <span class="citation" data-cites="fotheringham2017">Fotheringham et al. (2017)</span>. Interpret each variable’s MGWR <span class="glossary-term" aria-describedby="gloss-search-radius" data-term="search radius">bandwidth</span> as a finding about the scale of the process, compare the stability of the local coefficients in the two models, and say whether the bandwidths change when you aggregate the data to a coarser unit (the <span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span> again).</li>
+</ol>
+</div>
+</div>
+</section>
+<section id="further-reading-and-online-resources" class="level2" data-number="12.11">
+<h2 data-number="12.11" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">12.11</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="12.11.1">
+<h3 data-number="12.11.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">12.11.1</span> Books and papers</h3>
+<ul>
+<li>Andy Mitchell and Lauren Scott Griffin, <em>The Esri Guide to <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Analysis, Volume 2</em> <span class="citation" data-cites="mitchell2020">(2020)</span>, chapters on measuring patterns, identifying clusters, and analyzing relationships.</li>
+<li>Adrian Baddeley, Ege Rubak, and Rolf Turner, <em>Spatial Point Patterns</em> <span class="citation" data-cites="baddeley2015">(2015)</span>, the standard modern text on point patterns.</li>
+<li>Andrew Cliff and Keith Ord, <em>Spatial Processes</em> <span class="citation" data-cites="cliff1981">(1981)</span>, and R. C. Geary on the <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">contiguity</span> ratio <span class="citation" data-cites="geary1954">(1954)</span>.</li>
+<li>Luc Anselin, “<span class="glossary-term" aria-describedby="gloss-local-indicators-of-spatial-association" data-term="local indicators of spatial association">Local Indicators of Spatial Association</span>: LISA” <span class="citation" data-cites="anselin1995">(1995)</span>, and <em>Spatial Econometrics</em> <span class="citation" data-cites="anselin1988">(1988)</span>.</li>
+<li>Yoav Benjamini and Yosef Hochberg on the <span class="glossary-term" aria-describedby="gloss-false-discovery-rate" data-term="false discovery rate">false discovery rate</span> <span class="citation" data-cites="benjamini1995">(1995)</span>.</li>
+<li>Stan Openshaw on the modifiable areal unit problem <span class="citation" data-cites="openshaw1984">(1984)</span>, Stewart Fotheringham and David Wong on the <span class="glossary-term" aria-describedby="gloss-modifiable-areal-unit-problem-maup" data-term="modifiable areal unit problem (MAUP)">MAUP</span> in multivariate analysis <span class="citation" data-cites="fotheringham1991">(1991)</span>, and William Robinson on ecological correlations <span class="citation" data-cites="robinson1950">(1950)</span>.</li>
+<li>Stewart Fotheringham, Chris Brunsdon, and Martin Charlton, <em><span class="glossary-term" aria-describedby="gloss-geographically-weighted-regression" data-term="geographically weighted regression">Geographically Weighted Regression</span></em> <span class="citation" data-cites="fotheringham2002">(2002)</span>, and Fotheringham, Yang, and Kang on <span class="glossary-term" aria-describedby="gloss-multiscale-geographically-weighted-regression" data-term="multiscale geographically weighted regression">multiscale GWR</span> <span class="citation" data-cites="fotheringham2017">(2017)</span>.</li>
+</ul>
+</section>
+<section id="online-resources" class="level3" data-number="12.11.2">
+<h3 data-number="12.11.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">12.11.2</span> Online resources</h3>
+<ul>
+<li>The GeoDa project’s documentation and lessons on <span class="glossary-term" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights</span>, global and local <span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">autocorrelation</span>, and spatial regression, a clear and free companion to this chapter.</li>
+<li>The PySAL project’s <code>esda</code>, <code>spreg</code>, and <code>mgwr</code> packages for Python.</li>
+<li>The CDC’s PLACES project pages, which describe how its tract estimates are made and their limits <span class="citation" data-cites="greenlund2022">(Greenlund et al. 2022)</span>.</li>
+<li>NCDOT’s pedestrian and bicycle crash data pages, which describe how North Carolina crash records are made and what they leave out.</li>
+</ul>
+</section>
+<section id="arcgis-pro-help" class="level3" data-number="12.11.3">
+<h3 data-number="12.11.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">12.11.3</span> ArcGIS Pro help</h3>
+<ul>
+<li>“How <span class="glossary-term" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">Average Nearest Neighbor</span> works”, “How <span class="glossary-term" aria-describedby="gloss-ripley-s-k-function" data-term="Ripley’s K function">Multi-Distance Spatial Cluster Analysis</span> (Ripley’s K Function) works”, and “How <span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel Density</span> works”.</li>
+<li>“Modeling spatial relationships”, “How Spatial Autocorrelation (<span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Global Moran’s I</span>) works”, and “How Incremental Spatial Autocorrelation works”.</li>
+<li>“How <span class="glossary-term" aria-describedby="gloss-local-moran-s-i" data-term="Local Moran’s I">Cluster and Outlier Analysis</span> (Anselin Local Moran’s I) works”, “How <span class="glossary-term" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Hot Spot Analysis</span> (Getis-Ord Gi*) works”, “How Optimized Hot Spot Analysis works”, and “What is a <span class="glossary-term" aria-describedby="gloss-z-score" data-term="z-score">z-score</span>? What is a p-value?”.</li>
+<li>“How <span class="glossary-term" aria-describedby="gloss-generalization" data-term="generalization">Generalized</span> Linear Regression works”, “How Exploratory Regression works”, “How Geographically Weighted Regression (GWR) works”, and “How Multiscale Geographically Weighted Regression (MGWR) works”.</li>
+<li>In the ArcGIS Online help, “Find Hot Spots” and “Understand credits”, for the Map Viewer analysis tool and what it costs.</li>
+</ul>
+
+
+<div class="glossary-defs" hidden="">
+<span id="gloss-point-pattern">A set of locations where events happened, such as crashes or cases of a
+disease, analyzed for how the locations are arranged.</span>
+<span id="gloss-complete-spatial-randomness">The null hypothesis that values (or points) are arranged at random, so
+that location tells you nothing about them.</span>
+<span id="gloss-quadrat-analysis">A test of a point pattern that counts events in equal cells (quadrats)
+and compares the variance of the counts with their mean: a ratio near 1
+suggests a random pattern, above 1 clustered, and below 1 dispersed.</span>
+<span id="gloss-nearest-neighbor-ratio">The mean distance from each point to its nearest neighbor divided by the
+mean expected under complete spatial randomness; below 1 is clustered
+and above 1 is dispersed.</span>
+<span id="gloss-kernel-density-estimation">A method that turns points into a smooth surface of intensity by placing
+a kernel over each point and adding them up.</span>
+<span id="gloss-spatial-weights-matrix">A table that gives, for every pair of features, how much one counts as a
+neighbor of the other; zero means not a neighbor.</span>
+<span id="gloss-contiguity">Defining neighbors by shared boundaries: rook contiguity counts shared
+edges, and queen contiguity counts shared edges or corners.</span>
+<span id="gloss-moran-s-i">A global measure of spatial autocorrelation that correlates a variable
+with itself at neighboring places; its expected value with no pattern is
+−1/(n − 1).</span>
+<span id="gloss-geary-s-c">A global measure of spatial autocorrelation built on the squared
+differences between neighbors. Its expected value with no pattern is 1;
+values below 1 mean neighbors are alike, and values above 1 mean they
+are unlike.</span>
+<span id="gloss-local-moran-s-i">A local statistic that classifies features as High-High or Low-Low
+clusters, or High-Low or Low-High spatial outliers.</span>
+<span id="gloss-getis-ord-gi">A local statistic that gives a z-score for the sum of values around a
+feature, including itself; large positive values are hot spots and large
+negative values are cold spots.</span>
+<span id="gloss-multiple-testing">Running many significance tests at once, so that some will be
+significant by chance alone; in local statistics, one test per feature.</span>
+<span id="gloss-false-discovery-rate">A correction for multiple testing that controls the share of significant
+results expected to be false.</span>
+<span id="gloss-ecological-fallacy">The mistake of concluding something about individuals from a
+relationship observed among areas or groups.</span>
+<span id="gloss-spatial-lag">The weighted average of a feature’s neighbors’ values, using
+row-standardized weights.</span>
+<span id="gloss-spatial-error-model">A regression whose errors are autocorrelated among neighbors, for
+unmeasured influences shared by nearby places.</span>
+<span id="gloss-geographically-weighted-regression">A method that fits a separate regression at each feature using its
+distance-weighted neighbors, giving local coefficients that can be
+mapped.</span>
+<span id="gloss-multiscale-geographically-weighted-regression">A form of GWR that finds a separate bandwidth for each explanatory
+variable, so each relationship can vary at its own scale.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
+<span id="gloss-spatial-dependence">The tendency for values at nearby locations to be similar; the property
+that Tobler’s First Law describes.</span>
+<span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
+related than distant things” (Tobler, 1970).</span>
+<span id="gloss-spatial-autocorrelation">The correlation of a variable with itself across space. Positive when
+similar values cluster, negative when unlike values sit side by side,
+and zero when values are arranged at random.</span>
+<span id="gloss-intensity">The expected number of events per unit area in a point pattern; it may
+be the same everywhere or vary from place to place.</span>
+<span id="gloss-variance-to-mean-ratio">The variance of quadrat counts divided by their mean; about 1 under
+complete spatial randomness.</span>
+<span id="gloss-z-score">The number of standard deviations an observed statistic lies from its
+expected value under the null hypothesis; from it comes a p-value.</span>
+<span id="gloss-ripley-s-k-function">A measure of how many neighbors points have within each of a range of
+distances, compared with complete spatial randomness to find the scales
+at which points cluster or disperse.</span>
+<span id="gloss-confidence-envelope">The band between the highest and lowest values of a statistic from many
+simulated random patterns; an observed value outside it differs
+significantly from randomness.</span>
+<span id="gloss-bounding-box">The smallest rectangle, aligned with the axes, that contains a feature.
+Spatial indexes use bounding boxes to find candidates quickly.</span>
+<span id="gloss-search-radius">The distance at which a kernel falls to zero; it controls how smooth a
+kernel density surface is.</span>
+<span id="gloss-hot-spot">A place where high values cluster more than chance would give (a cold
+spot: low values); not necessarily where the highest values are.</span>
+<span id="gloss-k-nearest-neighbors">Spatial weights that give every feature its k closest features as
+neighbors, however far away they are.</span>
+<span id="gloss-row-standardization">Dividing each feature’s spatial weights by their sum so that they add to
+1, making the weighted neighbors an average.</span>
+<span id="gloss-moran-scatterplot">A plot of each feature’s value against its spatial lag, both as
+z-scores; with row-standardized weights its slope is Moran’s I.</span>
+<span id="gloss-getis-ord-general-g">A global statistic that tests whether high values or low values are
+clustered.</span>
+<span id="gloss-local-indicators-of-spatial-association">Statistics that give each feature its own measure and test of spatial
+association, so that clusters and outliers can be mapped.</span>
+<span id="gloss-space-time-cube">A structure that bins data by location and time step, used for analyses
+such as Emerging Hot Spot Analysis.</span>
+<span id="gloss-bonferroni-correction">A strict correction for multiple testing that divides the significance
+level by the number of tests.</span>
+<span id="gloss-empirical-bayes-smoothing">Adjusting rates from small populations toward a local or overall
+average, so that chance extremes don’t create false patterns.</span>
+<span id="gloss-exposure">The amount of the activity that puts people at risk of an event, such as
+walking or traffic volume for pedestrian crashes; dividing counts by
+exposure gives a rate.</span>
+<span id="gloss-modifiable-areal-unit-problem-maup">The finding that results can change when the same data are grouped into
+different zones, such as tracts instead of counties (Openshaw, 1984).</span>
+<span id="gloss-scale-effect">The part of the modifiable areal unit problem in which results change as
+the same data are grouped into larger or smaller zones.</span>
+<span id="gloss-zoning-effect">The part of the modifiable areal unit problem in which results change
+when zones of about the same size are drawn with different boundaries.</span>
+<span id="gloss-ordinary-least-squares">A regression method that estimates coefficients by making the sum of
+squared residuals as small as possible.</span>
+<span id="gloss-residual">The difference between a feature’s observed value and the value a model
+predicts for it.</span>
+<span id="gloss-generalization">Reducing the detail of geographic data for a smaller map scale: dropping
+small features, smoothing and simplifying lines, and merging nearby
+features.</span>
+<span id="gloss-variance-inflation-factor">A measure of how much an explanatory variable overlaps with the others
+in a regression; large values signal multicollinearity.</span>
+<span id="gloss-multicollinearity">Explanatory variables in a regression that measure nearly the same
+thing, which makes their coefficients unstable.</span>
+<span id="gloss-nonstationarity">A relationship between variables that changes from place to place.</span>
+<span id="gloss-spatial-lag-model">A regression that includes the neighbors’ values of the dependent
+variable, for outcomes that spill over to nearby places.</span>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script>
+
+/* update total correct if #webex-total_correct exists */
+update_total_correct = function() {
+  console.log("webex: update total_correct");
+
+  var t = document.getElementsByClassName("webex-total_correct");
+  for (var i = 0; i < t.length; i++) {
+    p = t[i].parentElement;
+    var correct = p.getElementsByClassName("webex-correct").length;
+    var solvemes = p.getElementsByClassName("webex-solveme").length;
+    var radiogroups = p.getElementsByClassName("webex-radiogroup").length;
+    var selects = p.getElementsByClassName("webex-select").length;
+
+    t[i].innerHTML = correct + " of " + (solvemes + radiogroups + selects) + " correct";
+  }
+}
+
+/* webex-solution button toggling function */
+b_func = function() {
+  console.log("webex: toggle hide");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('open')) {
+    cl.remove("open");
+  } else {
+    cl.add("open");
+  }
+}
+
+/* check answers */
+check_func = function() {
+  console.log("webex: check answers");
+
+  var cl = this.parentElement.classList;
+  if (cl.contains('unchecked')) {
+    cl.remove("unchecked");
+    this.innerHTML = "Hide Answers";
+  } else {
+    cl.add("unchecked");
+    this.innerHTML = "Show Answers";
+  }
+  this.parentElement.querySelectorAll(".webex-select, .webex-solveme").forEach(function(c) {
+    webex_feedback(c, false);
+  });
+}
+
+/* Accessibility additions for this book (not in upstream webexercises).
+   Dropdowns and text boxes get their question as an accessible name, and
+   right/wrong feedback is announced, not only shown by color and icon. */
+webex_label = function(ctrl) {
+  if (ctrl.getAttribute("aria-label") || ctrl.getAttribute("aria-labelledby") ||
+      (ctrl.id && document.querySelector('label[for="' + ctrl.id + '"]')) || ctrl.closest("label")) return;
+  var block = ctrl.closest("li, p, td, th, div") || ctrl.parentElement;
+  var copy;
+  // Other answer boxes in the same sentence read as "blank"; this one is
+  // left out (its question usually ends where it starts).
+  var mark = "webex-self-" + Math.random().toString(36).slice(2);
+  ctrl.setAttribute("data-webex-self", mark);
+  copy = block.cloneNode(true);
+  ctrl.removeAttribute("data-webex-self");
+  copy.querySelectorAll(".webex-icon, .glossary-defs").forEach(function(n) { n.remove(); });
+  copy.querySelectorAll("select, input, textarea").forEach(function(n) {
+    n.replaceWith(n.getAttribute("data-webex-self") === mark ? "" : " blank ");
+  });
+  var text = copy.textContent.replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+  var li = ctrl.closest("ol > li");
+  if (li) {
+    var n = Array.prototype.indexOf.call(li.parentElement.children, li) + 1;
+    text = "Question " + n + ": " + text;
+  }
+  if (text) ctrl.setAttribute("aria-label", text);
+}
+
+webex_feedback = function(ctrl, speak) {
+  var icon = ctrl.nextElementSibling;
+  var cl = ctrl.classList;
+  var hidden = ctrl.closest(".unchecked");
+  var text = hidden ? "" : cl.contains("webex-correct") ? "Correct" :
+             cl.contains("webex-incorrect") ? "Not correct" : "";
+  if (icon && icon.classList.contains("webex-icon")) {
+    var sr = icon.querySelector(".visually-hidden");
+    if (!sr) {
+      sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      icon.appendChild(sr);
+    }
+    sr.textContent = text;
+  }
+  var live = document.getElementById("webex-live");
+  if (speak && live && text) {
+    live.textContent = "";
+    setTimeout(function() { live.textContent = text; }, 50);
+  }
+}
+
+/* function for checking solveme answers */
+solveme_func = function(e) {
+  console.log("webex: check solveme");
+
+  var real_answers = JSON.parse(this.dataset.answer);
+  var my_answer = this.value;
+  var cl = this.classList;
+  if (cl.contains("ignorecase")) {
+    my_answer = my_answer.toLowerCase();
+  }
+  if (cl.contains("nospaces")) {
+    my_answer = my_answer.replace(/ /g, "")
+  }
+
+  if (my_answer == "") {
+    cl.remove("webex-correct");
+    cl.remove("webex-incorrect");
+  } else if (real_answers.includes(my_answer)) {
+    cl.add("webex-correct");
+    cl.remove("webex-incorrect");
+  } else {
+    cl.add("webex-incorrect");
+    cl.remove("webex-correct");
+  }
+
+  // match numeric answers within a specified tolerance
+  if(this.dataset.tol > 0){
+    var tol = JSON.parse(this.dataset.tol);
+    var matches = real_answers.map(x => Math.abs(x - my_answer) < tol)
+    if (matches.reduce((a, b) => a + b, 0) > 0) {
+      cl.add("webex-correct");
+    } else {
+      cl.remove("webex-correct");
+    }
+  }
+
+  // added regex bit
+  if (cl.contains("regex")){
+    answer_regex = RegExp(real_answers.join("|"))
+    if (answer_regex.test(my_answer)) {
+      cl.add("webex-correct");
+    }
+  }
+
+  webex_feedback(this, e && e.type === "change");
+  update_total_correct();
+}
+
+/* function for checking select answers */
+select_func = function(e) {
+  console.log("webex: check select");
+
+  var cl = this.classList
+
+  /* add style */
+  cl.remove("webex-incorrect");
+  cl.remove("webex-correct");
+  if (this.value == "answer") {
+    cl.add("webex-correct");
+  } else if (this.value != "blank") {
+    cl.add("webex-incorrect");
+  }
+
+  webex_feedback(this, true);
+  update_total_correct();
+}
+
+/* function for checking radiogroups answers */
+radiogroups_func = function(e) {
+  console.log("webex: check radiogroups");
+
+  var checked_button = document.querySelector('input[name=' + this.id + ']:checked');
+  var cl = checked_button.parentElement.classList;
+  var labels = checked_button.parentElement.parentElement.children;
+
+  /* get rid of styles */
+  for (i = 0; i < labels.length; i++) {
+    labels[i].classList.remove("webex-incorrect");
+    labels[i].classList.remove("webex-correct");
+  }
+
+  /* add style */
+  if (checked_button.value == "answer") {
+    cl.add("webex-correct");
+  } else {
+    cl.add("webex-incorrect");
+  }
+
+  update_total_correct();
+}
+
+window.onload = function() {
+  console.log("webex onload");
+  var live = document.createElement("div");
+  live.id = "webex-live";
+  live.className = "visually-hidden";
+  live.setAttribute("role", "status");
+  document.body.appendChild(live);
+  document.querySelectorAll(".webex-select, .webex-solveme").forEach(webex_label);
+  /* set up solution buttons */
+  var buttons = document.getElementsByTagName("button");
+
+  for (var i = 0; i < buttons.length; i++) {
+    if (buttons[i].parentElement.classList.contains('webex-solution')) {
+      buttons[i].onclick = b_func;
+    }
+  }
+
+  var check_sections = document.getElementsByClassName("webex-check");
+  console.log("check:", check_sections.length);
+  for (var i = 0; i < check_sections.length; i++) {
+    check_sections[i].classList.add("unchecked");
+
+    let btn = document.createElement("button");
+    btn.innerHTML = "Show Answers";
+    btn.classList.add("webex-check-button");
+    btn.onclick = check_func;
+    check_sections[i].appendChild(btn);
+
+    let spn = document.createElement("span");
+    spn.classList.add("webex-total_correct");
+    spn.setAttribute("role", "status");
+    check_sections[i].appendChild(spn);
+  }
+
+  /* set up webex-solveme inputs */
+  var solveme = document.getElementsByClassName("webex-solveme");
+
+  for (var i = 0; i < solveme.length; i++) {
+    /* make sure input boxes don't auto-anything */
+    solveme[i].setAttribute("autocomplete","off");
+    solveme[i].setAttribute("autocorrect", "off");
+    solveme[i].setAttribute("autocapitalize", "off");
+    solveme[i].setAttribute("spellcheck", "false");
+    solveme[i].value = "";
+
+    /* adjust answer for ignorecase or nospaces */
+    var cl = solveme[i].classList;
+    var real_answer = solveme[i].dataset.answer;
+    if (cl.contains("ignorecase")) {
+      real_answer = real_answer.toLowerCase();
+    }
+    if (cl.contains("nospaces")) {
+      real_answer = real_answer.replace(/ /g, "");
+    }
+    solveme[i].dataset.answer = real_answer;
+
+    /* attach checking function */
+    solveme[i].onkeyup = solveme_func;
+    solveme[i].onchange = solveme_func;
+
+    solveme[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  /* set up radiogroups */
+  var radiogroups = document.getElementsByClassName("webex-radiogroup");
+  for (var i = 0; i < radiogroups.length; i++) {
+    radiogroups[i].onchange = radiogroups_func;
+  }
+
+  /* set up selects */
+  var selects = document.getElementsByClassName("webex-select");
+  for (var i = 0; i < selects.length; i++) {
+    selects[i].onchange = select_func;
+    selects[i].insertAdjacentHTML("afterend", " <span class='webex-icon'></span>")
+  }
+
+  update_total_correct();
+}
+
+</script>
+<!--
+  Highlights the right item in the top menu (Welcome, Syllabus, Schedule, Checklist,
+  Textbook). Quarto's book layout marks "Welcome" as active on every page,
+  so this sets it from the page address: those course pages match their own
+  item; the textbook pages (Preface, units, chapters, quizzes, appendices)
+  highlight Textbook; and the other course pages, which are only in the
+  sidebar (Office Hours, Policies, AI policy, Student Services, Privacy
+  policy, About), highlight nothing.
+-->
+<script>
+(function () {
+  "use strict";
+  const COURSE_PAGES = ["index", "syllabus", "schedule", "checklist"];
+  const NO_ITEM_PAGES = ["office-hours", "policies", "ai-policy", "student-services", "privacy", "about"];
+  const file = (location.pathname.split("/").pop() || "index").replace(/\.html$/, "");
+  const inRoot = !/\/chapters\//.test(location.pathname);
+  const target = inRoot && NO_ITEM_PAGES.includes(file) ? null
+    : inRoot && COURSE_PAGES.includes(file) ? file : "preface";
+  document.querySelectorAll("#navbarCollapse a.nav-link").forEach((a) => {
+    const page = (a.getAttribute("href") || "").split("/").pop().replace(/\.html$/, "");
+    const on = page === target;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+})();
+</script>
+<!--
+  Reading settings, part 2 of 2: the "Aa" menu next to search, where readers
+  pick a font and text size. Choices are kept in this browser (localStorage)
+  and applied on every page by assets/reader-settings-head.html.
+-->
+<script>
+(function () {
+  var FONTS = [
+    { id: "", label: "Atkinson Hyperlegible (default)", css: '"Atkinson Hyperlegible Next", sans-serif' },
+    { id: "lexend", label: "Lexend", css: '"Lexend", sans-serif', href: "https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" },
+    { id: "cardo", label: "Cardo (serif)", css: '"Cardo", Georgia, serif', href: "https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&display=swap" },
+    { id: "sans", label: "Standard sans-serif", css: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif' },
+    { id: "serif", label: "Serif", css: 'Georgia, Cambria, "Times New Roman", serif' },
+    { id: "dyslexic", label: "OpenDyslexic", css: '"OpenDyslexic", sans-serif' }
+  ];
+  var SIZES = { "-1": "Small", "0": "Default", "1": "Large", "2": "Larger", "3": "Largest" };
+  var MIN = -1, MAX = 3;
+  var root = document.documentElement;
+
+  function save(key, value) {
+    try {
+      if (value === "" || value === "0") localStorage.removeItem(key);
+      else localStorage.setItem(key, value);
+    } catch (e) { /* storage blocked: setting lasts for this page only */ }
+  }
+  function currentFont() { return root.getAttribute("data-reader-font") || ""; }
+  function currentSize() { return parseInt(root.getAttribute("data-reader-size") || "0", 10) || 0; }
+
+  // Add a Google Fonts stylesheet once (Lexend, Cardo). Fonts download only
+  // when text actually uses them.
+  function loadWebFont(f) {
+    if (!f.href || document.getElementById("sds-reader-webfont-" + f.id)) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet"; link.href = f.href; link.id = "sds-reader-webfont-" + f.id;
+    document.head.appendChild(link);
+  }
+
+  function setFont(id) {
+    FONTS.forEach(function (f) { if (f.id === id) loadWebFont(f); });
+    if (id) root.setAttribute("data-reader-font", id); else root.removeAttribute("data-reader-font");
+    save("sds-reader-font", id);
+  }
+  function setSize(n) {
+    n = Math.max(MIN, Math.min(MAX, n));
+    if (n) root.setAttribute("data-reader-size", String(n)); else root.removeAttribute("data-reader-size");
+    save("sds-reader-size", String(n));
+    refreshSize();
+  }
+
+  var wrap = document.createElement("div");
+  wrap.className = "sds-reader";
+  var fontOptions = FONTS.map(function (f) {
+    return '<label style=\'font-family:' + f.css.replace(/'/g, "&#39;") + '\'>' +
+      '<input class="form-check-input" type="radio" name="sds-reader-font" value="' + f.id + '"> ' + f.label + '</label>';
+  }).join("");
+  wrap.innerHTML =
+    '<button type="button" class="sds-reader-toggle" aria-expanded="false" aria-controls="sds-reader-panel" ' +
+      'title="Reading settings: font and text size">' +
+      '<span aria-hidden="true">Aa</span><span class="visually-hidden">Reading settings</span></button>' +
+    '<div class="sds-reader-panel" id="sds-reader-panel" role="dialog" aria-label="Reading settings" hidden>' +
+      '<h2>Reading settings</h2>' +
+      '<fieldset class="sds-reader-font"><legend>Font</legend>' + fontOptions + '</fieldset>' +
+      '<fieldset><legend>Text size</legend><div class="sds-reader-size-row">' +
+        '<button type="button" data-step="-1" aria-label="Smaller text">A&minus;</button>' +
+        '<output aria-live="polite"></output>' +
+        '<button type="button" data-step="1" aria-label="Larger text">A+</button>' +
+      '</div></fieldset>' +
+      '<button type="button" class="sds-reader-reset">Reset to defaults</button>' +
+    '</div>';
+
+  var toggle = wrap.querySelector(".sds-reader-toggle");
+  var panel = wrap.querySelector(".sds-reader-panel");
+  var output = wrap.querySelector("output");
+  var minus = wrap.querySelector('[data-step="-1"]');
+  var plus = wrap.querySelector('[data-step="1"]');
+
+  function refreshFont() {
+    var id = currentFont();
+    wrap.querySelectorAll('input[name="sds-reader-font"]').forEach(function (r) { r.checked = r.value === id; });
+  }
+  function refreshSize() {
+    var n = currentSize();
+    output.textContent = SIZES[String(n)] || "Default";
+    minus.disabled = n <= MIN;
+    plus.disabled = n >= MAX;
+  }
+  function open(show) {
+    panel.hidden = !show;
+    toggle.setAttribute("aria-expanded", show ? "true" : "false");
+    if (show) { FONTS.forEach(loadWebFont); refreshFont(); refreshSize(); var c = panel.querySelector("input:checked"); if (c) c.focus(); }
+  }
+
+  toggle.addEventListener("click", function (e) { e.stopPropagation(); open(panel.hidden); });
+  panel.addEventListener("click", function (e) { e.stopPropagation(); });
+  panel.addEventListener("change", function (e) { if (e.target.name === "sds-reader-font") setFont(e.target.value); });
+  minus.addEventListener("click", function () { setSize(currentSize() - 1); });
+  plus.addEventListener("click", function () { setSize(currentSize() + 1); });
+  wrap.querySelector(".sds-reader-reset").addEventListener("click", function () { setFont(""); setSize(0); refreshFont(); });
+  document.addEventListener("click", function () { if (!panel.hidden) open(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { open(false); toggle.focus(); }
+  });
+
+  // Put the button by search: in the top menu on
+  // geog491.org, or by the sidebar search in the textbook-only build.
+  var navSearch = document.querySelector("#quarto-header #quarto-search");
+  if (navSearch) navSearch.parentNode.insertBefore(wrap, navSearch);
+  else {
+    var search = document.querySelector("#quarto-sidebar .sidebar-search, #quarto-sidebar #quarto-search, .sidebar-tools-main");
+    if (search && search.parentNode) search.parentNode.insertBefore(wrap, search.nextSibling);
+    else return;
+  }
+  refreshFont();
+  refreshSize();
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../units/unit-5.html" class="pagination-link" aria-label="Unit 5: Spatial statistics and networks">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Unit 5: Spatial statistics and networks</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/network-analysis.html" class="pagination-link" aria-label="Network Analysis and Accessibility">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Network Analysis and Accessibility</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
