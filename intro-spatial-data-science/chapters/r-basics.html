@@ -83,9 +83,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c0f8fdcabbb5dbef018c81b5181a8397.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-80e6f72428eb43e2d2e30456d5399034.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2694,6 +2696,32 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>The last chapter introduced R, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rstudio" data-term="RStudio">RStudio</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-r-markdown" data-term="R Markdown">R Markdown</span>, and the building blocks of a line of code. This chapter moves from reading code to writing it. It covers four things you will rely on in every assignment: how R actually runs your code, how to add new abilities to R with packages, how R stores different kinds of values, and what to do when something goes wrong.</p>
 <p>None of it is spatial yet. But every map and every analysis later in the book is built from these pieces, and most of the problems students hit in the first weeks of the course come from one of them: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-code-chunk" data-term="code chunk">chunks</span> run out of order, a package that was never loaded, a number stored as text, or an error message nobody read.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 3, R Basics"><source src="https://geog215.org/videos/V215-005.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 3, R Basics. In this chapter, here are some key things to look for. Before we can do <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data-science" data-term="spatial data science">spatial data science</span>, we need to speak a little R. This chapter covers the basics you will use in every lab.</p>
+<p>First, how R runs your code. R reads one line at a time, in the order you run it. That means order matters, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-knit" data-term="knit">knitting</span> runs everything again from the top. We will see why that trips people up.</p>
+<p>Second, packages. A package is a bundle of extra <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-function" data-term="function">functions</span> someone else wrote, like the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidyverse" data-term="tidyverse">tidyverse</span>. You install a package once on your computer, and load it every time you start R.</p>
+<p>Third, data types. R has four basic kinds of values: logical, integer, numeric and character. Mixing them can quietly change your data, and you will learn how to spot it.</p>
+<p>Fourth, naming things clearly, in a style like snake case or camel case.</p>
+<p>And last, what to do when your code breaks, which it will. Read the error, find the line, change one thing and try again.</p>
+<p>By the end, R will feel less like a foreign language. Let’s go.</p>
+</details>
+</div>
+</div>
 <section id="sec-how-r-runs" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-how-r-runs"><span class="header-section-number">3.1</span> How R runs your code</h2>
 <section id="r-is-an-interpreted-language" class="level3" data-number="3.1.1">
@@ -2842,19 +2870,45 @@ Figure&nbsp;3.2: The Packages tab in RStudio’s bottom-right pane. Click Instal
 <section id="sec-data-types" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-data-types"><span class="header-section-number">3.3</span> Data types</h2>
 <p>Before you can analyze data, you need to know how R stores it. This section covers <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variable" data-term="variable">variables</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vectors</span>, and the four basic kinds of values R works with.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Objects, assignment and data types
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute walk through the ideas in this section: objects as labeled boxes, the assignment arrow, vectors, the four <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-type" data-term="data type">data types</span>, and what happens when you mix them. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Objects, assignment and data types"><source src="https://geog215.org/videos/V215-006.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Everything you work with in R is an object. The easiest way to picture an object is as a box with a label on it.</p>
+<p>When you write temps, arrow, c of 71, 75, 68, 80 and 77, you are telling R: make a box, label it temps, and put these five numbers inside. That arrow, a less-than sign and a dash, is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-assignment-operator" data-term="assignment operator">assignment operator</span>. Read it as gets: temps gets these numbers.</p>
+<p>Look in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rstudio" data-term="RStudio">RStudio</span>’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-environment" data-term="Environment">Environment</span> pane and you will see the box listed, with what it holds. Change what you assign, and the box’s contents are replaced.</p>
+<p>The box holds a vector: a sequence of values that are all the same type. Even a single number is a vector of length one, which is why R prints a 1 in square brackets in front of answers.</p>
+<p>R has four basic types. Logical: TRUE or FALSE. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-integer" data-term="integer">Integer</span>: whole numbers, written with an L, like 21L. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-numeric" data-term="numeric">Numeric</span>: numbers with decimals, like 103.21. And <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-character" data-term="character">character</span>: text, always in quotation marks, like “Durham”. The class <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-function" data-term="function">function</span> tells you which type you have.</p>
+<p>Because a vector holds only one type, mixing types forces R to convert. Put one piece of text in a box of numbers, and R turns every number into text. Now the mean function cannot average them, and you get <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-missing-value" data-term="missing value">NA</span> with a warning.</p>
+<p>This happens with real data all the time. One N slash A or one number with a comma in a column, and the whole column becomes text. When a calculation gives an odd result, check the class first.</p>
+</details>
+</div>
+</div>
 <section id="variables-again" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="variables-again"><span class="header-section-number">3.3.1</span> Variables, again</h3>
-<p>Recall from the last chapter that a <strong>variable</strong> is a named piece of data in memory, and that the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-assignment-operator" data-term="assignment operator">assignment operator</span></strong> <code>&lt;-</code> puts the value on its right into the name on its left:</p>
+<p>Recall from the last chapter that a <strong>variable</strong> is a named piece of data in memory, and that the <strong>assignment operator</strong> <code>&lt;-</code> puts the value on its right into the name on its left:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a character (text) variable</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>myName <span class="ot">&lt;-</span> <span class="st">"Harry Potter"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read it out loud as “<code>myName</code> gets <code>"Harry Potter"</code>.” In R we (usually) assign from right to left. The name always goes on the left of the arrow and the value on the right. <code>"Harry Potter" -&gt; myName</code> also works, but it is easy to misread, so don’t use it.</p>
 </section>
 <section id="vectors" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="vectors"><span class="header-section-number">3.3.2</span> Vectors</h3>
-<p>The most basic data structure in R is the <strong>vector</strong>: a sequence of values that all have the <strong>same <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-type" data-term="data type">data type</span></strong>. You make one with <code>c()</code>, short for <em>combine</em>:</p>
+<p>The most basic data structure in R is the <strong>vector</strong>: a sequence of values that all have the <strong>same data type</strong>. You make one with <code>c()</code>, short for <em>combine</em>:</p>
 <div id="qwebr-insertion-location-5"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
-<p>Even a single value is a vector, with a length of one. That is why R prints <code>[1]</code> in front of <code>5 + 6</code>: the answer is the first (and only) element of a vector. It is also why so many R <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-function" data-term="function">functions</span> work on whole vectors at once. <code>temps * 2</code> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-numeric" data-term="numeric">doubles</span> every temperature, with no loop required.</p>
+<p>Even a single value is a vector, with a length of one. That is why R prints <code>[1]</code> in front of <code>5 + 6</code>: the answer is the first (and only) element of a vector. It is also why so many R functions work on whole vectors at once. <code>temps * 2</code> doubles every temperature, with no loop required.</p>
 </section>
 <section id="the-four-atomic-data-types" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="the-four-atomic-data-types"><span class="header-section-number">3.3.3</span> The four atomic data types</h3>
@@ -2885,7 +2939,7 @@ Table&nbsp;3.2: R’s four main atomic data types.
 <td style="text-align: left;"><code>isHot &lt;- TRUE</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-integer" data-term="integer">integer</span></strong></td>
+<td style="text-align: left;"><strong>integer</strong></td>
 <td style="text-align: left;">Whole numbers</td>
 <td style="text-align: left;"><code>myAge &lt;- 21L</code></td>
 </tr>
@@ -2895,7 +2949,7 @@ Table&nbsp;3.2: R’s four main atomic data types.
 <td style="text-align: left;"><code>myAccount &lt;- 103.21</code></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-character" data-term="character">character</span></strong></td>
+<td style="text-align: left;"><strong>character</strong></td>
 <td style="text-align: left;">Text, always in quotation marks</td>
 <td style="text-align: left;"><code>myName &lt;- "Harry Potter"</code></td>
 </tr>
@@ -3046,6 +3100,32 @@ Show hint for question 6
 </button>
 <p>A vector holds one type. Text can hold anything, so one character value turns the whole vector into character.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 3 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over five small mix-ups that cause big headaches in R. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 3 muddiest points"><source src="https://geog215.org/videos/V215-007.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Small symbols cause big headaches in R. These are the five mix-ups I see most in Chapter 3.</p>
+<p>One: the arrow, one equals sign and two equals signs. The arrow assigns: x gets 5. Two equals signs ask a question: is x equal to 5? The answer is TRUE or FALSE. One equals sign is used inside functions to name an argument. In this course, use the arrow for assignment.</p>
+<p>Two: quotation marks. Text goes in quotes, so R can tell the text “Durham” from a variable named Durham. And notice this pair: install.packages needs quotes around the package name, but library does not.</p>
+<p>Three: install once, load every session. Installing downloads the package to your computer, once. Loading makes it available right now, every time. Never leave install.packages in your R Markdown file, or it reinstalls every time you knit. Put library at the top instead.</p>
+<p>Four: order matters. Say three chunks set day to 1, 2 and 3. Run the third chunk, then the first, and day is 1, not 3. R keeps whatever it was told most recently. The Environment pane always shows the current value.</p>
+<p>Five: capital letters count. popChapelHill and popchapelhill are two different variables to R. Pick one naming style and stick to it, so typos have nowhere to hide.</p>
+<p>When you are stuck, read the error message word by word. It usually tells you exactly what went wrong.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="3.6">
 <h2 data-number="3.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.6</span> Summary</h2>
@@ -3115,6 +3195,19 @@ chunks of R code. Knitting it runs the code and builds a finished
 report.</span>
 <span id="gloss-code-chunk">A block of R code inside an R Markdown file, starting with
 <code>```{r}</code> and ending with three backticks.</span>
+<span id="gloss-spatial-data-science">The use of data that have a location attached to answer questions about
+the world. It combines what we study (the <em>spatial</em>), how we
+handle it (<em>data</em> skills), and how we ask and answer questions
+(<em>science</em>).</span>
+<span id="gloss-knit">To build an R Markdown file into a finished document (HTML, PDF, or
+Word). Knitting reruns every code chunk from the top in a fresh R
+session.</span>
+<span id="gloss-function">Code that takes inputs (arguments), does a job, and returns an output,
+such as <code>mean(temps)</code>.</span>
+<span id="gloss-tidyverse">A family of R packages (including <strong>dplyr</strong>,
+<strong>ggplot2</strong>, and <strong>readr</strong>) for reading,
+cleaning, reshaping, summarizing, and plotting data, all designed to
+work together.</span>
 <span id="gloss-interpreted-language">A language, like R, that runs code one line at a time: an interpreter
 reads each line, translates it, and runs it before moving on.</span>
 <span id="gloss-program">A set of lines and blocks of code that work together to do a whole job.
@@ -3123,21 +3216,12 @@ R runs a program from top to bottom, so order matters.</span>
 of it runs. C and Java are compiled; R is interpreted.</span>
 <span id="gloss-environment">The RStudio pane (top right) that lists the variables and data currently
 in memory.</span>
-<span id="gloss-knit">To build an R Markdown file into a finished document (HTML, PDF, or
-Word). Knitting reruns every code chunk from the top in a fresh R
-session.</span>
 <span id="gloss-r-session">One run of R, from start to finish. A new session starts with an empty
 Environment and no packages loaded; knitting always starts a fresh one.</span>
 <span id="gloss-console">The RStudio pane (bottom left) where R runs commands and prints results,
 warnings, and errors. Nothing typed here is saved.</span>
 <span id="gloss-editor">The RStudio pane (top left) where you write and save scripts and R
 Markdown files. Code here can be kept and run again.</span>
-<span id="gloss-function">Code that takes inputs (arguments), does a job, and returns an output,
-such as <code>mean(temps)</code>.</span>
-<span id="gloss-tidyverse">A family of R packages (including <strong>dplyr</strong>,
-<strong>ggplot2</strong>, and <strong>readr</strong>) for reading,
-cleaning, reshaping, summarizing, and plotting data, all designed to
-work together.</span>
 <span id="gloss-sf">“Simple features”: the R package for spatial vector data. An sf object
 is a data frame with a geometry column holding each row’s point, line,
 or polygon.</span>
@@ -3153,6 +3237,9 @@ downloading R and most R packages.</span>
 such as <code>c(71, 75, 68)</code>.</span>
 <span id="gloss-assignment-operator"><code>&lt;-</code>, the arrow that stores the value on its right in the
 name on its left. Read <code>x &lt;- 5</code> as “x gets 5.”</span>
+<span id="gloss-missing-value">A value that is unknown, written <code>NA</code> (“not available”) in R.
+Most calculations with <code>NA</code> give <code>NA</code>; test for it
+with <code>is.na()</code>.</span>
 <span id="gloss-median">The middle value when values are sorted, so half are above and half
 below. Unlike counts, medians can’t be added across areas.</span>
 <span id="gloss-coercion">R converting values from one data type to another. Mixing types in one
@@ -4231,6 +4318,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

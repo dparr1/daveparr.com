@@ -83,9 +83,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-c0f8fdcabbb5dbef018c81b5181a8397.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-80e6f72428eb43e2d2e30456d5399034.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2684,6 +2686,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>What is the first virtue of a programmer? Ingenuity? Grit? Devotion to R? Larry Wall, who created the Perl programming language, gave a surprising answer: <strong>laziness</strong>. He meant a particular kind of laziness: refusing to do the same work twice. A lazy programmer writes a piece of code once and reuses it, instead of typing (or copying and pasting) the same steps again and again.</p>
 <p>This chapter covers the R tools that let you be productively lazy. <strong>Blocks</strong> group lines of code together. <code>if</code> statements decide <em>whether</em> a block runs, and loops decide <em>how many times</em> it runs. <strong>Functions</strong>, which you have been calling since Chapter 2, give a block a name so you can run it again with new inputs.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 5
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 5, Blocks, Loops, and Functions"><source src="https://geog215.org/videos/V215-011.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 5, Blocks, Loops, and Functions. In this chapter, here are some key things to look for. So far you have run code one line at a time. You will learn to group lines into blocks, repeat them, and save them as your own functions, so you write code once and use it again and again.</p>
+<p>A block is a group of lines inside curly braces. An <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-if-statement" data-term="if statement">if statement</span> runs a block only when a test is TRUE, and else gives it something to do when the test is FALSE.</p>
+<p>Loops repeat a block. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-while-loop" data-term="while loop">while loop</span> repeats while a test is TRUE. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-for-loop" data-term="for loop">for loop</span> runs once for each item in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span>. You will also learn when you don’t need a loop at all, because many R functions already work on a whole vector at once.</p>
+<p>Then functions. A function is a block with a name, inputs and an output. You will write your own, with arguments and defaults, and see why a function’s inputs don’t change the variables outside it.</p>
+<p>Later in the course you will use these tools to write functions for spatial statistics, like the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mean-center" data-term="mean center">mean center</span> of a set of points. Let’s build some blocks.</p>
+</details>
+</div>
+</div>
 <section id="sec-blocks" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="sec-blocks"><span class="header-section-number">5.1</span> Blocks group lines of code</h2>
 <p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-block-of-code" data-term="block (of code)">block</span></strong> is the code between a pair of curly braces, <code>{ }</code>. R reads everything from the opening brace to the matching closing brace and treats it as one unit:</p>
@@ -2773,6 +2799,33 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <div id="qwebr-insertion-location-9"></div>
 <noscript>Please enable JavaScript to experience the dynamic code cell content on this page.</noscript>
 <p>Before you write a loop, check for a vectorized way to do the job. <code>x + 1</code>, <code>sqrt(x)</code>, <code>round(x)</code>, <code>ifelse()</code>, and the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-dplyr" data-term="dplyr">dplyr</span> verbs you’ll meet in Unit 2 all work on whole vectors or columns. Reach for a loop when there isn’t one, such as reading many files or downloading data for many years.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: How a for loop runs, step by step
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute, pass-by-pass look at the miles-to-kilometers loop above, and why the vectorized version needs no loop at all. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="How a for loop runs, step by step"><source src="https://geog215.org/videos/V215-012.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>A for loop runs a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-block-of-code" data-term="block (of code)">block</span> of code once for each item in a vector. Let’s slow one down and watch every pass.</p>
+<p>Say we have three race distances in miles: 5, 12 and 26.2, and we want them in kilometers. We make an empty vector, km, to hold the answers. Then we write: for i in 1 to the length of miles, set km bracket i to miles bracket i times 1.609.</p>
+<p>Pass one. i is 1. R takes miles bracket 1, which is 5, multiplies by 1.609, and stores 8.045 in km bracket 1.</p>
+<p>Pass two. i is 2. Miles bracket 2 is 12. Times 1.609 is 19.308, stored in km bracket 2.</p>
+<p>Pass three. i is 3. 26.2 times 1.609 is about 42.16, stored in km bracket 3.</p>
+<p>There are no more items, so the loop stops on its own. km now holds all three answers. Notice we made km before the loop. If we did not, there would be nowhere to save the results.</p>
+<p>Here is the twist. Multiplication in R already works on a whole vector. So miles times 1.609, in one line, gives the same three answers with no loop at all.</p>
+<p>So before you write a loop, check whether a vectorized function already does the job. Use a loop when there isn’t one, such as reading many files or downloading data for many years.</p>
+</details>
+</div>
+</div>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2884,6 +2937,32 @@ Show answers
 <li><p>A function returns the value of the last line in its body, unless you use <code>return()</code> earlier. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="NA">FALSE</option></select></p></li>
 <li><p>After <code>numbers &lt;- 10</code>, <code>addSeven &lt;- function(numbers) { numbers + 7 }</code>, and <code>addSeven(1)</code>, what is <code>numbers</code>? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;10&quot;]"></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 5 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over five questions about functions and loops that come up every semester. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 5 muddiest points"><source src="https://geog215.org/videos/V215-013.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Functions and loops raise the same few questions every semester. These are the five that come up most.</p>
+<p>One: writing a function does not run it. When you run the lines that define addSeven, nothing prints. You have only created the function. It runs when you call it: addSeven of 1 returns 8.</p>
+<p>Two: what a function returns. A function returns the value of its last line, unless you use return earlier. If the last line is an assignment, the value comes back silently, so nothing prints and it is easy to think it failed. End the body with the value you want out.</p>
+<p>Three: a function’s inputs are private. Set numbers to 10, then call addSeven of 1. Inside the function, numbers means 1. Outside, numbers is still 10. R gives every function call its own workspace and throws it away when it is done. To keep the result, assign it: numbers gets addSeven of numbers.</p>
+<p>Four: infinite loops. A while loop repeats as long as its test is TRUE. If nothing inside the loop ever changes the test, it runs forever. Make sure every while loop moves toward its stopping point. If one runs away, press the stop sign in the Console.</p>
+<p>Five: if works on one value, not a vector. if score greater than 90 is fine for one score. Give it two scores and R stops with an error, because if needs a single TRUE or FALSE. For a whole vector, use ifelse instead.</p>
+<p>Get these five down and you can write functions you will reuse all semester.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="5.9">
 <h2 data-number="5.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.9</span> Summary</h2>
@@ -2936,23 +3015,25 @@ the function’s body.</span>
 <span id="gloss-variable">In R, a named piece of memory that holds data, such as
 <code>months &lt;- 12</code>. In a dataset, a measured characteristic,
 such as median income; each Census variable has a code.</span>
-<span id="gloss-rstudio">The integrated development environment (IDE) where you write and run R.
-R does the computing; RStudio is the workspace around it.</span>
-<span id="gloss-console">The RStudio pane (bottom left) where R runs commands and prints results,
-warnings, and errors. Nothing typed here is saved.</span>
 <span id="gloss-if-statement">Code that runs a block only when a test is <code>TRUE</code>:
 <code>if (x &lt; 5) { ... }</code>. Add <code>else { ... }</code> for
 when it is <code>FALSE</code>.</span>
-<span id="gloss-logical-operator">An operator that combines <code>TRUE</code> and <code>FALSE</code>
-values: <code>&amp;</code> (AND, both must be true), <code>|</code> (OR,
-either can be true), and <code>!</code> (NOT).</span>
-<span id="gloss-vector">A sequence of values that R stores together, made with <code>c()</code>,
-such as <code>c(71, 75, 68)</code>.</span>
 <span id="gloss-while-loop">A loop that repeats its block for as long as a test stays
 <code>TRUE</code>. Something in the block must change the test, or it
 never stops.</span>
 <span id="gloss-for-loop">A loop that runs its block once for each item in a vector, such as
 <code>for (f in files) { ... }</code>, then stops.</span>
+<span id="gloss-vector">A sequence of values that R stores together, made with <code>c()</code>,
+such as <code>c(71, 75, 68)</code>.</span>
+<span id="gloss-mean-center">The average x coordinate and average y coordinate of a set of features.
+Like the mean, outliers pull it.</span>
+<span id="gloss-rstudio">The integrated development environment (IDE) where you write and run R.
+R does the computing; RStudio is the workspace around it.</span>
+<span id="gloss-console">The RStudio pane (bottom left) where R runs commands and prints results,
+warnings, and errors. Nothing typed here is saved.</span>
+<span id="gloss-logical-operator">An operator that combines <code>TRUE</code> and <code>FALSE</code>
+values: <code>&amp;</code> (AND, both must be true), <code>|</code> (OR,
+either can be true), and <code>!</code> (NOT).</span>
 <span id="gloss-loop-variable">The variable in a <code>for</code> loop that takes the next item of the
 vector on each pass, such as <code>f</code> in
 <code>for (f in files)</code>.</span>
@@ -4037,6 +4118,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 
