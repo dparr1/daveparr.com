@@ -621,13 +621,14 @@ window.Quarto = {
   <li><a href="#sec-regression-care" id="toc-sec-regression-care" class="nav-link" data-scroll-target="#sec-regression-care"><span class="header-section-number">12.7.4</span> What regression on area data can show</a></li>
   </ul></li>
   <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">12.8</span> Check your understanding</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.9</span> Summary</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">12.10</span> Exercises</a></li>
-  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">12.11</span> Further reading and online resources</a>
+  <li><a href="#muddiest-points" id="toc-muddiest-points" class="nav-link" data-scroll-target="#muddiest-points"><span class="header-section-number">12.9</span> Muddiest points</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">12.10</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">12.11</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">12.12</span> Further reading and online resources</a>
   <ul class="collapse">
-  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">12.11.1</span> Books and papers</a></li>
-  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">12.11.2</span> Online resources</a></li>
-  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">12.11.3</span> ArcGIS Pro help</a></li>
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">12.12.1</span> Books and papers</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">12.12.2</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-help" id="toc-arcgis-pro-help" class="nav-link" data-scroll-target="#arcgis-pro-help"><span class="header-section-number">12.12.3</span> ArcGIS Pro help</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -676,11 +677,38 @@ window.Quarto = {
 </ol>
 </div>
 </div>
+<figure class="chapter-video figure">
+<video controls="" preload="none" playsinline="" poster="../videos/V491-030.png" aria-label="Chapter 12 intro video" style="width: 100%; height: auto; aspect-ratio: 16 / 9;">
+<source src="../videos/V491-030.mp4" type="video/mp4">
+Your browser can't play this video. <a href="../videos/V491-030.mp4">Download the video</a> instead.
+</video>
+<figcaption>Chapter intro video (1:12). The transcript is below the video.</figcaption>
+</figure>
+<div class="video-transcript callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Transcript: chapter intro video
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Chapter 12, Spatial Statistics and Pattern Analysis. In this chapter, here are some key things to look for. Our eyes see clusters everywhere. Spatial statistics tell you whether a pattern is real, how strong it is, and where it is.</p>
+<p>You’ll describe point patterns against complete spatial randomness, with quadrat counts, the nearest neighbor ratio, Ripley’s K and kernel density.</p>
+<p>You’ll build a spatial weights matrix, deciding who counts as a neighbor. Then you’ll measure global <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">autocorrelation</span> with Moran’s I and Geary’s C, and map local clusters, outliers and hot spots.</p>
+<p>Look for the modifiable areal unit problem and the ecological fallacy, which both come from counting data into zones.</p>
+<p>Finally, you’ll fit a regression on spatial data, check its residuals for clustering, and read the local coefficients of geographically weighted regression.</p>
+</div>
+</div>
+</div>
 <p>Suppose you are the one <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> analyst shared by Durham’s health department and its transportation department. On Monday the transportation staff send you ten years of pedestrian crashes, a few thousand dots that seem to bunch along certain roads. On Tuesday the health staff send you diabetes estimates for every census tract in the Triangle and ask where two new prevention programs should go. On Wednesday a nonprofit asks whether tracts with more tree canopy really have less asthma. Each request comes with a map that already seems to show the answer.</p>
 <p>Maps are good at showing patterns that aren’t there, and at hiding the choices behind the ones that are. This chapter gives you the tools to test what a map seems to say: whether points or values are clustered more than chance would give, where the clusters are, how much the answer depends on what you called “nearby” and on the zones you counted into, and how to model a relationship when neighbors are not independent. It is the longest chapter in the book because these methods belong together. They share one idea, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-dependence" data-term="spatial dependence">spatial dependence</span>, and one habit: report the choices along with the result.</p>
 <section id="sec-what" class="level2" data-number="12.1">
 <h2 data-number="12.1" class="anchored" data-anchor-id="sec-what"><span class="header-section-number">12.1</span> Patterns and spatial dependence</h2>
-<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law</span> (Chapter 1) says that near things are more related than distant things. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> measures how true that is for one variable in one place. It takes three broad forms:</p>
+<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s First Law of Geography">Tobler’s First Law</span> (Chapter 1) says that near things are more related than distant things. <strong><span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> measures how true that is for one variable in one place. It takes three broad forms:</p>
 <ul>
 <li><strong>Positive spatial autocorrelation</strong>, or <strong>clustering</strong>: neighbors have similar values, or events bunch together. This is by far the most common pattern in geographic data.</li>
 <li><strong>No spatial autocorrelation</strong>: values or events are arranged as if at random.</li>
@@ -1265,8 +1293,41 @@ Show hint for question 3
 <p>The expected value of Moran’s I is −1/(<em>n</em> − 1).</p>
 </div>
 </section>
-<section id="summary" class="level2" data-number="12.9">
-<h2 data-number="12.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.9</span> Summary</h2>
+<section id="muddiest-points" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="muddiest-points"><span class="header-section-number">12.9</span> Muddiest points</h2>
+<p>Now that you’ve worked through the chapter, this short video goes over the ideas from it that students most often find confusing.</p>
+<figure class="chapter-video figure">
+<video controls="" preload="none" playsinline="" poster="../videos/V491-031.png" aria-label="Chapter 12 muddiest points video" style="width: 100%; height: auto; aspect-ratio: 16 / 9;">
+<source src="../videos/V491-031.mp4" type="video/mp4">
+Your browser can't play this video. <a href="../videos/V491-031.mp4">Download the video</a> instead.
+</video>
+<figcaption>Muddiest points video (2:10). The transcript is below the video.</figcaption>
+</figure>
+<div class="video-transcript callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Transcript: muddiest points video
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Spatial statistics come with many settings and many p-values. These are the five that trip students up most.</p>
+<p>One. The study area changes <span class="glossary-term" aria-describedby="gloss-point-pattern" data-term="point pattern">point pattern</span> results. The same points in a larger study area look more clustered, because the expected distance between them grows. <span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density</span> depends on its <span class="glossary-term" aria-describedby="gloss-search-radius" data-term="search radius">search radius</span> in the same way. Report the area and the radius.</p>
+<p>Two. The weights are part of the answer. <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">Contiguity</span>, distance and <span class="glossary-term" aria-describedby="gloss-k-nearest-neighbors" data-term="k nearest neighbors">k nearest neighbors</span> can give different results for the same data. Try more than one, and say which you used.</p>
+<p>Three. Read <span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> against its expected value, not zero. With no pattern, its expected value is minus one over n minus one, slightly below zero. And <span class="glossary-term" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span> runs the other way: its expected value is 1, and values below 1 mean clustering.</p>
+<p>Four. Hot spots and outliers come from different tools, and they need a correction. Getis-Ord <span class="glossary-term" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Gi star</span> finds hot and cold spots. <span class="glossary-term" aria-describedby="gloss-local-moran-s-i" data-term="Local Moran’s I">Local Moran’s I</span> also finds outliers, like a high value among low ones. Testing every feature makes false positives likely, so use the <span class="glossary-term" aria-describedby="gloss-false-discovery-rate" data-term="false discovery rate">false discovery rate</span> correction.</p>
+<p>Five. Patterns among areas aren’t patterns among people. The modifiable areal unit problem means results change with the size and boundaries of zones. The <span class="glossary-term" aria-describedby="gloss-ecological-fallacy" data-term="ecological fallacy">ecological fallacy</span> reads a relationship among tracts as one among the people in them.</p>
+<p>So report your study area and radius, try more than one set of weights, compare to the expected value, correct for multiple tests, and remember what level your data describe.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">12.10</span> Summary</h2>
 <ul>
 <li><strong><span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">Spatial autocorrelation</span></strong> can be positive (clustered), absent (random), or negative (dispersed). It is a finding in its own right, and a problem for statistics that assume independence.</li>
 <li>A <strong><span class="glossary-term" aria-describedby="gloss-point-pattern" data-term="point pattern">point pattern</span></strong> is described by <strong><span class="glossary-term" aria-describedby="gloss-intensity" data-term="intensity">intensity</span></strong> and <strong>interaction</strong> and compared with <strong><span class="glossary-term" aria-describedby="gloss-complete-spatial-randomness" data-term="complete spatial randomness">complete spatial randomness</span></strong>. <strong><span class="glossary-term" aria-describedby="gloss-quadrat-analysis" data-term="quadrat analysis">Quadrat analysis</span></strong> compares count variance with the mean; the <strong><span class="glossary-term" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">nearest neighbor ratio</span></strong> compares distances with the CSR expectation; <strong>Ripley’s K</strong> (read as the <strong><span class="glossary-term" aria-describedby="gloss-ripley-s-k-function" data-term="Ripley’s K function">L function</span></strong> with a <strong><span class="glossary-term" aria-describedby="gloss-confidence-envelope" data-term="confidence envelope">confidence envelope</span></strong>) tests every distance. <strong><span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel density</span></strong> describes where points are dense; its <strong><span class="glossary-term" aria-describedby="gloss-search-radius" data-term="search radius">search radius</span></strong> sets the scale. Each depends on the study area or a size you choose.</li>
@@ -1278,8 +1339,8 @@ Show hint for question 3
 </ul>
 <p>Go back to the three requests at the start of the chapter. For the crashes, the diabetes estimates, and the trees, which method would you start with, what choices would you have to report, and what would you warn each department that its map can’t show?</p>
 </section>
-<section id="exercises" class="level2" data-number="12.10">
-<h2 data-number="12.10" class="anchored" data-anchor-id="exercises"><span class="header-section-number">12.10</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="12.11">
+<h2 data-number="12.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">12.11</span> Exercises</h2>
 <ol type="1">
 <li><strong>Compute R.</strong> Fifty points in a 4 km² study area have a mean nearest neighbor distance of 120 m. Compute the expected distance and <em>R</em>. Are the points clustered or dispersed?</li>
 <li><strong><span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Moran’s I</span> and <span class="glossary-term" aria-describedby="gloss-geary-s-c" data-term="Geary’s C">Geary’s C</span> by hand.</strong> Four cells in a row have values 1, 2, 3, and 4, with <span class="glossary-term" aria-describedby="gloss-contiguity" data-term="contiguity">rook contiguity</span> and weights of 1. Compute Moran’s I, its expected value, and Geary’s C, and say whether they agree.</li>
@@ -1306,10 +1367,10 @@ Show hint for question 3
 </div>
 </div>
 </section>
-<section id="further-reading-and-online-resources" class="level2" data-number="12.11">
-<h2 data-number="12.11" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">12.11</span> Further reading and online resources</h2>
-<section id="books-and-papers" class="level3" data-number="12.11.1">
-<h3 data-number="12.11.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">12.11.1</span> Books and papers</h3>
+<section id="further-reading-and-online-resources" class="level2" data-number="12.12">
+<h2 data-number="12.12" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">12.12</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="12.12.1">
+<h3 data-number="12.12.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">12.12.1</span> Books and papers</h3>
 <ul>
 <li>Andy Mitchell and Lauren Scott Griffin, <em>The Esri Guide to <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> Analysis, Volume 2</em> <span class="citation" data-cites="mitchell2020">(2020)</span>, chapters on measuring patterns, identifying clusters, and analyzing relationships.</li>
 <li>Adrian Baddeley, Ege Rubak, and Rolf Turner, <em>Spatial Point Patterns</em> <span class="citation" data-cites="baddeley2015">(2015)</span>, the standard modern text on point patterns.</li>
@@ -1320,8 +1381,8 @@ Show hint for question 3
 <li>Stewart Fotheringham, Chris Brunsdon, and Martin Charlton, <em><span class="glossary-term" aria-describedby="gloss-geographically-weighted-regression" data-term="geographically weighted regression">Geographically Weighted Regression</span></em> <span class="citation" data-cites="fotheringham2002">(2002)</span>, and Fotheringham, Yang, and Kang on <span class="glossary-term" aria-describedby="gloss-multiscale-geographically-weighted-regression" data-term="multiscale geographically weighted regression">multiscale GWR</span> <span class="citation" data-cites="fotheringham2017">(2017)</span>.</li>
 </ul>
 </section>
-<section id="online-resources" class="level3" data-number="12.11.2">
-<h3 data-number="12.11.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">12.11.2</span> Online resources</h3>
+<section id="online-resources" class="level3" data-number="12.12.2">
+<h3 data-number="12.12.2" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">12.12.2</span> Online resources</h3>
 <ul>
 <li>The GeoDa project’s documentation and lessons on <span class="glossary-term" aria-describedby="gloss-spatial-weights-matrix" data-term="spatial weights matrix">spatial weights</span>, global and local <span class="glossary-term" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">autocorrelation</span>, and spatial regression, a clear and free companion to this chapter.</li>
 <li>The PySAL project’s <code>esda</code>, <code>spreg</code>, and <code>mgwr</code> packages for Python.</li>
@@ -1329,8 +1390,8 @@ Show hint for question 3
 <li>NCDOT’s pedestrian and bicycle crash data pages, which describe how North Carolina crash records are made and what they leave out.</li>
 </ul>
 </section>
-<section id="arcgis-pro-help" class="level3" data-number="12.11.3">
-<h3 data-number="12.11.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">12.11.3</span> ArcGIS Pro help</h3>
+<section id="arcgis-pro-help" class="level3" data-number="12.12.3">
+<h3 data-number="12.12.3" class="anchored" data-anchor-id="arcgis-pro-help"><span class="header-section-number">12.12.3</span> ArcGIS Pro help</h3>
 <ul>
 <li>“How <span class="glossary-term" aria-describedby="gloss-nearest-neighbor-ratio" data-term="nearest neighbor ratio">Average Nearest Neighbor</span> works”, “How <span class="glossary-term" aria-describedby="gloss-ripley-s-k-function" data-term="Ripley’s K function">Multi-Distance Spatial Cluster Analysis</span> (Ripley’s K Function) works”, and “How <span class="glossary-term" aria-describedby="gloss-kernel-density-estimation" data-term="kernel density estimation">Kernel Density</span> works”.</li>
 <li>“Modeling spatial relationships”, “How Spatial Autocorrelation (<span class="glossary-term" aria-describedby="gloss-moran-s-i" data-term="Moran’s I">Global Moran’s I</span>) works”, and “How Incremental Spatial Autocorrelation works”.</li>
@@ -1384,6 +1445,9 @@ distance-weighted neighbors, giving local coefficients that can be
 mapped.</span>
 <span id="gloss-multiscale-geographically-weighted-regression">A form of GWR that finds a separate bandwidth for each explanatory
 variable, so each relationship can vary at its own scale.</span>
+<span id="gloss-spatial-autocorrelation">The correlation of a variable with itself across space. Positive when
+similar values cluster, negative when unlike values sit side by side,
+and zero when values are arranged at random.</span>
 <span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
 analysis, output, and distribution of spatial data and information”
 (Bolstad). Its five components are data, hardware, software, people, and
@@ -1392,9 +1456,6 @@ procedures.</span>
 that Tobler’s First Law describes.</span>
 <span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
 related than distant things” (Tobler, 1970).</span>
-<span id="gloss-spatial-autocorrelation">The correlation of a variable with itself across space. Positive when
-similar values cluster, negative when unlike values sit side by side,
-and zero when values are arranged at random.</span>
 <span id="gloss-intensity">The expected number of events per unit area in a point pattern; it may
 be the same everywhere or vary from place to place.</span>
 <span id="gloss-variance-to-mean-ratio">The variance of quadrat counts divided by their mean; about 1 under

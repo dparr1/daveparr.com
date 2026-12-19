@@ -645,14 +645,15 @@ window.Quarto = {
   </ul></li>
   <li><a href="#sec-db-portals" id="toc-sec-db-portals" class="nav-link" data-scroll-target="#sec-db-portals"><span class="header-section-number">4.8</span> Open data portals</a></li>
   <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding"><span class="header-section-number">4.9</span> Check your understanding</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.10</span> Summary</a></li>
-  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.11</span> Exercises</a></li>
-  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">4.12</span> Further reading and online resources</a>
+  <li><a href="#muddiest-points" id="toc-muddiest-points" class="nav-link" data-scroll-target="#muddiest-points"><span class="header-section-number">4.10</span> Muddiest points</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">4.11</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">4.12</span> Exercises</a></li>
+  <li><a href="#further-reading-and-online-resources" id="toc-further-reading-and-online-resources" class="nav-link" data-scroll-target="#further-reading-and-online-resources"><span class="header-section-number">4.13</span> Further reading and online resources</a>
   <ul class="collapse">
-  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">4.12.1</span> Books and papers</a></li>
-  <li><a href="#standards" id="toc-standards" class="nav-link" data-scroll-target="#standards"><span class="header-section-number">4.12.2</span> Standards</a></li>
-  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">4.12.3</span> Online resources</a></li>
-  <li><a href="#arcgis-pro-and-arcgis-online-help" id="toc-arcgis-pro-and-arcgis-online-help" class="nav-link" data-scroll-target="#arcgis-pro-and-arcgis-online-help"><span class="header-section-number">4.12.4</span> ArcGIS Pro and ArcGIS Online help</a></li>
+  <li><a href="#books-and-papers" id="toc-books-and-papers" class="nav-link" data-scroll-target="#books-and-papers"><span class="header-section-number">4.13.1</span> Books and papers</a></li>
+  <li><a href="#standards" id="toc-standards" class="nav-link" data-scroll-target="#standards"><span class="header-section-number">4.13.2</span> Standards</a></li>
+  <li><a href="#online-resources" id="toc-online-resources" class="nav-link" data-scroll-target="#online-resources"><span class="header-section-number">4.13.3</span> Online resources</a></li>
+  <li><a href="#arcgis-pro-and-arcgis-online-help" id="toc-arcgis-pro-and-arcgis-online-help" class="nav-link" data-scroll-target="#arcgis-pro-and-arcgis-online-help"><span class="header-section-number">4.13.4</span> ArcGIS Pro and ArcGIS Online help</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -701,7 +702,34 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<p>Imagine that a Durham city council member asks a simple question: what share of households without a car can walk to a bus that comes at least every 15 minutes in the morning? The answer is in public data. GoDurham publishes its schedule in a standard format that any <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> can read, and the Census Bureau counts households without a vehicle in every block group. But the schedule is not a map. It is a set of linked tables, tens of thousands of rows long, that say which bus stops where, when, and on which days. Getting from those tables to the council member’s number takes a database way of thinking: keys, joins, filters, and summaries.</p>
+<figure class="chapter-video figure">
+<video controls="" preload="none" playsinline="" poster="../videos/V491-010.png" aria-label="Chapter 4 intro video" style="width: 100%; height: auto; aspect-ratio: 16 / 9;">
+<source src="../videos/V491-010.mp4" type="video/mp4">
+Your browser can't play this video. <a href="../videos/V491-010.mp4">Download the video</a> instead.
+</video>
+<figcaption>Chapter intro video (1:25). The transcript is below the video.</figcaption>
+</figure>
+<div class="video-transcript callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Transcript: chapter intro video
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Chapter 4, Spatial Databases and Data Management. In this chapter, here are some key things to look for. Most real <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> questions start with tables, not maps, and a well-built database answers them faster and protects itself from bad data.</p>
+<p>You’ll learn how a relational database links tables with primary and foreign keys, and how to read and write SQL that selects, joins and summarizes, including spatial predicates like ST_Intersects. A transit feed is the running example.</p>
+<p>You’ll match SQL to ArcGIS Pro tools: Select By Attributes, definition queries and Select By Location. And you’ll compare where data can live: shapefiles, file, mobile and enterprise geodatabases, and hosted feature layers.</p>
+<p>Look for ways a geodatabase refuses bad data: field types, domains, subtypes, relationship classes and attribute rules. Then you’ll describe data quality, and test positional accuracy to a national standard.</p>
+<p>Finally, you’ll find data on open portals like NC OneMap, and read and write metadata so the next person can decide whether to trust it.</p>
+</div>
+</div>
+</div>
+<p>Imagine that a Durham city council member asks a simple question: what share of households without a car can walk to a bus that comes at least every 15 minutes in the morning? The answer is in public data. GoDurham publishes its schedule in a standard format that any GIS can read, and the Census Bureau counts households without a vehicle in every block group. But the schedule is not a map. It is a set of linked tables, tens of thousands of rows long, that say which bus stops where, when, and on which days. Getting from those tables to the council member’s number takes a database way of thinking: keys, joins, filters, and summaries.</p>
 <p>Then a city planner reads your answer and asks three more questions. Which version of the schedule did you use? How far off could the bus stop locations be? And where can the planner see your layer, with a note on what it may and may not be used for? Those are questions about data management: where data come from, how good they are, where they are stored and shared, and how they are documented.</p>
 <p>GEOG 370 introduced attribute tables, joins, Select By Attributes, and the elements of data quality. This chapter treats GIS data as a database: SQL and how ArcGIS Pro uses it, where data can live (from a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-file-geodatabase" data-term="file geodatabase">file geodatabase</span> to a hosted feature layer on ArcGIS Online), how to design a geodatabase that refuses bad data, how to describe and test data quality, and how metadata and open data portals let others find your data and judge it.</p>
 <section id="sec-why-database" class="level2" data-number="4.1">
@@ -1141,8 +1169,41 @@ Show hint for question 7
 <p>Multiply RMSE<sub>r</sub> by 1.7308.</p>
 </div>
 </section>
-<section id="summary" class="level2" data-number="4.10">
-<h2 data-number="4.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.10</span> Summary</h2>
+<section id="muddiest-points" class="level2" data-number="4.10">
+<h2 data-number="4.10" class="anchored" data-anchor-id="muddiest-points"><span class="header-section-number">4.10</span> Muddiest points</h2>
+<p>Now that you’ve worked through the chapter, this short video goes over the ideas from it that students most often find confusing.</p>
+<figure class="chapter-video figure">
+<video controls="" preload="none" playsinline="" poster="../videos/V491-011.png" aria-label="Chapter 4 muddiest points video" style="width: 100%; height: auto; aspect-ratio: 16 / 9;">
+<source src="../videos/V491-011.mp4" type="video/mp4">
+Your browser can't play this video. <a href="../videos/V491-011.mp4">Download the video</a> instead.
+</video>
+<figcaption>Muddiest points video (2:10). The transcript is below the video.</figcaption>
+</figure>
+<div class="video-transcript callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Transcript: muddiest points video
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Databases reward care with small details. These are the five that trip students up most.</p>
+<p>One. Times in a transit feed aren’t clock times. They’re text. Times before 10 AM can drop the leading zero, like 7:15:00, and trips after midnight run past 24, like 25:10:00. Compare them as text and the order comes out wrong. Convert them to seconds after midnight first.</p>
+<p>Two. NULL isn’t zero and isn’t empty text. A where clause with equals NULL finds nothing. Use IS NULL. And NULL values drop out of averages and counts unless you plan for them.</p>
+<p>Three. A selection and a <span class="glossary-term" aria-describedby="gloss-definition-query" data-term="definition query">definition query</span> aren’t the same. Select By Attributes highlights rows, and the next tool you run may use only those. A definition query hides the other rows from the map, the table and every tool, until you remove it. Neither changes the data.</p>
+<p>Four. Precise isn’t accurate, again. A bus stop stored to the millimeter but placed 15 meters from the real pole is precise but not accurate. Test <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">accuracy</span> with 20 or more <span class="glossary-term" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoints</span>, report the <span class="glossary-term" aria-describedby="gloss-root-mean-square-error" data-term="root mean square error">RMSE</span> or the national figure, and look for <span class="glossary-term" aria-describedby="gloss-bias" data-term="bias">bias</span>.</p>
+<p>Five. The right home depends on who edits. A <span class="glossary-term" aria-describedby="gloss-file-geodatabase" data-term="file geodatabase">file geodatabase</span> suits one analyst. An <span class="glossary-term" aria-describedby="gloss-enterprise-geodatabase" data-term="enterprise geodatabase">enterprise geodatabase</span> lets many people edit at once with <span class="glossary-term" aria-describedby="gloss-versioning" data-term="versioning">versioning</span>. A <span class="glossary-term" aria-describedby="gloss-hosted-feature-layer" data-term="hosted feature layer">hosted feature layer</span> lives in ArcGIS Online, and its storage uses credits.</p>
+<p>So check types and quotes, use IS NULL, know whether you’ve selected or filtered, test accuracy with checkpoints, and choose storage for the people who’ll use it.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="summary" class="level2" data-number="4.11">
+<h2 data-number="4.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.11</span> Summary</h2>
 <ul>
 <li>A <strong><span class="glossary-term" aria-describedby="gloss-relational-database" data-term="relational database">relational database</span></strong> stores data in tables linked by <strong>primary</strong> and <strong>foreign keys</strong>. <strong><span class="glossary-term" aria-describedby="gloss-normalization" data-term="normalization">Normalization</span></strong> stores each fact once; <strong>joins</strong> put tables back together. A <span class="glossary-term" aria-describedby="gloss-gtfs" data-term="GTFS">GTFS</span> feed is a small relational database in which frequency has to be computed.</li>
 <li><strong><span class="glossary-term" aria-describedby="gloss-sql" data-term="SQL">SQL</span></strong> chooses columns (<code>SELECT</code>), rows (<code>WHERE</code>), combines tables (<code>JOIN</code>), and summarizes them (<code>GROUP BY</code>). Watch quotes, NULLs, and text that looks like numbers or times. <strong>Spatial SQL</strong> adds predicates such as <code>ST_Intersects</code> and <code>ST_DWithin</code>, sped up by a <strong><span class="glossary-term" aria-describedby="gloss-spatial-index" data-term="spatial index">spatial index</span></strong>.</li>
@@ -1154,8 +1215,8 @@ Show hint for question 7
 </ul>
 <p>Go back to the council member and the planner. Which tables, joins, and thresholds sit between the GTFS feed and the answer, and what would you write in the item details of your published layer so the planner could decide whether to trust it?</p>
 </section>
-<section id="exercises" class="level2" data-number="4.11">
-<h2 data-number="4.11" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.11</span> Exercises</h2>
+<section id="exercises" class="level2" data-number="4.12">
+<h2 data-number="4.12" class="anchored" data-anchor-id="exercises"><span class="header-section-number">4.12</span> Exercises</h2>
 <ol type="1">
 <li><strong>Keys.</strong> For each <span class="glossary-term" aria-describedby="gloss-gtfs" data-term="GTFS">GTFS</span> table in <a href="#fig-gtfs" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>, name its <span class="glossary-term" aria-describedby="gloss-primary-key" data-term="primary key">primary key</span> (single or composite) and its foreign keys.</li>
 <li><strong>Where clauses.</strong> Write where clauses that select (a) stops whose names contain “Station”, (b) routes 10, 11, and 12, and (c) stop_times with no departure time. Then set (a) as a <span class="glossary-term" aria-describedby="gloss-definition-query" data-term="definition query">definition query</span> on a stops layer and check how many features the layer’s table shows.</li>
@@ -1181,33 +1242,33 @@ Show hint for question 7
 </div>
 </div>
 </section>
-<section id="further-reading-and-online-resources" class="level2" data-number="4.12">
-<h2 data-number="4.12" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">4.12</span> Further reading and online resources</h2>
-<section id="books-and-papers" class="level3" data-number="4.12.1">
-<h3 data-number="4.12.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">4.12.1</span> Books and papers</h3>
+<section id="further-reading-and-online-resources" class="level2" data-number="4.13">
+<h2 data-number="4.13" class="anchored" data-anchor-id="further-reading-and-online-resources"><span class="header-section-number">4.13</span> Further reading and online resources</h2>
+<section id="books-and-papers" class="level3" data-number="4.13.1">
+<h3 data-number="4.13.1" class="anchored" data-anchor-id="books-and-papers"><span class="header-section-number">4.13.1</span> Books and papers</h3>
 <ul>
 <li>Edgar Codd, “A relational model of data for large shared data banks” <span class="citation" data-cites="codd1970">(Codd 1970)</span>, the paper that began relational databases.</li>
 <li>Muki Haklay, “How good is volunteered geographical information?” <span class="citation" data-cites="haklay2010">(Haklay 2010)</span>, the classic test of OpenStreetMap.</li>
 <li>Paul Longley and colleagues, <em>Geographic Information Science and Systems</em> <span class="citation" data-cites="longley2015">(2015)</span>, for its chapters on data, databases, and <span class="glossary-term" aria-describedby="gloss-uncertainty" data-term="uncertainty">uncertainty</span>.</li>
 </ul>
 </section>
-<section id="standards" class="level3" data-number="4.12.2">
-<h3 data-number="4.12.2" class="anchored" data-anchor-id="standards"><span class="header-section-number">4.12.2</span> Standards</h3>
+<section id="standards" class="level3" data-number="4.13.2">
+<h3 data-number="4.13.2" class="anchored" data-anchor-id="standards"><span class="header-section-number">4.13.2</span> Standards</h3>
 <ul>
 <li>The <span class="glossary-term" aria-describedby="gloss-gtfs" data-term="GTFS">GTFS</span> Schedule Reference <span class="citation" data-cites="gtfs2024">(MobilityData 2024)</span>, which defines every file and field in a GTFS feed.</li>
 <li><em>Geospatial Positioning <span class="glossary-term" aria-describedby="gloss-accuracy" data-term="accuracy">Accuracy</span> Standards, Part 3: <span class="glossary-term" aria-describedby="gloss-nssda" data-term="NSSDA">National Standard for Spatial Data Accuracy</span></em> <span class="citation" data-cites="fgdc1998nssda">(Federal Geographic Data Committee 1998b)</span>, short and still the clearest description of a <span class="glossary-term" aria-describedby="gloss-checkpoint" data-term="checkpoint">checkpoint</span> test, and the <em>ASPRS <span class="glossary-term" aria-describedby="gloss-positional-accuracy" data-term="positional accuracy">Positional Accuracy</span> Standards for Digital Geospatial Data</em>, Edition 2 <span class="citation" data-cites="asprs2023">(American Society for Photogrammetry and Remote Sensing 2023)</span>.</li>
 <li>ISO 19157-1 <span class="citation" data-cites="iso19157">(International Organization for Standardization 2023)</span> for data quality, ISO 19115-1 <span class="citation" data-cites="iso19115">(International Organization for Standardization 2014)</span> for <span class="glossary-term" aria-describedby="gloss-metadata" data-term="metadata">metadata</span>, and the FGDC <span class="glossary-term" aria-describedby="gloss-fgdc-csdgm" data-term="FGDC CSDGM">Content Standard for Digital Geospatial Metadata</span> <span class="citation" data-cites="fgdc1998csdgm">(Federal Geographic Data Committee 1998a)</span>.</li>
 </ul>
 </section>
-<section id="online-resources" class="level3" data-number="4.12.3">
-<h3 data-number="4.12.3" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">4.12.3</span> Online resources</h3>
+<section id="online-resources" class="level3" data-number="4.13.3">
+<h3 data-number="4.13.3" class="anchored" data-anchor-id="online-resources"><span class="header-section-number">4.13.3</span> Online resources</h3>
 <ul>
 <li>NC OneMap, North Carolina’s catalog of state and local geospatial data, and NCDOT’s <span class="glossary-term" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> data layers page.</li>
 <li>The Census Bureau’s TIGER/Line files and data.census.gov, and the USGS National Map download pages for elevation and hydrography.</li>
 </ul>
 </section>
-<section id="arcgis-pro-and-arcgis-online-help" class="level3" data-number="4.12.4">
-<h3 data-number="4.12.4" class="anchored" data-anchor-id="arcgis-pro-and-arcgis-online-help"><span class="header-section-number">4.12.4</span> ArcGIS Pro and ArcGIS Online help</h3>
+<section id="arcgis-pro-and-arcgis-online-help" class="level3" data-number="4.13.4">
+<h3 data-number="4.13.4" class="anchored" data-anchor-id="arcgis-pro-and-arcgis-online-help"><span class="header-section-number">4.13.4</span> ArcGIS Pro and ArcGIS Online help</h3>
 <ul>
 <li>“What is a geodatabase?”, “Introduction to domains”, “Introduction to subtypes”, “Introduction to <span class="glossary-term" aria-describedby="gloss-relationship-class" data-term="relationship class">relationship classes</span>”, “Introduction to attribute rules”, and “<span class="glossary-term" aria-describedby="gloss-sql" data-term="SQL">SQL</span> reference for query expressions used in ArcGIS” in the ArcGIS Pro help.</li>
 <li>The pages on Select By Attributes, Select By Location, <span class="glossary-term" aria-describedby="gloss-definition-query" data-term="definition query">definition queries</span>, and viewing and editing metadata in the ArcGIS Pro help, and the tool pages for GTFS Stops To Features, Make Query Table, and Summary Statistics.</li>
