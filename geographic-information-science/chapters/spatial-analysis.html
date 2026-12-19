@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -659,7 +661,31 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 </div>
-<p>So far, this book has been about getting data into a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> and mapping it well. This chapter turns to answering questions with it. Most <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-question" data-term="GIS question">GIS questions</span>, from “which homes are in the flood zone?” to “where should the new clinic go?”, are answered with a small set of tools used over and over: selection, joins, reclassification, dissolve, buffers, and overlay. The art is in chaining them together.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 14, Spatial Analysis: Selection, Buffers, and Overlay" poster="https://geog370.org/videos/V370-036.jpg"><source src="https://geog370.org/videos/V370-036.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 14, Spatial Analysis: Selection, Buffers, and Overlay. In this chapter, here are some key things to look for. So far this course has been about getting data into a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> and mapping it well. This chapter turns to answering questions with it.</p>
+<p>Most <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gis-question" data-term="GIS question">GIS questions</span>, from which homes are in the flood zone to where the new clinic should go, are answered with a small set of tools used over and over: selection, joins, reclassification, dissolve, buffers and overlay. The skill is in chaining them, so each tool’s output becomes the next tool’s input. That chain is called a cartographic model.</p>
+<p>You’ll learn to tell local, neighborhood and global operations apart by how much of the map feeds each answer. You’ll build fixed, dissolved, multiple-ring and variable-distance buffers. And you’ll see what overlay does to both shapes and attributes, and when to choose clip, intersect or union.</p>
+<p>You’ll also meet slivers, the thin, false <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span> that appear when two versions of the same boundary don’t match, and map algebra, the way rasters are overlaid cell by cell.</p>
+<p>By the end, you can sketch a model for a spatial question before you open the software, then build it step by step. Let’s start analyzing.</p>
+</details>
+</div>
+</div>
+<p>So far, this book has been about getting data into a GIS and mapping it well. This chapter turns to answering questions with it. Most GIS questions, from “which homes are in the flood zone?” to “where should the new clinic go?”, are answered with a small set of tools used over and over: selection, joins, reclassification, dissolve, buffers, and overlay. The art is in chaining them together.</p>
 <section id="sec-what-is-spatial-analysis" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="sec-what-is-spatial-analysis"><span class="header-section-number">14.1</span> What is spatial analysis?</h2>
 <section id="a-problem-where-would-batman-live" class="level3" data-number="14.1.1">
@@ -754,7 +780,7 @@ Figure&nbsp;14.3: Spatial scope, with Utah as the example location. Shaded state
 </section>
 <section id="dissolve" class="level3" data-number="14.3.4">
 <h3 data-number="14.3.4" class="anchored" data-anchor-id="dissolve"><span class="header-section-number">14.3.4</span> Dissolve</h3>
-<p><strong><span class="glossary-term" data-def="gloss-dissolve" data-term="dissolve">Dissolve</span></strong> merges features that share a value in a field, removing the boundaries between them (<a href="#fig-dissolve" class="quarto-xref">Figure&nbsp;<span>14.4</span></a>). Dissolving U.S. states on their Census region turns 49 <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygons</span> into 4. Dissolve is how you aggregate to a coarser unit: counties to states, or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span> to zoning districts.</p>
+<p><strong><span class="glossary-term" data-def="gloss-dissolve" data-term="dissolve">Dissolve</span></strong> merges features that share a value in a field, removing the boundaries between them (<a href="#fig-dissolve" class="quarto-xref">Figure&nbsp;<span>14.4</span></a>). Dissolving U.S. states on their Census region turns 49 <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span> into 4. Dissolve is how you aggregate to a coarser unit: counties to states, or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span> to zoning districts.</p>
 <div id="fig-dissolve" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two maps of the lower 48 states. Before: each state is outlined and colored by its Census region, West, Midwest, South, or Northeast. After: the internal state boundaries are gone, leaving four large region polygons, each labeled.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dissolve-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -770,9 +796,37 @@ Figure&nbsp;14.4: The lower 48 states and DC, before and after dissolving on a R
 </section>
 <section id="sec-buffers" class="level2" data-number="14.4">
 <h2 data-number="14.4" class="anchored" data-anchor-id="sec-buffers"><span class="header-section-number">14.4</span> Buffers</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Buffer, clip, intersect and union in pictures
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video that runs <span class="glossary-term" data-def="gloss-buffer" data-term="buffer">buffer</span>, <span class="glossary-term" data-def="gloss-clip" data-term="clip">clip</span>, <span class="glossary-term" data-def="gloss-intersect" data-term="intersect">intersect</span> and union on the same two <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> and compares what each keeps. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Buffer, clip, intersect and union in pictures" poster="https://geog370.org/videos/V370-037.jpg"><source src="https://geog370.org/videos/V370-037.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Four tools do most of the work in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">vector</span> analysis: buffer, clip, intersect and union. Let’s run all four on the same two layers and watch what each one keeps, and what happens to the <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attribute table</span>.</p>
+<p>Start with a buffer. A buffer is the area within a set distance of a feature. Buffer a stream by 30 meters and you get a band 30 meters wide on both sides. Buffer four wells by one kilometer and you get four circles. Where circles overlap, a fixed buffer keeps them separate, so the overlap is covered twice. A dissolved buffer merges them into one region.</p>
+<p>One rule before any buffer: build it in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span>, or use the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span> option. Otherwise the distance is in degrees, not meters.</p>
+<p>Now clip. Clip is a cookie cutter. It keeps the parts of the blue data layer that fall inside the orange boundary, and throws the rest away. The output carries only the blue layer’s attributes. The orange layer just did the cutting. Use clip to cut statewide data down to your county.</p>
+<p>Next, intersect. Intersect keeps only the areas covered by both layers, and the output gets attributes from both. Think of it as AND. Intersect road <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-street-centerline" data-term="street centerline">centerlines</span> with the 100-year floodplain and you get the road segments at risk, each with the road’s name and the flood zone in the same record.</p>
+<p>Then union. Union keeps everything from both layers, split wherever they overlap. Where one layer is missing, its fields are blank. Think of it as OR. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, both inputs must be <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>.</p>
+<p>Here’s the trick for remembering them. Ask two questions. Which areas survive? And whose attributes come along? Clip: inside the boundary, data layer only. Intersect: in both, attributes from both. Union: everything, attributes from both.</p>
+<p>Last, a warning. When two layers share a boundary that was drawn twice, at different times or scales, <span class="glossary-term" data-def="gloss-overlay-analysis" data-term="overlay analysis">overlay</span> splits along every tiny difference and leaves <span class="glossary-term" data-def="gloss-sliver" data-term="sliver">slivers</span>, thin polygons that mean nothing. Snap tolerances, a common boundary source, or the Eliminate tool clean them up.</p>
+<p>So, buffer to ask how near, then clip, intersect or union to combine layers. Each one answers a different question.</p>
+</details>
+</div>
+</div>
 <section id="proximity" class="level3" data-number="14.4.1">
 <h3 data-number="14.4.1" class="anchored" data-anchor-id="proximity"><span class="header-section-number">14.4.1</span> Proximity</h3>
-<p><strong>Proximity functions</strong> work with distance. The main one is the <strong><span class="glossary-term" data-def="gloss-buffer" data-term="buffer">buffer</span></strong>: the region within a specified distance of a feature. You can buffer points, lines, or <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygons</span>, to answer questions such as “which homes are within 500 meters of a highway?”</p>
+<p><strong>Proximity functions</strong> work with distance. The main one is the <strong>buffer</strong>: the region within a specified distance of a feature. You can buffer points, lines, or polygons, to answer questions such as “which homes are within 500 meters of a highway?”</p>
 <p>There are several kinds of buffer (<a href="#fig-buffer-types" class="quarto-xref">Figure&nbsp;<span>14.5</span></a>):</p>
 <ul>
 <li><strong>Fixed buffers</strong> use one distance for every feature. Where buffers overlap, they stay separate polygons, so an area near two features is covered twice.</li>
@@ -804,7 +858,7 @@ Figure&nbsp;14.6: Left: two branches of a stream whose buffers enclose an area t
 </figcaption>
 </figure>
 </div>
-<p>Buffers must be built in a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-projected-coordinate-system" data-term="projected coordinate system">projected coordinate system</span></strong>, or with a <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geodesic-distance" data-term="geodesic distance">geodesic</span></em> option, so that the distance is in real meters or feet (Chapters 4 and 7).</p>
+<p>Buffers must be built in a <strong>projected coordinate system</strong>, or with a <em>geodesic</em> option, so that the distance is in real meters or feet (Chapters 4 and 7).</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -815,7 +869,7 @@ Figure&nbsp;14.6: Left: two branches of a stream whose buffers enclose an area t
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>A city requires a 30-meter vegetated buffer along every stream, and 60 meters along rivers. A developer’s <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcel</span> has a stream on two sides. How would you find the buildable area of the parcel? Which buffer type, and which <span class="glossary-term" data-def="gloss-overlay-analysis" data-term="overlay analysis">overlay</span> operation, would you use?</p>
+<p>A city requires a 30-meter vegetated buffer along every stream, and 60 meters along rivers. A developer’s <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcel</span> has a stream on two sides. How would you find the buildable area of the parcel? Which buffer type, and which overlay operation, would you use?</p>
 </div>
 </div>
 </section>
@@ -853,7 +907,7 @@ Figure&nbsp;14.8: Point-in-polygon overlay. Each crime point keeps its own type 
 <p>Three overlay operations are used most (<a href="#fig-clip-intersect-union" class="quarto-xref">Figure&nbsp;<span>14.9</span></a>):</p>
 <ul>
 <li><strong><span class="glossary-term" data-def="gloss-clip" data-term="clip">Clip</span></strong> keeps only the parts of the data layer that fall inside the bounding layer, like a cookie cutter. The output has only the data layer’s attributes. Use it to cut statewide data down to a county or study area.</li>
-<li><strong><span class="glossary-term" data-def="gloss-intersect" data-term="intersect">Intersect</span></strong> keeps only the areas covered by <em>both</em> layers, and the output has attributes from both. Swapping the inputs gives the same areas. Intersect is the overlay version of a Boolean <code>AND</code>. For example, intersecting road <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-street-centerline" data-term="street centerline">centerlines</span> with the 100-year floodplain gives the road segments at risk of flooding, with the road’s name and the flood zone in each record.</li>
+<li><strong><span class="glossary-term" data-def="gloss-intersect" data-term="intersect">Intersect</span></strong> keeps only the areas covered by <em>both</em> layers, and the output has attributes from both. Swapping the inputs gives the same areas. Intersect is the overlay version of a Boolean <code>AND</code>. For example, intersecting road <span class="glossary-term" data-def="gloss-street-centerline" data-term="street centerline">centerlines</span> with the 100-year floodplain gives the road segments at risk of flooding, with the road’s name and the flood zone in each record.</li>
 <li><strong>Union</strong> keeps <em>all</em> areas from both layers, split where they overlap, with attributes from both. Where one layer is absent, its fields are blank. Union is the overlay version of <code>OR</code>. In ArcGIS Pro, both inputs must be polygons.</li>
 </ul>
 <div id="fig-clip-intersect-union" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four panels. Inputs: a blue rectangle, the data layer, overlapping an orange circle, the bounding layer. Clip: only the half-circle of the rectangle inside the circle remains, in blue. Intersect: the same half-circle, in green, meaning it carries both layers' attributes. Union: the whole rectangle and the whole circle, split into three pieces: the rectangle only, the overlap, and the circle only.">
@@ -915,7 +969,7 @@ Table&nbsp;14.1: Clip, intersect, and union.
 </section>
 <section id="slivers" class="level3" data-number="14.5.3">
 <h3 data-number="14.5.3" class="anchored" data-anchor-id="slivers"><span class="header-section-number">14.5.3</span> Slivers</h3>
-<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector" data-term="vector">Vector</span> overlay has a well-known problem. When two layers contain the same boundary, such as a county line, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digitize" data-term="digitize">digitized</span> at different times or scales, the two versions never match exactly. Overlay splits polygons wherever they cross, so the result is full of <strong><span class="glossary-term" data-def="gloss-sliver" data-term="sliver">slivers</span></strong>: thin, tiny polygons along the shared boundary that represent nothing real (<a href="#fig-slivers" class="quarto-xref">Figure&nbsp;<span>14.10</span></a>).</p>
+<p><span class="glossary-term" data-def="gloss-vector" data-term="vector">Vector</span> overlay has a well-known problem. When two layers contain the same boundary, such as a county line, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-digitize" data-term="digitize">digitized</span> at different times or scales, the two versions never match exactly. Overlay splits polygons wherever they cross, so the result is full of <strong><span class="glossary-term" data-def="gloss-sliver" data-term="sliver">slivers</span></strong>: thin, tiny polygons along the shared boundary that represent nothing real (<a href="#fig-slivers" class="quarto-xref">Figure&nbsp;<span>14.10</span></a>).</p>
 <div id="fig-slivers" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a smooth blue line and a jagged red line that follow the same boundary but cross each other many times. Right: the red sliver polygons created between them after overlay, a chain of tiny slivers along the boundary.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-slivers-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -977,6 +1031,32 @@ Figure&nbsp;14.11: Map algebra on a made-up 4×4 raster: local, focal, and zonal
 <li><p>Two layers of two polygons each are overlaid, and every boundary crosses every other once, as in <a href="#fig-polygon-overlay" class="quarto-xref">Figure&nbsp;<span>14.7</span></a>. How many output polygons are there? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;4&quot;]"></p></li>
 <li><p>Thin polygons created where two versions of the same boundary don’t match are called: <select class="webex-select"><option value="blank"></option><option value="">Buffers</option><option value="answer">Slivers</option><option value="">Zones</option><option value="">Holes</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 14 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 14 muddiest points" poster="https://geog370.org/videos/V370-038.jpg"><source src="https://geog370.org/videos/V370-038.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Spatial analysis tools are easy to run and easy to mix up. These are the five that cause the most trouble in Chapter 14.</p>
+<p>One: clip versus intersect. Both can give you the same shapes, but not the same table. Clip keeps only the data layer’s attributes. Intersect keeps attributes from both layers. If you need to know which flood zone each road segment is in, you need intersect.</p>
+<p>Two: union is not a merge. Union splits polygons where they overlap and keeps both layers’ attributes, with blanks where a layer is missing. Merge just stacks features into one layer without cutting anything. And union in ArcGIS Pro needs two polygon layers.</p>
+<p>Three: buffers in degrees. If your layer is in a geographic coordinate system, a buffer of 500 can mean 500 degrees, or a distance that changes with latitude. Project first, or use the geodesic option, so the distance is in real meters or feet.</p>
+<p>Four: fixed versus dissolved buffers. With fixed buffers, a home near two wells is covered twice, so the total area is too big. Dissolve the buffers when you want the area within the distance. Keep them fixed when you need to know which feature each buffer came from.</p>
+<p>Five: slivers and mismatched coordinate systems. Overlay layers must share a coordinate system. The software may line them up on screen, but the tools can still give odd results, so reproject first. And when a shared boundary was digitized twice, expect slivers. Set a cluster tolerance, use one source for shared lines, or run Eliminate.</p>
+<p>These five come from the warnings in the chapter itself.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="14.9">
 <h2 data-number="14.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">14.9</span> Summary</h2>
@@ -1082,6 +1162,8 @@ procedures.</span>
 <span id="gloss-gis-question">A question whose answer depends on location, such as where something
 clusters, how places differ, what factors explain a pattern, how a place
 has changed, or how accessible a service is.</span>
+<span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
+last points are the same, such as a lake, a park, or a county.</span>
 <span id="gloss-spatial-join">A join that matches the features of two layers by location instead of by
 a shared key, then appends attributes from one to the other.</span>
 <span id="gloss-flowchart">A diagram of a model’s input data (rectangles), operations (ovals), and
@@ -1098,23 +1180,21 @@ at a time while a neighborhood function runs.</span>
 window of nearby cells, such as a 3×3 mean.</span>
 <span id="gloss-suitability-modeling">Ranking every location in a study area by how well it meets a set of
 criteria, such as choosing sites for a house, a school, or a wind farm.</span>
-<span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
-last points are the same, such as a lake, a park, or a county.</span>
 <span id="gloss-parcel">A polygon for one piece of property, usually with its owner and address.</span>
+<span id="gloss-vector">A data model that stores the world as points, lines, and polygons, each
+defined by x, y coordinates and linked to its attributes. Best for
+discrete objects.</span>
 <span id="gloss-projected-coordinate-system">A coordinate system that gives positions as <em>x, y</em> in meters or
 feet, on a map projection built on a datum, such as UTM or State Plane.</span>
 <span id="gloss-geodesic-distance">Distance measured along the curved surface of the ellipsoid, rather than
 on a flat projected map.</span>
+<span id="gloss-street-centerline">A line along the middle of a street. Centerline files used for geocoding
+store the address range on each side of each segment.</span>
 <span id="gloss-coordinate-system">A system of numbers, such as latitude and longitude, that gives every
 location a unique position so layers line up with each other.</span>
 <span id="gloss-reproject">To convert a layer’s coordinates from one CRS to another and save the
 result. Defining a projection, by contrast, only labels what the
 coordinates already are.</span>
-<span id="gloss-street-centerline">A line along the middle of a street. Centerline files used for geocoding
-store the address range on each side of each segment.</span>
-<span id="gloss-vector">A data model that stores the world as points, lines, and polygons, each
-defined by x, y coordinates and linked to its attributes. Best for
-discrete objects.</span>
 <span id="gloss-digitize">To create vector features by drawing them, clicking each point or vertex
 on a map or image.</span>
 <span id="gloss-snapping">An editing setting that makes a new vertex jump to a nearby vertex or
@@ -2095,6 +2175,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

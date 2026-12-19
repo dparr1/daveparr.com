@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -681,6 +683,30 @@ window.Quarto = {
 </ol>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 16, Density and Neighborhoods" poster="https://geog370.org/videos/V370-041.jpg"><source src="https://geog370.org/videos/V370-041.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 16, Density and Neighborhoods. In this chapter, here are some key things to look for. A map with thousands of points often shows one thing clearly: a blob. This chapter gives you ways to see where things are concentrated, and to say which places count as near each other.</p>
+<p>First, density is a count divided by an area, and the area you divide by changes the answer. For a county, that might be total area or land area. For points, there is no area at all until you define one.</p>
+<p>Second, neighborhoods. You’ll define who counts as a neighbor three ways: by distance, by shared borders, with rook and queen contiguity, and by the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-k-nearest-neighbors" data-term="k nearest neighbors">k nearest neighbors</span>. Each one has strengths and a weak spot.</p>
+<p>Third, kernel density. A kernel spreads each point over a small hill, and the hills add up to a smooth surface. You’ll see that the search radius, also called the bandwidth, shapes the map far more than the kernel’s shape does.</p>
+<p>By the end, you can make a density map, explain each setting you chose, and defend it. Let’s find the hot spots.</p>
+</details>
+</div>
+</div>
 <p>Chapter 8 mapped the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">population density</span> of North Carolina’s counties. The counties were ready-made areas to divide by. But much of the data we care about arrives as points with no area around them: crimes, trees, cases of a disease, car crashes, or 911 calls. Where are they concentrated? To answer that, we need an area to divide by, and when no area exists, we have to define one. This chapter is about how to do that: with <strong>neighborhoods</strong>, and with <strong>kernel density estimation</strong>, which turns a set of points into a smooth surface of density.</p>
 <section id="sec-density-ratio" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="sec-density-ratio"><span class="header-section-number">16.1</span> Density: things per area</h2>
@@ -791,7 +817,7 @@ Figure&nbsp;16.3: Orange County, North Carolina (yellow), and its five first-ord
 </section>
 <section id="by-number-of-neighbors" class="level3" data-number="16.2.5">
 <h3 data-number="16.2.5" class="anchored" data-anchor-id="by-number-of-neighbors"><span class="header-section-number">16.2.5</span> By number of neighbors</h3>
-<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-k-nearest-neighbors" data-term="k nearest neighbors">k-nearest-neighbor</span></strong> neighborhood fixes the <em>number</em> of neighbors, <span class="math inline">\(k\)</span>, instead of the distance. Each location reaches out until it has found its <span class="math inline">\(k\)</span> closest locations (<a href="#fig-knn" class="quarto-xref">Figure&nbsp;<span>16.4</span></a>). Distance doesn’t matter, only rank: the nearest wins.</p>
+<p>A <strong><span class="glossary-term" data-def="gloss-k-nearest-neighbors" data-term="k nearest neighbors">k-nearest-neighbor</span></strong> neighborhood fixes the <em>number</em> of neighbors, <span class="math inline">\(k\)</span>, instead of the distance. Each location reaches out until it has found its <span class="math inline">\(k\)</span> closest locations (<a href="#fig-knn" class="quarto-xref">Figure&nbsp;<span>16.4</span></a>). Distance doesn’t matter, only rank: the nearest wins.</p>
 <div id="fig-knn" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two square study areas with the same 20 points. k = 1: the red diamond in the cluster points to one very close neighbor; the green diamond in the upper-right corner points to one neighbor much farther away. k = 4: the red diamond points to four nearby points; the green diamond's four arrows stretch far across the map toward the cluster.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-knn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -986,6 +1012,32 @@ Figure&nbsp;16.7: Kernel density surfaces of the same made-up incident points wi
 <li><p>Which choice changes a kernel density surface the most? <select class="webex-select"><option value="blank"></option><option value="">Kernel shape</option><option value="answer">Bandwidth</option><option value="">Color ramp</option><option value="">Output file format</option></select></p></li>
 <li><p>ArcGIS Pro’s Kernel Density tool can take polygons as input. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 16 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 16 muddiest points" poster="https://geog370.org/videos/V370-042.jpg"><source src="https://geog370.org/videos/V370-042.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Density maps look objective, but every one of them rests on settings you chose. These are the five that trip students up most.</p>
+<p>One. The search radius is the setting that matters. A small bandwidth gives you spiky little peaks around each cluster. A large one smears everything into one blob. Neither is wrong. Match the radius to the process: a few blocks for crime, miles for wildfires. Then report the radius you used. If you leave it blank, the tool picks one for you with a rule of thumb, and you should still report it.</p>
+<p>Two. Cell size is not the same as bandwidth. The output cell size sets how fine the surface looks, like pixels on a screen. It doesn’t change the pattern much. The bandwidth changes the pattern. When a map looks blocky, shrink the cells. When it looks wrong, rethink the radius.</p>
+<p>Three. Project first. The search radius and cell size are in the map’s units. In a geographic coordinate system those units are degrees, and a radius of 1 means about 69 miles north to south. Put the points in a projected coordinate system before you run kernel density.</p>
+<p>Four. Each neighborhood definition has a weak spot. Distance neighbors give isolated places no neighbors at all, and places near the edge fewer. Contiguity depends on the case: in a grid, a middle cell has four rook neighbors and eight queen neighbors. K nearest neighbors gives everyone the same number of neighbors, but some of them may be far away.</p>
+<p>Five. Watch the population field. If you use one, each point counts that many times. An apartment building with 12 units, entered as one point with a value of 12, puts 12 times the weight in one spot. Make sure that’s what you mean.</p>
+<p>These five come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="16.6">
 <h2 data-number="16.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.6</span> Summary</h2>
@@ -1060,6 +1112,7 @@ their distance from the cell at its center.</span>
 Smaller cells give finer resolution and larger files.</span>
 <span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
 <span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
+<span id="gloss-k-nearest-neighbors">A neighborhood made of the k closest locations, whatever their distance.</span>
 <span id="gloss-population-density">The number of people per unit of area, such as people per square mile.</span>
 <span id="gloss-spatial-analysis">Methods that use the locations of things, and the relationships among
 them, to find patterns, explain them, or make predictions.</span>
@@ -1080,7 +1133,6 @@ people, about 4,000 on average.</span>
 <span id="gloss-rook-s-case">Contiguity in which polygons are neighbors only if they share an edge.</span>
 <span id="gloss-first-order-neighbor">A polygon that touches the polygon in question directly. Its own
 neighbors are second-order neighbors.</span>
-<span id="gloss-k-nearest-neighbors">A neighborhood made of the k closest locations, whatever their distance.</span>
 <span id="gloss-raster">A data model that stores the world as a regular grid of equal-sized
 cells, each holding one value. Best for continuous data and imagery.</span>
 <span id="gloss-heat-map">A map of a density surface, usually from kernel density estimation.</span>
@@ -2063,6 +2115,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

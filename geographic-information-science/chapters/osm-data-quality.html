@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -664,6 +666,30 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 11, OpenStreetMap and Data Quality" poster="https://geog370.org/videos/V370-028.jpg"><source src="https://geog370.org/videos/V370-028.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 11, OpenStreetMap and Data Quality. In this chapter, here are some key things to look for.</p>
+<p>To judge OpenStreetMap or any other data set, you need a way to describe its quality. This chapter defines quality as fitness for use, and gives you seven elements to check, from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lineage" data-term="lineage">lineage</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-positional-accuracy" data-term="positional accuracy">positional accuracy</span> to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-completeness" data-term="completeness">completeness</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-temporal-quality" data-term="temporal quality">temporal quality</span>.</p>
+<p>Then it looks at volunteered geographic information: why it appeared in the 2000s, the forms it takes, and how OpenStreetMap is built from nodes, ways, relations and tags.</p>
+<p>You’ll compare two ways to measure OSM’s quality, one against an official map and one from OSM’s own editing history. And you’ll see crisis mapping at work, in Haiti in 2010 and Nepal in 2015, where thousands of new volunteers made the map, and made new problems.</p>
+<p>By the end, you can judge whether a volunteered data set is good enough for your job, and you’ll know how to improve it yourself. Let’s start mapping.</p>
+</details>
+</div>
+</div>
 <p>Chapter 9 divided data about people and places into two kinds: <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-authoritative-data" data-term="authoritative data">authoritative data</span></strong>, made by official agencies to documented standards, and <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-asserted-data" data-term="asserted data">asserted data</span></strong>, contributed by the public. This chapter is about the second kind, and its best-known example, OpenStreetMap.</p>
 <p>OpenStreetMap is a free map of the world that anyone can edit. Every street, building, and footpath on the UNC campus in OpenStreetMap was added by a volunteer, some walking with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gps" data-term="GPS">GPS</span>, most tracing satellite imagery from a desk. The result is used by governments, the largest technology companies, and aid agencies. So how good is it? To answer that, we first need a way to describe the quality of any geographic dataset.</p>
 <section id="sec-data-quality" class="level2" data-number="11.1">
@@ -693,12 +719,12 @@ Figure&nbsp;11.1: The seven elements of spatial data quality, after van Oort <sp
 </div>
 <p>Take a layer of fire hydrants as an example:</p>
 <ul>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-lineage" data-term="lineage">Lineage</span></strong> is the history of the dataset. Who collected the hydrants, with what equipment, and how were the points processed and edited since?</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-positional-accuracy" data-term="positional accuracy">Positional accuracy</span></strong> is how close the coordinates are to the true locations. Is the hydrant where the map says it is, or across the street?</li>
+<li><strong><span class="glossary-term" data-def="gloss-lineage" data-term="lineage">Lineage</span></strong> is the history of the dataset. Who collected the hydrants, with what equipment, and how were the points processed and edited since?</li>
+<li><strong><span class="glossary-term" data-def="gloss-positional-accuracy" data-term="positional accuracy">Positional accuracy</span></strong> is how close the coordinates are to the true locations. Is the hydrant where the map says it is, or across the street?</li>
 <li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute-accuracy" data-term="attribute accuracy">Attribute accuracy</span></strong> is how correct the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-non-spatial-data" data-term="non-spatial data">non-spatial</span> values are. Is the feature labeled a hydrant, with the right flow rate?</li>
 <li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-logical-consistency" data-term="logical consistency">Logical consistency</span></strong> is whether the data agree with their own rules. Are hydrants on the water mains they connect to? In a road layer, do roads meet at intersections?</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-completeness" data-term="completeness">Completeness</span></strong> is “a measure of the absence of data and the presence of excess data” <span class="citation" data-cites="vanoort2006">(Oort 2006, 23)</span>. Are all the hydrants there, and are there any that were removed long ago?</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-temporal-quality" data-term="temporal quality">Temporal quality</span></strong> is whether the dates are right, and the data current. When was each hydrant last checked?</li>
+<li><strong><span class="glossary-term" data-def="gloss-completeness" data-term="completeness">Completeness</span></strong> is “a measure of the absence of data and the presence of excess data” <span class="citation" data-cites="vanoort2006">(Oort 2006, 23)</span>. Are all the hydrants there, and are there any that were removed long ago?</li>
+<li><strong><span class="glossary-term" data-def="gloss-temporal-quality" data-term="temporal quality">Temporal quality</span></strong> is whether the dates are right, and the data current. When was each hydrant last checked?</li>
 <li><strong>Usage, purpose, and constraints</strong> tell users what the data were made for, and what they should not be used for.</li>
 </ul>
 <p>The first and last elements are not measurements of the data at all. They are information <em>about</em> the data, which is why metadata matter so much. A dataset with poor positional accuracy can still be useful if its metadata tell you how poor. A dataset with no metadata leaves you guessing.</p>
@@ -1030,6 +1056,32 @@ Show hint for question 7
 </button>
 <p>Intrinsic measures use only OSM’s own history; extrinsic measures compare OSM with another dataset.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 11 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 11 muddiest points" poster="https://geog370.org/videos/V370-029.jpg"><source src="https://geog370.org/videos/V370-029.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Data quality sounds simple until you try to measure it. These are the four ideas from Chapter 11 that students mix up most.</p>
+<p>One: completeness is not positional accuracy. Positional accuracy asks whether a feature is in the right place. Completeness asks whether all the features are there, and whether any that should be gone are still there. A road layer can be accurate to a few meters and still be missing half the roads.</p>
+<p>In England, Haklay found OSM’s roads, on average, within about 6 meters of the official map. That’s good positional accuracy. But completeness was uneven: wealthy and central areas were well mapped, while poorer and rural areas lagged. Both answers are true at once.</p>
+<p>Two: quality means fitness for use, not perfection. A road layer that’s fine for a tourist map can be dangerous for routing an ambulance. So the question is never just how good the data are. It’s how good they are for this job.</p>
+<p>Three: extrinsic and intrinsic measures. Extrinsic measures compare OSM with an authoritative reference. Intrinsic measures use only OSM’s own history: how many people edited an area, and how recently. Extrinsic sounds better, but in the places where OSM matters most, there often isn’t a trustworthy reference to compare with.</p>
+<p>Four: more data isn’t better data. OSM has volume, velocity and variety. The fourth V, veracity, asks whether you can trust it. When 9,989 newcomers joined in the 12 days after the Nepal earthquake, the map grew fast, and experienced validators did most of the correcting. Open contribution needs expert review.</p>
+<p>These four come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="11.8">
 <h2 data-number="11.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.8</span> Summary</h2>
@@ -1136,6 +1188,13 @@ reference dataset.</span>
 such as the number of editors and versions in an area.</span>
 <span id="gloss-crisis-mapping">Mapping by volunteers to support the response to a disaster or other
 crisis.</span>
+<span id="gloss-lineage">The history of a dataset: where the data came from, and how they have
+been collected, processed, and edited since.</span>
+<span id="gloss-positional-accuracy">How close the coordinates in a dataset are to the true positions of the
+features.</span>
+<span id="gloss-completeness">An element of data quality: what is missing from a dataset, and what is
+there that shouldn’t be.</span>
+<span id="gloss-temporal-quality">How current a dataset is, and how accurate its dates are.</span>
 <span id="gloss-authoritative-data">Data from official agencies, collected under documented standards and
 published with metadata.</span>
 <span id="gloss-asserted-data">Data contributed by the public, such as OpenStreetMap. Their accuracy is
@@ -1154,19 +1213,12 @@ location a unique position so layers line up with each other.</span>
 geographic data.</span>
 <span id="gloss-spatial-data">Data tied to a location on or near Earth, such as the address of a
 house, the outline of a county, or the elevation at a point.</span>
-<span id="gloss-lineage">The history of a dataset: where the data came from, and how they have
-been collected, processed, and edited since.</span>
-<span id="gloss-positional-accuracy">How close the coordinates in a dataset are to the true positions of the
-features.</span>
 <span id="gloss-attribute-accuracy">How correct the non-spatial values in a dataset are, such as a feature’s
 type or name.</span>
 <span id="gloss-non-spatial-data">Data with no location of their own, such as a list of grades. When
 non-spatial data describe a spatial feature, they are its attributes.</span>
 <span id="gloss-logical-consistency">Whether data agree with their own rules, for example polygons that close
 and roads that meet at intersections.</span>
-<span id="gloss-completeness">An element of data quality: what is missing from a dataset, and what is
-there that shouldn’t be.</span>
-<span id="gloss-temporal-quality">How current a dataset is, and how accurate its dates are.</span>
 <span id="gloss-veracity">Whether data can be trusted; sometimes called the fourth V of Big Data.</span>
 <span id="gloss-changeset">A group of edits to OpenStreetMap saved together, with the editor’s
 username and a comment.</span>
@@ -2181,6 +2233,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

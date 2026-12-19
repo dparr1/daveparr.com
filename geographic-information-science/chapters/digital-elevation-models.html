@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -713,7 +715,31 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<p>A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> stores the world as a grid of cells, each with a value (Chapter 2). The most widely used raster of all holds elevation. Engineers use it to route roads and pipelines, hydrologists to predict where floodwater will go, ecologists to explain why a cove forest grows on one side of a ridge and not the other, and phone companies to decide where a tower will be seen. This chapter covers where elevation data come from, how to get them, and four tools that turn elevation into answers: slope, hillshade, aspect, and viewshed. The maps use a real elevation model of Linville Gorge, in the Blue Ridge Mountains of North Carolina.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 13, Digital Elevation Models" poster="https://geog370.org/videos/V370-033.jpg"><source src="https://geog370.org/videos/V370-033.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 13, Digital Elevation Models. In this chapter, here are some key things to look for.</p>
+<p>This chapter is about the most widely used <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> of all, the digital elevation model: a grid where every cell holds one height. You’ll see how we got from pictures of hills to contour lines to DEMs, and how lidar and radar collect elevation today.</p>
+<p>You’ll learn when to use a bare-earth DEM and when to use a surface model that includes roofs and treetops, and how to download the right resolution from The National Map, and check it before you trust it.</p>
+<p>Then you’ll turn elevations into terrain: slope, aspect, hillshade, and viewsheds. You’ll work a slope calculation by hand from a three by three window of numbers, and see why the method changes the answer.</p>
+<p>By the end, you can make the slope map, the hillshade under a colored DEM, and the viewshed that every topographic <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-basemap" data-term="basemap">basemap</span> and every cell tower plan depends on. Let’s head for the hills.</p>
+</details>
+</div>
+</div>
+<p>A raster stores the world as a grid of cells, each with a value (Chapter 2). The most widely used raster of all holds elevation. Engineers use it to route roads and pipelines, hydrologists to predict where floodwater will go, ecologists to explain why a cove forest grows on one side of a ridge and not the other, and phone companies to decide where a tower will be seen. This chapter covers where elevation data come from, how to get them, and four tools that turn elevation into answers: slope, hillshade, aspect, and viewshed. The maps use a real elevation model of Linville Gorge, in the Blue Ridge Mountains of North Carolina.</p>
 <section id="sec-dem-history" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="sec-dem-history"><span class="header-section-number">13.1</span> From hill drawings to numbers</h2>
 <section id="pictures-of-hills" class="level3" data-number="13.1.1">
@@ -1105,9 +1131,36 @@ Figure&nbsp;13.9: Slope from the same DEM before (left) and after (right) projec
 </section>
 <section id="sec-slope" class="level2" data-number="13.5">
 <h2 data-number="13.5" class="anchored" data-anchor-id="sec-slope"><span class="header-section-number">13.5</span> Slope</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: How slope and hillshade come from a DEM
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video that works one <span class="glossary-term" data-def="gloss-slope" data-term="slope">slope</span> and <span class="glossary-term" data-def="gloss-hillshade" data-term="hillshade">hillshade</span> calculation by hand from a 3 by 3 window of a <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="How slope and hillshade come from a DEM" poster="https://geog370.org/videos/V370-034.jpg"><source src="https://geog370.org/videos/V370-034.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>A DEM is just a grid of numbers. So how does software turn numbers into steepness, and steepness into a shaded picture of the hills? It looks at one cell and its eight neighbors, works out the answer, and then moves one cell over and does it again.</p>
+<p>Here’s one window from the chapter, with 50 meter cells. Slope is <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rise-over-run" data-term="rise over run">rise over run</span>, in two directions at once: how fast the ground changes from west to east, and from south to north.</p>
+<p><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-horn-s-method" data-term="Horn’s method">Horn’s method</span>, which <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> and <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> use, weights each side of the window. The east column is 50, plus two times 50, plus 80: 230. The west column is 70, plus two times 95, plus 85: 345. The difference, over eight cell widths, gives a west-to-east change of minus 0.2875.</p>
+<p>Do the same for the north and south rows, 250 and 345, and you get minus 0.2375. Combine the two changes like the sides of a right triangle, take the arctangent, and the slope of the center cell is 20.5 degrees.</p>
+<p>Use only the four direct neighbors instead, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fleming-and-hoffer-s-method" data-term="Fleming and Hoffer’s method">Fleming and Hoffer’s method</span>, and the same window gives 27.2 degrees. Almost 7 degrees apart, from the same numbers. The method is part of the result.</p>
+<p>The same two changes give the direction the slope faces, its <span class="glossary-term" data-def="gloss-aspect" data-term="aspect">aspect</span>: here, about 50 degrees, northeast. Now add the sun, at the default <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuth" data-term="azimuth">azimuth</span> of 315 degrees, from the northwest, and an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-altitude" data-term="altitude">altitude</span> of 45 degrees. A cell that faces the sun is bright, and one that faces away is dark.</p>
+<p>For this cell, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-relative-radiance" data-term="relative radiance">relative radiance</span> comes out at 0.639. Scale it to an 8-bit image, 0 to 255, and the cell gets a value of 163, a medium-light gray.</p>
+<p>Then the window moves one cell over, and does it all again, for every cell in the DEM. That’s a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">neighborhood function</span>. Millions of little windows later, you have a slope map and a hillshade.</p>
+</details>
+</div>
+</div>
 <section id="rise-over-run" class="level3" data-number="13.5.1">
 <h3 data-number="13.5.1" class="anchored" data-anchor-id="rise-over-run"><span class="header-section-number">13.5.1</span> Rise over run</h3>
-<p><strong><span class="glossary-term" data-def="gloss-slope" data-term="slope">Slope</span></strong> is how steep the ground is: how much the elevation changes over a horizontal distance, or <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rise-over-run" data-term="rise over run">rise over run</span></strong>. It can be written two ways (<a href="#fig-rise-run" class="quarto-xref">Figure&nbsp;<span>13.10</span></a>):</p>
+<p><strong>Slope</strong> is how steep the ground is: how much the elevation changes over a horizontal distance, or <strong>rise over run</strong>. It can be written two ways (<a href="#fig-rise-run" class="quarto-xref">Figure&nbsp;<span>13.10</span></a>):</p>
 <ul>
 <li><strong>Degrees</strong> use the angle, where tan(angle) = rise ÷ run. Slope in degrees runs from 0 (flat) to 90 (vertical).</li>
 <li><strong>Percent</strong> is rise ÷ run × 100. A 45° slope is 100 percent, because the rise equals the run. Percent slope has no upper limit.</li>
@@ -1130,7 +1183,7 @@ Figure&nbsp;13.10: Three slopes in degrees and percent. A 45° slope is 100%, an
 <p><span class="math display">\[
 \text{slope} = \arctan \sqrt{\left(\frac{dz}{dx}\right)^2 + \left(\frac{dz}{dy}\right)^2}
 \]</span></p>
-<p>where <em>dz/dx</em> is the rate of change in elevation from west to east, and <em>dz/dy</em> from south to north. A <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span> has no smooth surface, only a grid of numbers, so the slope tool estimates <em>dz/dx</em> and <em>dz/dy</em> for each cell from a 3 × 3 window around it. Slope is a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">neighborhood function</span> (Chapter 17): it moves the window across the <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> and writes one value for every cell. <a href="#fig-slope-window" class="quarto-xref">Figure&nbsp;<span>13.11</span></a> works one window two ways, with 50 m cells.</p>
+<p>where <em>dz/dx</em> is the rate of change in elevation from west to east, and <em>dz/dy</em> from south to north. A DEM has no smooth surface, only a grid of numbers, so the slope tool estimates <em>dz/dx</em> and <em>dz/dy</em> for each cell from a 3 × 3 window around it. Slope is a neighborhood function (Chapter 17): it moves the window across the <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span> and writes one value for every cell. <a href="#fig-slope-window" class="quarto-xref">Figure&nbsp;<span>13.11</span></a> works one window two ways, with 50 m cells.</p>
 <div id="fig-slope-window" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A 3 by 3 grid of elevations with letters a to i: top row 70, 65, 50; middle row 95, 80, 50; bottom row 85, 90, 80, with the center 80 outlined and north at the top. The cell distance D is 50 meters. To the right, the Fleming and Hoffer method uses four neighbors: east-west is 50 minus 95 over 100, or negative 0.45; north-south is 65 minus 90 over 100, or negative 0.25; slope is 27.2 degrees. Horn's method uses eight neighbors: east-west is 230 minus 345 over 400, or negative 0.2875; north-south is 250 minus 345 over 400, or negative 0.2375; slope is 20.5 degrees.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-slope-window-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1141,9 +1194,9 @@ Figure&nbsp;13.11: One 3 × 3 window of elevations (m), and its slope by two met
 </figcaption>
 </figure>
 </div>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fleming-and-hoffer-s-method" data-term="Fleming and Hoffer’s method">Fleming and Hoffer’s method</span></strong> uses only the four direct neighbors <span class="citation" data-cites="fleming1979">(Fleming and Hoffer 1979)</span>. The east–west change is the right neighbor minus the left, over twice the cell distance: (50 − 95) ÷ 100 = −0.45. The north–south change is (65 − 90) ÷ 100 = −0.25. The slope is arctan √(0.45² + 0.25²) = arctan 0.515 = <strong>27.2°</strong>.</p>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-horn-s-method" data-term="Horn’s method">Horn’s method</span></strong> uses all eight neighbors, and counts the direct neighbors twice <span class="citation" data-cites="horn1981">(Horn 1981)</span>. Each side of the window becomes a weighted sum: the east column is 50 + 2 × 50 + 80 = 230, and the west column is 70 + 2 × 95 + 85 = 345, so <em>dz/dx</em> = (230 − 345) ÷ (8 × 50) = −0.2875. The north row is 70 + 2 × 65 + 50 = 250, and the south row is 85 + 2 × 90 + 80 = 345, so <em>dz/dy</em> = (250 − 345) ÷ 400 = −0.2375. The slope is arctan √(0.2875² + 0.2375²) = <strong>20.5°</strong>.</p>
-<p>The two answers differ by almost 7°. Horn’s method averages over more cells, so it is less sensitive to noise in any one cell, and it is the method <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>’s Slope tool and <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>’s Slope tool use. The lesson is broader: the method is part of the result.</p>
+<p><strong>Fleming and Hoffer’s method</strong> uses only the four direct neighbors <span class="citation" data-cites="fleming1979">(Fleming and Hoffer 1979)</span>. The east–west change is the right neighbor minus the left, over twice the cell distance: (50 − 95) ÷ 100 = −0.45. The north–south change is (65 − 90) ÷ 100 = −0.25. The slope is arctan √(0.45² + 0.25²) = arctan 0.515 = <strong>27.2°</strong>.</p>
+<p><strong>Horn’s method</strong> uses all eight neighbors, and counts the direct neighbors twice <span class="citation" data-cites="horn1981">(Horn 1981)</span>. Each side of the window becomes a weighted sum: the east column is 50 + 2 × 50 + 80 = 230, and the west column is 70 + 2 × 95 + 85 = 345, so <em>dz/dx</em> = (230 − 345) ÷ (8 × 50) = −0.2875. The north row is 70 + 2 × 65 + 50 = 250, and the south row is 85 + 2 × 90 + 80 = 345, so <em>dz/dy</em> = (250 − 345) ÷ 400 = −0.2375. The slope is arctan √(0.2875² + 0.2375²) = <strong>20.5°</strong>.</p>
+<p>The two answers differ by almost 7°. Horn’s method averages over more cells, so it is less sensitive to noise in any one cell, and it is the method ArcGIS Pro’s Slope tool and QGIS’s Slope tool use. The lesson is broader: the method is part of the result.</p>
 </section>
 <section id="slope-in-arcgis-pro-and-qgis" class="level3" data-number="13.5.3">
 <h3 data-number="13.5.3" class="anchored" data-anchor-id="slope-in-arcgis-pro-and-qgis"><span class="header-section-number">13.5.3</span> Slope in ArcGIS Pro and QGIS</h3>
@@ -1166,8 +1219,8 @@ Figure&nbsp;13.12: Elevation (left) and slope by Horn’s method (right) for Lin
 <h3 data-number="13.6.1" class="anchored" data-anchor-id="sunlight-on-terrain"><span class="header-section-number">13.6.1</span> Sunlight on terrain</h3>
 <p>A <strong><span class="glossary-term" data-def="gloss-hillshade" data-term="hillshade">hillshade</span></strong>, or <strong>shaded relief</strong>, shows how the terrain would look lit by the sun from a chosen direction and height. Slopes that face the sun are bright; slopes that face away are dark. Two properties of the sun matter (<a href="#fig-sun-geometry" class="quarto-xref">Figure&nbsp;<span>13.13</span></a>):</p>
 <ul>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-azimuth" data-term="azimuth">Azimuth</span></strong> is the compass direction the light comes from, in degrees clockwise from north.</li>
-<li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-altitude" data-term="altitude">Altitude</span></strong> is the sun’s angle above the horizon.</li>
+<li><strong><span class="glossary-term" data-def="gloss-azimuth" data-term="azimuth">Azimuth</span></strong> is the compass direction the light comes from, in degrees clockwise from north.</li>
+<li><strong><span class="glossary-term" data-def="gloss-altitude" data-term="altitude">Altitude</span></strong> is the sun’s angle above the horizon.</li>
 </ul>
 <p>Two properties of each cell matter too: its <span class="glossary-term" data-def="gloss-slope" data-term="slope">slope</span>, and its <strong><span class="glossary-term" data-def="gloss-aspect" data-term="aspect">aspect</span></strong>, the compass direction it faces (<a href="#sec-aspect" class="quarto-xref"><span>Section 13.7</span></a>).</p>
 <div id="fig-sun-geometry" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a compass circle seen from above, with N, E, S, and W. A sun in the upper left shines toward the center, and a red arc runs clockwise from north all the way around to the sun, labeled azimuth 315 degrees, clockwise from north. Right: a side view. A sun in the upper left sends a ray down to the ground at 45 degrees, labeled sun altitude 45 degrees. Parallel rays hit a wedge of ground that tilts up toward the right, with its angle labeled facet slope.">
@@ -1183,7 +1236,7 @@ Figure&nbsp;13.13: The sun’s azimuth (left) and altitude (right). A facet tilt
 </section>
 <section id="the-relative-radiance-equation" class="level3" data-number="13.6.2">
 <h3 data-number="13.6.2" class="anchored" data-anchor-id="the-relative-radiance-equation"><span class="header-section-number">13.6.2</span> The relative radiance equation</h3>
-<p>The brightness of each cell, its <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-relative-radiance" data-term="relative radiance">relative radiance</span></strong> <em>R</em>, comes from those four angles:</p>
+<p>The brightness of each cell, its <strong><span class="glossary-term" data-def="gloss-relative-radiance" data-term="relative radiance">relative radiance</span></strong> <em>R</em>, comes from those four angles:</p>
 <p><span class="math display">\[
 R = \cos(A_s - A_f)\,\sin(S_f)\,\cos(S_s) + \cos(S_f)\,\sin(S_s)
 \]</span></p>
@@ -1203,7 +1256,7 @@ Figure&nbsp;13.14: Hillshades of Linville Gorge lit from the northwest (left) an
 </figcaption>
 </figure>
 </div>
-<p>A hillshade is mostly for seeing terrain, not measuring it. Its most common use is under a semi-transparent color <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>, so that the color shows the height and the shading shows the shape of the land (<a href="#fig-shaded-relief" class="quarto-xref">Figure&nbsp;<span>13.15</span></a>). Almost every topographic <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-basemap" data-term="basemap">basemap</span> is made this way. ArcGIS Pro’s Hillshade tool also has a <strong>Model shadows</strong> option that casts shadows from neighboring terrain, which is useful for solar analysis.</p>
+<p>A hillshade is mostly for seeing terrain, not measuring it. Its most common use is under a semi-transparent color <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">DEM</span>, so that the color shows the height and the shading shows the shape of the land (<a href="#fig-shaded-relief" class="quarto-xref">Figure&nbsp;<span>13.15</span></a>). Almost every topographic <span class="glossary-term" data-def="gloss-basemap" data-term="basemap">basemap</span> is made this way. ArcGIS Pro’s Hillshade tool also has a <strong>Model shadows</strong> option that casts shadows from neighboring terrain, which is useful for solar analysis.</p>
 <div id="fig-shaded-relief" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two maps of the same area with the same colors, green for low ground, tan and brown for higher ground, and white for the highest peaks. Left: the color DEM alone looks flat and smooth. Right: the same colors over a hillshade show every ridge, valley, and gully in three dimensions.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-shaded-relief-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1405,6 +1458,33 @@ Table&nbsp;13.4: Surface tools in the two programs.
 <li><p>A cell has an aspect of 180°. Which way does it face? <select class="webex-select"><option value="blank"></option><option value="">North</option><option value="">East</option><option value="answer">South</option><option value="">West</option></select></p></li>
 <li><p>In a line-of-sight test, a point between the observer and the target has an elevation angle of −10°, and the target’s angle is −15°. The target is: <select class="webex-select"><option value="blank"></option><option value="">Visible</option><option value="answer">Not visible</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 13 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 13 muddiest points" poster="https://geog370.org/videos/V370-035.jpg"><source src="https://geog370.org/videos/V370-035.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Elevation tools are easy to run and easy to get wrong. These are the four mistakes behind most of the trouble in Chapter 13, starting with the most common one of all.</p>
+<p>One: z-units versus x and y units. If your DEM’s x and y are in degrees but its heights are in meters, every cell looks about 0.0003 units wide while rising tens of meters. Every slope comes out nearly vertical, and the map is almost one color. Project the DEM to a coordinate system in meters, such as UTM or North Carolina State Plane, or set a z-factor.</p>
+<p>If your slope map is almost all one color, check the coordinate system first. That’s the chapter’s advice, and it fixes most cases.</p>
+<p>Two: degrees versus percent. A 45 degree slope is 100 percent, because the rise equals the run. Percent has no upper limit. Road signs and building codes use percent; most science uses degrees. Check which one your slope layer is in before you set a threshold.</p>
+<p>Three: the right surface. Use a bare-earth DEM for water, because water runs over the ground, not over the treetops. Use a surface model, with roofs and canopy, for anything light or radio waves travel through, like a viewshed or solar exposure. Copernicus GLO-30 is a surface model, so in a forest it shows the treetops.</p>
+<p>Four: check before you analyze. Voids are holes with no data. Sinks are cells lower than all their neighbors; most are errors, and they trap water in flow models, so run Fill first. Seams and stripes show up best in a quick hillshade.</p>
+<p>And light your hillshade from the northwest. Light it from the southeast and many readers see valleys as ridges.</p>
+<p>These come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="13.11">
 <h2 data-number="13.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">13.11</span> Summary</h2>
@@ -1529,6 +1609,8 @@ elevation angles along the line between them.</span>
 line-of-sight test to every cell of a DEM.</span>
 <span id="gloss-raster">A data model that stores the world as a regular grid of equal-sized
 cells, each holding one value. Best for continuous data and imagery.</span>
+<span id="gloss-basemap">A background map, such as streets, topography, or aerial imagery, that
+gives context to the layers drawn on top of it.</span>
 <span id="gloss-pictorial-relief">Showing hills and mountains on a map as small drawings, which tell where
 the high ground is but not how high it is.</span>
 <span id="gloss-public-domain">Not protected by copyright, so free for anyone to use, change, and
@@ -1598,26 +1680,24 @@ one zone (EPSG:32119 in meters, 2264 in feet).</span>
 such as when elevations are in meters but coordinates are in degrees.</span>
 <span id="gloss-rise-over-run">Slope as the change in elevation (rise) divided by the horizontal
 distance (run).</span>
-<span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
-elevation. Layers for the same area stack on top of each other to make a
-map.</span>
-<span id="gloss-neighborhood-function">A raster function that computes a statistic from a window of cells
-around each cell and writes it to the center cell.</span>
-<span id="gloss-fleming-and-hoffer-s-method">A way of estimating slope from only the four direct neighbors of a cell.</span>
 <span id="gloss-horn-s-method">A way of estimating slope and aspect from all eight neighbors of a cell,
 counting the direct neighbors twice. ArcGIS Pro and QGIS use it.</span>
-<span id="gloss-gdal">The Geospatial Data Abstraction Library, open-source software that reads
-and writes hundreds of raster and vector formats. QGIS, ArcGIS Pro, and
-many other programs use it.</span>
+<span id="gloss-fleming-and-hoffer-s-method">A way of estimating slope from only the four direct neighbors of a cell.</span>
 <span id="gloss-azimuth">A compass direction, in degrees clockwise from north. For a hillshade,
 the direction the sunlight comes from; the default is 315°.</span>
 <span id="gloss-altitude">For a hillshade, the sun’s angle above the horizon; the default is 45°.</span>
 <span id="gloss-relative-radiance">How bright a cell would look in sunlight, calculated from the sun’s
 azimuth and altitude and the cell’s slope and aspect.</span>
+<span id="gloss-neighborhood-function">A raster function that computes a statistic from a window of cells
+around each cell and writes it to the center cell.</span>
+<span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
+elevation. Layers for the same area stack on top of each other to make a
+map.</span>
+<span id="gloss-gdal">The Geospatial Data Abstraction Library, open-source software that reads
+and writes hundreds of raster and vector formats. QGIS, ArcGIS Pro, and
+many other programs use it.</span>
 <span id="gloss-relief-inversion">An illusion in which valleys look like ridges, and ridges like valleys,
 usually when a hillshade is lit from the south.</span>
-<span id="gloss-basemap">A background map, such as streets, topography, or aerial imagery, that
-gives context to the layers drawn on top of it.</span>
 <span id="gloss-symbology">The rules that control how a layer is drawn: its symbols, colors, sizes,
 and classes.</span>
 <span id="gloss-elevation-angle">The angle up (positive) or down (negative) from an observer to a point,
@@ -2593,6 +2673,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -662,7 +664,31 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 </div>
-<p>Chapter 14 ended with a glimpse of raster <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay-analysis" data-term="overlay analysis">overlay</span>. This chapter takes rasters on their own terms. A raster stores the world as a grid, and almost every raster tool does the same thing: it repeats one operation cell by cell. What changes from tool to tool is <em>which</em> input cells feed each output cell, and <em>what</em> is done with them. Once you see that, the long list of raster tools in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> becomes much easier to understand.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 17
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 17, Raster Analysis" poster="https://geog370.org/videos/V370-043.jpg"><source src="https://geog370.org/videos/V370-043.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 17, Raster Analysis. In this chapter, here are some key things to look for. A raster stores the world as a grid of cells, and almost every raster tool does the same thing: it repeats one operation, cell by cell. What changes from tool to tool is which input cells feed each output cell, and what is done with them.</p>
+<p>You’ll describe a raster by its cells, its cell size, its extent, and its NoData values. You’ll combine rasters with map algebra, and learn how NoData passes through.</p>
+<p>You’ll line rasters up before you analyze them, by resampling and by setting the cell size, extent, and snap raster.</p>
+<p>And you’ll sort raster functions by their scope. Local functions look at one cell. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">Neighborhood functions</span> look at a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-moving-window" data-term="moving window">moving window</span>. Zonal functions look at every cell in a zone. Global functions look at the whole grid, like distance to the nearest hospital.</p>
+<p>By the end, the long list of raster tools in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> should feel much shorter. Let’s think in grids.</p>
+</details>
+</div>
+</div>
+<p>Chapter 14 ended with a glimpse of raster <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-overlay-analysis" data-term="overlay analysis">overlay</span>. This chapter takes rasters on their own terms. A raster stores the world as a grid, and almost every raster tool does the same thing: it repeats one operation cell by cell. What changes from tool to tool is <em>which</em> input cells feed each output cell, and <em>what</em> is done with them. Once you see that, the long list of raster tools in ArcGIS Pro and QGIS becomes much easier to understand.</p>
 <section id="sec-raster-basics" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="sec-raster-basics"><span class="header-section-number">17.1</span> Raster basics</h2>
 <section id="cells-cell-size-and-extent" class="level3" data-number="17.1.1">
@@ -935,7 +961,7 @@ Figure&nbsp;17.10: A <span class="glossary-term" data-def="gloss-conditional-fun
 <h2 data-number="17.5" class="anchored" data-anchor-id="sec-beyond-local"><span class="header-section-number">17.5</span> Beyond local</h2>
 <section id="neighborhood-functions" class="level3" data-number="17.5.1">
 <h3 data-number="17.5.1" class="anchored" data-anchor-id="neighborhood-functions"><span class="header-section-number">17.5.1</span> Neighborhood functions</h3>
-<p>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-function" data-term="neighborhood function">neighborhood function</span></strong> computes a statistic from a window of cells and writes it to the center cell (<a href="#fig-neighborhood-stats" class="quarto-xref">Figure&nbsp;<span>17.11</span></a>). The window is usually 3 × 3, but can be larger, a circle, or an annulus. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the tool is <strong>Focal Statistics</strong>; in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, it is <em>r.neighbors</em> (from GRASS).</p>
+<p>A <strong><span class="glossary-term" data-def="gloss-neighborhood-function" data-term="neighborhood function">neighborhood function</span></strong> computes a statistic from a window of cells and writes it to the center cell (<a href="#fig-neighborhood-stats" class="quarto-xref">Figure&nbsp;<span>17.11</span></a>). The window is usually 3 × 3, but can be larger, a circle, or an annulus. In <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, the tool is <strong>Focal Statistics</strong>; in <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span>, it is <em>r.neighbors</em> (from GRASS).</p>
 <div id="fig-neighborhood-stats" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A 3 by 3 window with values 1, 2, 3 / 3, 6, 6 / 3, 9, 2, and a list: mean 35 divided by 9 equals 3.9; median 3; minimum 1; maximum 9; range 8; sum 35; majority 3, appearing 3 times; variety, 5 different values.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-neighborhood-stats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1011,6 +1037,32 @@ Figure&nbsp;17.14: Euclidean distance from a made-up river, with <span class="gl
 <li><p>In <code>Con(A == 1, B, C)</code>, where A is 4, the output takes the value from: <select class="webex-select"><option value="blank"></option><option value="">A</option><option value="">B</option><option value="answer">C</option><option value="">NoData</option></select></p></li>
 <li><p>ISNULL can output NoData. <select class="webex-select"><option value="blank"></option><option value="">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 17 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 17 muddiest points" poster="https://geog370.org/videos/V370-044.jpg"><source src="https://geog370.org/videos/V370-044.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Map algebra looks like simple arithmetic, and most of the time it is. The trouble comes from cells that are missing, or that don’t line up. These are the five that trip students up most.</p>
+<p>One. NoData in, NoData out. In map algebra, any operation that touches a NoData cell writes NoData to the output. Five plus NoData is NoData. So a hole in one input becomes a hole in the result.</p>
+<p>Two. Statistics skip NoData. The mean of 2, 4, and NoData is 3, not 2. That’s why NoData is not the same as zero. In an elevation raster, zero means sea level, and NoData means unknown. Store missing values as zero, and every mean that includes them comes out too low.</p>
+<p>Three. Mismatched cell sizes. When a coarse cell sits over parts of many fine cells, which of them should it be added to? There is no one answer. Resample first, so every layer shares one cell size. Use nearest neighbor for categories like land cover, and bilinear or cubic for surfaces like elevation. And remember that the output is only as detailed as the coarsest input.</p>
+<p>Four. Different extents. Outside the overlap, one input has no cells at all, so the output there can only be NoData. Set the processing extent on purpose, and set a snap raster so the cells line up exactly.</p>
+<p>Five. Know the scope before you pick the tool. Converting feet to meters is local. Smoothing a noisy surface is a neighborhood job. The mean elevation of each county is zonal. Distance to the nearest hospital is global. Ask which input cells feed each output cell, and the right tool follows.</p>
+<p>These five come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="17.7">
 <h2 data-number="17.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">17.7</span> Summary</h2>
@@ -1019,7 +1071,7 @@ Figure&nbsp;17.14: Euclidean distance from a made-up river, with <span class="gl
 <li><strong><span class="glossary-term" data-def="gloss-nodata" data-term="NoData">NoData</span></strong> means “no value.” It passes through <span class="glossary-term" data-def="gloss-map-algebra" data-term="map algebra">map algebra</span> (NoData in, NoData out), and statistics skip it. Don’t store missing data as 0.</li>
 <li><strong>Map algebra</strong> combines rasters cell by cell. <strong><span class="glossary-term" data-def="gloss-unary-operation" data-term="unary operation">Unary</span></strong> operations have one input raster; <strong>binary</strong> ones have two.</li>
 <li>Before combining rasters, line up the grids: <strong>resample</strong> to one cell size (<span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span> for categories, <span class="glossary-term" data-def="gloss-bilinear-interpolation" data-term="bilinear interpolation">bilinear</span> or cubic for surfaces), choose an <strong>extent</strong>, and set a <strong><span class="glossary-term" data-def="gloss-snap-raster" data-term="snap raster">snap raster</span></strong>. The output is only as detailed as its coarsest input.</li>
-<li>Raster functions have four scopes: <strong>local</strong> (one cell), <strong>neighborhood</strong> (a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-moving-window" data-term="moving window">moving window</span>), <strong><span class="glossary-term" data-def="gloss-zonal-function" data-term="zonal function">zonal</span></strong> (all cells in a zone), and <strong>global</strong> (every cell).</li>
+<li>Raster functions have four scopes: <strong>local</strong> (one cell), <strong>neighborhood</strong> (a <span class="glossary-term" data-def="gloss-moving-window" data-term="moving window">moving window</span>), <strong><span class="glossary-term" data-def="gloss-zonal-function" data-term="zonal function">zonal</span></strong> (all cells in a zone), and <strong>global</strong> (every cell).</li>
 <li>Local functions include <strong>math</strong>, <strong>logical</strong> (relational and Boolean), <strong><span class="glossary-term" data-def="gloss-reclassification" data-term="reclassification">reclassification</span></strong>, and <strong>conditional</strong> (CON) functions.</li>
 <li><strong>Neighborhood</strong> functions compute statistics in a moving window, such as a <strong><span class="glossary-term" data-def="gloss-majority-filter" data-term="majority filter">majority filter</span></strong>. <strong><span class="glossary-term" data-def="gloss-aggregation" data-term="aggregation">Aggregation</span></strong> rescales to coarser cells. <strong>Zonal</strong> functions summarize by zone. <strong>Distance</strong> is the most common global function.</li>
 </ul>
@@ -1098,11 +1150,15 @@ condition is true, take one value or raster; where false, another.</span>
 within each zone of a zone layer.</span>
 <span id="gloss-aggregation">Rescaling a raster to coarser cells by combining blocks of cells into
 one, using a statistic such as the mean, sum, or majority.</span>
+<span id="gloss-neighborhood-function">A raster function that computes a statistic from a window of cells
+around each cell and writes it to the center cell.</span>
+<span id="gloss-moving-window">A window of cells, usually 3 × 3, that slides across a raster one cell
+at a time while a neighborhood function runs.</span>
+<span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
+<span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
 <span id="gloss-overlay-analysis">Stacking layers of data for the same area to find places that meet
 several conditions at once, such as flat land near a road and outside a
 floodplain.</span>
-<span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
-<span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
 <span id="gloss-coordinate-system">A system of numbers, such as latitude and longitude, that gives every
 location a unique position so layers line up with each other.</span>
 <span id="gloss-multiband">A raster with several values per cell, one per band, such as the red,
@@ -1128,8 +1184,6 @@ and DEMs for the whole United States.</span>
 window of nearby cells, such as a 3×3 mean.</span>
 <span id="gloss-isnull">A raster function that outputs 1 where a cell is NoData and 0 elsewhere.
 It never outputs NoData itself.</span>
-<span id="gloss-neighborhood-function">A raster function that computes a statistic from a window of cells
-around each cell and writes it to the center cell.</span>
 <span id="gloss-majority-filter">A neighborhood function that gives each cell the value shared by most of
 its neighbors, used to clean up classified images.</span>
 <span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
@@ -1143,8 +1197,6 @@ mean a steep slope.</span>
 <span id="gloss-suitability-modeling">Ranking every location in a study area by how well it meets a set of
 criteria, such as choosing sites for a house, a school, or a wind farm.</span>
 <span id="gloss-buffer">The region within a specified distance of a point, line, or polygon.</span>
-<span id="gloss-moving-window">A window of cells, usually 3 × 3, that slides across a raster one cell
-at a time while a neighborhood function runs.</span>
 <span id="gloss-equator">The parallel halfway between the poles, at 0° latitude. It is the only
 parallel that is a great circle.</span>
 <span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
@@ -2122,6 +2174,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -696,13 +698,38 @@ window.Quarto = {
 </ol>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 3
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 3, Location and Coordinate Systems" poster="https://geog370.org/videos/V370-006.jpg"><source src="https://geog370.org/videos/V370-006.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 3, Location and Coordinate Systems. In this chapter, here are some key things to look for. A GIS needs a way to describe location that means the same thing to everyone, everywhere.</p>
+<p>We start with the shape of the Earth. It is not a perfect sphere. Because it spins, it bulges at the equator, so we model it as an ellipsoid. Then there is the geoid, the lumpy surface that matches <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mean-sea-level" data-term="mean sea level">mean sea level</span>, which is where elevations are measured from.</p>
+<p>Next come datums, which pin an ellipsoid to the real Earth. You will meet the three you will see most: NAD27, NAD83 and WGS84, the one <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gps" data-term="GPS">GPS</span> uses. And you will see why the same latitude and longitude can land in two different places.</p>
+<p>You will learn how latitude and longitude are built from the poles, the equator and a prime meridian. You will convert between decimal degrees and degrees, minutes and seconds, and learn how many decimal places a coordinate really needs.</p>
+<p>Finally, we will plot latitude and longitude as x and y on a flat map, and see what goes wrong. That sets up Chapter 4 on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">map projections</span>.</p>
+<p>By the end, you will know exactly what the numbers in a coordinate mean. Let’s find our place.</p>
+</details>
+</div>
+</div>
 <p>Chapter 2 asked how a computer can store a tree, a road, or a mountain. The answer was coordinates: a point is an <em>x, y</em> pair, and a line or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span> is a list of them. This chapter asks the next question. <em>What are those numbers measured from?</em> A coordinate pair like 35.91, −79.05 means nothing until you know what the Earth’s shape is assumed to be, where that shape sits, and how the angles are counted. This is the first central problem of GIS: how do we represent a round, lumpy, spinning world in a computer?</p>
-<p>Every GIS <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> starts with location, and every location depends on three choices: a <strong>model of the Earth’s shape</strong>, a <strong>datum</strong> that pins that model to the ground, and a <strong>coordinate system</strong> for writing positions. This chapter builds those three layers from the ground up. Chapter 4 adds the fourth, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">map projection</span> that flattens it all onto a screen.</p>
+<p>Every GIS <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> starts with location, and every location depends on three choices: a <strong>model of the Earth’s shape</strong>, a <strong>datum</strong> that pins that model to the ground, and a <strong>coordinate system</strong> for writing positions. This chapter builds those three layers from the ground up. Chapter 4 adds the fourth, the map projection that flattens it all onto a screen.</p>
 <section id="sec-where" class="level2" data-number="3.1">
 <h2 data-number="3.1" class="anchored" data-anchor-id="sec-where"><span class="header-section-number">3.1</span> Where are we?</h2>
 <p>People describe where things are all the time, and most of the time they do it relative to something else. “You are here” on a mall map. “Ten paces north of the old oak” on a treasure map. A pile of stones, a cairn, that marks a trail above the treeline. “Third floor, past the elevators” on a building directory. Each is a <strong><span class="glossary-term" data-def="gloss-relative-location" data-term="relative location">relative location</span></strong>: it describes a place by its relation to a landmark. Relative locations work well, but only if you already know the landmark. Hand the treasure map to someone in another county, cut down the oak, and the directions are useless.</p>
 <p>A street address is a step better. 1600 Pennsylvania Avenue NW, Washington, DC, finds the White House for anyone who knows how Washington numbers its streets. But an address depends on a local naming system, and it doesn’t work in the ocean, in a national forest, or in a new subdivision whose streets haven’t been named yet.</p>
-<p>An <strong><span class="glossary-term" data-def="gloss-absolute-location" data-term="absolute location">absolute location</span></strong> names a place in a system that means the same thing to everyone, everywhere. The White House is at 38° 53′ 52″ N, 77° 02′ 11″ W. Anyone with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-gps" data-term="GPS">GPS</span> receiver, in any country, can go to that spot without knowing a single landmark in Washington. That is what a <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> needs: <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> that resolve to the same spot no matter who reads them, so that <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> made by different people at different times line up.</p>
+<p>An <strong><span class="glossary-term" data-def="gloss-absolute-location" data-term="absolute location">absolute location</span></strong> names a place in a system that means the same thing to everyone, everywhere. The White House is at 38° 53′ 52″ N, 77° 02′ 11″ W. Anyone with a <span class="glossary-term" data-def="gloss-gps" data-term="GPS">GPS</span> receiver, in any country, can go to that spot without knowing a single landmark in Washington. That is what a <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> needs: <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> that resolve to the same spot no matter who reads them, so that <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> made by different people at different times line up.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -820,7 +847,7 @@ Table&nbsp;3.1: Three common ellipsoids. GRS 80 and <span class="glossary-term" 
 <section id="the-geoid" class="level3" data-number="3.2.3">
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="the-geoid"><span class="header-section-number">3.2.3</span> The geoid</h3>
 <p>An ellipsoid is smooth and mathematical. The real Earth isn’t. Mountains, ocean trenches, and dense rock deep inside the planet make gravity a little stronger in some places and weaker in others, and water flows “downhill” toward the stronger pull.</p>
-<p>Imagine the oceans perfectly still, with no tides, winds, or currents, and extended in canals under the continents. Their surface would settle along a surface of equal gravity. That surface is the <strong><span class="glossary-term" data-def="gloss-geoid" data-term="geoid">geoid</span></strong>, and it is the best match to global <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mean-sea-level" data-term="mean sea level">mean sea level</span></strong>. Because mass inside the Earth is unevenly spread, the geoid is lumpy: relative to the WGS 84 ellipsoid, it sits as much as about 106 m below, in the Indian Ocean south of India, and about 85 m above, near New Guinea.</p>
+<p>Imagine the oceans perfectly still, with no tides, winds, or currents, and extended in canals under the continents. Their surface would settle along a surface of equal gravity. That surface is the <strong><span class="glossary-term" data-def="gloss-geoid" data-term="geoid">geoid</span></strong>, and it is the best match to global <strong><span class="glossary-term" data-def="gloss-mean-sea-level" data-term="mean sea level">mean sea level</span></strong>. Because mass inside the Earth is unevenly spread, the geoid is lumpy: relative to the WGS 84 ellipsoid, it sits as much as about 106 m below, in the Indian Ocean south of India, and about 85 m above, near New Guinea.</p>
 <p>The geoid matters because it is what <em>elevation</em> is measured from. When a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-topographic-map" data-term="topographic map">topographic map</span> says a summit is 2,037 m above sea level, that height is measured from the geoid. Geodesists publish geoid models that give the geoid’s height everywhere: <strong>EGM2008</strong> for the whole world, and <strong>GEOID18</strong> for the United States.</p>
 </section>
 <section id="three-heights" class="level3" data-number="3.2.4">
@@ -867,35 +894,62 @@ Show the answer
 </section>
 <section id="sec-datums" class="level2" data-number="3.3">
 <h2 data-number="3.3" class="anchored" data-anchor-id="sec-datums"><span class="header-section-number">3.3</span> Geodetic datums</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Datums, why the same coordinates land in two places
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video that shows why the same <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> can land in two places, and how <span class="glossary-term" data-def="gloss-nad27" data-term="NAD27">NAD27</span>, <span class="glossary-term" data-def="gloss-nad83" data-term="NAD83">NAD83</span> and <span class="glossary-term" data-def="gloss-wgs84" data-term="WGS84">WGS84</span> differ. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Datums, why the same coordinates land in two places" poster="https://geog370.org/videos/V370-007.jpg"><source src="https://geog370.org/videos/V370-007.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Here is something that surprises almost everyone. The same latitude and longitude can point to two different places on the ground, sometimes a city block apart. The reason is the <span class="glossary-term" data-def="gloss-geodetic-datum" data-term="geodetic datum">datum</span>.</p>
+<p>Latitude and longitude are measured on an <span class="glossary-term" data-def="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span>, a smooth model of the Earth. But an ellipsoid on its own just floats in space. A datum fixes its size, its shape and where it sits relative to the real Earth. Only then do <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> point to real places.</p>
+<p>Surveyors made datums real with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-control-point" data-term="control point">control points</span>: bronze disks set in rock and concrete, with coordinates measured precisely. Today, satellites and permanent <span class="glossary-term" data-def="gloss-gps" data-term="GPS">GPS</span> stations do the same job.</p>
+<p>North America’s older datum, NAD27, used the Clarke 1866 ellipsoid, fitted to North America and anchored at a station on Meades Ranch, in Kansas. Many old paper <span class="glossary-term" data-def="gloss-topographic-map" data-term="topographic map">topographic maps</span> use it.</p>
+<p>NAD83 uses the GRS 80 ellipsoid and is centered on the Earth’s center of mass, which made it work with satellites. It is the datum of most US federal and state data, including Census TIGER files and NC OneMap.</p>
+<p>WGS84 is the datum GPS uses, so coordinates from your phone are almost always WGS84. NAD83 and WGS84 now differ by about 1 to 2 meters in North America.</p>
+<p>Now put two ellipsoids in different positions and send out the same latitude and longitude from each center. The lines hit the Earth at two different spots. That gap is a <span class="glossary-term" data-def="gloss-datum-shift" data-term="datum shift">datum shift</span>. Between NAD27 and NAD83, it ranges from a few meters to more than 100 meters across the United States.</p>
+<p>This shows up in your work as two <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> that should line up, like roads and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span>, offset by a steady amount. The fix is a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span>, which <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> can apply for you. So before you combine layers, check each layer’s datum.</p>
+</details>
+</div>
+</div>
 <section id="what-is-a-datum" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="what-is-a-datum"><span class="header-section-number">3.3.1</span> What is a datum?</h3>
-<p>An <span class="glossary-term" data-def="gloss-ellipsoid" data-term="ellipsoid">ellipsoid</span> on its own is just a shape floating in space. A <strong><span class="glossary-term" data-def="gloss-geodetic-datum" data-term="geodetic datum">geodetic datum</span></strong> fixes an ellipsoid’s size, shape, and position relative to the real Earth: where its center is, and how it is oriented. Only then do <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> point to real places on the ground. A datum combines:</p>
+<p>An ellipsoid on its own is just a shape floating in space. A <strong>geodetic datum</strong> fixes an ellipsoid’s size, shape, and position relative to the real Earth: where its center is, and how it is oriented. Only then do latitude and longitude point to real places on the ground. A datum combines:</p>
 <ul>
 <li>an <strong>ellipsoid</strong>,</li>
 <li>an <strong>origin and orientation</strong>, which say where the ellipsoid sits, and</li>
-<li>a <strong>network of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-control-point" data-term="control point">control points</span></strong> on the ground whose <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> have been measured precisely.</li>
+<li>a <strong>network of control points</strong> on the ground whose coordinates have been measured precisely.</li>
 </ul>
 <p>Those <strong>control points</strong> are how a datum is <em>realized</em>, made real on the ground. For two centuries surveyors measured them with instruments like the theodolite, a telescope that measures horizontal and vertical angles very precisely, and by <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-triangulation" data-term="triangulation">triangulation</span></strong>: measuring the angles of a chain of triangles between hilltop stations, and from a few carefully measured baselines working out the distance to every other station, across a whole continent. At each station they set a bronze disk, a <strong>benchmark</strong> or survey marker, in rock or concrete, often with a witness post nearby warning people not to disturb it. You can find these disks on mountaintops, bridges, and courthouse steps all over the country, and the National <span class="glossary-term" data-def="gloss-geodesy" data-term="geodesy">Geodetic</span> Survey publishes the coordinates of each one.</p>
-<p>Today the control network is mostly satellites and permanent <span class="glossary-term" data-def="gloss-gps" data-term="GPS">GPS</span> stations, but the idea is the same. Every coordinate you collect is only meaningful relative to a particular datum.</p>
+<p>Today the control network is mostly satellites and permanent GPS stations, but the idea is the same. Every coordinate you collect is only meaningful relative to a particular datum.</p>
 </section>
 <section id="nad27" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="nad27"><span class="header-section-number">3.3.2</span> NAD27</h3>
-<p>The <strong><span class="glossary-term" data-def="gloss-nad27" data-term="NAD27">North American Datum of 1927</span> (NAD27)</strong> used the Clarke 1866 ellipsoid, which was fitted to North America rather than to the whole Earth. Its origin was a single survey station on Meades Ranch, in Kansas, near the middle of the contiguous United States. Its coordinates came from a huge adjustment of the triangulation networks of the day. Many older maps, including the classic USGS paper topographic quadrangles, use NAD27.</p>
+<p>The <strong>North American Datum of 1927 (NAD27)</strong> used the Clarke 1866 ellipsoid, which was fitted to North America rather than to the whole Earth. Its origin was a single survey station on Meades Ranch, in Kansas, near the middle of the contiguous United States. Its coordinates came from a huge adjustment of the triangulation networks of the day. Many older maps, including the classic USGS paper topographic quadrangles, use NAD27.</p>
 </section>
 <section id="nad83" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="nad83"><span class="header-section-number">3.3.3</span> NAD83</h3>
-<p>The <strong><span class="glossary-term" data-def="gloss-nad83" data-term="NAD83">North American Datum of 1983</span> (NAD83)</strong> uses the GRS 80 ellipsoid and is <em>earth-centered</em>: the center of its ellipsoid is at the Earth’s center of mass. That made it compatible with satellite positioning. NAD83 is fixed to the North American tectonic plate, so the coordinates of a benchmark stay the same as the continent drifts.</p>
+<p>The <strong>North American Datum of 1983 (NAD83)</strong> uses the GRS 80 ellipsoid and is <em>earth-centered</em>: the center of its ellipsoid is at the Earth’s center of mass. That made it compatible with satellite positioning. NAD83 is fixed to the North American tectonic plate, so the coordinates of a benchmark stay the same as the continent drifts.</p>
 <p>NAD83 has been readjusted several times as measurements improved. Each version is a <em>realization</em>, written with its year in parentheses: NAD83(HARN), NAD83(2007), and <strong>NAD83(2011)</strong>, the current one. A nationwide network of <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-continuously-operating-reference-stations-cors" data-term="Continuously Operating Reference Stations (CORS)">Continuously Operating Reference Stations</span> (CORS)</strong>, GPS receivers bolted to buildings and concrete piers that run around the clock, keeps it accurate.</p>
 <p>NAD83 is the datum of most U.S. federal and state <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> data, including the U.S. Census Bureau’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tiger-line" data-term="TIGER/Line">TIGER/Line</span> files and North Carolina’s NC OneMap.</p>
 </section>
 <section id="wgs84" class="level3" data-number="3.3.4">
 <h3 data-number="3.3.4" class="anchored" data-anchor-id="wgs84"><span class="header-section-number">3.3.4</span> WGS84</h3>
-<p>The <strong><span class="glossary-term" data-def="gloss-wgs84" data-term="WGS84">World Geodetic System 1984</span> (WGS84)</strong> is a global, earth-centered datum maintained by the U.S. Department of Defense, and it is the datum GPS uses. Coordinates from your phone, from Google Maps, and from most websites are almost always WGS84.</p>
+<p>The <strong>World Geodetic System 1984 (WGS84)</strong> is a global, earth-centered datum maintained by the U.S. Department of Defense, and it is the datum GPS uses. Coordinates from your phone, from Google Maps, and from most websites are almost always WGS84.</p>
 <p>In 1984, WGS84 and NAD83 agreed to within about a meter. But NAD83 moves with the North American plate, while WGS84 is tied to the whole Earth, so as the plate has drifted (and been realized again with better measurements) the two have separated. In North America today they differ by about 1 to 2 meters. For a statewide map, that is too small to see. For a survey of a property line, it matters a lot.</p>
 </section>
 <section id="datum-shift" class="level3" data-number="3.3.5">
 <h3 data-number="3.3.5" class="anchored" data-anchor-id="datum-shift"><span class="header-section-number">3.3.5</span> Datum shift</h3>
-<p>Here is the key point: <strong>the same latitude and longitude point to different places in different datums</strong> (<a href="#fig-datum-shift" class="quarto-xref">Figure&nbsp;<span>3.4</span></a>). The difference between where a coordinate lands in one datum and where it lands in another is a <strong><span class="glossary-term" data-def="gloss-datum-shift" data-term="datum shift">datum shift</span></strong>.</p>
+<p>Here is the key point: <strong>the same latitude and longitude point to different places in different datums</strong> (<a href="#fig-datum-shift" class="quarto-xref">Figure&nbsp;<span>3.4</span></a>). The difference between where a coordinate lands in one datum and where it lands in another is a <strong>datum shift</strong>.</p>
 <div id="fig-datum-shift" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A diagram of the real Earth as a slightly lumpy tan shape. A solid green ellipse, Datum 1, earth-centered like NAD83 or WGS84, fits around it centered on the Earth's center. A dashed red ellipse, Datum 2, fitted to one region like NAD27, is slightly smaller and shifted up and to the right. From each ellipse's center, marked with a plus sign, a line runs out at the same angle to a dot on that ellipse. The two dots are close together but not in the same place. A label reads: same latitude and longitude, two different places on the ground.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-datum-shift-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -907,7 +961,7 @@ Figure&nbsp;3.4: A datum shift. Two datums use different ellipsoids in different
 </figure>
 </div>
 <p>Between NAD27 and NAD83, the shift is anywhere from a few meters to over 100 meters across the United States. In one well-known USGS example from the Hayward, California, quadrangle, a single coordinate pair plotted in NAD27 and in NAD83 lands nearly 100 meters apart. That is a city block, plenty to put a well on the wrong side of a property line or a fire hydrant in the middle of a street.</p>
-<p>This is one of the most common errors in GIS. Two <span class="glossary-term" data-def="gloss-layer" data-term="layer">layers</span> that should line up, such as roads and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span>, are offset by a constant amount, because one is in NAD27 and the other in NAD83. The fix is a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-datum-transformation" data-term="datum transformation">datum transformation</span></strong>: a set of equations, or a grid of measured shifts, that converts coordinates from one datum to another. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> apply datum transformations when you project or import data, and they will sometimes ask you to choose one. Before you combine layers, <strong>check each layer’s datum</strong>.</p>
+<p>This is one of the most common errors in GIS. Two layers that should line up, such as roads and parcels, are offset by a constant amount, because one is in NAD27 and the other in NAD83. The fix is a <strong>datum transformation</strong>: a set of equations, or a grid of measured shifts, that converts coordinates from one datum to another. QGIS and ArcGIS Pro apply datum transformations when you project or import data, and they will sometimes ask you to choose one. Before you combine layers, <strong>check each layer’s datum</strong>.</p>
 <div class="did-you-know callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1246,6 +1300,32 @@ Show hint for question 4
 </button>
 <p>Use <em>H</em> = <em>h</em> − <em>N</em>, and remember that subtracting a negative number adds it.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 3 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 3 muddiest points" poster="https://geog370.org/videos/V370-008.jpg"><source src="https://geog370.org/videos/V370-008.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Chapter 3 has a lot of numbers in it. These are the five places they trip students up.</p>
+<p>One: a datum is not a coordinate system. The datum says where the ellipsoid sits. The coordinate system says how positions on it are written, such as latitude and longitude. You need both, and two layers can share a coordinate system but use different datums.</p>
+<p>Two: the three heights. GPS reports ellipsoid height, h. Maps show orthometric height, H, above the geoid. The geoid height, N, is the gap between them, and h equals H plus N. In North Carolina, N is about minus 30 meters, so the elevation on a map is about 30 meters higher than the raw height your GPS reports.</p>
+<p>Three: west longitude is negative. In decimal degrees, anything west of Greenwich, which includes all of North Carolina, gets a minus sign. Drop the sign and your data lands on the other side of the world, in central Asia.</p>
+<p>Four: converting to degrees, minutes and seconds. Take minus 104.54. The whole number is 104 degrees. Multiply the decimal part by 60: 0.54 times 60 is 32.4, so 32 minutes. Multiply what is left by 60 again: 0.4 times 60 is 24 seconds. The minus sign means west: 104 degrees, 32 minutes, 24 seconds west.</p>
+<p>Five: decimal places are not accuracy. Each decimal place makes a coordinate ten times more precise. Five places is about a meter, which is already better than a phone’s GPS. Eight places claims millimeter precision your phone does not have. And remember, degrees are not distances: a degree of longitude is about 111 kilometers at the equator but only about 90 here in Chapel Hill.</p>
+<p>Check the datum, the sign and the decimals, and most coordinate problems disappear.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="3.9">
 <h2 data-number="3.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">3.9</span> Summary</h2>
@@ -1394,17 +1474,19 @@ route between two points follows a great circle.</span>
 <span id="gloss-plate-carr-e">The projection that plots longitude as <em>x</em> and latitude as
 <em>y</em> on an even grid. It stretches the map east to west toward the
 poles.</span>
+<span id="gloss-mean-sea-level">The average height of the sea surface over many years, which the geoid
+approximates.</span>
+<span id="gloss-gps">The Global Positioning System: U.S. satellites that let a receiver, such
+as your phone, work out its location. GNSS is the general name for GPS
+and similar systems from other countries.</span>
+<span id="gloss-map-projection">A mathematical method for flattening the round Earth onto a flat map.
+Every projection distorts area, shape, distance, or direction in some
+way.</span>
 <span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
 last points are the same, such as a lake, a park, or a county.</span>
 <span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
 elevation. Layers for the same area stack on top of each other to make a
 map.</span>
-<span id="gloss-map-projection">A mathematical method for flattening the round Earth onto a flat map.
-Every projection distorts area, shape, distance, or direction in some
-way.</span>
-<span id="gloss-gps">The Global Positioning System: U.S. satellites that let a receiver, such
-as your phone, work out its location. GNSS is the general name for GPS
-and similar systems from other countries.</span>
 <span id="gloss-bit">A binary digit, 0 or 1. With <em>n</em> bits you can write 2ⁿ different
 values.</span>
 <span id="gloss-semi-major-axis">The equatorial radius of an ellipsoid, written <em>a</em>. For the
@@ -1413,24 +1495,22 @@ Earth, about 6,378 km.</span>
 about 6,357 km.</span>
 <span id="gloss-flattening">How squashed an ellipsoid is: <em>f</em> = (<em>a</em> − <em>b</em>) /
 <em>a</em>. For the Earth, about 1/298.</span>
-<span id="gloss-mean-sea-level">The average height of the sea surface over many years, which the geoid
-approximates.</span>
 <span id="gloss-topographic-map">A map that shows the shape of the land with contour lines, along with
 streams, roads, and place names, such as a USGS 1:24,000 quadrangle.</span>
 <span id="gloss-control-point">A point on the ground, often marked with a bronze disk, whose
 coordinates have been measured precisely. Control points tie a datum to
 the Earth.</span>
+<span id="gloss-parcel">A polygon for one piece of property, usually with its owner and address.</span>
+<span id="gloss-datum-transformation">Equations or a grid of measured shifts that convert coordinates from one
+datum to another.</span>
+<span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
+<span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
 <span id="gloss-triangulation">An old surveying method that measures the angles of a chain of triangles
 between stations to work out their positions across a large area.</span>
 <span id="gloss-continuously-operating-reference-stations-cors">A network of permanent GPS receivers, run by the National Geodetic
 Survey and its partners, that keeps NAD83 up to date.</span>
 <span id="gloss-tiger-line">The Census Bureau’s boundary files for states, counties, tracts, roads,
 and other features.</span>
-<span id="gloss-parcel">A polygon for one piece of property, usually with its owner and address.</span>
-<span id="gloss-datum-transformation">Equations or a grid of measured shifts that convert coordinates from one
-datum to another.</span>
-<span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
-<span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
 <span id="gloss-natrf2022">The North American Terrestrial Reference Frame of 2022, the new datum
 that will replace NAD83 in the United States.</span>
 <span id="gloss-universal-transverse-mercator-utm">A system of 60 zones, each 6° of longitude wide, each a secant
@@ -2413,6 +2493,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

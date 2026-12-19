@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -661,8 +663,32 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 6, Databases and Table Joins" poster="https://geog370.org/videos/V370-015.jpg"><source src="https://geog370.org/videos/V370-015.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 6, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-database" data-term="database">Databases</span> and Table Joins. In this chapter, here are some key things to look for.</p>
+<p>Bringing two tables together is a table join. It is one of the most common steps in GIS work, and one of the easiest to get wrong, so this chapter takes it slowly.</p>
+<p>We start with databases: why organizations store data once and let many people query it, and how a relational database links tables through keys. A primary key identifies each row. A foreign key in another table points back to it.</p>
+<p>Then joins: which table receives the fields and which supplies them, and which rows survive when some records have no partner. You will learn cardinality, one-to-one, one-to-many and the rest, and why some joins quietly throw data away.</p>
+<p>Finally, you will join 2020 tract populations to North Carolina’s census tracts in QGIS, using the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid" data-term="GEOID">GEOID</span>, and learn the four reasons joins fail. Let’s connect some tables.</p>
+</details>
+</div>
+</div>
 <p>Chapter 5 asked questions of a single <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute table</span>. Real projects rarely stop at one table. The census tract boundaries you download from the Census Bureau carry a code and a name, but no population. The population sits in a separate table, from a separate website, with no geometry at all. A county’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span> live in one table, and its owners in another. A forest’s trails are in one table, and the forest’s size and ranger office in a second.</p>
-<p>To map any of these, you have to bring the two tables together. That operation is a <strong>table join</strong>, and it is one of the most common and most error-prone steps in GIS work. This chapter starts with how <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-database" data-term="database">databases</span> store and link tables, then shows how joins work, how they fail, and how to check them.</p>
+<p>To map any of these, you have to bring the two tables together. That operation is a <strong>table join</strong>, and it is one of the most common and most error-prone steps in GIS work. This chapter starts with how databases store and link tables, then shows how joins work, how they fail, and how to check them.</p>
 <section id="sec-databases" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="sec-databases"><span class="header-section-number">6.1</span> Databases and keys</h2>
 <section id="from-one-table-to-many" class="level3" data-number="6.1.1">
@@ -733,7 +759,7 @@ Figure&nbsp;6.2: Two tables in a relational database. Each trail’s Forest_ID p
 <li>A <strong><span class="glossary-term" data-def="gloss-foreign-key" data-term="foreign key">foreign key</span></strong> is a field in another table that holds values of that primary key. <code>Forest_ID</code> in the Trails table is a foreign key. Its values can repeat, because a forest can have many trails.</li>
 </ul>
 <p>The names of the two fields don’t have to match. A Trails table could call the field <code>FOREST</code> and the Forests table could call it <code>Forest_ID</code>. What matters is that the values match, and that the two fields have the same <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-type" data-term="data type">data type</span>.</p>
-<p>Good keys are codes, not names. Names are spelled in different ways (“Pisgah,” “Pisgah NF,” “Pisgah National Forest”), and different places can share a name: about 30 states have a Washington County. In U.S. data, the most common keys are <strong>FIPS codes</strong>, the numeric codes the federal government gives each state, county, and census area. The Census Bureau’s <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geoid" data-term="GEOID">GEOID</span></strong> strings these codes together, so that each place has its own code (<a href="#sec-census-join" class="quarto-xref"><span>Section 6.4</span></a>).</p>
+<p>Good keys are codes, not names. Names are spelled in different ways (“Pisgah,” “Pisgah NF,” “Pisgah National Forest”), and different places can share a name: about 30 states have a Washington County. In U.S. data, the most common keys are <strong>FIPS codes</strong>, the numeric codes the federal government gives each state, county, and census area. The Census Bureau’s <strong><span class="glossary-term" data-def="gloss-geoid" data-term="GEOID">GEOID</span></strong> strings these codes together, so that each place has its own code (<a href="#sec-census-join" class="quarto-xref"><span>Section 6.4</span></a>).</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -753,9 +779,35 @@ Figure&nbsp;6.2: Two tables in a relational database. Each trail’s Forest_ID p
 <h2 data-number="6.2" class="anchored" data-anchor-id="sec-joining"><span class="header-section-number">6.2</span> Joining tables</h2>
 <section id="what-a-join-does" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="what-a-join-does"><span class="header-section-number">6.2.1</span> What a join does</h3>
-<p>A <strong><span class="glossary-term" data-def="gloss-table-join" data-term="table join">table join</span></strong> appends the fields of one table to another, by matching the values in a <span class="glossary-term" data-def="gloss-key" data-term="key">key field</span>. The two tables have names that tell you their role:</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: How a table join matches rows
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video that follows a <span class="glossary-term" data-def="gloss-table-join" data-term="table join">table join</span> row by row, including rows with no partner and <span class="glossary-term" data-def="gloss-one-to-many" data-term="one-to-many">one-to-many</span> joins. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="How a table join matches rows" poster="https://geog370.org/videos/V370-016.jpg"><source src="https://geog370.org/videos/V370-016.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>A table join copies fields from one table into another by matching the values in a <span class="glossary-term" data-def="gloss-key" data-term="key">key field</span>. Let’s watch one happen, row by row.</p>
+<p>Here are two tables from North Carolina’s national forests. The Trails table lists trails, and each trail records the ID of its forest. The Forests table lists four forests, each with a name, a ranger office and an ID. The Trails table is the destination: it receives the new fields. The Forests table is the source: it supplies them.</p>
+<p>For each trail, the software takes its Forest ID, looks it up in the Forests table, and copies that forest’s fields into the trail’s row. The tables can be in any order, because a join matches values, not positions. Two trails point to Nantahala, so Nantahala’s values are copied twice. That’s fine.</p>
+<p>What about rows with no partner? In this student example, Parr and McKeon have no enrollments. In a <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>, the default is a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-left-join" data-term="left join">left join</span>: every destination row is kept, and the missing fields are filled with NULL. That’s usually what you want, because a county with no data should still show up on the map as a gap.</p>
+<p>Now flip it around. Make a states <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> the destination and a counties table the source. North Carolina matches 100 counties. Which county’s population goes in North Carolina’s one row? That’s a one-to-many join, and <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span> both just copy the first match they find, with no warning.</p>
+<p>There are three fixes. Summarize the counties to one row per state first, then join. Swap the tables, so counties are the destination. Or use a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-relate" data-term="relate">relate</span>, which links the tables without copying fields.</p>
+<p>One last thing: a join is temporary. Nothing is written to disk until you export the joined layer. So check the result for NULLs, then export it.</p>
+</details>
+</div>
+</div>
+<p>A <strong>table join</strong> appends the fields of one table to another, by matching the values in a key field. The two tables have names that tell you their role:</p>
 <ul>
-<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination table</span></strong> (ArcGIS calls it the target, or input, table) is the one that receives the new fields. Its rows are all kept, in their own order. In <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>, the destination is usually the <span class="glossary-term" data-def="gloss-layer" data-term="layer">layer</span> with the geometry, because you want to map the result.</li>
+<li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-destination-table" data-term="destination table">destination table</span></strong> (ArcGIS calls it the target, or input, table) is the one that receives the new fields. Its rows are all kept, in their own order. In GIS, the destination is usually the layer with the geometry, because you want to map the result.</li>
 <li>The <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-source-table" data-term="source table">source table</span></strong> (the join table) supplies the fields. Each of its values is copied to the destination row whose key matches.</li>
 </ul>
 <p>It helps to picture the destination on the left and the source on the right. <a href="#fig-joined-table" class="quarto-xref">Figure&nbsp;<span>6.3</span></a> shows the trails joined to the forests: every trail now carries its forest’s name, ranger office, and acreage. Nantahala’s values appear twice, because two trails point to it.</p>
@@ -772,7 +824,7 @@ Figure&nbsp;6.3: The Trails table (destination) after a join with the Forests ta
 <p>Three things about joins are easy to forget:</p>
 <ol type="1">
 <li><strong>A join matches values, not positions.</strong> The two tables can be sorted in any order. The software looks up each destination key in the source.</li>
-<li><strong>A join is temporary.</strong> In <span class="glossary-term" data-def="gloss-qgis" data-term="QGIS">QGIS</span> and <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, a join is a live link between two tables. Nothing is written to the files on disk. If you remove the join, or open the layer in a new project, the fields are gone. To keep them, export the joined layer to a new file.</li>
+<li><strong>A join is temporary.</strong> In QGIS and ArcGIS Pro, a join is a live link between two tables. Nothing is written to the files on disk. If you remove the join, or open the layer in a new project, the fields are gone. To keep them, export the joined layer to a new file.</li>
 <li><strong>A join changes neither table.</strong> The source table is not altered, and the destination only borrows the source’s fields while the join is in place.</li>
 </ol>
 </section>
@@ -870,7 +922,7 @@ Table&nbsp;6.2: TAKES
 <p>Parr and McKeon have no enrollments. The student with ID 33301 has an enrollment but no row in STUDENT. A join has to decide what to do with records like these, which have no partner in the other table. There are four kinds of join, and they differ only in which unmatched records they keep (<a href="#fig-join-types-venn" class="quarto-xref">Figure&nbsp;<span>6.4</span></a>):</p>
 <ul>
 <li>An <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-inner-join" data-term="inner join">inner join</span></strong> keeps only rows that match in both tables. Here that is Zhang’s two enrollments and Shankar’s one.</li>
-<li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-left-join" data-term="left join">left join</span></strong> (or left outer join) keeps every row of the left table, the destination, and fills the source fields with NULL where there is no match. Here that adds Parr and McKeon, with NULL courses.</li>
+<li>A <strong>left join</strong> (or left outer join) keeps every row of the left table, the destination, and fills the source fields with NULL where there is no match. Here that adds Parr and McKeon, with NULL courses.</li>
 <li>A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-right-join" data-term="right join">right join</span></strong> keeps every row of the right table, the source. Here that is the three matched enrollments plus 33301’s enrollment, with a NULL name.</li>
 <li>A <strong><span class="glossary-term" data-def="gloss-full-outer-join" data-term="full outer join">full outer join</span></strong> keeps every row of both tables.</li>
 </ul>
@@ -1089,7 +1141,7 @@ Figure&nbsp;6.6: A one-to-many join. The North Carolina record matches three cou
 <ol type="1">
 <li><strong>Summarize the source first.</strong> If you want the total county population in each state, use a summary tool (<em>Aggregate</em> or <em>Statistics by categories</em> in QGIS, <em>Summary Statistics</em> in ArcGIS Pro) to make a table with one row per state. Then join that table, which is now one-to-one.</li>
 <li><strong>Swap the tables.</strong> Make the counties the destination and the states the source. Counties to states is many-to-one, so each county gets its state’s attributes.</li>
-<li><strong>Use a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-relate" data-term="relate">relate</span>.</strong> A <strong>relate</strong> (ArcGIS Pro) or a <strong>relation</strong> (QGIS) links the two tables without copying fields. Select North Carolina, and you can open all its counties in the related table. A relate never breaks the one-row-per-feature rule, because it never adds fields to the layer.</li>
+<li><strong>Use a <span class="glossary-term" data-def="gloss-relate" data-term="relate">relate</span>.</strong> A <strong>relate</strong> (ArcGIS Pro) or a <strong>relation</strong> (QGIS) links the two tables without copying fields. Select North Carolina, and you can open all its counties in the related table. A relate never breaks the one-row-per-feature rule, because it never adds fields to the layer.</li>
 </ol>
 <p>Many-to-many relationships need a third table. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-linking-table" data-term="linking table">linking table</span></strong> (a junction table) has one row for each pair: TAKES is a linking table between STUDENT and a COURSES table. Each of the two original relationships, students to enrollments and courses to enrollments, is then one-to-many.</p>
 <div class="callout callout-style-simple callout-tip callout-titled">
@@ -1329,6 +1381,32 @@ Show hint for question 5
 </button>
 <p>An inner join keeps only rows that match in both tables. Count the TAKES rows whose Id is also in STUDENT.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 6 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 6 muddiest points" poster="https://geog370.org/videos/V370-017.jpg"><source src="https://geog370.org/videos/V370-017.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. You run a join, open the table, and the new column is full of NULLs. This video covers why that happens, and how to fix it.</p>
+<p>One: the keys are different types. One table stores the GEOID as text and the other as a number. Text and numbers never match, so every row comes back NULL. Check each key’s type in the layer properties before you join, and make them the same.</p>
+<p>Two: the leading zeros are gone. California’s tract GEOIDs start with zero six. Read the CSV as numbers, or open it in Excel and save it, and the zero disappears. Now nothing matches. Keep IDs as text: in QGIS, turn off Detect field types when you add the CSV, or set the types with a dot csvt file.</p>
+<p>Three: the keys don’t quite match. The census download’s GEO ID column has a prefix, 1400000US, in front of the 11-digit GEOID. Extra spaces and different capital letters cause the same trouble. Clean the key so both tables hold exactly the same characters.</p>
+<p>Four: duplicate keys in the source. If a key appears more than once, the join is one-to-many, and the software keeps only the first match without telling you. Summarize the source to one row per key first.</p>
+<p>Five: the join vanished. A join is a live link, not a change to the file. Close the project and it’s gone. Export the joined layer to a new GeoPackage to keep it.</p>
+<p>After every join, sort the new column and look for NULLs. Every NULL is a row that found no partner.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.6</span> Summary</h2>
@@ -1441,12 +1519,14 @@ destination feature. Works for one-to-one and many-to-one relationships.</span>
 <span id="gloss-census-tract">A relatively permanent subdivision of a county with 1,200 to 8,000
 people, about 4,000 on average.</span>
 <span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
+<span id="gloss-database">An organized collection of tables, usually stored and managed by a
+database management system.</span>
+<span id="gloss-geoid">The Census Bureau’s identifier for a geographic area, made by stringing
+FIPS codes together. A tract GEOID has 11 characters.</span>
 <span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
 year it was built. Attributes are stored in a table with one row per
 feature.</span>
 <span id="gloss-parcel">A polygon for one piece of property, usually with its owner and address.</span>
-<span id="gloss-database">An organized collection of tables, usually stored and managed by a
-database management system.</span>
 <span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
 elevation. Layers for the same area stack on top of each other to make a
 map.</span>
@@ -1471,23 +1551,21 @@ the work and sends back the answer.</span>
 overwriting each other’s changes.</span>
 <span id="gloss-data-type">How a field is stored, such as text, integer, double, or date. It limits
 what the field can hold.</span>
-<span id="gloss-geoid">The Census Bureau’s identifier for a geographic area, made by stringing
-FIPS codes together. A tract GEOID has 11 characters.</span>
+<span id="gloss-left-join">A join that keeps every record of the left (destination) table, with
+NULL where nothing matched. The default in QGIS and ArcGIS Pro.</span>
+<span id="gloss-relate">A link between two tables that lets you see the matching records without
+copying fields into the layer. QGIS calls it a relation.</span>
 <span id="gloss-destination-table">In a join, the table that receives the new fields. All of its records
 are kept.</span>
 <span id="gloss-source-table">In a join, the table whose fields are appended to the destination.</span>
 <span id="gloss-bag">A collection that can contain duplicates. A table is a bag unless a
 primary key forbids repeated rows.</span>
 <span id="gloss-inner-join">A join that keeps only the records that match in both tables.</span>
-<span id="gloss-left-join">A join that keeps every record of the left (destination) table, with
-NULL where nothing matched. The default in QGIS and ArcGIS Pro.</span>
 <span id="gloss-right-join">A join that keeps every record of the right (source) table.</span>
 <span id="gloss-venn-diagram">A drawing of sets as overlapping circles, useful for checking what an
 AND or OR query will select.</span>
 <span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
 last points are the same, such as a lake, a park, or a county.</span>
-<span id="gloss-relate">A link between two tables that lets you see the matching records without
-copying fields into the layer. QGIS calls it a relation.</span>
 <span id="gloss-linking-table">A table with one row for each pair of related records, used to handle a
 many-to-many relationship.</span>
 <span id="gloss-tiger-line">The Census Bureau’s boundary files for states, counties, tracts, roads,
@@ -2473,6 +2551,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

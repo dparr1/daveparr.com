@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -688,6 +690,30 @@ window.Quarto = {
 </ol>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 18
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 18, Spatial Interpolation" poster="https://geog370.org/videos/V370-045.jpg"><source src="https://geog370.org/videos/V370-045.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 18, Spatial Interpolation. In this chapter, here are some key things to look for. Weather stations measure temperature only where the stations are. Yet we want maps of temperature everywhere. Spatial interpolation fills the gaps, and it relies on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law</span>: near things are more alike than distant things.</p>
+<p>You’ll follow the same five steps every time: choose a function, define the neighborhood, find the points, evaluate the function, and estimate the error.</p>
+<p>You’ll compare methods. Nearest neighbor, drawn as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span>, gives a stepped surface. Inverse distance weighted, or IDW, gives nearby points more say. Polynomials fit a broad trend surface, and radial basis functions bend smoothly through every point.</p>
+<p>You’ll also tell exact methods, which pass through every observation, from inexact ones, which smooth. And you’ll choose a search neighborhood and a sampling design.</p>
+<p>Finally, because every surface looks plausible, you’ll use cross validation and RMSE to pick the best one with numbers instead of by eye. Let’s fill the gaps.</p>
+</details>
+</div>
+</div>
 <p>Weather stations measure temperature only where the stations are. Soil samples are taken at a few dozen spots in a field. Wells reveal the depth to groundwater at scattered points. Yet we want maps of temperature, soil chemistry, and groundwater <em>everywhere</em>. Spatial interpolation fills the gaps. This chapter covers the deterministic methods; Chapter 19 adds <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kriging" data-term="kriging">kriging</span>, which brings in statistics.</p>
 <section id="sec-what-is-interpolation" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="sec-what-is-interpolation"><span class="header-section-number">18.1</span> What is spatial interpolation?</h2>
@@ -702,7 +728,7 @@ Figure&nbsp;18.1: Four observations surround an unsampled location. Interpolatio
 </figcaption>
 </figure>
 </div>
-<p>The assumption behind all of it is <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law</span> (Chapter 16): near things are more related than distant things. If values at nearby locations were unrelated, no method could estimate anything between them.</p>
+<p>The assumption behind all of it is <span class="glossary-term" data-def="gloss-tobler-s-first-law-of-geography" data-term="Tobler’s first law of geography">Tobler’s first law</span> (Chapter 16): near things are more related than distant things. If values at nearby locations were unrelated, no method could estimate anything between them.</p>
 <p><strong>Interpolation</strong> estimates values <em>within</em> the area covered by the observations. <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-extrapolation" data-term="extrapolation">Extrapolation</span></strong> estimates values <em>beyond</em> it, such as past the last station or above the highest observed value. Some methods can extrapolate; others can’t. Most interpolation outputs a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-raster" data-term="raster">raster</span> (Chapter 17), with an estimate in every cell.</p>
 <section id="five-steps" class="level3" data-number="18.1.1">
 <h3 data-number="18.1.1" class="anchored" data-anchor-id="five-steps"><span class="header-section-number">18.1.1</span> Five steps</h3>
@@ -735,7 +761,7 @@ Figure&nbsp;18.2: An exact interpolator passes through every observation; an ine
 <h2 data-number="18.2" class="anchored" data-anchor-id="sec-methods"><span class="header-section-number">18.2</span> Step 1: Interpolation methods</h2>
 <section id="nearest-neighbor-and-thiessen-polygons" class="level3" data-number="18.2.1">
 <h3 data-number="18.2.1" class="anchored" data-anchor-id="nearest-neighbor-and-thiessen-polygons"><span class="header-section-number">18.2.1</span> Nearest neighbor and Thiessen polygons</h3>
-<p>The simplest method, <strong><span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span></strong>, gives each location the value of the closest observation. The result is the same as drawing <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span></strong> (also called Voronoi polygons): each <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span> contains exactly one observation, and every location inside it is closer to that observation than to any other. The boundaries are the perpendicular bisectors between neighboring observations (<a href="#fig-thiessen" class="quarto-xref">Figure&nbsp;<span>18.3</span></a>).</p>
+<p>The simplest method, <strong><span class="glossary-term" data-def="gloss-nearest-neighbor" data-term="nearest neighbor">nearest neighbor</span></strong>, gives each location the value of the closest observation. The result is the same as drawing <strong><span class="glossary-term" data-def="gloss-thiessen-polygons" data-term="Thiessen polygons">Thiessen polygons</span></strong> (also called Voronoi polygons): each <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span> contains exactly one observation, and every location inside it is closer to that observation than to any other. The boundaries are the perpendicular bisectors between neighboring observations (<a href="#fig-thiessen" class="quarto-xref">Figure&nbsp;<span>18.3</span></a>).</p>
 <div id="fig-thiessen" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Left: a smooth colored surface with two high peaks, a low basin, and 40 white sample points. Right: the same area divided into Thiessen polygons, each a flat color from its sample point. The broad pattern survives, but the surface is a patchwork of flat polygons with sharp edges.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-thiessen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -793,7 +819,34 @@ Figure&nbsp;18.5: Average neighbor: the estimate is the mean of the observations
 </section>
 <section id="inverse-distance-weighted-idw" class="level3" data-number="18.2.3">
 <h3 data-number="18.2.3" class="anchored" data-anchor-id="inverse-distance-weighted-idw"><span class="header-section-number">18.2.3</span> Inverse distance weighted (IDW)</h3>
-<p><strong><span class="glossary-term" data-def="gloss-inverse-distance-weighted" data-term="inverse distance weighted">Inverse distance weighted</span></strong> (IDW) interpolation refines the average by giving nearer observations more weight <span class="citation" data-cites="shepard1968">(Shepard 1968)</span>:</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: IDW, how nearby points vote
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video that works the chapter’s <span class="glossary-term" data-def="gloss-inverse-distance-weighted" data-term="inverse distance weighted">IDW</span> example and shows what the power setting does. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="IDW, how nearby points vote" poster="https://geog370.org/videos/V370-046.jpg"><source src="https://geog370.org/videos/V370-046.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Inverse distance weighted interpolation, or IDW, is the most common way to fill gaps between sample points. The idea is simple: every nearby observation gets a vote, and closer observations get louder votes.</p>
+<p>Here’s the chapter’s example. We want the temperature at a spot 40 kilometers from Austin, at 19 degrees, 50 kilometers from San Antonio, at 22 degrees, and 150 kilometers from Houston, at 21 degrees.</p>
+<p>Each station’s weight is one over its distance, raised to a power. With a power of 1, Austin’s weight is one over 40, San Antonio’s is one over 50, and Houston’s is one over 150. Multiply each temperature by its weight, add them up, and divide by the sum of the weights. The answer is about 20.4 degrees.</p>
+<p>Houston is three times farther away than Austin, so it has little say. Now raise the power to 2. Distance now counts squared, so the near stations matter even more, and the estimate becomes 20.2.</p>
+<p>The power is the friction of distance. As it grows, IDW looks more and more like nearest neighbor, with flat plateaus around each point. As it shrinks toward zero, every point gets the same vote, and IDW becomes a simple average. Two is the usual default.</p>
+<p>Two traits come with IDW. It’s exact: at an observation the distance is zero, so that point gets all the weight, and the surface passes right through it. And it can’t predict beyond the observed range. If the highest sample is 22, no cell will ever be higher, so real peaks and pits between samples get flattened.</p>
+<p>That’s also where <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bull-s-eye" data-term="bull’s-eye">bull’s-eyes</span> come from. Around a sample that’s much higher or lower than its neighbors, the surface rises or dips in little rings.</p>
+<p>So when you run IDW, you’re choosing two things: the power, and how many neighbors get a vote. Try a few, and let <span class="glossary-term" data-def="gloss-cross-validation" data-term="cross validation">cross validation</span> pick. Lower <span class="glossary-term" data-def="gloss-root-mean-square-error-rmse" data-term="root mean square error (RMSE)">RMSE</span> wins.</p>
+</details>
+</div>
+</div>
+<p><strong>Inverse distance weighted</strong> (IDW) interpolation refines the average by giving nearer observations more weight <span class="citation" data-cites="shepard1968">(Shepard 1968)</span>:</p>
 <p><span class="math display">\[
 \hat{z} = \frac{\sum z_i / d_i^{\,p}}{\sum 1 / d_i^{\,p}}
 \]</span></p>
@@ -813,7 +866,7 @@ Figure&nbsp;18.6: The IDW worked example. Three stations surround an unknown loc
 </figcaption>
 </figure>
 </div>
-<p>IDW is exact: at an observation the distance is 0, so that observation gets all the weight. It produces a continuous surface. But you must choose both the power and the number of neighbors, and the result is sensitive to both (<a href="#fig-idw-power" class="quarto-xref">Figure&nbsp;<span>18.7</span></a>). Like average neighbor, it can’t predict values outside the observed range, so peaks and pits between observations are flattened. And it ignores direction. Its signature is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bull-s-eye" data-term="bull’s-eye">bull’s-eye</span></strong>: a ring around an observation whose value differs from its neighbors’.</p>
+<p>IDW is exact: at an observation the distance is 0, so that observation gets all the weight. It produces a continuous surface. But you must choose both the power and the number of neighbors, and the result is sensitive to both (<a href="#fig-idw-power" class="quarto-xref">Figure&nbsp;<span>18.7</span></a>). Like average neighbor, it can’t predict values outside the observed range, so peaks and pits between observations are flattened. And it ignores direction. Its signature is the <strong>bull’s-eye</strong>: a ring around an observation whose value differs from its neighbors’.</p>
 <div id="fig-idw-power" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three surfaces from the same sample points. Power 1: very smooth, with values pulled toward the overall average. Power 2: more detail, with small rings around some points. Power 5: flat plateaus around each point with sharp transitions, resembling Thiessen polygons.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-idw-power-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -875,14 +928,14 @@ Figure&nbsp;18.9: Four methods along the same profile of eight observations.
 </section>
 <section id="comparing-the-methods" class="level3" data-number="18.2.6">
 <h3 data-number="18.2.6" class="anchored" data-anchor-id="comparing-the-methods"><span class="header-section-number">18.2.6</span> Comparing the methods</h3>
-<p><a href="#fig-compare" class="quarto-xref">Figure&nbsp;<span>18.10</span></a> interpolates the same 40 samples from a made-up surface with five methods. All of them get the broad pattern. They differ in detail: Thiessen edges, IDW bull’s-eyes, the global polynomial’s smooth bowl, and the RBF’s curves. Because every surface looks plausible, we can’t pick the best by eye. That is what step 5, <span class="glossary-term" data-def="gloss-cross-validation" data-term="cross validation">cross validation</span>, is for (<a href="#sec-error" class="quarto-xref"><span>Section 18.4</span></a>).</p>
+<p><a href="#fig-compare" class="quarto-xref">Figure&nbsp;<span>18.10</span></a> interpolates the same 40 samples from a made-up surface with five methods. All of them get the broad pattern. They differ in detail: Thiessen edges, IDW bull’s-eyes, the global polynomial’s smooth bowl, and the RBF’s curves. Because every surface looks plausible, we can’t pick the best by eye. That is what step 5, cross validation, is for (<a href="#sec-error" class="quarto-xref"><span>Section 18.4</span></a>).</p>
 <div id="fig-compare" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six surfaces. True surface: two peaks in the upper left and upper right, and a deep basin in the lower middle. Nearest neighbor: patchwork polygons, RMSE 8.6. IDW: bumpy with bull's-eyes, RMSE 8.2. Global polynomial: a smooth tilted bowl with no peaks, RMSE 10.6. Radial basis function: smooth and closest to the true surface, RMSE 4.2. Local polynomial: smooth with some regional detail, RMSE 8.4.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="../images/interpolation/compare.png" class="img-fluid figure-img" alt="Six surfaces. True surface: two peaks in the upper left and upper right, and a deep basin in the lower middle. Nearest neighbor: patchwork polygons, RMSE 8.6. IDW: bumpy with bull's-eyes, RMSE 8.2. Global polynomial: a smooth tilted bowl with no peaks, RMSE 10.6. Radial basis function: smooth and closest to the true surface, RMSE 4.2. Local polynomial: smooth with some regional detail, RMSE 8.4.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-compare-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;18.10: A made-up surface, and five interpolations of the same 40 samples, with their cross-validation <span class="glossary-term" data-def="gloss-root-mean-square-error-rmse" data-term="root mean square error (RMSE)">RMSE</span>. Lower is better.
+Figure&nbsp;18.10: A made-up surface, and five interpolations of the same 40 samples, with their cross-validation RMSE. Lower is better.
 </figcaption>
 </figure>
 </div>
@@ -1059,6 +1112,32 @@ Figure&nbsp;18.13: One step of cross validation.
 <li><p>In cross validation, each observation is: <select class="webex-select"><option value="blank"></option><option value="">Used twice</option><option value="answer">Removed, estimated from the rest, and compared with its observed value</option><option value="">Replaced with the mean</option><option value="">Ignored</option></select></p></li>
 <li><p>When comparing methods on the same data, a lower RMSE is better. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 18 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 18 muddiest points" poster="https://geog370.org/videos/V370-047.jpg"><source src="https://geog370.org/videos/V370-047.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Interpolation always gives you a smooth, finished-looking map, which makes it easy to trust too much. These are the five that trip students up most.</p>
+<p>One. Bull’s-eyes aren’t features of the landscape. They’re rings IDW draws around single observations that differ from their neighbors. They tell you more about where the stations are than about the thing you measured. A higher power makes them sharper.</p>
+<p>Two. IDW can’t go beyond the data. If no sample is above 22 degrees, no cell will be either. A real peak that falls between samples gets cut off. If you expect peaks and pits between your points, look at radial basis functions instead.</p>
+<p>Three. Exact is not the same as accurate. An exact method passes through every observation, but that says nothing about how good it is between them. An inexact method misses the points a little and may still predict better in between.</p>
+<p>Four. The search neighborhood matters, especially when samples are clustered. Picture 30 air-quality monitors, with 25 of them in one neighborhood near the port. With 12 neighbors, estimates on the far side of the city lean on monitors miles away. Sectors, which take a few neighbors from each direction, help.</p>
+<p>Five. Don’t pick the best surface by eye. Every method in the chapter gets the broad pattern right, and every one looks plausible. Cross validation leaves out each point in turn, predicts it from the rest, and measures the error. Lower RMSE is better, and the mean error should be close to zero. If it isn’t, the surface is too high or too low overall.</p>
+<p>These five come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="18.7">
 <h2 data-number="18.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">18.7</span> Summary</h2>
@@ -1152,14 +1231,16 @@ adaptive.</span>
 estimating it from the rest, and recording the error.</span>
 <span id="gloss-root-mean-square-error-rmse">The square root of the average squared residual: one number that sums up
 how well a model fits.</span>
+<span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
+related than distant things” (Tobler 1970).</span>
+<span id="gloss-thiessen-polygons">Polygons that surround each point with all the area closer to it than to
+any other point.</span>
 <span id="gloss-kriging">A geostatistical interpolation method that weights observations using a
 model of spatial autocorrelation (the semivariogram), and estimates the
 uncertainty of each prediction.</span>
 <span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
 year it was built. Attributes are stored in a table with one row per
 feature.</span>
-<span id="gloss-tobler-s-first-law-of-geography">“Everything is related to everything else, but near things are more
-related than distant things” (Tobler 1970).</span>
 <span id="gloss-extrapolation">Estimating values beyond the observations: outside the area they cover,
 or above or below the observed range.</span>
 <span id="gloss-raster">A data model that stores the world as a regular grid of equal-sized
@@ -1168,8 +1249,6 @@ cells, each holding one value. Best for continuous data and imagery.</span>
 or more different (negative) than chance would predict.</span>
 <span id="gloss-uncertainty">The degree to which we aren’t sure of something: the cloud of possible
 values around a recorded value.</span>
-<span id="gloss-thiessen-polygons">Polygons that surround each point with all the area closer to it than to
-any other point.</span>
 <span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
 last points are the same, such as a lake, a park, or a county.</span>
 <span id="gloss-bull-s-eye">A ring of values around a single observation that differs from its
@@ -2158,6 +2237,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

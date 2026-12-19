@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -659,7 +661,32 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </div>
 </div>
-<p>Chapter 3 built the bottom three <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span> of location in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>: the real Earth, an ellipsoid that models it, and a datum that pins the ellipsoid to the ground and gives us <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span>. This chapter adds the top layer (<a href="#fig-stack" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>). A <strong>map projection</strong> converts latitude and longitude, angles on a curved surface, into flat <em>x, y</em> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinates</span> on a screen or a sheet of paper.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 4
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 4, Map Projections" poster="https://geog370.org/videos/V370-009.jpg"><source src="https://geog370.org/videos/V370-009.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 4, Map Projections. In this chapter, here are some key things to look for. Every flat map stretches, squeezes or cuts the globe somewhere to make it lie flat. That process is a map projection, and this chapter is about choosing which errors you can live with.</p>
+<p>Last chapter we built the shape of the Earth: an ellipsoid, tied down by a datum. A projection is the next step. It takes <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-longitude" data-term="longitude">longitude</span> on that curved surface and turns them into x and y on a flat one.</p>
+<p>Here is the catch. A flat map can keep shape, area, distance or direction true, but never all four at once. Keep shapes right and areas go wrong. That is why Greenland can look as big as Africa, when Africa is about fourteen times larger.</p>
+<p>You will see how projections are built from three simple surfaces: a plane, a cylinder and a cone. You will meet the projections we use most here in North Carolina, UTM and State Plane. You will learn to read an EPSG code, so you know what <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinate system</span> your data is really in.</p>
+<p>And you will learn the difference between defining a projection and projecting data, the step that trips up more students than anything else in this course.</p>
+<p>By the end, when a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layer</span> shows up in the wrong place or a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-buffer" data-term="buffer">buffer</span> comes out the wrong size, you will know why, and you will know how to fix it. Let’s start flattening.</p>
+</details>
+</div>
+</div>
+<p>Chapter 3 built the bottom three layers of location in a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>: the real Earth, an ellipsoid that models it, and a datum that pins the ellipsoid to the ground and gives us latitude and longitude. This chapter adds the top layer (<a href="#fig-stack" class="quarto-xref">Figure&nbsp;<span>4.1</span></a>). A <strong>map projection</strong> converts latitude and longitude, angles on a curved surface, into flat <em>x, y</em> coordinates on a screen or a sheet of paper.</p>
 <div id="fig-stack" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four stacked boxes, widest at the bottom, with an arrow pointing up beside them labeled each layer is built on the one below. From the bottom: Earth, the real, irregular surface, the geoid approximates mean sea level; Ellipsoid, a smooth mathematical shape that fits the Earth, such as GRS 80; Datum, pins the ellipsoid to the Earth and defines latitude and longitude, such as NAD83; Map projection, turns latitude and longitude into flat x, y coordinates, such as UTM.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stack-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -715,7 +742,37 @@ Figure&nbsp;4.2: The light-bulb picture of a projection. A light at the globe’
 </section>
 <section id="seeing-distortion-tissots-indicatrix" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="seeing-distortion-tissots-indicatrix"><span class="header-section-number">4.2.2</span> Seeing distortion: Tissot’s indicatrix</h3>
-<p>How can you <em>see</em> what a projection does? In 1859, the French mathematician Nicolas Auguste Tissot came up with an elegant tool, now called <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s indicatrix</span></strong>: draw identical small circles all over the globe, then project them. On the map, each circle becomes an ellipse whose size and shape show the distortion at that spot. If the circles stay round, shapes are preserved there; if they all cover the same area, area is preserved.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Seeing distortion with Tissot’s indicatrix
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video that uses <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tissot-s-indicatrix" data-term="Tissot’s indicatrix">Tissot’s circles</span> to show what four projections keep and what they distort. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Seeing distortion with Tissot's indicatrix" poster="https://geog370.org/videos/V370-010.jpg"><source src="https://geog370.org/videos/V370-010.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>How do you see distortion on a map? You can’t just look at the countries, because you don’t know what they should look like flat. In 1859 a French mathematician, Nicolas Auguste Tissot, came up with a simple test.</p>
+<p>Picture the globe covered in identical small circles, each one 500 kilometers across, placed every 30 degrees of <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span>. On the globe they are all the same size and perfectly round.</p>
+<p>Now flatten the globe with a projection and watch the circles. Each one turns into an ellipse. That ellipse is the indicatrix. It shows you, at that spot, exactly how the map stretched the Earth.</p>
+<p>You can read it two ways. If the ellipse is still a circle but bigger or smaller, the map kept shape and changed area. If it is squashed but covers the same area, the map kept area and changed shape.</p>
+<p>Let’s try four projections. First, <span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span>. Every indicatrix stays a perfect circle, so shapes are right everywhere. That is what conformal means. But look at the size. At 60 degrees north the circles are twice as wide as those on the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, which means four times the area. Toward the poles they grow without limit.</p>
+<p>Next, Mollweide, an equal-area projection. Every ellipse covers the same area, so you can compare sizes fairly. But near the edges the circles are squashed and tilted. Shape pays the price.</p>
+<p>Third, an azimuthal projection centered on the North Pole. Circles near the center stay round and true. Move away from the center and they stretch more and more. Azimuthal maps are good for one point and its surroundings, not the whole world.</p>
+<p>Last, Robinson. It keeps nothing perfectly. Circles grow a little and squash a little everywhere. That is a compromise projection: it spreads small errors around so the whole world looks about right. National Geographic used Robinson for its world maps for a decade.</p>
+<p>Notice what you never see: a map where every circle stays the same size and stays round. A flat map cannot be both conformal and equal-area. Every projection picks its trade-off.</p>
+<p>So when you choose a projection, ask what you need to measure. Comparing areas, like <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">population density</span> or land cover? Choose equal-area. Keeping local shapes and angles, like a street map or navigation? Choose conformal. A world map people will only look at? A compromise is fine.</p>
+<p>Next time a map looks odd, picture the circles. They will tell you what the map is doing.</p>
+</details>
+</div>
+</div>
+<p>How can you <em>see</em> what a projection does? In 1859, the French mathematician Nicolas Auguste Tissot came up with an elegant tool, now called <strong>Tissot’s indicatrix</strong>: draw identical small circles all over the globe, then project them. On the map, each circle becomes an ellipse whose size and shape show the distortion at that spot. If the circles stay round, shapes are preserved there; if they all cover the same area, area is preserved.</p>
 <p><a href="#fig-four-projections" class="quarto-xref">Figure&nbsp;<span>4.3</span></a> shows Tissot’s circles, each 500 km across on the ground, on four world maps.</p>
 <div id="fig-four-projections" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four world maps with red circles or ellipses spaced every 30 degrees. Mercator, conformal: a rectangular map where the circles stay round but grow much larger toward the top and bottom; caption, circles stay round, but grow toward the poles. Mollweide, equal-area: an oval map where every shape covers the same area, but those near the edges are squashed into thin tilted ellipses; caption, every circle covers the same area, but they stretch. Azimuthal equidistant: a round map centered on a yellow star at Chapel Hill, where the shapes near the center are round and those near the edge of the circle are stretched into long crescents; caption, distances from Chapel Hill, at the center, are true. Robinson, compromise: an oval-ish map with flat top and bottom, where the shapes grow and flatten moderately toward the poles; caption, nothing exact, every error is kept moderate.">
 <figure class="quarto-float quarto-float-fig figure">
@@ -723,16 +780,43 @@ Figure&nbsp;4.2: The light-bulb picture of a projection. A light at the globe’
 <img src="../images/map-projections/four-projections.png" class="img-fluid figure-img" alt="Four world maps with red circles or ellipses spaced every 30 degrees. Mercator, conformal: a rectangular map where the circles stay round but grow much larger toward the top and bottom; caption, circles stay round, but grow toward the poles. Mollweide, equal-area: an oval map where every shape covers the same area, but those near the edges are squashed into thin tilted ellipses; caption, every circle covers the same area, but they stretch. Azimuthal equidistant: a round map centered on a yellow star at Chapel Hill, where the shapes near the center are round and those near the edge of the circle are stretched into long crescents; caption, distances from Chapel Hill, at the center, are true. Robinson, compromise: an oval-ish map with flat top and bottom, where the shapes grow and flatten moderately toward the poles; caption, nothing exact, every error is kept moderate.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-four-projections-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.3: Four projections of the same world, with identical circles (each 500 km across on the ground) drawn every 30°. On the conformal <span class="glossary-term" data-def="gloss-mercator" data-term="Mercator">Mercator</span> they stay round but grow toward the poles. On the equal-area Mollweide they keep their area but stretch. On an azimuthal equidistant map centered on Chapel Hill, distances from the center are true. On the Robinson compromise, no property is exact.
+Figure&nbsp;4.3: Four projections of the same world, with identical circles (each 500 km across on the ground) drawn every 30°. On the conformal Mercator they stay round but grow toward the poles. On the equal-area Mollweide they keep their area but stretch. On an azimuthal equidistant map centered on Chapel Hill, distances from the center are true. On the Robinson compromise, no property is exact.
 </figcaption>
 </figure>
 </div>
 </section>
 <section id="mercator-and-reality" class="level3" data-number="4.2.3">
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="mercator-and-reality"><span class="header-section-number">4.2.3</span> Mercator and reality</h3>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Why Greenland looks as big as Africa
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video that explains why Mercator makes Greenland look as big as Africa, and what that means for <span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span>. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Why Greenland looks as big as Africa" poster="https://geog370.org/videos/V370-011.jpg"><source src="https://geog370.org/videos/V370-011.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>On many world maps, Greenland looks about as big as Africa. In reality Africa covers about 30 million square kilometers and Greenland about 2.2 million. Africa is roughly fourteen times larger. So why does the map lie?</p>
+<p>The answer is Mercator, drawn in 1569 for sailors. Mercator is conformal, so a line of constant compass bearing is a straight line on the map. For navigation, that was exactly what you wanted.</p>
+<p>To keep shapes right, Mercator stretches the map east to west as you move away from the equator, and stretches it north to south by the same amount. At 60 degrees north, everything is twice as wide and twice as tall, so four times the area. Most of Greenland sits between 60 and 83 degrees north, so it gets enlarged far more than Africa, which straddles the equator.</p>
+<p>Watch what happens when we drag Greenland down to the equator on the same map. It shrinks to its true size compared with Africa.</p>
+<p>Mercator matters today because the web uses a version of it. Web Mercator, <span class="glossary-term" data-def="gloss-epsg-code" data-term="EPSG code">EPSG</span> 3857, is behind most online maps. It cuts the world off at about 85 degrees north and south so the whole map is a perfect square. That square splits neatly into tiles: one tile at zoom 0, four at zoom 1, sixteen at zoom 2, and so on.</p>
+<p>Web Mercator is great for display and terrible for measuring. Its meters are not real meters. Here in Chapel Hill, a distance measured in Web Mercator comes out about 24 percent too long. Use it to look, then project to something else before you measure.</p>
+<p>Map choices also shape how people see the world. In 2017 Boston Public Schools switched classroom maps to the Gall-Peters equal-area projection so students would see Africa and South America at their true size. National Geographic moved from Van der Grinten to Robinson in 1988, and to Winkel Tripel in 1998, partly to shrink exaggerated high-latitude areas.</p>
+<p>So Greenland is not really huge. Mercator keeps shapes right by giving up area, and that trade-off follows us onto every web map.</p>
+</details>
+</div>
+</div>
 <p>The most famous map projection is the one Gerardus Mercator, a Flemish mapmaker, published in 1569 for sailors. On a <strong>Mercator</strong> map, a line of constant compass bearing, called a <em><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-rhumb-line" data-term="rhumb line">rhumb line</span></em>, is a straight line. A navigator could draw a straight line from port to port, read its angle, and steer that compass course the whole way. The Mercator is conformal, so small shapes and angles are right, which is what made it so useful at sea.</p>
-<p>The price is area. To keep shapes right while the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-meridian" data-term="meridian">meridians</span> stay <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parallel" data-term="parallel">parallel</span>, Mercator stretches the map north and south as much as it stretches east and west, and that stretch grows with <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span>. On a Mercator map, the scale at any latitude is the <em><span class="glossary-term" data-def="gloss-secant" data-term="secant">secant</span></em> of the latitude (1 ÷ cos), and areas are enlarged by the square of that. At 60° north or south, a place looks <strong>four times</strong> larger than it is. Near the poles, the enlargement goes to infinity, which is why Mercator maps are always cut off before the poles.</p>
-<p>The classic example is Greenland and Africa (<a href="#fig-greenland" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>). On a Mercator map they look about the same size. In fact, Africa, about 30 million km², is roughly <strong>14 times</strong> larger than Greenland, about 2.2 million km². Countries near the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-equator" data-term="equator">equator</span>, like Brazil, Indonesia, and the Democratic Republic of the Congo, barely change size; countries far from it, like Canada, Russia, and Greenland, swell.</p>
+<p>The price is area. To keep shapes right while the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-meridian" data-term="meridian">meridians</span> stay <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parallel" data-term="parallel">parallel</span>, Mercator stretches the map north and south as much as it stretches east and west, and that stretch grows with latitude. On a Mercator map, the scale at any latitude is the <em><span class="glossary-term" data-def="gloss-secant" data-term="secant">secant</span></em> of the latitude (1 ÷ cos), and areas are enlarged by the square of that. At 60° north or south, a place looks <strong>four times</strong> larger than it is. Near the poles, the enlargement goes to infinity, which is why Mercator maps are always cut off before the poles.</p>
+<p>The classic example is Greenland and Africa (<a href="#fig-greenland" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>). On a Mercator map they look about the same size. In fact, Africa, about 30 million km², is roughly <strong>14 times</strong> larger than Greenland, about 2.2 million km². Countries near the equator, like Brazil, Indonesia, and the Democratic Republic of the Congo, barely change size; countries far from it, like Canada, Russia, and Greenland, swell.</p>
 <div id="fig-greenland" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two maps of the Atlantic side of the world, from Greenland to southern Africa. Left, On a Mercator map: blue Greenland at the top is huge, nearly as tall as Africa below it, which is green. A small dashed red outline of Greenland at its true size sits inside central Africa, covering only a narrow strip. Right, At true size, equal-area: Greenland at the top is a small blue shape, and green Africa is very large. The same dashed red outline of Greenland sits in the middle of Africa, small compared with the continent.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-greenland-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -760,7 +844,7 @@ Figure&nbsp;4.4: Greenland (blue) and Africa (green) on a Mercator map (left) an
 </section>
 <section id="web-mercator-for-display-not-measurement" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="web-mercator-for-display-not-measurement"><span class="header-section-number">4.2.4</span> Web Mercator: for display, not measurement</h3>
-<p>Look at almost any web map, such as Google Maps, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>, Bing Maps, or an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-basemap" data-term="basemap">basemap</span>, and you are looking at <strong><span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">Web Mercator</span></strong>, code <strong>EPSG:3857</strong>. It treats the Earth as a sphere while using <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> latitude and <span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span>, which makes the math fast. Its great strength is that the whole world fits in a square, which can be cut into square <strong>tiles</strong> at every zoom level: one tile at zoom 0, four at zoom 1, sixteen at zoom 2, and so on (<a href="#fig-tiles" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>). Your browser only downloads the tiles you are looking at, which is why web maps scroll and zoom so smoothly.</p>
+<p>Look at almost any web map, such as Google Maps, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>, Bing Maps, or an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-esri" data-term="Esri">Esri</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-basemap" data-term="basemap">basemap</span>, and you are looking at <strong>Web Mercator</strong>, code <strong>EPSG:3857</strong>. It treats the Earth as a sphere while using <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-wgs84" data-term="WGS84">WGS84</span> latitude and longitude, which makes the math fast. Its great strength is that the whole world fits in a square, which can be cut into square <strong>tiles</strong> at every zoom level: one tile at zoom 0, four at zoom 1, sixteen at zoom 2, and so on (<a href="#fig-tiles" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>). Your browser only downloads the tiles you are looking at, which is why web maps scroll and zoom so smoothly.</p>
 <div id="fig-tiles" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three square world maps on the Mercator projection, side by side. Zoom 0, 1 tile: one square. Zoom 1, 4 tiles: the same map divided into a 2 by 2 grid. Zoom 2, 16 tiles: a 4 by 4 grid.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-tiles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1125,6 +1209,33 @@ Show hint for question 4
 </button>
 <p>On a Mercator map, areas are enlarged by the square of the secant of the latitude. The secant of 60° is 1 ÷ cos 60° = 1 ÷ 0.5 = 2.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 4 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video4" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 4 muddiest points" poster="https://geog370.org/videos/V370-012.jpg"><source src="https://geog370.org/videos/V370-012.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Projections cause more confusion than any other chapter in this course. These are the six mix-ups I see most, and how to fix each one.</p>
+<p>One: Define versus Project. Defining a projection tells the software what coordinate system the numbers are already in. It does not change a single coordinate. Projecting converts the numbers into a new coordinate system and makes a new layer. In QGIS that is Assign Projection versus Reproject Layer. In ArcGIS Pro it is Define Projection versus Project. Define only when the coordinate system is missing or wrong. Project when you want a different one.</p>
+<p>Two: a layer in the wrong place. If your North Carolina data shows up as a tiny speck near 0,0 off the coast of West Africa, or lands far away, or doesn’t show at all, the layer was probably defined wrong. Projecting it again won’t help. Fix the definition first.</p>
+<p>Three: never measure in a geographic coordinate system. Degrees are not a fixed distance. A degree of longitude is about 111 kilometers at the equator but only about 90 kilometers here in Chapel Hill. Project to a projected coordinate system before you buffer or measure.</p>
+<p>Four: Web Mercator meters are not real meters. EPSG 3857 says its units are meters, but in Chapel Hill those meters are stretched by about 24 percent. Use it for display only.</p>
+<p>Five: UTM zones. North Carolina splits at 78 degrees west. Asheville, Charlotte, Chapel Hill and Raleigh are in zone 17 north. Greenville, Wilmington and the Outer Banks are in zone 18 north. Chapel Hill sits at about 676,000 east and 3,976,000 north in zone 17. Put those same numbers in zone 18 and you land about 540 kilometers east, in the Atlantic. Check the zone, not just the word UTM.</p>
+<p>Six: State Plane feet versus meters. North Carolina State Plane comes in two versions with the same projection: EPSG 32119 in meters and EPSG 2264 in US survey feet. Mixing them, especially with an elevation model, throws results off by a factor of about 3.3. Slope that comes out absurdly steep or flat is the classic sign.</p>
+<p>If you remember one thing: know what coordinate system your data is in before you do anything else. Check the layer properties first, every time.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="4.9">
 <h2 data-number="4.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">4.9</span> Summary</h2>
@@ -1148,7 +1259,7 @@ Show hint for question 4
 <li><strong>Measure an area three ways.</strong> In QGIS or <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>, calculate the area of North Carolina’s counties in <span class="glossary-term" data-def="gloss-web-mercator" data-term="Web Mercator">EPSG:3857</span>, EPSG:32119, and EPSG:5070. Which answers agree? Which is far off, and by about how much? Why?</li>
 <li><strong>Find the zone.</strong> Which <span class="glossary-term" data-def="gloss-universal-transverse-mercator-utm" data-term="Universal Transverse Mercator (UTM)">UTM</span> zone are each of these in: Asheville, Wilmington, Denver, Seattle, and your hometown? (Zone number = the whole number part of (<span class="glossary-term" data-def="gloss-longitude" data-term="longitude">longitude</span> + 180) ÷ 6, plus 1.)</li>
 <li><strong>Read a CRS.</strong> Look up EPSG:32119 at <a href="https://epsg.io/32119" class="uri">https://epsg.io/32119</a>. Find its <span class="glossary-term" data-def="gloss-geodetic-datum" data-term="geodetic datum">datum</span>, <span class="glossary-term" data-def="gloss-map-projection" data-term="map projection">projection</span>, <span class="glossary-term" data-def="gloss-standard-line" data-term="standard line">standard parallels</span>, <span class="glossary-term" data-def="gloss-latitude" data-term="latitude">latitude</span> of origin, <span class="glossary-term" data-def="gloss-central-meridian" data-term="central meridian">central meridian</span>, <span class="glossary-term" data-def="gloss-false-easting" data-term="false easting">false easting</span>, and units.</li>
-<li><strong>Choose a projection.</strong> For each project, choose a projection or CRS and explain why: (a) the area of every wetland in Orange County, NC; (b) a map of flight distances from RDU airport; (c) a world map of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">population density</span>; (d) a map of the Arctic Ocean’s sea ice; (e) a statewide map of North Carolina for a highway department.</li>
+<li><strong>Choose a projection.</strong> For each project, choose a projection or CRS and explain why: (a) the area of every wetland in Orange County, NC; (b) a map of flight distances from RDU airport; (c) a world map of <span class="glossary-term" data-def="gloss-population-density" data-term="population density">population density</span>; (d) a map of the Arctic Ocean’s sea ice; (e) a statewide map of North Carolina for a highway department.</li>
 <li><strong>Wrong CRS.</strong> A classmate’s layer of North Carolina schools shows up as a tiny cluster in the ocean off West Africa, near 0° latitude and 0° longitude. What has gone wrong, and how would you fix it?</li>
 <li><strong>Units and slope.</strong> You have a <span class="glossary-term" data-def="gloss-digital-elevation-model" data-term="digital elevation model">digital elevation model</span> with elevations in feet, in a projection in meters. What will happen to a slope calculation? How would you fix it?</li>
 </ol>
@@ -1257,19 +1368,20 @@ registry, such as 4326 for WGS84 or 32119 for North Carolina State
 Plane.</span>
 <span id="gloss-geographic-coordinate-system-gcs">A coordinate system that gives positions as latitude and longitude, in
 degrees, on a datum. EPSG:4326 (WGS84) and 4269 (NAD83) are examples.</span>
-<span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
-elevation. Layers for the same area stack on top of each other to make a
-map.</span>
-<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
-analysis, output, and distribution of spatial data and information”
-(Bolstad). Its five components are data, hardware, software, people, and
-procedures.</span>
 <span id="gloss-latitude">The angle north or south of the equator, from 0° at the equator to 90°
 at the poles.</span>
 <span id="gloss-longitude">The angle east or west of the prime meridian, from 0° at Greenwich to
 180° east or west.</span>
 <span id="gloss-coordinate-system">A system of numbers, such as latitude and longitude, that gives every
 location a unique position so layers line up with each other.</span>
+<span id="gloss-layer">A set of spatial data about one theme, such as roads, soils, or
+elevation. Layers for the same area stack on top of each other to make a
+map.</span>
+<span id="gloss-buffer">The region within a specified distance of a point, line, or polygon.</span>
+<span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
+analysis, output, and distribution of spatial data and information”
+(Bolstad). Its five components are data, hardware, software, people, and
+procedures.</span>
 <span id="gloss-graticule">The network of parallels and meridians drawn on a map.</span>
 <span id="gloss-conformal">A projection that keeps local angles true, so small shapes look right.
 Mercator and Lambert Conformal Conic are conformal.</span>
@@ -1283,13 +1395,14 @@ point.</span>
 distortion moderate, such as Robinson or Winkel Tripel.</span>
 <span id="gloss-tissot-s-indicatrix">Identical small circles drawn on the globe and then projected. Their
 size and shape on the map show the projection’s distortion.</span>
+<span id="gloss-equator">The parallel halfway between the poles, at 0° latitude. It is the only
+parallel that is a great circle.</span>
+<span id="gloss-population-density">The number of people per unit of area, such as people per square mile.</span>
 <span id="gloss-rhumb-line">A line of constant compass bearing. It is straight on a Mercator map.</span>
 <span id="gloss-meridian">A line of equal longitude. Meridians run from pole to pole and meet at
 the poles.</span>
 <span id="gloss-parallel">A line of equal latitude. Parallels run east and west and get shorter
 toward the poles.</span>
-<span id="gloss-equator">The parallel halfway between the poles, at 0° latitude. It is the only
-parallel that is a great circle.</span>
 <span id="gloss-openstreetmap">A free, editable map of the world built by volunteers, founded in 2004.</span>
 <span id="gloss-esri">The company that makes ArcGIS, founded in 1969 by Jack and Laura
 Dangermond in Redlands, California.</span>
@@ -1349,7 +1462,6 @@ cells, each holding one value. Best for continuous data and imagery.</span>
 <span id="gloss-overlay-analysis">Stacking layers of data for the same area to find places that meet
 several conditions at once, such as flat land near a road and outside a
 floodplain.</span>
-<span id="gloss-population-density">The number of people per unit of area, such as people per square mile.</span>
 <span id="gloss-spatial-data">Data tied to a location on or near Earth, such as the address of a
 house, the outline of a county, or the elevation at a point.</span>
 <span id="gloss-spatial-analysis">Methods that use the locations of things, and the relationships among
@@ -2313,6 +2425,10 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
+<script>videojs(video_shortcode_videojs_video4);</script>
 
 
 

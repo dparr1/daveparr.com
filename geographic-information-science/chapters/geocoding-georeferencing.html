@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -681,7 +683,31 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<p>Most information doesn’t arrive with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinates</span>. A table of patients has street addresses. A list of restaurant inspections has addresses. A historic map of Chapel Hill is a scan: a grid of pixels that knows its rows and columns, but nothing about where on Earth it belongs. Before any of these can be mapped with other layers, they have to be given a location.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 15
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 15, Geocoding and Georeferencing" poster="https://geog370.org/videos/V370-039.jpg"><source src="https://geog370.org/videos/V370-039.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 15, Geocoding and Georeferencing. In this chapter, here are some key things to look for. Most information doesn’t arrive with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coordinate-system" data-term="coordinate system">coordinates</span>. This chapter is about giving it a location.</p>
+<p>Geocoding turns descriptions of places, most often street addresses, into points. You’ll compare the reference files used for address matching, from parcels and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-address-point" data-term="address point">address points</span> down to ZIP Code <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-centroid" data-term="centroid">centroids</span>, and see the same address land in different places with each one. And you’ll place an address along a street by linear interpolation.</p>
+<p>You’ll learn to judge a geocoded layer by its match rate and match scores, and why the addresses that fail are rarely missing at random.</p>
+<p>Georeferencing ties a scanned map or an air photo to a coordinate system. You’ll choose ground control points, pick an affine or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polynomial-transformation" data-term="polynomial transformation">polynomial transformation</span>, and check the fit with residuals and the root mean square error.</p>
+<p>Both are estimates, and both have errors you can measure. By the end, you’ll know how to put addresses and old maps on the map, and how much to trust where they land. Let’s find some places.</p>
+</details>
+</div>
+</div>
+<p>Most information doesn’t arrive with coordinates. A table of patients has street addresses. A list of restaurant inspections has addresses. A historic map of Chapel Hill is a scan: a grid of pixels that knows its rows and columns, but nothing about where on Earth it belongs. Before any of these can be mapped with other layers, they have to be given a location.</p>
 <p>This chapter covers the two most common ways to do that. <strong>Geocoding</strong> turns descriptions of places, most often street addresses, into coordinates. <strong>Georeferencing</strong> ties an image or scanned map to a coordinate system. Both are estimates, and both have errors you can measure. The thread running through the chapter: the reference data you choose, and how carefully you use them, decide how accurate the result is.</p>
 <section id="sec-geocoding" class="level2" data-number="15.1">
 <h2 data-number="15.1" class="anchored" data-anchor-id="sec-geocoding"><span class="header-section-number">15.1</span> Geocoding and address matching</h2>
@@ -738,7 +764,7 @@ Table&nbsp;15.1: The three common kinds of reference file for address matching.
 <tr class="odd">
 <td>Point or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span></td>
 <td>One discrete address</td>
-<td>Land <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcels</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-address-point" data-term="address point">address points</span></td>
+<td>Land <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcels</span>, <span class="glossary-term" data-def="gloss-address-point" data-term="address point">address points</span></td>
 </tr>
 <tr class="even">
 <td>Point or polygon</td>
@@ -757,7 +783,7 @@ Table&nbsp;15.1: The three common kinds of reference file for address matching.
 </div>
 <p>Each kind places an address differently, with a different accuracy:</p>
 <ul>
-<li><strong>ZIP Code <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-centroid" data-term="centroid">centroids</span>.</strong> Every address in a five-digit ZIP Code is placed at the same point, the ZIP Code’s center. It matches almost every address, and quickly, but it is the least precise option: in a large rural ZIP Code, the error can be several kilometers. (Remember that ZIP Codes are mail delivery routes, not areas. The Census Bureau’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zip-code-tabulation-area-zcta" data-term="ZIP Code Tabulation Area (ZCTA)">ZIP Code Tabulation Areas</span>, Chapter 9, approximate them.)</li>
+<li><strong>ZIP Code <span class="glossary-term" data-def="gloss-centroid" data-term="centroid">centroids</span>.</strong> Every address in a five-digit ZIP Code is placed at the same point, the ZIP Code’s center. It matches almost every address, and quickly, but it is the least precise option: in a large rural ZIP Code, the error can be several kilometers. (Remember that ZIP Codes are mail delivery routes, not areas. The Census Bureau’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-zip-code-tabulation-area-zcta" data-term="ZIP Code Tabulation Area (ZCTA)">ZIP Code Tabulation Areas</span>, Chapter 9, approximate them.)</li>
 <li><strong>ZIP+4 and ZIP+2.</strong> The four extra digits of a ZIP+4 identify a short piece of a delivery route: one side of a block, a single building, or a large mail recipient. The address is placed at the center of that segment. A ZIP+2 (the first two of the four digits) groups several segments.</li>
 <li><strong>Street centerlines.</strong> Each street segment stores the range of addresses on its left and right sides. The address is placed by <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-interpolation" data-term="spatial interpolation">interpolation</span></strong> along the segment (<a href="#sec-interpolation" class="quarto-xref"><span>Section 15.1.4</span></a>). The Census Bureau’s free, nationwide TIGER/Line files make this the most common method in the United States.</li>
 <li><strong>Parcels.</strong> Each parcel polygon is one property with its own address, so a match finds the exact lot. The point can be placed at the parcel’s <strong>centroid</strong>, inside the property rather than on the street. Parcels are the most accurate reference, but counties maintain them, so coverage and quality vary from place to place.</li>
@@ -977,7 +1003,7 @@ Figure&nbsp;15.4: The distortions an affine transformation corrects. Dashed: the
 </figcaption>
 </figure>
 </div>
-<p><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polynomial-transformation" data-term="polynomial transformation">Higher-order polynomials</span>.</strong> Nonlinear distortions, such as those from terrain relief, lens curvature, or a paper map that has shrunk unevenly, need a higher-order polynomial, which lets the image bend (<a href="#fig-polynomial" class="quarto-xref">Figure&nbsp;<span>15.5</span></a>). Each order needs more GCPs:</p>
+<p><strong><span class="glossary-term" data-def="gloss-polynomial-transformation" data-term="polynomial transformation">Higher-order polynomials</span>.</strong> Nonlinear distortions, such as those from terrain relief, lens curvature, or a paper map that has shrunk unevenly, need a higher-order polynomial, which lets the image bend (<a href="#fig-polynomial" class="quarto-xref">Figure&nbsp;<span>15.5</span></a>). Each order needs more GCPs:</p>
 <div id="tbl-orders" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-orders-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1160,6 +1186,32 @@ Show hint for question 8
 </button>
 <p>Square each residual (9, 16, 0), average them (25 ÷ 3 = 8.33), and take the square root.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 15 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 15 muddiest points" poster="https://geog370.org/videos/V370-040.jpg"><source src="https://geog370.org/videos/V370-040.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Geocoding and georeferencing both look automatic, and both need checking. These are the five points that trip students up in Chapter 15.</p>
+<p>One: a match isn’t the same as the right place. A ZIP Code centroid match puts every address in that ZIP on one point. A street centerline match puts it on the street, offset to one side. Parcels and address points put it on the lot. Know which reference file matched each address before you trust the point.</p>
+<p>Two: match rate. A 70 percent match rate means three addresses in ten are missing from your map, and they are rarely missing at random. Rural routes, PO boxes, new subdivisions and typos fail more often. Report the match rate, and review the unmatched and tied addresses by hand.</p>
+<p>Three: linear interpolation guesses. The software spaces house numbers evenly along a segment, from the low number to the high one. Real lots aren’t evenly spaced, so an interpolated point can be off by several houses. Odd and even numbers go on opposite sides.</p>
+<p>Four: control points. Good control points are easy to find on both the image and the reference, accurate, stable, and spread across the whole image, corners included. Shorelines, rivers, trees and shadows move. Bunched points leave the rest of the image unconstrained.</p>
+<p>Five: a low RMSE isn’t proof. With exactly three points, an affine transformation fits them perfectly and the RMSE is zero, but you’ve measured nothing. A high-order polynomial or a spline can also bend to fit the points and warp the image between them. Use the lowest order that fits, collect more than the minimum, look for one residual much bigger than the rest, and report the RMSE with the transformation order.</p>
+<p>These five come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="15.4">
 <h2 data-number="15.4" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.4</span> Summary</h2>
@@ -1259,6 +1311,11 @@ positions.</span>
 how well a model fits.</span>
 <span id="gloss-coordinate-system">A system of numbers, such as latitude and longitude, that gives every
 location a unique position so layers line up with each other.</span>
+<span id="gloss-address-point">A point for one address, often placed on the rooftop or the building
+entrance.</span>
+<span id="gloss-centroid">The center point of a polygon.</span>
+<span id="gloss-polynomial-transformation">A transformation that can bend an image. Second order needs at least 6
+GCPs; third order needs 10.</span>
 <span id="gloss-latitude">The angle north or south of the equator, from 0° at the equator to 90°
 at the poles.</span>
 <span id="gloss-longitude">The angle east or west of the prime meridian, from 0° at Greenwich to
@@ -1272,15 +1329,12 @@ analysis, output, and distribution of spatial data and information”
 procedures.</span>
 <span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
 last points are the same, such as a lake, a park, or a county.</span>
-<span id="gloss-address-point">A point for one address, often placed on the rooftop or the building
-entrance.</span>
 <span id="gloss-zip-4">A nine-digit ZIP Code whose last four digits identify a short segment of
 a mail route, such as one side of a block.</span>
 <span id="gloss-tiger-line">The Census Bureau’s boundary files for states, counties, tracts, roads,
 and other features.</span>
 <span id="gloss-street-centerline">A line along the middle of a street. Centerline files used for geocoding
 store the address range on each side of each segment.</span>
-<span id="gloss-centroid">The center point of a polygon.</span>
 <span id="gloss-zip-code-tabulation-area-zcta">An approximation of a ZIP Code’s area built from census blocks.</span>
 <span id="gloss-spatial-interpolation">Estimating the value of an attribute at unsampled locations from
 observations at sampled ones.</span>
@@ -1319,8 +1373,6 @@ gives context to the layers drawn on top of it.</span>
 squared errors as small as possible.</span>
 <span id="gloss-skewed">Describes a distribution with a long tail on one side, such as many
 small values and a few very large ones.</span>
-<span id="gloss-polynomial-transformation">A transformation that can bend an image. Second order needs at least 6
-GCPs; third order needs 10.</span>
 <span id="gloss-radial-basis-function">An exact interpolation method that fits a smooth, minimum-curvature
 surface through every observation, like a flexible sheet pinned at each
 point.</span>
@@ -2302,6 +2354,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

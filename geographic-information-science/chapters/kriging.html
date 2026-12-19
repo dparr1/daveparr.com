@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -684,6 +686,30 @@ window.Quarto = {
 </ol>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 19
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 19, Kriging" poster="https://geog370.org/videos/V370-048.jpg"><source src="https://geog370.org/videos/V370-048.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 19, Kriging. In this chapter, here are some key things to look for. In Chapter 18, you picked a formula and its settings, and the surface followed. Kriging works the other way around. It first measures how values in your data are related at different distances, then uses that to set the weights.</p>
+<p>You’ll start with semivariance: half the squared difference between two values. Average it by distance, and you get a semivariogram, a picture of how quickly things stop being alike as you move apart.</p>
+<p>You’ll read a semivariogram’s nugget, sill, and range, and fit a model to it, such as spherical or exponential.</p>
+<p>You’ll see how kriging’s weights differ from IDW’s, why clustered points share their weight, and how to handle direction and trend.</p>
+<p>And because kriging is built on a statistical model, every prediction comes with a standard error, so you can map not just the estimate but how sure it is. Let’s measure before we predict.</p>
+</details>
+</div>
+</div>
 <p>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-interpolation" data-term="spatial interpolation">interpolation</span> methods in Chapter 18 are <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-deterministic-interpolation" data-term="deterministic interpolation">deterministic</span>: you choose a formula and its settings, and the surface follows. IDW, for example, weights observations by distance raised to a power you pick, whatever the data look like. <strong>Kriging</strong> takes a different approach. It first <em>measures</em> how values in your data are related at different distances, then uses that measurement to set the weights. Because it is built on a statistical model, it can also estimate how uncertain each prediction is.</p>
 <section id="sec-semivariance" class="level2" data-number="19.1">
 <h2 data-number="19.1" class="anchored" data-anchor-id="sec-semivariance"><span class="header-section-number">19.1</span> Semivariance</h2>
@@ -1009,6 +1035,32 @@ Table&nbsp;19.2: Kriging cross-validation statistics.
 <li><p>Which type of kriging models the trend as a function of location? <select class="webex-select"><option value="blank"></option><option value="">Ordinary</option><option value="">Simple</option><option value="answer">Universal</option><option value="">Indicator</option></select></p></li>
 <li><p>A root mean square standardized error well above 1 means the model underestimates its uncertainty. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 19 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 19 muddiest points" poster="https://geog370.org/videos/V370-049.jpg"><source src="https://geog370.org/videos/V370-049.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. The semivariogram is where kriging starts, and it’s where most of the confusion starts too. These are the five that trip students up most.</p>
+<p>One. Range and sill are easy to swap. The sill is a height: the semivariance where the curve levels off. The range is a distance: how far out you go before you reach the sill. Within the range, observations are related. Beyond it, distance adds no information.</p>
+<p>Two. The nugget is not a mistake in your work. In theory, two measurements at the same place should match, so the nugget should be zero. In practice it reflects measurement error, and variation at scales smaller than your sample spacing.</p>
+<p>Three. A curve that never levels off is a message. A semivariogram that keeps rising without a sill usually means there’s a trend in the data, like temperature falling steadily from south to north. Remove the trend first, krige the leftovers, and add the trend back.</p>
+<p>Four. Direction can matter. When values change quickly east to west but slowly north to south, that’s anisotropy. A circular search treats every direction the same. An elliptical search, with a major and a minor range, follows the pattern.</p>
+<p>Five. Low RMSE isn’t the whole check. For kriging, the mean error should be near zero, the RMSE small, the average standard error close to the RMSE, and the root mean square standardized error close to one. That last pair tells you whether kriging’s own uncertainty estimates are honest.</p>
+<p>These five come from the chapter’s own warnings.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="19.7">
 <h2 data-number="19.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">19.7</span> Summary</h2>
@@ -2088,6 +2140,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

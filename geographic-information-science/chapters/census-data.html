@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -691,7 +693,31 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<p>Chapter 6 joined a census table to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-census-tract" data-term="census tract">census tracts</span> to learn how joins work. This chapter turns to the data itself. The U.S. Census Bureau is the largest source of free, consistent information about people and places in the country. Its numbers decide how many members of Congress each state sends to Washington, where trillions of federal dollars go, where companies open stores, and how public health workers turn case counts into rates.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key</span> ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 9, Census Data" poster="https://geog370.org/videos/V370-024.jpg"><source src="https://geog370.org/videos/V370-024.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 9, Census Data. In this chapter, here are some key things to look for. This chapter is about using Census Bureau data well.</p>
+<p>Census data are authoritative: made by an official agency to documented standards. That sets them apart from asserted data, like <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span>, which the public contributes. You will meet the big three products: the decennial census, a full count every ten years; the American Community Survey, a yearly sample; and the Economic Census.</p>
+<p>Then the geography. Census data always come for areas, never people: states, counties, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-census-tract" data-term="census tract">tracts</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-block-group" data-term="block group">block groups</span> and blocks, each nested in the one above, each with a GEOID. And one rule runs through the whole chapter: the finer the geography, the fewer variables are published, and the less precise they are.</p>
+<p>You will learn to read a margin of error, judge an estimate with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coefficient-of-variation-cv" data-term="coefficient of variation (CV)">coefficient of variation</span>, and join a Census table to county boundaries in ArcGIS Pro, so that all 100 counties match.</p>
+<p>By the end, you can pick the right product and geography for a question, and say how much to trust the number you map. Let’s count.</p>
+</details>
+</div>
+</div>
+<p>Chapter 6 joined a census table to census tracts to learn how joins work. This chapter turns to the data itself. The U.S. Census Bureau is the largest source of free, consistent information about people and places in the country. Its numbers decide how many members of Congress each state sends to Washington, where trillions of federal dollars go, where companies open stores, and how public health workers turn case counts into rates.</p>
 <p>Census data are also easy to misuse. The same variable can come from three different products, published for eight levels of geography, and many values are estimates with sizable errors. This chapter is about choosing the right product and geography for a question, reading the numbers honestly, and getting them onto a map.</p>
 <p>This chapter starts the unit on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data-quality" data-term="spatial data quality">spatial data quality</span>. Every dataset has a source, a method, and limits. The census documents all three unusually well, so it is a good place to learn to ask about them.</p>
 <section id="sec-population-data" class="level2" data-number="9.1">
@@ -701,7 +727,7 @@ window.Quarto = {
 <p>Data about people and places come from two very different kinds of source:</p>
 <ul>
 <li><strong><span class="glossary-term" data-def="gloss-authoritative-data" data-term="authoritative data">Authoritative data</span></strong> come from official agencies, such as the Census Bureau or the U.S. Geological Survey. They are collected under documented standards, and they ship with <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-metadata" data-term="metadata">metadata</span></strong> that describe their sources, methods, dates, and accuracy.</li>
-<li><strong><span class="glossary-term" data-def="gloss-asserted-data" data-term="asserted data">Asserted data</span></strong>, also called <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">volunteered geographic information</span>, are contributed by the public. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span> is the best-known example (Chapter 11). Their accuracy is undocumented and uneven, and they often have little or no metadata. Busy, popular places tend to be mapped well; quiet ones may be sparse. Where contributors are active, asserted data can be more current, and even more accurate, than old official data.</li>
+<li><strong><span class="glossary-term" data-def="gloss-asserted-data" data-term="asserted data">Asserted data</span></strong>, also called <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-volunteered-geographic-information" data-term="volunteered geographic information">volunteered geographic information</span>, are contributed by the public. <span class="glossary-term" data-def="gloss-openstreetmap" data-term="OpenStreetMap">OpenStreetMap</span> is the best-known example (Chapter 11). Their accuracy is undocumented and uneven, and they often have little or no metadata. Busy, popular places tend to be mapped well; quiet ones may be sparse. Where contributors are active, asserted data can be more current, and even more accurate, than old official data.</li>
 </ul>
 <p>Neither kind is always better. Before using any dataset, ask who made it, how, when, and whether there is metadata that tells you how accurate it is.</p>
 </section>
@@ -811,7 +837,7 @@ Table&nbsp;9.1: The three Census Bureau surveys used most in <span class="glossa
 <h2 data-number="9.3" class="anchored" data-anchor-id="sec-census-geography"><span class="header-section-number">9.3</span> Census geography</h2>
 <section id="the-spine" class="level3" data-number="9.3.1">
 <h3 data-number="9.3.1" class="anchored" data-anchor-id="the-spine"><span class="header-section-number">9.3.1</span> The spine</h3>
-<p>Census data are published for a hierarchy of areas (<a href="#fig-hierarchy" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>). The main line, called the <strong><span class="glossary-term" data-def="gloss-spine" data-term="spine">spine</span></strong>, runs from the nation through regions, divisions, states, counties, <span class="glossary-term" data-def="gloss-census-tract" data-term="census tract">census tracts</span>, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-block-group" data-term="block group">block groups</span>, down to <span class="glossary-term" data-def="gloss-census-block" data-term="census block">blocks</span>. <strong>Each level nests completely inside the one above.</strong> A block is always inside one block group, which is inside one tract, which is inside one county. Because of that, you can add up the blocks in a tract to get the tract, or the tracts in a county to get the county.</p>
+<p>Census data are published for a hierarchy of areas (<a href="#fig-hierarchy" class="quarto-xref">Figure&nbsp;<span>9.1</span></a>). The main line, called the <strong><span class="glossary-term" data-def="gloss-spine" data-term="spine">spine</span></strong>, runs from the nation through regions, divisions, states, counties, <span class="glossary-term" data-def="gloss-census-tract" data-term="census tract">census tracts</span>, and <span class="glossary-term" data-def="gloss-block-group" data-term="block group">block groups</span>, down to <span class="glossary-term" data-def="gloss-census-block" data-term="census block">blocks</span>. <strong>Each level nests completely inside the one above.</strong> A block is always inside one block group, which is inside one tract, which is inside one county. Because of that, you can add up the blocks in a tract to get the tract, or the tracts in a county to get the county.</p>
 <div id="fig-hierarchy" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A vertical chain of boxes linked by arrows: Nation, Regions (4), Divisions (9), States (50 plus DC), Counties (about 3,100), Census tracts (about 85,000), Block groups (about 240,000), Blocks (about 8 million). Dashed boxes beside the chain list areas off the spine: American Indian, Alaska Native, and Native Hawaiian areas; metropolitan and micropolitan statistical areas; places; school, congressional, and legislative districts; and ZIP Code Tabulation Areas.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-hierarchy-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -853,7 +879,7 @@ Figure&nbsp;9.2: A census tract (left) is divided into block groups (middle), wh
 </section>
 <section id="geoids" class="level3" data-number="9.3.3">
 <h3 data-number="9.3.3" class="anchored" data-anchor-id="geoids"><span class="header-section-number">9.3.3</span> GEOIDs</h3>
-<p>Every census area has a <strong><span class="glossary-term" data-def="gloss-geoid" data-term="GEOID">GEOID</span></strong>, made by stringing together the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fips-code" data-term="FIPS code">FIPS codes</span> of the levels above it (Chapter 6). The GEOID is the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key</span> that links census tables to boundaries.</p>
+<p>Every census area has a <strong><span class="glossary-term" data-def="gloss-geoid" data-term="GEOID">GEOID</span></strong>, made by stringing together the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fips-code" data-term="FIPS code">FIPS codes</span> of the levels above it (Chapter 6). The GEOID is the <span class="glossary-term" data-def="gloss-key" data-term="key">key</span> that links census tables to boundaries.</p>
 <div id="tbl-geoid-structure" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-geoid-structure-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1006,7 +1032,7 @@ Figure&nbsp;9.4: ACS 1-year and 5-year estimates released in 2025. The 1-year es
 <img src="../images/census-data/margin-of-error.png" class="img-fluid figure-img" alt="Five horizontal bars, one per tract, each with a dot for the estimate and a wide bar for the margin of error. Tract A 48,200 plus or minus 9,100, CV 11 percent. Tract B 52,900 plus or minus 12,400, CV 14 percent. Tract C 61,500 plus or minus 6,800, CV 7 percent. Tract D 39,800 plus or minus 15,300, CV 23 percent. Tract E 75,400 plus or minus 21,800, CV 18 percent. The bars of A, B, and D overlap widely.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-moe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.5: Made-up ACS estimates of median household income for five tracts, with their 90 percent margins of error. Green marks a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-coefficient-of-variation-cv" data-term="coefficient of variation (CV)">coefficient of variation</span> (CV) under 12 percent; orange, 12 to 40 percent.
+Figure&nbsp;9.5: Made-up ACS estimates of median household income for five tracts, with their 90 percent margins of error. Green marks a <span class="glossary-term" data-def="gloss-coefficient-of-variation-cv" data-term="coefficient of variation (CV)">coefficient of variation</span> (CV) under 12 percent; orange, 12 to 40 percent.
 </figcaption>
 </figure>
 </div>
@@ -1102,6 +1128,33 @@ Show hint for question 7
 </button>
 <p>Square each margin of error, add the squares, and take the square root: √(300² + 400²).</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 9 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this three-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 9 muddiest points" poster="https://geog370.org/videos/V370-025.jpg"><source src="https://geog370.org/videos/V370-025.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Census data trip people up in a few predictable places. These are the five that cause most of the trouble in Chapter 9.</p>
+<p>One: not every area nests. Nation, states, counties, tracts, block groups and blocks fit inside each other perfectly. Places, ZIP Code Tabulation Areas, school districts and metro areas do not. You can add up block groups to get a tract, but you can’t add up tracts to get a ZIP code.</p>
+<p>Two: smaller isn’t always better. Block groups show more detail, but the ACS publishes about 4,100 variables for them, against about 17,000 for tracts and 18,000 for counties. Blocks get decennial counts only. So the geography you want may not have the variable you need.</p>
+<p>Three: the margin of error is part of the number. ACS estimates come from a sample of about one household in forty a year, so each one has a margin of error at 90 percent confidence. Tract D’s median income is 39,800 dollars, plus or minus 15,300. Its true value could be anywhere from about 24,500 to 55,100, so you can’t say it is lower than Tract A’s 48,200.</p>
+<p>To judge an estimate, work out its coefficient of variation: divide the margin of error by 1.645, divide by the estimate, and multiply by 100. Under 12 percent is reliable, 12 to 40 is use with caution, and over 40 is unreliable. And when you add estimates, don’t add their margins. Square them, add, and take the square root: margins of 300 and 400 give 500, not 700.</p>
+<p>Four: 1-year and 5-year estimates don’t mix. The 1-year estimates exist only for areas of 65,000 people or more. A 5-year estimate labeled 2020 to 2024 is an average of all five years, not a value for 2024. Never compare a 1-year with a 5-year, or two 5-year periods that overlap.</p>
+<p>Five: GEOIDs look like numbers, but store them as text. A state code that starts with a zero, like Alabama’s 01, loses its zero as a number, and the join quietly fails. Whatever type you choose, both key fields must match, and Validate Join should report all 100 North Carolina counties before you export.</p>
+<p>These five come from the warnings in the chapter itself.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="9.7">
 <h2 data-number="9.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.7</span> Summary</h2>
@@ -1194,8 +1247,15 @@ FIPS codes together. A tract GEOID has 11 characters.</span>
 matching the values of a key field.</span>
 <span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
 <span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
+<span id="gloss-key">A field whose values link the records of one table to the records of
+another.</span>
+<span id="gloss-openstreetmap">A free, editable map of the world built by volunteers, founded in 2004.</span>
 <span id="gloss-census-tract">A relatively permanent subdivision of a county with 1,200 to 8,000
 people, about 4,000 on average.</span>
+<span id="gloss-block-group">A cluster of census blocks within a tract, usually with 600 to 3,000
+people. The smallest area with ACS estimates.</span>
+<span id="gloss-coefficient-of-variation-cv">The standard error as a percentage of the estimate. Over about 40
+percent, an ACS estimate is usually treated as unreliable.</span>
 <span id="gloss-spatial-data-quality">How well a geographic dataset fits its intended use, described by
 elements such as lineage, accuracy, consistency, and completeness.</span>
 <span id="gloss-metadata">Data about data: who made a dataset, when, how, in what coordinate
@@ -1203,7 +1263,6 @@ system, and how accurate it is.</span>
 <span id="gloss-volunteered-geographic-information">Geographic data created by individuals, most of them not trained in
 mapping, and shared on the internet (Goodchild 2007). OpenStreetMap is
 the best-known example.</span>
-<span id="gloss-openstreetmap">A free, editable map of the world built by volunteers, founded in 2004.</span>
 <span id="gloss-demographic-data">Data on who lives in a place: counts of people and households, and their
 age, sex, race and ethnicity, and household type.</span>
 <span id="gloss-socioeconomic-data">Data on economic and social conditions, such as income, education,
@@ -1224,21 +1283,15 @@ after each census.</span>
 counted twice.</span>
 <span id="gloss-differential-privacy">A method that adds calibrated statistical noise to published tables, so
 that individuals cannot be identified.</span>
-<span id="gloss-block-group">A cluster of census blocks within a tract, usually with 600 to 3,000
-people. The smallest area with ACS estimates.</span>
 <span id="gloss-census-designated-place">An unincorporated community that the Census Bureau defines so that it
 can publish statistics for it.</span>
 <span id="gloss-zip-code-tabulation-area-zcta">An approximation of a ZIP Code’s area built from census blocks.</span>
 <span id="gloss-fips-code">A numeric code the U.S. government assigns to each state, county, and
 other area, such as 37 for North Carolina and 37135 for Orange County.</span>
-<span id="gloss-key">A field whose values link the records of one table to the records of
-another.</span>
 <span id="gloss-acs-1-year-estimates">ACS estimates from 12 months of data, published only for areas with
 65,000 or more people.</span>
 <span id="gloss-confidence-level">How often a range built the same way would contain the true value, if
 the survey were repeated many times.</span>
-<span id="gloss-coefficient-of-variation-cv">The standard error as a percentage of the estimate. Over about 40
-percent, an ACS estimate is usually treated as unreliable.</span>
 <span id="gloss-csv">A plain-text table in which values are separated by commas, one record
 per line.</span>
 <span id="gloss-tiger-line">The Census Bureau’s boundary files for states, counties, tracts, roads,
@@ -2225,6 +2278,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

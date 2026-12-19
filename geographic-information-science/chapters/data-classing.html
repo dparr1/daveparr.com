@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -691,7 +693,31 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<p>The chapters so far have put <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute data</span> into a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span>, queried it, and joined it to boundaries. The next step is to show it, and the simplest analysis of all is a map. Most thematic maps of places, from election results to disease rates, are <strong>choropleth maps</strong>: maps that shade each area by its value. They look easy to make, and every GIS will make one in a few clicks. But behind every choropleth map are two decisions that can change its story completely: how many classes to use, and where to put the breaks between them.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 8
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A one-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 8, Data Classing and Choropleth Maps" poster="https://geog370.org/videos/V370-021.jpg"><source src="https://geog370.org/videos/V370-021.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 8, Data Classing and Choropleth Maps. In this chapter, here are some key things to look for.</p>
+<p>Most thematic maps of places, from election results to disease rates, are choropleth maps: maps that shade each area by its value. Every <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> makes one in a few clicks. This chapter is about the decisions behind those clicks.</p>
+<p>First, normalize. A map of raw counts mostly shows where the people are, so we turn counts into rates and densities. Then look at the data. North Carolina’s densities are strongly <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-skewed" data-term="skewed">skewed</span>: half the counties have fewer than 116 people per square mile, but Mecklenburg has over 2,300.</p>
+<p>Then the two decisions: how many classes to use, and where to put the breaks. You will compare six classification methods, from equal interval to natural breaks, and measure how well each fits the data.</p>
+<p>By the end, you will be able to choose a method that fits both your data and your map’s purpose, and make the map in ArcGIS Pro or QGIS. Let’s make some maps.</p>
+</details>
+</div>
+</div>
+<p>The chapters so far have put <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute" data-term="attribute">attribute data</span> into a GIS, queried it, and joined it to boundaries. The next step is to show it, and the simplest analysis of all is a map. Most thematic maps of places, from election results to disease rates, are <strong>choropleth maps</strong>: maps that shade each area by its value. They look easy to make, and every GIS will make one in a few clicks. But behind every choropleth map are two decisions that can change its story completely: how many classes to use, and where to put the breaks between them.</p>
 <p>This chapter maps one dataset, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-population-density" data-term="population density">population density</span> of North Carolina’s 100 counties, many different ways. Every difference you see between the maps comes from those two decisions, not from the data.</p>
 <section id="sec-choropleth" class="level2" data-number="8.1">
 <h2 data-number="8.1" class="anchored" data-anchor-id="sec-choropleth"><span class="header-section-number">8.1</span> Choropleth maps</h2>
@@ -761,7 +787,7 @@ Figure&nbsp;8.2: The distribution of population density in North Carolina’s 10
 </figcaption>
 </figure>
 </div>
-<p>North Carolina’s county densities are strongly <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-skewed" data-term="skewed">skewed</span></strong>. Half of the counties have fewer than 116 people per square mile, but a few urban counties have many more: Mecklenburg has 2,356. The mean (228) is twice the median (116), pulled up by those few counties. Skewed data are the rule, not the exception, for counts and densities of people, and the shape of the histogram decides which classing methods will work.</p>
+<p>North Carolina’s county densities are strongly <strong><span class="glossary-term" data-def="gloss-skewed" data-term="skewed">skewed</span></strong>. Half of the counties have fewer than 116 people per square mile, but a few urban counties have many more: Mecklenburg has 2,356. The mean (228) is twice the median (116), pulled up by those few counties. Skewed data are the rule, not the exception, for counts and densities of people, and the shape of the histogram decides which classing methods will work.</p>
 </section>
 </section>
 <section id="sec-number-of-classes" class="level2" data-number="8.2">
@@ -801,13 +827,39 @@ Figure&nbsp;8.3: North Carolina <span class="glossary-term" data-def="gloss-popu
 </section>
 <section id="sec-classification-methods" class="level2" data-number="8.3">
 <h2 data-number="8.3" class="anchored" data-anchor-id="sec-classification-methods"><span class="header-section-number">8.3</span> Where to put the breaks</h2>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Same data, four maps
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video that maps North Carolina’s county densities with four classification methods and compares the results. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Same data, four maps" poster="https://geog370.org/videos/V370-022.jpg"><source src="https://geog370.org/videos/V370-022.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Let’s map North Carolina’s county population densities four ways, and watch where each method puts its <span class="glossary-term" data-def="gloss-class-break" data-term="class break">class breaks</span>.</p>
+<p>First, <span class="glossary-term" data-def="gloss-equal-interval" data-term="equal interval">equal interval</span>. It divides the range, from 7 to about 2,350 people per square mile, into classes of equal width, about 470 each. The breaks are easy to read. But the data are <span class="glossary-term" data-def="gloss-skewed" data-term="skewed">skewed</span>, so 91 of the 100 counties land in the lightest class. The map says little except that a few cities are dense.</p>
+<p>Second, <span class="glossary-term" data-def="gloss-quantile" data-term="quantile">quantile</span>. It puts the same number of counties in each class: with five classes, 20 each. Every shade gets used, and readers find quantile maps easy to read. But the top class runs from 289 all the way to 2,356, so Mecklenburg looks the same as counties with an eighth of its density.</p>
+<p>Third, <span class="glossary-term" data-def="gloss-natural-breaks" data-term="natural breaks">natural breaks</span>, also called Jenks, the default in <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>. It looks for gaps in the data and makes each class as alike inside as possible. Here it spends most of its classes on the few urban counties, and 73 counties share the lightest shade.</p>
+<p>Fourth, standard deviation. Breaks sit at steps above and below the mean, so it pairs with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-diverging-color-scheme" data-term="diverging color scheme">diverging color scheme</span>: one color below average, another above. But it assumes a bell-shaped distribution, and these data are anything but. Mecklenburg is more than six standard deviations above the mean.</p>
+<p>How do you judge the fit? The <span class="glossary-term" data-def="gloss-goodness-of-variance-fit" data-term="goodness of variance fit">goodness of variance fit</span> runs from 0 to 1. Natural breaks scores 0.96, quantile only 0.53. But the quantile map shows far more of the state’s geography. A high score means the classes describe the values well. Whether they tell the story well depends on the map’s purpose.</p>
+<p>So: look at the <span class="glossary-term" data-def="gloss-histogram" data-term="histogram">histogram</span>, try several methods, and trust a pattern that shows up in all of them.</p>
+</details>
+</div>
+</div>
 <section id="classing-as-modeling" class="level3" data-number="8.3.1">
 <h3 data-number="8.3.1" class="anchored" data-anchor-id="classing-as-modeling"><span class="header-section-number">8.3.1</span> Classing as modeling</h3>
-<p>The second decision is where to put the <strong><span class="glossary-term" data-def="gloss-class-break" data-term="class break">class breaks</span></strong>, the values that divide one class from the next. Each classification method puts them somewhere different, and so highlights a different side of the data. It is rarely obvious in advance which will work best, so treat classing as modeling:</p>
+<p>The second decision is where to put the <strong>class breaks</strong>, the values that divide one class from the next. Each classification method puts them somewhere different, and so highlights a different side of the data. It is rarely obvious in advance which will work best, so treat classing as modeling:</p>
 <ol type="1">
-<li><strong>Model the data.</strong> Plot a <span class="glossary-term" data-def="gloss-histogram" data-term="histogram">histogram</span>, and look for <span class="glossary-term" data-def="gloss-skewed" data-term="skewed">skew</span>, gaps, and outliers.</li>
+<li><strong>Model the data.</strong> Plot a histogram, and look for skew, gaps, and outliers.</li>
 <li><strong>Try several methods.</strong> A pattern that appears under every method is probably real. One that appears under only one method may be an artifact of that method.</li>
-<li><strong>Measure the error.</strong> Check how well the classes fit the data, for example with the <span class="glossary-term" data-def="gloss-goodness-of-variance-fit" data-term="goodness of variance fit">goodness of variance fit</span> (<a href="#sec-gvf" class="quarto-xref"><span>Section 8.4</span></a>).</li>
+<li><strong>Measure the error.</strong> Check how well the classes fit the data, for example with the goodness of variance fit (<a href="#sec-gvf" class="quarto-xref"><span>Section 8.4</span></a>).</li>
 </ol>
 <p><a href="#fig-methods-maps" class="quarto-xref">Figure&nbsp;<span>8.4</span></a> maps North Carolina’s county densities with six methods, each with five or six classes. <a href="#fig-methods-histograms" class="quarto-xref">Figure&nbsp;<span>8.5</span></a> shows where each method puts its breaks on the histogram. The numbers in brackets in the legends are the number of counties in each class.</p>
 <div id="fig-methods-maps" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Six maps of the same data. Equal interval: 91 counties are in the lightest class; only nine urban counties are darker. Quantile: an even mix of five shades, with a dark band through the Piedmont and light counties in the mountains and the northeast. Arithmetic progression: mostly the two lightest classes, with the urban counties darker. Geometric progression: a smooth gradient from light rural counties to dark urban ones, with most counties in the middle classes. Natural breaks: 73 counties in the lightest class, with the urban counties in four darker classes. Standard deviation: a diverging map with 24 counties in blue below the mean, 63 in near-white around the mean, and the urban counties in shades of red above it.">
@@ -833,7 +885,7 @@ Figure&nbsp;8.5: Where each method puts its class breaks (dashed lines) on the h
 </section>
 <section id="equal-interval" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="equal-interval"><span class="header-section-number">8.3.2</span> Equal interval</h3>
-<p><strong><span class="glossary-term" data-def="gloss-equal-interval" data-term="equal interval">Equal interval</span></strong> divides the range of the data, from the minimum to the maximum, into classes of equal width. North Carolina’s densities run from 7 to 2,356, so five equal classes are each about 470 people per square mile wide.</p>
+<p><strong>Equal interval</strong> divides the range of the data, from the minimum to the maximum, into classes of equal width. North Carolina’s densities run from 7 to 2,356, so five equal classes are each about 470 people per square mile wide.</p>
 <ul>
 <li><strong>Good for:</strong> data spread fairly evenly across their range, and legends that are easy to read, especially when the breaks are rounded to familiar values (0, 500, 1,000, …).</li>
 <li><strong>Watch out for:</strong> skewed data. Here, 91 of the 100 counties fall in the lowest class, and the map says little except that a few cities are dense.</li>
@@ -841,7 +893,7 @@ Figure&nbsp;8.5: Where each method puts its class breaks (dashed lines) on the h
 </section>
 <section id="quantile" class="level3" data-number="8.3.3">
 <h3 data-number="8.3.3" class="anchored" data-anchor-id="quantile"><span class="header-section-number">8.3.3</span> Quantile</h3>
-<p><strong><span class="glossary-term" data-def="gloss-quantile" data-term="quantile">Quantile</span></strong> classing puts the same number of areas in each class. With five classes these are <strong>quintiles</strong>, 20 counties each; with four, <strong>quartiles</strong>.</p>
+<p><strong>Quantile</strong> classing puts the same number of areas in each class. With five classes these are <strong>quintiles</strong>, 20 counties each; with four, <strong>quartiles</strong>.</p>
 <ul>
 <li><strong>Good for:</strong> ranking places (a dark county is in the top fifth), and maps where every shade is used. Readers find quantile maps easy to use, and they work well for comparing a series of maps <span class="citation" data-cites="brewer2002">(Brewer and Pickle 2002)</span>.</li>
 <li><strong>Watch out for:</strong> breaks that ignore the gaps in the data. Counties with nearly the same density can land in different classes, while very different counties share one: the top class here runs from 289 to 2,356, so Mecklenburg looks the same as counties with an eighth of its density.</li>
@@ -856,7 +908,7 @@ Figure&nbsp;8.5: Where each method puts its class breaks (dashed lines) on the h
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Which method do readers find easiest to use? Cynthia Brewer and Linda Pickle tested seven methods on maps of death rates, asking people to read and compare them <span class="citation" data-cites="brewer2002">(Brewer and Pickle 2002)</span>. Quantile classing, often criticized by cartographers, was among the best. The popular <span class="glossary-term" data-def="gloss-natural-breaks" data-term="natural breaks">natural breaks</span> method did less well, partly because its breaks change from map to map, so the same shade means different values on each one.</p>
+<p>Which method do readers find easiest to use? Cynthia Brewer and Linda Pickle tested seven methods on maps of death rates, asking people to read and compare them <span class="citation" data-cites="brewer2002">(Brewer and Pickle 2002)</span>. Quantile classing, often criticized by cartographers, was among the best. The popular natural breaks method did less well, partly because its breaks change from map to map, so the same shade means different values on each one.</p>
 </div>
 </div>
 </section>
@@ -880,7 +932,7 @@ Figure&nbsp;8.5: Where each method puts its class breaks (dashed lines) on the h
 <h3 data-number="8.3.6" class="anchored" data-anchor-id="natural-breaks-jenks"><span class="header-section-number">8.3.6</span> Natural breaks (Jenks)</h3>
 <p>The <strong>natural breaks</strong>, or <strong>Jenks</strong>, method groups similar values together. It searches for the breaks that make the classes as alike inside as possible: it minimizes the variance within each class and maximizes the variance between them <span class="citation" data-cites="jenks1977">(Jenks 1977)</span>. In practice, it tends to put breaks at the gaps in the histogram.</p>
 <ul>
-<li><strong>Good for:</strong> data with clusters and gaps. It is the default method in <span class="glossary-term" data-def="gloss-arcgis-pro" data-term="ArcGIS Pro">ArcGIS Pro</span>.</li>
+<li><strong>Good for:</strong> data with clusters and gaps. It is the default method in ArcGIS Pro.</li>
 <li><strong>Watch out for:</strong> comparing maps. Because the breaks are fitted to one dataset, two natural breaks maps of different years or places usually have different breaks, and can’t be compared directly. On skewed data, natural breaks also spends most of its classes on the few high values: here, 73 counties share the lowest class.</li>
 </ul>
 <p>(The method is named for George Jenks, a cartographer at the University of Kansas, so it is <em>Jenks</em>, not <em>Jenk’s</em>.)</p>
@@ -889,7 +941,7 @@ Figure&nbsp;8.5: Where each method puts its class breaks (dashed lines) on the h
 <h3 data-number="8.3.7" class="anchored" data-anchor-id="standard-deviation"><span class="header-section-number">8.3.7</span> Standard deviation</h3>
 <p><strong>Standard deviation</strong> classing sets breaks at fixed distances from the mean, such as every half or whole standard deviation. A county in the class “0.5 to 1.5 SD” is between half and one and a half standard deviations above the mean.</p>
 <ul>
-<li><strong>Good for:</strong> showing which areas are above or below average. Because the classes have a meaningful midpoint, the mean, this is one of the few cases where a <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-diverging-color-scheme" data-term="diverging color scheme">diverging color scheme</span></strong> fits: one hue for values below the midpoint, another for values above it, and a light neutral color in the middle.</li>
+<li><strong>Good for:</strong> showing which areas are above or below average. Because the classes have a meaningful midpoint, the mean, this is one of the few cases where a <strong>diverging color scheme</strong> fits: one hue for values below the midpoint, another for values above it, and a light neutral color in the middle.</li>
 <li><strong>Watch out for:</strong> skewed data. The method assumes a roughly normal, bell-shaped distribution. Here, the lowest class, below −0.5 SD, already reaches down to the least dense county: no county could be even 0.7 standard deviations below the mean, which would be a negative density. Mecklenburg, meanwhile, is more than six standard deviations above it.</li>
 </ul>
 </section>
@@ -1060,6 +1112,32 @@ Show hint for question 5
 </button>
 <p><span class="math inline">\(k \approx 1 + 3.3 \log_{10}(1000) = 1 + 3.3 \times 3\)</span>.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 8 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 8 muddiest points" poster="https://geog370.org/videos/V370-023.jpg"><source src="https://geog370.org/videos/V370-023.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Choropleth maps are easy to make and easy to get wrong. These are five things to watch for.</p>
+<p>One: counts versus rates. Map the number of COVID-19 cases by county, and Wake and Mecklenburg come out darkest, because that’s where the people are. It doesn’t show where the risk was highest. Big areas and big populations have big counts. Divide by population for a rate, or by area for a density.</p>
+<p>Here’s the rule of thumb: if a number would grow just because the area or its population grew, normalize it before you make a choropleth map. Raw counts belong on a proportional symbol map instead.</p>
+<p>Two: too many classes. Most readers can tell apart about five to seven shades of one color. Beyond that, they confuse neighboring classes. Five or six is a good default.</p>
+<p>Three: comparing natural breaks maps. Natural breaks fits the breaks to one dataset, so a 2010 map and a 2025 map get different breaks, and the same shade means different values. To compare maps, give them the same breaks, with defined intervals.</p>
+<p>Four: diverging colors without a midpoint. A two-color scheme meeting at white says “above and below something.” Use it only when there’s a meaningful middle, like the mean or zero change. Otherwise use a single color, light to dark.</p>
+<p>Five: a county is not uniform. A density of 116 is an average. Assuming everyone in a county shares it is the ecological fallacy.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="8.7">
 <h2 data-number="8.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">8.7</span> Summary</h2>
@@ -1138,13 +1216,15 @@ squared deviations from the class means divided by those from the
 overall mean.</span>
 <span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
 <span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
-<span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
-year it was built. Attributes are stored in a table with one row per
-feature.</span>
 <span id="gloss-geographic-information-system-gis">“A computer-based system to aid in the collection, maintenance, storage,
 analysis, output, and distribution of spatial data and information”
 (Bolstad). Its five components are data, hardware, software, people, and
 procedures.</span>
+<span id="gloss-skewed">Describes a distribution with a long tail on one side, such as many
+small values and a few very large ones.</span>
+<span id="gloss-attribute">A non-spatial fact about a feature, such as a building’s name or the
+year it was built. Attributes are stored in a table with one row per
+feature.</span>
 <span id="gloss-population-density">The number of people per unit of area, such as people per square mile.</span>
 <span id="gloss-enumeration-unit">An area for which data are collected and reported, such as a county,
 census tract, or state.</span>
@@ -1152,8 +1232,6 @@ census tract, or state.</span>
 people, about 4,000 on average.</span>
 <span id="gloss-proportional-symbol-map">A map that shows counts with symbols, such as circles, sized in
 proportion to each value.</span>
-<span id="gloss-skewed">Describes a distribution with a long tail on one side, such as many
-small values and a few very large ones.</span>
 <span id="gloss-unclassed-map">A choropleth map in which each area gets its own shade, in proportion to
 its value, instead of being grouped into classes.</span>
 <span id="gloss-classed-map">A choropleth map in which values are grouped into a few classes, each
@@ -1168,10 +1246,10 @@ enhancing.</span>
 value.</span>
 <span id="gloss-dasymetric-map">A map that redistributes values within each area onto the land where
 they occur, such as placing people only where there are homes.</span>
-<span id="gloss-arithmetic-progression">A classification method in which each class is wider than the one before
-by a constant amount.</span>
 <span id="gloss-diverging-color-scheme">Two hues that meet at a light neutral color, for data with a meaningful
 midpoint such as a mean or zero.</span>
+<span id="gloss-arithmetic-progression">A classification method in which each class is wider than the one before
+by a constant amount.</span>
 <span id="gloss-manual-intervals">Class breaks set by the analyst at meaningful values, such as a poverty
 line, or the same breaks for a series of maps.</span>
 <span id="gloss-sequential-color-scheme">Light-to-dark steps of one or a few related hues, for data that run from
@@ -2144,6 +2222,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

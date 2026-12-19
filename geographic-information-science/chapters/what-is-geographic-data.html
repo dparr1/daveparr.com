@@ -51,6 +51,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-e9fa333ba8a4e66007c7dbffb4ae83db.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -696,13 +698,38 @@ window.Quarto = {
 </ol>
 </div>
 </div>
-<p>Start with a scenario. Your new <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> consulting firm has been hired to make a map of campus for new students. <em>What data would you collect? How would you collect it?</em> (And what would you name your firm?) Take two minutes and make a list. You might write down buildings, sidewalks, parking lots, bus stops, and the dining halls. Keep your list: we will come back to it several times in this chapter.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 2
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 2, What Is Geographic Data?" poster="https://geog370.org/videos/V370-003.jpg"><source src="https://geog370.org/videos/V370-003.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 2, What Is Geographic Data? In this chapter, here are some key things to look for. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> cannot store every detail of the world. It has to decide what to keep and how to describe it.</p>
+<p>Every map is an abstraction. Real things, called entities, become features on a map. A wetland becomes a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span> with an ID and an area. We will follow that path from the real world, to a data model, to a data structure, to the ones and zeros a computer stores.</p>
+<p>You will learn to tell discrete objects, like wells and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span>, from continuous data, like elevation and temperature.</p>
+<p>You will meet the main geographic data models, especially vector, with its <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-point" data-term="point">points</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-line" data-term="line">lines</span> and polygons, and raster, with its grid of cells. You will learn how cell size sets a raster’s resolution, and how to work out where any cell sits on the ground.</p>
+<p>You will open up the shapefile, the format you will use most this semester, and find out why it is really several files. And you will learn to read metadata, the record of who made the data, when and how.</p>
+<p>By the end, you will be able to look at a task and choose the right data model for it. Let’s dig in.</p>
+</details>
+</div>
+</div>
+<p>Start with a scenario. Your new GIS consulting firm has been hired to make a map of campus for new students. <em>What data would you collect? How would you collect it?</em> (And what would you name your firm?) Take two minutes and make a list. You might write down buildings, sidewalks, parking lots, bus stops, and the dining halls. Keep your list: we will come back to it several times in this chapter.</p>
 <p>Whatever is on your list, you made choices. You didn’t list every tree, every bench, or every crack in the sidewalk, and you didn’t say <em>how</em> a building should be drawn. This chapter is about those choices: how we turn the messy, continuous real world into data a computer can store and analyze. It answers five questions. How does a map represent the world? What types of data do we use? How do data models describe geography? How is geographic data stored? And what are the advantages and disadvantages of each type?</p>
 <section id="sec-represent" class="level2" data-number="2.1">
 <h2 data-number="2.1" class="anchored" data-anchor-id="sec-represent"><span class="header-section-number">2.1</span> How a map represents the world</h2>
 <section id="entities-and-features" class="level3" data-number="2.1.1">
 <h3 data-number="2.1.1" class="anchored" data-anchor-id="entities-and-features"><span class="header-section-number">2.1.1</span> Entities and features</h3>
-<p>Start with the real world. An <strong><span class="glossary-term" data-def="gloss-entity" data-term="entity">entity</span></strong> is a real-world object: a tree, a building, a light post, a sidewalk, a lawn. A <strong><span class="glossary-term" data-def="gloss-feature" data-term="feature">feature</span></strong> is how a map represents an entity, usually as a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-point" data-term="point">point</span>, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-line" data-term="line">line</span>, or a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-polygon" data-term="polygon">polygon</span> (<a href="#fig-entities-features" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>).</p>
+<p>Start with the real world. An <strong><span class="glossary-term" data-def="gloss-entity" data-term="entity">entity</span></strong> is a real-world object: a tree, a building, a light post, a sidewalk, a lawn. A <strong><span class="glossary-term" data-def="gloss-feature" data-term="feature">feature</span></strong> is how a map represents an entity, usually as a <span class="glossary-term" data-def="gloss-point" data-term="point">point</span>, a <span class="glossary-term" data-def="gloss-line" data-term="line">line</span>, or a <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygon</span> (<a href="#fig-entities-features" class="quarto-xref">Figure&nbsp;<span>2.1</span></a>).</p>
 <div id="fig-entities-features" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels joined by an arrow. On the left, a simple drawing of a campus scene: a round green tree, a black light post with a yellow lamp, a brick building with nine windows, a tan sidewalk running across a green lawn, each labeled. On the right, the same scene as a map: a teal dot labeled Tree (point), a yellow star labeled Light post (point), a gray line labeled Sidewalk (line), a blue L-shaped polygon labeled Building (polygon), and a light green polygon labeled Lawn (polygon).">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-entities-features-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -738,7 +765,7 @@ Figure&nbsp;2.2: Data abstraction. Each step to the right looks less like the wo
 </section>
 <section id="geographic-data-models" class="level3" data-number="2.1.3">
 <h3 data-number="2.1.3" class="anchored" data-anchor-id="geographic-data-models"><span class="header-section-number">2.1.3</span> Geographic data models</h3>
-<p>A <strong>data model</strong> sits where human understanding and computer understanding overlap. People think about roads, rivers, and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parcel" data-term="parcel">parcels</span>; computers handle numbers and coordinates. The data model is the meeting point. Paul Bolstad, in <em>GIS Fundamentals</em>, describes a data model as the objects in a spatial <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-database" data-term="database">database</span> plus the relationships among them, and says its purpose is “to provide a formal means of representing and manipulating spatially-referenced information” <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. <em>Formal</em> here means mathematical: a data model has exact rules, so a computer can follow them without guessing.</p>
+<p>A <strong>data model</strong> sits where human understanding and computer understanding overlap. People think about roads, rivers, and <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcels</span>; computers handle numbers and coordinates. The data model is the meeting point. Paul Bolstad, in <em>GIS Fundamentals</em>, describes a data model as the objects in a spatial <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-database" data-term="database">database</span> plus the relationships among them, and says its purpose is “to provide a formal means of representing and manipulating spatially-referenced information” <span class="citation" data-cites="bolstad2022">(Bolstad 2022)</span>. <em>Formal</em> here means mathematical: a data model has exact rules, so a computer can follow them without guessing.</p>
 <p>GIS uses four main data models (<a href="#fig-four-models" class="quarto-xref">Figure&nbsp;<span>2.3</span></a>):</p>
 <ul>
 <li><strong><span class="glossary-term" data-def="gloss-vector" data-term="vector">Vector</span></strong>: points, lines, and polygons, each stored as coordinates.</li>
@@ -882,9 +909,36 @@ Figure&nbsp;2.7: Thematic layers stacked over the same area, from the Earth’s 
 <h2 data-number="2.3" class="anchored" data-anchor-id="sec-models"><span class="header-section-number">2.3</span> How do data models describe geography?</h2>
 <section id="vector-and-raster" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="vector-and-raster"><span class="header-section-number">2.3.1</span> Vector and raster</h3>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Vector and raster, two ways to store the world
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video that draws the same place as <span class="glossary-term" data-def="gloss-vector" data-term="vector">vector</span> and as <span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span>, then shows how <span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span> and <span class="glossary-term" data-def="gloss-cell" data-term="cell">cell</span> <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span> work. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Vector and raster, two ways to store the world" poster="https://geog370.org/videos/V370-004.jpg"><source src="https://geog370.org/videos/V370-004.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>A <span class="glossary-term" data-def="gloss-geographic-information-system-gis" data-term="geographic information system (GIS)">GIS</span> has two main ways to store the world. Let’s draw the same place both ways and watch what changes.</p>
+<p>Here is a small area with three wells, a stream and a park. In the vector model, each well is a <span class="glossary-term" data-def="gloss-point" data-term="point">point</span>: one x, y coordinate pair. The stream is a <span class="glossary-term" data-def="gloss-line" data-term="line">line</span>: an ordered list of coordinate pairs. The park is a <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygon</span>: a list of pairs that closes back on itself.</p>
+<p>Each vector <span class="glossary-term" data-def="gloss-feature" data-term="feature">feature</span> gets its own row in an <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attribute table</span>. The park’s row might hold its name, its area and when it opened. That is why vector suits <span class="glossary-term" data-def="gloss-discrete-object" data-term="discrete object">discrete objects</span>: things with clear edges, like roads, <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcels</span> and county lines.</p>
+<p>Now the raster model. Lay a grid over the same area. Every cell holds one value. The wells become single cells, the park becomes a block of cells, and the stream becomes a staircase, because a grid cannot draw a smooth diagonal.</p>
+<p>Raster suits <span class="glossary-term" data-def="gloss-continuous-data" data-term="continuous data">continuous data</span>, things that have a value everywhere, like elevation, temperature, or the colors in a satellite image.</p>
+<p>In a raster, detail depends on cell size. Here is the same 200 meter square at 100 meter cells: four cells. At 50 meters: sixteen. At 25 meters: sixty-four. Each time you halve the cell size, you get four times as many cells. Finer detail, but bigger files.</p>
+<p>And a raster knows where it is with simple counting. Start at the lower-left cell and count rows up and columns across, starting from zero. If the lower-left cell is at <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-easting" data-term="easting">easting</span> 500,000 and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-northing" data-term="northing">northing</span> 4,400,000, with 25 meter cells, the cell in row 2, column 3 is at easting 500,075 and northing 4,400,050.</p>
+<p>So which should you use? Ask what you are mapping. Discrete things with edges, choose vector. Values that change smoothly across space, choose raster. Many projects use both.</p>
+</details>
+</div>
+</div>
 <p>The two main <span class="glossary-term" data-def="gloss-data-model" data-term="data model">data models</span> represent the world in very different ways (<a href="#fig-vector-raster" class="quarto-xref">Figure&nbsp;<span>2.8</span></a>; <a href="#tbl-vector-raster" class="quarto-xref">Table&nbsp;<span>2.1</span></a>).</p>
-<p>The <strong><span class="glossary-term" data-def="gloss-vector" data-term="vector">vector</span></strong> model stores <span class="glossary-term" data-def="gloss-geometry" data-term="geometry">geometry</span> as <span class="glossary-term" data-def="gloss-coordinate-system" data-term="coordinate system">coordinates</span>. A <span class="glossary-term" data-def="gloss-point" data-term="point">point</span> is a single <em>x, y</em> pair; a <span class="glossary-term" data-def="gloss-line" data-term="line">line</span> is an ordered list of pairs; a <span class="glossary-term" data-def="gloss-polygon" data-term="polygon">polygon</span> is a list that closes back on itself. Vector suits <span class="glossary-term" data-def="gloss-discrete-object" data-term="discrete object">discrete objects</span>, and each <span class="glossary-term" data-def="gloss-feature" data-term="feature">feature</span> carries its own <span class="glossary-term" data-def="gloss-attribute" data-term="attribute">attributes</span>.</p>
-<p>The <strong><span class="glossary-term" data-def="gloss-raster" data-term="raster">raster</span></strong> model divides space into a regular grid of <strong><span class="glossary-term" data-def="gloss-cell" data-term="cell">cells</span></strong>, each holding one value. Raster suits <span class="glossary-term" data-def="gloss-continuous-data" data-term="continuous data">continuous data</span>. How much detail it keeps depends on the size of the cells. (In an image, a cell is called a <strong>pixel</strong>, short for <em>picture element</em>.)</p>
+<p>The <strong>vector</strong> model stores <span class="glossary-term" data-def="gloss-geometry" data-term="geometry">geometry</span> as coordinates. A point is a single <em>x, y</em> pair; a line is an ordered list of pairs; a polygon is a list that closes back on itself. Vector suits discrete objects, and each feature carries its own attributes.</p>
+<p>The <strong>raster</strong> model divides space into a regular grid of <strong>cells</strong>, each holding one value. Raster suits continuous data. How much detail it keeps depends on the size of the cells. (In an image, a cell is called a <strong>pixel</strong>, short for <em>picture element</em>.)</p>
 <div id="fig-vector-raster" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels with x and y axes. Left, Vector: exact coordinates: three navy dots labeled points, a red line made of straight segments through five points, and a green rectangle labeled area. Right, Raster: cells in a grid: the same features drawn by filling cells of a fine gray grid. The points are three single navy cells, the line is a staircase of red cells, and the area is a block of dark green cells.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-vector-raster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -933,7 +987,7 @@ Table&nbsp;2.1: The vector and raster data models compared.
 <tr class="even">
 <td style="text-align: left;">Detail set by</td>
 <td style="text-align: left;">The precision of the coordinates</td>
-<td style="text-align: left;">The <span class="glossary-term" data-def="gloss-cell-size" data-term="cell size">cell size</span></td>
+<td style="text-align: left;">The cell size</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Attributes</td>
@@ -942,7 +996,7 @@ Table&nbsp;2.1: The vector and raster data models compared.
 </tr>
 <tr class="even">
 <td style="text-align: left;">Examples</td>
-<td style="text-align: left;">Roads, <span class="glossary-term" data-def="gloss-parcel" data-term="parcel">parcels</span>, wells, county boundaries</td>
+<td style="text-align: left;">Roads, parcels, wells, county boundaries</td>
 <td style="text-align: left;">Elevation, satellite imagery, land cover, temperature</td>
 </tr>
 </tbody>
@@ -1027,7 +1081,7 @@ Figure&nbsp;2.12: The same 200 m square at three cell sizes: (a) 100 m cells, 4 
 <p>To find where a cell is, start from the lower-left cell and count. Number rows and columns from 0, starting at the lower-left cell. Then:</p>
 <p><span class="math display">\[N_{cell} = N_{lower\text{-}left} + (\text{row} \times \text{cell size})\]</span></p>
 <p><span class="math display">\[E_{cell} = E_{lower\text{-}left} + (\text{column} \times \text{cell size})\]</span></p>
-<p>Here <em>N</em> is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-northing" data-term="northing">northing</span></strong>, a distance north (the <em>y</em> coordinate), and <em>E</em> is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-easting" data-term="easting">easting</span></strong>, a distance east (the <em>x</em> coordinate). You will meet eastings and northings again when we study coordinate systems.</p>
+<p>Here <em>N</em> is the <strong>northing</strong>, a distance north (the <em>y</em> coordinate), and <em>E</em> is the <strong>easting</strong>, a distance east (the <em>x</em> coordinate). You will meet eastings and northings again when we study coordinate systems.</p>
 <p>For example, suppose the lower-left cell of a raster is at E 500,000 m, N 4,400,000 m, and the cells are 25 meters on a side. The cell in row 2, column 3 is at:</p>
 <ul>
 <li>N = 4,400,000 + (2 × 25) = <strong>4,400,050 m</strong></li>
@@ -1304,6 +1358,32 @@ Show hint for question 6
 </button>
 <p>Start from the lower-left northing and add the row number times the cell size: 4,400,000 + (2 × 25).</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 2 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 2 muddiest points" poster="https://geog370.org/videos/V370-005.jpg"><source src="https://geog370.org/videos/V370-005.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Each of these five comes with a way to get unstuck.</p>
+<p>One: choosing vector or raster. Ask whether your data have edges. Wells, roads and parcels do, so use vector. Elevation, rainfall and land cover vary everywhere, so raster is usually the better fit. Land cover can go either way, but satellite imagery always arrives as raster.</p>
+<p>Two: a shapefile is not one file. It is a group of files that share a name. Three are required: dot shp for the shapes, dot shx for the index, and dot dbf for the attribute table. The dot prj file holds the coordinate system, and you almost always need it. The most common mistake all semester is moving or emailing only the dot shp file. Always move all of them together, or zip the folder.</p>
+<p>Three: smaller cells mean finer resolution. A 25 meter raster shows more detail than a 100 meter raster of the same area, just as a TV with more, smaller pixels looks sharper. The cost is size: 25 meter cells mean sixteen times as many cells as 100 meter cells.</p>
+<p>Four: counting raster cells. Rows and columns are numbered from zero, starting at the lower-left cell, not the upper left. Multiply the row by the cell size and add it to the northing. Multiply the column by the cell size and add it to the easting.</p>
+<p>Five: nodes versus vertices. A node is where a line starts or ends. A vertex is a point in the middle of a line where it changes direction. A straight piece between them is a line segment.</p>
+<p>If you get these five, the rest of the chapter falls into place.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="2.7">
 <h2 data-number="2.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">2.7</span> Summary</h2>
@@ -1455,15 +1535,15 @@ system, and how accurate it is.</span>
 analysis, output, and distribution of spatial data and information”
 (Bolstad). Its five components are data, hardware, software, people, and
 procedures.</span>
+<span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
+last points are the same, such as a lake, a park, or a county.</span>
+<span id="gloss-parcel">A polygon for one piece of property, usually with its owner and address.</span>
 <span id="gloss-point">A vector feature with a location but no length or area, stored as a
 single x, y coordinate pair, such as a well or a school.</span>
 <span id="gloss-line">A vector feature with length but no area, stored as an ordered list of
 coordinates, such as a road or a stream.</span>
-<span id="gloss-polygon">A vector feature that encloses an area: a closed line whose first and
-last points are the same, such as a lake, a park, or a county.</span>
 <span id="gloss-qgis">A free and open-source desktop GIS that runs on Windows, Mac, and Linux.</span>
 <span id="gloss-arcgis-pro">Esri’s commercial desktop GIS, for Windows.</span>
-<span id="gloss-parcel">A polygon for one piece of property, usually with its owner and address.</span>
 <span id="gloss-database">An organized collection of tables, usually stored and managed by a
 database management system.</span>
 <span id="gloss-tin">Triangulated irregular network: a surface model that joins sampled
@@ -1489,6 +1569,10 @@ several conditions at once, such as flat land near a road and outside a
 floodplain.</span>
 <span id="gloss-arcmap">Esri’s main desktop GIS application from 1999 until ArcGIS Pro replaced
 it. Esri ended support for it on March 1, 2026.</span>
+<span id="gloss-easting">A distance east from a starting line: the x coordinate in a projected
+coordinate system.</span>
+<span id="gloss-northing">A distance north from a starting line: the y coordinate in a projected
+coordinate system.</span>
 <span id="gloss-node">The start or end point of a line. In a network, lines meet at nodes. In
 OpenStreetMap, a node is any single point with a latitude and longitude,
 standing alone or as a vertex of a way.</span>
@@ -1497,10 +1581,6 @@ direction.</span>
 <span id="gloss-line-segment">The straight piece of a line between two vertices or nodes.</span>
 <span id="gloss-route-optimization">Finding the best path through a network, such as the fastest or shortest
 route, or a delivery route that visits many stops.</span>
-<span id="gloss-northing">A distance north from a starting line: the y coordinate in a projected
-coordinate system.</span>
-<span id="gloss-easting">A distance east from a starting line: the x coordinate in a projected
-coordinate system.</span>
 <span id="gloss-landsat">A series of U.S. Earth-observing satellites, run by NASA and the USGS,
 that have imaged the whole planet since 1972, mostly with 30-meter
 cells.</span>
@@ -2498,6 +2578,9 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 
