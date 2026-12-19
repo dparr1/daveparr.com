@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2727,6 +2729,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>Look at a map of reported Lyme disease cases in the United States and you’ll see cases clustered in the Northeast and the upper Midwest. Look at COVID-19 case rates by ZIP code and you’ll see high-rate ZIP codes next to other high-rate ZIP codes. Our eyes are very good at seeing clusters. They are also very good at seeing clusters that aren’t there.</p>
 <p>This chapter is about testing, objectively, whether things on a map are <strong>clustered, random, or dispersed</strong>. It builds on the neighbors and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-weight-matrix" data-term="neighborhood weight matrix">weight matrices</span> of Chapter 21. We’ll cover spatial pattern, measured with the Average Nearest Neighbor ratio; spatial autocorrelation, measured with Moran’s I; and local hot-spot analysis, with Getis-Ord Gi*.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 22
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 22, Spatial Clustering and Spatial Autocorrelation" poster="https://geog215.org/videos/V215-052.jpg"><source src="https://geog215.org/videos/V215-052.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 22, Spatial Clustering and Spatial Autocorrelation. In this chapter, here are some key things to look for. Our eyes are very good at seeing clusters on a map. They’re also very good at seeing clusters that aren’t there. This chapter tests clustering objectively.</p>
+<p>You’ll see why the first law of geography means real-world patterns are rarely random, and tell clustered, random, and dispersed patterns apart.</p>
+<p>You’ll tell global measures, with one answer for the whole map, from local ones, with an answer for every place. And you’ll tell spatial pattern, which uses locations only, from spatial autocorrelation, which uses locations and values.</p>
+<p>You’ll measure three things: point pattern, with the Average Nearest Neighbor ratio; overall clustering of values, with Moran’s I; and hot and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-cold-spot" data-term="cold spot">cold spots</span>, with Getis-Ord Gi star.</p>
+<p>By the end, you’ll know which statistic answers which question, and how to report it. Let’s test the pattern.</p>
+</details>
+</div>
+</div>
 <section id="sec-tobler" class="level2" data-number="22.1">
 <h2 data-number="22.1" class="anchored" data-anchor-id="sec-tobler"><span class="header-section-number">22.1</span> Tobler’s first law</h2>
 <p>Waldo Tobler’s <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-first-law-of-geography" data-term="first law of geography">first law of geography</span></strong> (1970): “everything is related to everything else, but near things are more related than distant things.” Values at locations near each other tend to be similar, and the similarity fades with distance. That means phenomena are <em>not</em> distributed randomly across space.</p>
@@ -2946,6 +2972,33 @@ Table&nbsp;22.1: A rule of thumb for describing the strength of Moran’s I.
 <p>Would you expect Moran’s I for <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-median" data-term="median">median</span> household income in North Carolina’s <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-census-tract" data-term="census tract">census tracts</span> to be positive, near 0, or negative? What about elevation? The number of fast-food restaurants per person? Why?</p>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Moran’s I from neighbors
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video on how Moran’s I compares each place with its neighbors, and how to tell whether the result is chance. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Moran's I from neighbors" poster="https://geog215.org/videos/V215-053.jpg"><source src="https://geog215.org/videos/V215-053.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Moran’s I answers one question: are similar values near each other? To get there, it compares every place with its neighbors.</p>
+<p>Start with the neighbors you defined in Chapter 21. For every pair of neighbors, ask how far each one is from the overall mean.</p>
+<p>Now multiply the two. If both neighbors are above the mean, the product is positive. If both are below, it’s positive too. If one is above and one below, it’s negative.</p>
+<p>Add up those products over every pair of neighbors, and scale by the overall <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variance" data-term="variance">variance</span>. When neighbors tend to be alike, the sum is positive, and I rises toward 1. When neighbors tend to differ, it’s negative, and I falls toward minus 1. Near zero means random.</p>
+<p>Here are 64 cells, half dark and half light, in five arrangements. A checkerboard, where every neighbor differs, gives I of minus 1. Two solid halves give a high positive I. Only the arrangement changes, and arrangement is all Moran’s I responds to.</p>
+<p>Is a given I real, or chance? Shuffle the values at random across the cells, compute I again, and repeat 999 times. If the real I sits far beyond almost all the shuffles, the clustering isn’t chance. That’s what moran.mc does.</p>
+<p>Interpret it in three steps: its magnitude, its p-value, and whether it matters. For births per square kilometer in North Carolina, 1974 to 1978, I is 0.127 with a p of 0.026: slightly clustered, and unlikely to be chance.</p>
+<p>Moran’s I gives one number for the whole map. To see where the clusters are, you need a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-local-statistic" data-term="local statistic">local statistic</span>, like <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-getis-ord-gi" data-term="Getis-Ord Gi*">Getis-Ord Gi</span> star.</p>
+</details>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-morans-r" class="level2" data-number="22.7">
@@ -3094,6 +3147,32 @@ Table&nbsp;22.2: Choosing a spatial statistic.
 <li><p>A county with a large positive Gi* z-score is a: <select class="webex-select"><option value="blank"></option><option value="answer">Hot spot</option><option value="">Cold spot</option><option value="">Outlier</option><option value="">Random value</option></select></p></li>
 <li><p>A Gi* z-score of 2.3 is significant at the 0.05 level. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="NA">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 22 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 22 muddiest points" poster="https://geog215.org/videos/V215-054.jpg"><source src="https://geog215.org/videos/V215-054.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Clustering statistics are easy to run and easy to over-read. These are the five that trip students up most.</p>
+<p>One. Pattern and autocorrelation are different questions. The Average Nearest Neighbor ratio uses locations only: are the points clustered? Moran’s I uses locations and values: are similar values near each other? Pick the one that matches your question.</p>
+<p>Two. Read Moran’s I in three steps. Magnitude: how close to 1 or minus 1. Significance: its p-value. Importance: whether that level of clustering matters for your question. An I of 0.127 with p of 0.026 is real, but only slight.</p>
+<p>Three. Global isn’t local. A significant Moran’s I tells you the map is clustered overall. It doesn’t tell you where. For that, run Getis-Ord Gi star and map it. A large positive z-score is a hot spot, a large negative one a cold spot, and a z beyond 1.96 is significant at 0.05.</p>
+<p>Four. Use rates, not counts. Counties with more people have more of almost everything, so counts cluster wherever people do. Births per square kilometer, or per person, tests the pattern you actually care about.</p>
+<p>Five. Your neighbors shape your answer. Moran’s I and Gi star both depend on the neighbor definition and weights you chose in Chapter 21. Define them first, say which you used, and try another to see if the answer holds. And the Average Nearest Neighbor ratio depends on the study area you draw around the points.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="22.11">
 <h2 data-number="22.11" class="anchored" data-anchor-id="summary"><span class="header-section-number">22.11</span> Summary</h2>
@@ -3150,6 +3229,8 @@ spatial analysis.</span>
 <span id="gloss-neighborhood-weight-matrix">An <em>n</em> × <em>n</em> table, <strong>W</strong>, whose entry
 <em>w</em><sub><em>ij</em></sub> records the neighbor relationship
 between observations <em>i</em> and <em>j</em>.</span>
+<span id="gloss-cold-spot">An area of low values surrounded by low values: a large negative Gi*
+z-score.</span>
 <span id="gloss-geographic-variation">The change in a phenomenon from place to place, such as income from
 county to county.</span>
 <span id="gloss-polygon">A closed shape that represents an area, such as a county, a lake, or a
@@ -3213,8 +3294,6 @@ value is an estimate with a margin of error.</span>
 outliers. <code>localmoran()</code> in spdep.</span>
 <span id="gloss-z-score">How many standard deviations a value is from what’s expected. Beyond
 ±1.96 is significant at the 0.05 level.</span>
-<span id="gloss-cold-spot">An area of low values surrounded by low values: a large negative Gi*
-z-score.</span>
 <span id="gloss-binary-weights">Neighbor weights of 1 for a neighbor and 0 for everything else.</span>
 <span id="gloss-neighborhood-in-spatial-analysis">The zone of influence around a feature. Features inside it are its
 neighbors, defined by a distance, the nearest features, or shared
@@ -4280,6 +4359,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

@@ -105,6 +105,8 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2718,6 +2720,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>In the last three chapters you used <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-dplyr" data-term="dplyr">dplyr</span> to filter, sort, and summarize the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nycflights13" data-term="nycflights13">nycflights13</span></strong> data. Tables of numbers answer precise questions, but they are a poor way to <em>see</em> a pattern. Do flights that leave late also arrive late? Which airline flies the longest routes? Is there a weekly rhythm to the number of flights? A graph answers each of these at a glance.</p>
 <p>This chapter introduces <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ggplot2" data-term="ggplot2">ggplot2</span></strong>, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidyverse" data-term="tidyverse">tidyverse</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-package" data-term="package">package</span> for graphs. Everything in it builds on one short template, and the same ideas carry straight over to the maps in the next chapter.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 9
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 9, Into the Tidyverse: Graphs with ggplot2" poster="https://geog215.org/videos/V215-022.jpg"><source src="https://geog215.org/videos/V215-022.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 9, Into the Tidyverse: Graphs with ggplot2. In this chapter, here are some key things to look for.</p>
+<p>This chapter introduces ggplot2, the tidyverse package for graphs. It is built on an idea called the grammar of graphics: every chart, from a scatterplot to a map, is made of the same few parts. Data. Aesthetics, which connect columns to things like position and color. And geoms, the marks that draw them.</p>
+<p>You’ll build graphs in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-layer" data-term="layer">layers</span>, adding one piece at a time with a plus sign. Scatterplots and trend lines. Bar charts and boxplots. Small multiples, one little chart for each airline.</p>
+<p>You’ll learn the most important idea in the chapter: the difference between setting a color and mapping one. And you’ll finish plots properly, with labels, your own colors, and ggsave, so the figure comes out the same every time you <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-knit" data-term="knit">knit</span>.</p>
+<p>Everything here carries straight over to the maps in the next chapter. Let’s make some graphs.</p>
+</details>
+</div>
+</div>
 <div class="callout callout-style-simple callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -2878,6 +2904,33 @@ Table&nbsp;9.2: Choosing a geom from the kinds of variables.
 </ol>
 <p>Two rules trip people up. First, the <code>+</code> must go at the <em>end</em> of a line, not the start of the next one; otherwise R thinks the command has ended. Second, ggplot2 uses <code>+</code> to add layers, while dplyr uses <code>|&gt;</code> to pass data along. You can <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-pipe" data-term="pipe">pipe</span> data <em>into</em> <code>ggplot()</code>, but after that, every layer is joined with <code>+</code>.</p>
 <p>The <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-argument" data-term="argument">argument</span> names <code>data =</code> and <code>mapping =</code> are optional, so <code>ggplot(flights) + geom_point(aes(x = dep_delay, y = arr_delay))</code> works too. Most code you find online leaves them out.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: The grammar of graphics in layers
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video on building one ggplot layer by layer: data, aesthetics, geoms, then scales, facets, and labels. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="The grammar of graphics in layers" poster="https://geog215.org/videos/V215-023.jpg"><source src="https://geog215.org/videos/V215-023.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Every ggplot is built from the same parts, stacked in layers. Let’s build one from nothing and watch each layer change the picture.</p>
+<p>Layer one, data. ggplot, data equals october flights. You get an empty gray panel. ggplot knows the data, but not what to draw.</p>
+<p>Layer two, aesthetics. aes, x equals departure delay, y equals arrival delay. This maps columns to positions. Now the axes appear, with the right ranges, but still no marks.</p>
+<p>Layer three, a geom. Plus geom point. Now every flight is a point, and you can see the pattern: a rising band. Flights that leave late arrive late, by about the same amount.</p>
+<p>Layer four, another geom. Plus geom smooth draws a trend line on top. Because the mapping sits in ggplot, both layers use the same x and y.</p>
+<p>Now map a third column. Put color equals origin inside aes, and each airport gets its own color, a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-legend" data-term="legend">legend</span>, and its own trend line. That’s mapping: the color comes from the data.</p>
+<p>More layers. A scale controls which colors you get. A facet splits the plot into one small panel per group: facet wrap, tilde, carrier. And labs adds the title, axis labels and source.</p>
+<p>Data, aesthetics, geoms, then scales, facets and labels. Change one layer at a time, and you can build almost any chart.</p>
+</details>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-scatterplots" class="level2" data-number="9.2">
@@ -3134,6 +3187,32 @@ Show hint for question 3
 </button>
 <p>Inside <code>aes()</code>, <code>"blue"</code> is treated as a data value, not a color. ggplot2 makes a legend entry called <em>blue</em> and uses its default color, a salmon pink. To make the points blue, set the color outside <code>aes()</code>: <code>geom_point(color = "blue")</code>.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 9 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 9 muddiest points" poster="https://geog215.org/videos/V215-024.jpg"><source src="https://geog215.org/videos/V215-024.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. ggplot2 is friendly once it clicks. These are the five things that stop it clicking.</p>
+<p>One: setting versus mapping. Put color equals “blue” outside aes, in the geom, and every point is blue. That’s setting. Put color equals origin inside aes, and the color comes from the data, with a legend. That’s mapping. Now the classic mistake: aes, color equals “blue”. Inside aes, “blue” is treated as data, so you get salmon-pink points and a legend that says blue.</p>
+<p>Two: plus, not pipe. dplyr uses the pipe to pass data along. ggplot2 uses plus to add layers. You can pipe data into ggplot, but after that, every layer gets a plus. And the plus goes at the end of a line, not the start of the next one, or R thinks you’ve finished.</p>
+<p>Three: fill versus color. For bars, boxes and polygons, fill colors the inside and color only colors the outline. For points and lines, use color.</p>
+<p>Four: geom bar versus geom col.&nbsp;geom bar counts the rows for you, so you map only x. If you already have a table of counts from summarize, use geom col and map both x and y.</p>
+<p>Five: where the mapping goes matters. A mapping in ggplot applies to every layer. A mapping in one geom applies only to that geom. Put color equals origin in geom point instead of ggplot, and you get one trend line instead of three.</p>
+<p>When a plot looks wrong, read the code layer by layer, and check what’s inside aes.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">9.8</span> Summary</h2>
@@ -3212,6 +3291,12 @@ work together.</span>
 <span id="gloss-package">A bundle of code, written by other users, that adds new functions to R.
 Install it once with <code>install.packages()</code>, then load it in
 each session with <code>library()</code>.</span>
+<span id="gloss-layer">One piece of a plot or map, added with <code>+</code> and drawn on top
+of the layers before it. In GIS, a layer holds one theme of features,
+such as roads or soils.</span>
+<span id="gloss-knit">To build an R Markdown file into a finished document (HTML, PDF, or
+Word). Knitting reruns every code chunk from the top in a fresh R
+session.</span>
 <span id="gloss-tidy-data">Data arranged so that each variable is a column, each observation is a
 row, and each value has its own cell.</span>
 <span id="gloss-variable">In R, a named piece of memory that holds data, such as
@@ -3221,9 +3306,6 @@ such as median income; each Census variable has a code.</span>
 a flight. In a data frame, each row is an observation.</span>
 <span id="gloss-function">Code that takes inputs (arguments), does a job, and returns an output,
 such as <code>mean(temps)</code>.</span>
-<span id="gloss-layer">One piece of a plot or map, added with <code>+</code> and drawn on top
-of the layers before it. In GIS, a layer holds one theme of features,
-such as roads or soils.</span>
 <span id="gloss-scale-in-a-plot-or-map">The rules that turn data values into visual values: which colors, which
 classes, which axis breaks. Every mapped aesthetic has one, and
 functions such as <code>scale_fill_manual()</code> or
@@ -3239,6 +3321,8 @@ the tidyverse’s version of a data frame.</span>
 <span id="gloss-pipe">The operator <code>|&gt;</code>, which passes the result on its left as
 the first argument of the function on its right. Read it as “and then.”</span>
 <span id="gloss-argument">An input to a function, written inside its parentheses.</span>
+<span id="gloss-legend">The key that explains what the colors, sizes, or shapes on a plot or map
+mean. ggplot2 and tmap build one for every mapped aesthetic.</span>
 <span id="gloss-missing-value">A value that is unknown, written <code>NA</code> (“not available”) in R.
 Most calculations with <code>NA</code> give <code>NA</code>; test for it
 with <code>is.na()</code>.</span>
@@ -3249,8 +3333,6 @@ around its trend line.</span>
 with one or more others (such as distance to downtown).</span>
 <span id="gloss-hex-code">A six-character code for a color, such as <code>#3182bd</code>: two
 characters each for its red, green, and blue.</span>
-<span id="gloss-legend">The key that explains what the colors, sizes, or shapes on a plot or map
-mean. ggplot2 and tmap build one for every mapped aesthetic.</span>
 <span id="gloss-join">Combining two tables by matching rows on a shared key column, such as
 attaching Census data to boundaries by <code>GEOID</code> with
 <code>left_join()</code>.</span>
@@ -3266,9 +3348,6 @@ below. Unlike counts, medians can’t be added across areas.</span>
 before you report it.</span>
 <span id="gloss-theme">The settings for everything on a plot that isn’t data: background, grid
 lines, fonts. Add one with a layer such as <code>theme_minimal()</code>.</span>
-<span id="gloss-knit">To build an R Markdown file into a finished document (HTML, PDF, or
-Word). Knitting reruns every code chunk from the top in a fresh R
-session.</span>
 <span id="gloss-dpi">Dots per inch: the resolution of a saved image. 300 dpi is print
 quality.</span>
 <span id="gloss-r-markdown">A document format (<code>.Rmd</code>) that mixes formatted text with
@@ -4338,6 +4417,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

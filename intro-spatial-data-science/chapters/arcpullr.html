@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -808,6 +810,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Chapter 13 showed how an <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-api" data-term="API">API</span></strong> lets your code ask another <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-program" data-term="program">program</span>’s server for data, using the Census Bureau’s API and the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidycensus" data-term="tidycensus">tidycensus</span> package. This chapter uses the same idea for a different, and very common, source of GIS data: layers published with Esri’s ArcGIS software. By the end of it you’ll load a layer from North Carolina’s statewide GIS portal, NC OneMap, straight into R and map it.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 14
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 14, ArcGIS Data with arcpullr" poster="https://geog215.org/videos/V215-034.jpg"><source src="https://geog215.org/videos/V215-034.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 14, ArcGIS Data with arcpullr. In this chapter, here are some key things to look for. Thousands of agencies publish their GIS layers through Esri’s ArcGIS: counties, cities, universities, and North Carolina’s own portal, NC OneMap. This chapter shows you how to pull those layers straight into R.</p>
+<p>It’s the same idea as the Census API. Your code sends a request to an endpoint, and the server sends data back. tidycensus wrapped the Census API. Today’s wrapper is arcpullr, for ArcGIS servers.</p>
+<p>You’ll learn to tell a feature service from a web map or an app, find a layer’s REST URL, and read its page in the REST Services Directory: the geometry type, the field names, and how many records the server returns at once.</p>
+<p>Then you’ll download NC OneMap’s medical facilities with get_spatial_layer, filter them on the server with a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-where-clause" data-term="where clause">where clause</span>, and map every facility in the state with Orange County’s in red.</p>
+<p>By the end, any public ArcGIS layer is one line of R away. Let’s pull some data.</p>
+</details>
+</div>
+</div>
 <section id="sec-api-recap" class="level2" data-number="14.1">
 <h2 data-number="14.1" class="anchored" data-anchor-id="sec-api-recap"><span class="header-section-number">14.1</span> Recap: APIs</h2>
 <p>An <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-api" data-term="API">API</span> is a set of rules that lets your code request data from another <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-program" data-term="program">program</span>’s server. The pattern is always the same: <strong>request, then response</strong>. Your code sends an <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-endpoint" data-term="endpoint">endpoint</span></strong> URL, often with <strong>parameters</strong> that say what you want, and the server sends data back, usually as <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-json" data-term="JSON">JSON</span>.</p>
@@ -1023,6 +1049,32 @@ Figure&nbsp;14.5: Medical facilities from <span class="glossary-term" tabindex="
 <li><p>MaxRecordCount tells you: <select class="webex-select"><option value="blank"></option><option value="">How many layers the service has</option><option value="answer">The most features the server returns for one request</option><option value="">How many fields the layer has</option><option value="">How many people have downloaded the layer</option></select></p></li>
 <li><p>Data downloaded from a portal today will always be identical to data downloaded next year. <select class="webex-select"><option value="blank"></option><option value="NA">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 14 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 14 muddiest points" poster="https://geog215.org/videos/V215-035.jpg"><source src="https://geog215.org/videos/V215-035.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. arcpullr needs exactly one thing from you, the right URL, and that’s where most of the trouble is. These are the four points that trip people up.</p>
+<p>One: find the REST URL, not the page you searched on. On NC OneMap, open the item, click I want to use this, then View Data Source. The page that opens is the layer’s REST page. Copy its address. The item page and the map viewer URLs won’t work.</p>
+<p>Two: the number at the end is the layer. The medical facilities URL ends in MapServer slash 2. That 2 is the layer ID: this service holds several layers, and medical facilities is number 2. Copy the URL without the number, and you have the whole service, not a layer.</p>
+<p>And check the type. Feature Service or Feature Layer means arcpullr can read it. Documents, web maps and apps can’t be read that way.</p>
+<p>Three: the where clause is SQL, not R. Use the field names from the REST page. Put the whole clause in double quotes and text values in single quotes. Use a single equals sign, not two, and the words AND and OR, not ampersands and bars.</p>
+<p>Four: check what came back. The layer has 6,814 records, but the server sends at most 2,000 at a time. arcpullr asks in batches, but check that nrow matches what the portal reports. Check the CRS, and record the date, because agencies update these layers, sometimes daily.</p>
+<p>These four come from the chapter itself. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="14.8">
 <h2 data-number="14.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">14.8</span> Summary</h2>
@@ -1086,6 +1138,9 @@ Census Bureau’s server for a table.</span>
 R runs a program from top to bottom, so order matters.</span>
 <span id="gloss-tidycensus">An R package that downloads US Census data through the Census API and
 returns it as a tidy data frame, with boundaries attached if you ask.</span>
+<span id="gloss-where-clause">An SQL filter, such as <code>"fcounty = 'Orange'"</code>, that the
+server applies before sending data back, so you download only what you
+need.</span>
 <span id="gloss-json">JavaScript Object Notation: structured text that most web APIs send
 back, which R can turn into lists or data frames.</span>
 <span id="gloss-reproducibility">The ability for anyone to rerun an analysis from its code and data and
@@ -2069,6 +2124,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

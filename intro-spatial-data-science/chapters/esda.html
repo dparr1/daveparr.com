@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2724,6 +2726,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <p>Someone hands you a data table: a hundred rows, a dozen columns. Now what?</p>
 <p>The answer is <em>not</em> to jump straight to a model. First, get to know the data: how big it is, what each column holds, what is missing, and how each variable is spread out. That process of getting to know your data is <strong>exploratory data analysis</strong>, or <strong>EDA</strong>. When the data are spatial, we add one more question, about where values occur, and it becomes <strong>exploratory spatial data analysis</strong>, or <strong>ESDA</strong>.</p>
 <p>Most examples in this chapter use the <code>nc</code> data that come with the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sf" data-term="sf">sf</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-package" data-term="package">package</span>: North Carolina’s 100 counties, with the number of births in each from 1974 to 1978 (<code>BIR74</code>) and from 1979 to 1984 (<code>BIR79</code>). The live code boxes use the <code>flights</code> data from Chapter 9.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 16
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 16, Exploratory Spatial Data Analysis" poster="https://geog215.org/videos/V215-039.jpg"><source src="https://geog215.org/videos/V215-039.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 16, Exploratory Spatial Data Analysis. In this chapter, here are some key things to look for. Someone hands you a data table: a hundred rows, a dozen columns. Now what? Not a model. First, get to know the data.</p>
+<p>That’s exploratory data analysis, or EDA. You’ll start with the table itself: how many rows, how many are complete, how many columns, and the type of each one.</p>
+<p>You’ll describe each variable’s center, with the mean, median, or mode, and its spread, with the range, the interquartile range, or the standard deviation. And you’ll learn when the median is the better choice.</p>
+<p>You’ll show distributions with histograms, boxplots, and density plots, choose a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-bin-width" data-term="bin width">bin width</span>, and spot outliers.</p>
+<p>When the data are spatial, you add one more question: where do the values occur? That makes it ESDA. You’ll map North Carolina births as a density, not a raw count, and ask whether high values cluster. Let’s get to know the data.</p>
+</details>
+</div>
+</div>
 <section id="sec-eda" class="level2" data-number="16.1">
 <h2 data-number="16.1" class="anchored" data-anchor-id="sec-eda"><span class="header-section-number">16.1</span> From EDA to ESDA</h2>
 <section id="the-understand-loop" class="level3" data-number="16.1.1">
@@ -3116,6 +3142,32 @@ Figure&nbsp;16.7: Births per square kilometer in each county, 1974–78.
 <li><p>The area under a density curve is equal to 1. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="NA">FALSE</option></select></p></li>
 <li><p>A choropleth map should usually show raw counts rather than rates or densities. <select class="webex-select"><option value="blank"></option><option value="NA">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 16 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 16 muddiest points" poster="https://geog215.org/videos/V215-040.jpg"><source src="https://geog215.org/videos/V215-040.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Exploring data feels informal, but a few choices shape what you see. These are the five that trip students up most.</p>
+<p>One. Mean or median? For North Carolina births by county, the mean is about one and a half times the median, and the standard deviation is bigger than the mean. Those are signs of right skew: most counties have few births, and a few big urban counties have many. For skewed data, report the median and the interquartile range.</p>
+<p>Two. The bin width is your choice, and it changes the picture. Too narrow, and you get dozens of thin spikes. Too wide, and the shape disappears. ggplot’s default of 30 bins prints a message for a reason. Try a few widths before you settle.</p>
+<p>Three. A histogram and a map show different things. The histogram shows how values are spread, but not where they are. The map shows where, but it’s hard to read the spread from it. ESDA uses both, side by side.</p>
+<p>Four. Map rates or densities, not raw counts. Counties with more people have more births, so a map of counts mostly shows population. Births per square kilometer, or per person, lets you compare counties fairly.</p>
+<p>Five. Don’t delete outliers on sight. A boxplot flags values beyond one and a half times the interquartile range, and in births, Mecklenburg County stands out. That’s a real place, not an error. Find out what explains an outlier before you decide what to do with it.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="16.9">
 <h2 data-number="16.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">16.9</span> Summary</h2>
@@ -3197,6 +3249,8 @@ or polygon.</span>
 <span id="gloss-package">A bundle of code, written by other users, that adds new functions to R.
 Install it once with <code>install.packages()</code>, then load it in
 each session with <code>library()</code>.</span>
+<span id="gloss-bin-width">The width of each bar in a histogram. Too narrow shows noise; too wide
+hides detail.</span>
 <span id="gloss-spatial-autocorrelation">The tendency for things that are close together to be more alike than
 things that are far apart, such as neighboring counties having similar
 incomes.</span>
@@ -3233,8 +3287,6 @@ the whole population. Smaller samples give less certain estimates.</span>
 squared too. <code>var()</code> in R.</span>
 <span id="gloss-summary-statistic">One number that describes many values, such as their mean, median,
 maximum, or count. <code>summarize()</code> calculates them.</span>
-<span id="gloss-bin-width">The width of each bar in a histogram. Too narrow shows noise; too wide
-hides detail.</span>
 <span id="gloss-bimodal">Having two peaks. It often means two different groups are mixed
 together.</span>
 <span id="gloss-multimodal">Having several peaks.</span>
@@ -4302,6 +4354,8 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

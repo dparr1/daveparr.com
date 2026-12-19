@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2688,6 +2690,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>An <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-attribute-join" data-term="attribute join">attribute join</span></strong> matches rows that share a value in a common column, such as a student ID or a county <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-fips-code" data-term="FIPS code">FIPS code</span>.</li>
 <li>A <strong>spatial join</strong> matches features by their location, such as which neighborhood each EMS call falls inside.</li>
 </ul>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 15
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 15, Joins: Attribute and Spatial" poster="https://geog215.org/videos/V215-036.jpg"><source src="https://geog215.org/videos/V215-036.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 15, Joins: Attribute and Spatial. In this chapter, here are some key things to look for. Data rarely arrive in one table. Census counts live in a spreadsheet, and county boundaries in a shapefile. To answer most questions, you have to put two tables together.</p>
+<p>A join combines tables by matching rows. You’ll meet two kinds. An attribute join matches rows that share a value in a key column, like a student ID or a county FIPS code. A spatial join matches features by location, like which borough each bike station falls inside.</p>
+<p>You’ll use dplyr’s four main joins, inner, left, right, and full, and see which unmatched rows each one keeps. You’ll name the key with join_by, and chain joins to combine three tables.</p>
+<p>You’ll learn to predict how many rows a join returns from its cardinality: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-one" data-term="one-to-one">one-to-one</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-one-to-many" data-term="one-to-many">one-to-many</span>, or <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-many-to-many" data-term="many-to-many">many-to-many</span>.</p>
+<p>And you’ll run spatial joins with st_join, both simple ones and summarized ones that count features, like the bike stations in each London borough. Let’s put tables together.</p>
+</details>
+</div>
+</div>
 <section id="sec-what-join" class="level2" data-number="15.1">
 <h2 data-number="15.1" class="anchored" data-anchor-id="sec-what-join"><span class="header-section-number">15.1</span> What is a join?</h2>
 <p>Recall that a data table has one row per <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-observation" data-term="observation">observation</span> and one column per <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variable" data-term="variable">variable</span>. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-join" data-term="join">join</span> lines up the rows of two tables wherever a shared column has the same value. That shared column is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key</span></strong>.</p>
@@ -2928,6 +2954,34 @@ Figure&nbsp;15.2: London’s bicycle hire stations (black points) and the number
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>nearest <span class="ot">&lt;-</span> <span class="fu">st_nearest_feature</span>(cities, airports)</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>cities_airports<span class="sc">$</span>dist <span class="ot">&lt;-</span> <span class="fu">st_distance</span>(cities, airports[nearest, ],</span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                                    <span class="at">by_element =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Attribute vs.&nbsp;spatial joins with sf
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video on the difference between joining on a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key</span> and joining on location, and how many rows to expect from each. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Attribute vs. spatial joins with sf" poster="https://geog215.org/videos/V215-037.jpg"><source src="https://geog215.org/videos/V215-037.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Both kinds of join do the same job: they bring columns from one table onto the rows of another. What differs is how they decide which rows match. An attribute join matches on a key. A spatial join matches on location.</p>
+<p>Start with an attribute join. Here’s a students table and a takes table, which lists the courses each student takes. Both have an id column. That shared column is the key.</p>
+<p>students, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-pipe" data-term="pipe">pipe</span>, left_join takes, by join_by id. A left join keeps every row of the first table. Zhang took two courses, so Zhang’s row appears twice. Parr and McKeon took none, so they stay, with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-missing-value" data-term="missing value">NA</span> for the course. And two rows of takes belong to IDs that aren’t in students at all, so a left join leaves them out.</p>
+<p>Switch to inner_join and only the matches remain. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-right-join" data-term="right join">right join</span> keeps every row of takes. A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-full-join" data-term="full join">full join</span> keeps everything.</p>
+<p>Now a spatial join. There’s no shared column between bike hire stations and London’s boroughs. What they share is space. st_join, stations, boroughs, attaches each borough’s name to the station that falls inside it.</p>
+<p>By default, st_join uses st_intersects, which means inside or touching, and it keeps every row of the first layer, like a left join. One station sits just outside every borough, so its name is NA. Set left equals FALSE to drop it, like an inner join.</p>
+<p>That’s a simple join: one match per feature. To ask how many stations are in each borough, you need a summarized join: st_join, then group_by and summarize, or count. Westminster has the most, with 171.</p>
+<p>Last, a distance join, with st_nearest_feature, finds the closest feature instead of the one you’re inside. Distances come out in the data’s units, so project first. In degrees, even the nearest match can change.</p>
+<p>So: same key, use left_join. Same place, use st_join. Either way, know how many rows you expect before you run it.</p>
+</details>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-join-crs" class="level2" data-number="15.6">
@@ -2954,6 +3008,32 @@ Figure&nbsp;15.2: London’s bicycle hire stations (black points) and the number
 <li><p>Counting the schools in each county is an example of a: <select class="webex-select"><option value="blank"></option><option value="">Simple inside join</option><option value="answer">Summarized inside join</option><option value="">Simple distance join</option><option value="">Natural join</option></select></p></li>
 <li><p>A distance join on data in latitude and longitude gives the same matches as the same join on projected data. <select class="webex-select"><option value="blank"></option><option value="NA">TRUE</option><option value="answer">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 15 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 15 muddiest points" poster="https://geog215.org/videos/V215-038.jpg"><source src="https://geog215.org/videos/V215-038.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Joins usually run without an error, even when the result is wrong. These are the five that trip students up most.</p>
+<p>One. Know which rows each join keeps. Inner keeps matches only. Left keeps every row of the first table. Right keeps every row of the second. Full keeps everything. When you see NAs after a left join, that’s the join doing its job: those rows had no match.</p>
+<p>Two. Name the key. If you leave out by, dplyr guesses, matching on every column the two tables share by name. That’s a natural join, and it’s fragile: two tables that both happen to have a name column will try to match on it. Write by equals join_by, and the key, every time.</p>
+<p>Three. Predict the row count before you run it. If students to courses is one-to-many, a student with two courses appears twice. A many-to-many join can make the result far bigger than either table. Write down what you expect, then check with nrow.</p>
+<p>Four. st_join keeps every row of the first layer. The layer you put first is the one that gets new columns. Features that match nothing get NA. Set left equals FALSE when you only want the matches. And when one polygon holds many points, a simple join can’t pick just one. Use a summarized join, with count or summarize.</p>
+<p>Five. Distances are in the data’s units. On longitude and latitude, a distance of 0.47 means 0.47 degrees, not kilometers. Worse, the nearest feature in degrees isn’t always the nearest on the ground. Check st_crs, and st_transform to a projected system before any distance join.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="15.8">
 <h2 data-number="15.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">15.8</span> Summary</h2>
@@ -3007,6 +3087,12 @@ census tract.</span>
 <span id="gloss-attribute-join">A join that matches rows using a shared key column.</span>
 <span id="gloss-fips-code">A standard numeric code for a state or county (Federal Information
 Processing Standards). North Carolina is <code>37</code>.</span>
+<span id="gloss-one-to-one">A relationship where each row matches at most one row in the other
+table, such as states and governors.</span>
+<span id="gloss-one-to-many">A relationship where one row matches many rows in the other table, such
+as a state and its cities.</span>
+<span id="gloss-many-to-many">A relationship where rows on both sides can match many rows, such as
+students and classes. Joins like this multiply rows.</span>
 <span id="gloss-observation">One thing that was measured or recorded, such as a student, a county, or
 a flight. In a data frame, each row is an observation.</span>
 <span id="gloss-variable">In R, a named piece of memory that holds data, such as
@@ -3029,14 +3115,8 @@ fragile, so name your key instead.</span>
 <span id="gloss-self-join">A join of a table to itself, such as employees to their managers.</span>
 <span id="gloss-pipe">The operator <code>|&gt;</code>, which passes the result on its left as
 the first argument of the function on its right. Read it as “and then.”</span>
-<span id="gloss-one-to-one">A relationship where each row matches at most one row in the other
-table, such as states and governors.</span>
-<span id="gloss-one-to-many">A relationship where one row matches many rows in the other table, such
-as a state and its cities.</span>
 <span id="gloss-many-to-one">A relationship where many rows match one row in the other table, such as
 cities and their state.</span>
-<span id="gloss-many-to-many">A relationship where rows on both sides can match many rows, such as
-students and classes. Joins like this multiply rows.</span>
 <span id="gloss-destination-table">In a join, the table that receives new columns: <code>x</code> in
 <code>st_join(x, y)</code>.</span>
 <span id="gloss-source-table">In a join, the table that supplies the new columns: <code>y</code> in
@@ -3052,6 +3132,9 @@ each session with <code>library()</code>.</span>
 such as the county each school is in.</span>
 <span id="gloss-summarized-join">A spatial join that aggregates all the matching features, such as
 counting the schools in each county.</span>
+<span id="gloss-missing-value">A value that is unknown, written <code>NA</code> (“not available”) in R.
+Most calculations with <code>NA</code> give <code>NA</code>; test for it
+with <code>is.na()</code>.</span>
 <span id="gloss-decimal-degrees">Coordinates written as signed decimal numbers, such as −79.05°. Negative
 means south latitude or west longitude.</span>
 <span id="gloss-longitude">The angle east or west of the Prime Meridian, from 0° to 180°. Lines of
@@ -4122,6 +4205,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

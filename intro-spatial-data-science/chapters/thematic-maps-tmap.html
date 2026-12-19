@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -825,6 +827,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>The last chapter turned tables into graphs with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-ggplot2" data-term="ggplot2">ggplot2</span>. This chapter turns them into <em>maps</em>. A <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-thematic-map" data-term="thematic map">thematic map</span></strong> shows how one theme, such as tree height, the age of buildings, or the population of cities, varies from place to place. It is the most common kind of map in <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data-science" data-term="spatial data science">spatial data science</span>, and in R the quickest way to make one is the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tmap" data-term="tmap">tmap</span></strong> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-package" data-term="package">package</span>.</p>
 <p>The examples use three layers of data about the UNC Chapel Hill campus: its trees, its sidewalks, and its buildings. Between them they cover the three kinds of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-vector-data" data-term="vector data">vector data</span>, <strong>points</strong>, <strong>lines</strong>, and <strong>polygons</strong>, so by the end of the chapter you will have mapped all three.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 10
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 10, Thematic Maps with tmap" poster="https://geog215.org/videos/V215-025.jpg"><source src="https://geog215.org/videos/V215-025.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 10, Thematic Maps with tmap. In this chapter, here are some key things to look for. Last chapter, you turned tables into graphs with ggplot2. This chapter turns them into maps. A thematic map shows how one theme, like tree height or the age of buildings, changes from place to place. In R, the quickest way to make one is the tmap package.</p>
+<p>Spatial data are <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidy-data" data-term="tidy data">tidy data</span>. Each row is one feature, a tree, a sidewalk, a building. Each column is an attribute. The sf package adds one more column, geometry, that holds each feature’s shape. Everything else is an ordinary <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-frame" data-term="data frame">data frame</span>, so filter, mutate and count still work.</p>
+<p>You’ll map all three kinds of vector data on the UNC campus: trees as points with tm_dots, sidewalks as lines with tm_lines, and buildings as polygons with tm_polygons. Like ggplot2, tmap builds a map in layers joined with a plus sign.</p>
+<p>Then you’ll control the classes, stack the layers into one map with a title, a scale bar and a north arrow, and switch the same code from a static map to an interactive one you can zoom and click.</p>
+<p>By the end, you’ll have a finished campus map built from three layers, in about a dozen lines of R. Let’s map.</p>
+</details>
+</div>
+</div>
 <div class="callout callout-style-simple callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1374,6 +1400,33 @@ Show hint for question 4
 </button>
 <p><code>fill</code> colors the inside of a dot or a polygon. A line is only an outline, so tmap colors it with <code>col</code>, the same name ggplot2 uses for the color of lines and outlines.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 10 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 10 muddiest points" poster="https://geog215.org/videos/V215-026.jpg"><source src="https://geog215.org/videos/V215-026.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. tmap usually works the first time, and when it doesn’t, the cause is almost always one of these five.</p>
+<p>One: quotes. tmap wants column names as text, fill equals HEIGHT in quotes. That’s the opposite of ggplot2’s aes, which takes them bare. And watch the exact spelling: the sidewalk column is SURFACE with an underscore on the end.</p>
+<p>Two: fill or col.&nbsp;Points and polygons have an inside, so they take fill. A line has no inside, so tm_lines takes col.&nbsp;If a line map ignores your colors, check which one you used.</p>
+<p>Three: the palette follows the column type. A number gets a sequential palette, light to dark. Text gets a qualitative palette, one distinct color per category. That works for a handful of categories, not for 158 tree species. Keep the top few, or lump the rest into other.</p>
+<p>Four: the breaks change the story. With no settings, tmap picks round-number breaks. n sets how many classes, and style sets how the breaks are chosen: equal gives equal ranges, quantile puts the same number of features in each class. In tmap version 4, both go inside tm_scale_intervals, given to fill.scale.</p>
+<p>Older code online, written for version 3, uses col for polygons and a title inside tm_layout. It often still runs, but tmap prints a message suggesting the new name. Follow the message.</p>
+<p>Five: layer order. Each layer draws on top of the ones before it, and the first sets the map’s extent. Draw polygons first, then lines, then points, or the buildings will cover the trees. Title, layout, scale bar and compass go at the end.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="10.8">
 <h2 data-number="10.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">10.8</span> Summary</h2>
@@ -1443,15 +1496,15 @@ Install it once with <code>install.packages()</code>, then load it in
 each session with <code>library()</code>.</span>
 <span id="gloss-vector-data">Spatial data stored as points, lines, and polygons, each with a table of
 attributes. In R, the <strong>sf</strong> package handles vector data.</span>
+<span id="gloss-tidy-data">Data arranged so that each variable is a column, each observation is a
+row, and each value has its own cell.</span>
+<span id="gloss-data-frame">R’s table: rows are observations and columns are variables. A tibble is
+the tidyverse’s version of a data frame.</span>
 <span id="gloss-r-markdown">A document format (<code>.Rmd</code>) that mixes formatted text with
 chunks of R code. Knitting it runs the code and builds a finished
 report.</span>
 <span id="gloss-rstudio">The integrated development environment (IDE) where you write and run R.
 R does the computing; RStudio is the workspace around it.</span>
-<span id="gloss-tidy-data">Data arranged so that each variable is a column, each observation is a
-row, and each value has its own cell.</span>
-<span id="gloss-data-frame">R’s table: rows are observations and columns are variables. A tibble is
-the tidyverse’s version of a data frame.</span>
 <span id="gloss-geometry-column">The column of an sf object that holds each feature’s shape: a point, a
 line, or a polygon.</span>
 <span id="gloss-tidyverse">A family of R packages (including <strong>dplyr</strong>,
@@ -2440,6 +2493,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

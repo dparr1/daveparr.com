@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2725,6 +2727,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>How far is Chapel Hill from Charlotte? About 179 km in a straight line, but more like 230 km by road, and two and a half hours by car, longer at rush hour. Which answer is right depends on your question.</p>
 <p>This chapter has two parts. The first is about <strong>distance</strong>: what it means, why it matters, and the main ways to measure it. The second uses distance, and shared borders, to decide which features are <strong>neighbors</strong>, and stores those relationships in a <strong>neighborhood weight matrix</strong>. That matrix is the input to nearly every spatial statistic in the rest of this book, starting with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-autocorrelation" data-term="spatial autocorrelation">spatial autocorrelation</span> in Chapter 22.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 21
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 21, Distance and Neighborhoods" poster="https://geog215.org/videos/V215-050.jpg"><source src="https://geog215.org/videos/V215-050.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 21, Distance and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-neighborhood-in-spatial-analysis" data-term="neighborhood (in spatial analysis)">Neighborhoods</span>. In this chapter, here are some key things to look for. How far is Chapel Hill from Charlotte? About 179 kilometers in a straight line, more like 230 by road, and two and a half hours by car. Which answer is right depends on your question.</p>
+<p>In the first half, you’ll tell physical from social distance, and meet distance decay. You’ll calculate Euclidean, Manhattan, and great circle distances, and know when to use network distance or travel time instead.</p>
+<p>In the second half, you’ll use distance and shared borders to decide who counts as a neighbor: by a distance band, by the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-k-nearest-neighbors" data-term="k nearest neighbors">k nearest neighbors</span>, or by rook or queen contiguity.</p>
+<p>You’ll store those relationships in a neighborhood weight matrix, and row-standardize it. That matrix is the input to nearly every spatial statistic that follows, starting with Chapter 22.</p>
+<p>And you’ll build neighbors and weights in R with spdep. Let’s decide who’s near whom.</p>
+</details>
+</div>
+</div>
 <section id="sec-distance-concept" class="level2" data-number="21.1">
 <h2 data-number="21.1" class="anchored" data-anchor-id="sec-distance-concept"><span class="header-section-number">21.1</span> Distance is a fundamental geographic concept</h2>
 <p>Distance shapes the relationships and interactions among people, things, and places: where you shop, who you know, which clinic you can reach. Geographers work with two ideas of distance:</p>
@@ -3063,6 +3089,32 @@ Figure&nbsp;21.3: Wake County’s contiguity neighbors, from the county boundari
 <li><p>In a row-standardized weight matrix, each row sums to: <input class="webex-solveme nospaces" size="1" data-answer="[&quot;1&quot;]"></p></li>
 <li><p>Which spdep function builds contiguity neighbors from polygons? <select class="webex-select"><option value="blank"></option><option value="">knearneigh()</option><option value="">dnearneigh()</option><option value="answer">poly2nb()</option><option value="">nb2listw()</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 21 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 21 muddiest points" poster="https://geog215.org/videos/V215-051.jpg"><source src="https://geog215.org/videos/V215-051.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Neighbor definitions look like a setup step, but they change every result that follows. These are the five that trip students up most.</p>
+<p>One. Rook or queen? Rook neighbors must share an edge. Queen neighbors can share an edge or just a corner. On a grid, a cell has four rook neighbors and eight queen neighbors. For Wake County, six counties share an edge. Nash touches it only at a corner, so it’s a queen neighbor but not a rook neighbor.</p>
+<p>Two. Distance bands and k nearest neighbors trade off. A distance band keeps the distance fixed and lets the count vary, so points near the edge may get no neighbors at all. k nearest neighbors keeps the count fixed and lets the distance vary, so a remote point’s neighbors may be far away.</p>
+<p>Three. k nearest neighbors can be one-way. If A is one of B’s four nearest, B isn’t always one of A’s. That asymmetry is normal, not a bug.</p>
+<p>Four. Use the right distance for your coordinates. Euclidean distance assumes projected coordinates. On longitude and latitude, use great circle distance, or project first. And some features may have no neighbors at all, like an island county. In spdep, zero.policy equals TRUE handles them.</p>
+<p>Five. Row-standardizing makes each row add up to 1. Then multiplying the weight matrix by a variable gives each place’s neighborhood average, called the spatial lag. Different neighbor choices give different matrices, and can give different results, so justify yours and try more than one.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="21.7">
 <h2 data-number="21.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">21.7</span> Summary</h2>
@@ -3123,11 +3175,13 @@ observation’s neighbors, without all the zeros of a matrix.</span>
 <span id="gloss-spatial-autocorrelation">The tendency for things that are close together to be more alike than
 things that are far apart, such as neighboring counties having similar
 incomes.</span>
-<span id="gloss-physical-distance">Separation measured across the Earth’s surface, in meters, kilometers,
-or miles.</span>
 <span id="gloss-neighborhood-in-spatial-analysis">The zone of influence around a feature. Features inside it are its
 neighbors, defined by a distance, the nearest features, or shared
 borders.</span>
+<span id="gloss-k-nearest-neighbors">A neighbor definition: each feature’s neighbors are the <em>k</em>
+features closest to it. Every feature gets exactly <em>k</em>.</span>
+<span id="gloss-physical-distance">Separation measured across the Earth’s surface, in meters, kilometers,
+or miles.</span>
 <span id="gloss-function">Code that takes inputs (arguments), does a job, and returns an output,
 such as <code>mean(temps)</code>.</span>
 <span id="gloss-isochrone">A line, or area, of equal travel time from a place, such as everywhere
@@ -3160,8 +3214,6 @@ but near things are more related than distant things.” It is the idea
 behind spatial autocorrelation.</span>
 <span id="gloss-observation">One thing that was measured or recorded, such as a student, a county, or
 a flight. In a data frame, each row is an observation.</span>
-<span id="gloss-k-nearest-neighbors">A neighbor definition: each feature’s neighbors are the <em>k</em>
-features closest to it. Every feature gets exactly <em>k</em>.</span>
 <span id="gloss-moran-s-i">A global measure of spatial autocorrelation, from −1 (dispersed) through
 0 (random) to +1 (clustered), with a p-value.</span>
 <span id="gloss-local-moran-s-i">Moran’s I calculated for each observation, to find clusters and
@@ -4261,6 +4313,8 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

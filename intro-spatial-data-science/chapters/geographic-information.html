@@ -105,6 +105,8 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2768,6 +2770,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 <li>How are the data stored in files that R can read?</li>
 </ol>
 <p>The answers will help you choose the right data for a question, and understand what the data can and can’t tell you.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 11
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-key" data-term="key">key</span> ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 11, What Is Geographic Data?" poster="https://geog215.org/videos/V215-027.jpg"><source src="https://geog215.org/videos/V215-027.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 11, What Is Geographic Data? In this chapter, here are some key things to look for. Every map, and every layer of data in R, is a model of the world, and every model makes choices about what to keep and what to leave out.</p>
+<p>This chapter steps back from the code to ask how the world gets into a computer. It starts with data, symbols that represent measurements, and information, which is data selected to answer a question. An address is just data, until someone calls 911 from that house.</p>
+<p>You’ll follow data abstraction from the real world to a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-model" data-term="data model">data model</span> to zeros and ones. You’ll meet the two <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-big-data" data-term="big data">big data</span> models: vector, built from points, lines and polygons, and raster, a grid of cells. One is a stained-glass window; the other is a mosaic of square tiles.</p>
+<p>You’ll see what makes geographic data special, including <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-first-law-of-geography" data-term="first law of geography">Tobler’s first law</span>, that near things are more alike than distant things. And you’ll open the files you’ll load all term: <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-shapefile" data-term="shapefile">shapefiles</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geojson" data-term="GeoJSON">GeoJSON</span>, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-kml" data-term="KML">KML</span> and <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-geotiff" data-term="GeoTIFF">GeoTIFF</span>.</p>
+<p>By the end, you can choose the right data model for a question, and know what your data can and can’t tell you. Let’s look under the hood.</p>
+</details>
+</div>
+</div>
 <section id="sec-data-information" class="level2" data-number="11.1">
 <h2 data-number="11.1" class="anchored" data-anchor-id="sec-data-information"><span class="header-section-number">11.1</span> Data, information, and GIS</h2>
 <section id="data" class="level3" data-number="11.1.1">
@@ -3389,6 +3415,33 @@ Show hint for question 6
 </button>
 <p>Halving the cell size halves the width of each cell <em>and</em> its height, so each old cell becomes 2 × 2 = 4 new cells.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 11 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 11 muddiest points" poster="https://geog215.org/videos/V215-028.jpg"><source src="https://geog215.org/videos/V215-028.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Chapter 11 is short on code and long on ideas that sound alike. These are the five that trip people up most.</p>
+<p>One: a shapefile isn’t one file. It’s a group of files with the same name: dot shp for the shapes, dot shx for the index, dot dbf for the attributes, and dot prj for the coordinate system. Email or move only the dot shp, and nobody can open it. Without the dot prj, the software can’t place it on the Earth. Zip the whole set.</p>
+<p>Shapefiles also cap column names at 10 characters. That’s why you see names like SURFACE underscore, or POP2020EST. Newer formats, like the GeoPackage, don’t have that limit.</p>
+<p>Two: GeoJSON writes longitude first. The Old Well is at minus 79.05, 35.91: x, then y. Type them in the other order and your point lands in Antarctica.</p>
+<p>Three: a large-scale map shows a small area. Map scale is a fraction. One to ten thousand is a large fraction, so it’s a large-scale map of a neighborhood. One to ten million is small, so it’s a small-scale map of a country. On a small-scale map, a whole city can shrink to a point.</p>
+<p>Four: a line and a polygon can trace the same outline. The difference is enclosure. A polygon knows it has an inside, so you can ask how big it is, fill it with color, or test whether a point falls in it. A line is only a boundary.</p>
+<p>Five: halve the cell size, and you get four times the cells. Going from 100 meter to 50 meter to 25 meter cells takes the same square from 4 cells to 16 to 64. More detail costs more data, fast.</p>
+<p>These five come from the chapter itself. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="11.8">
 <h2 data-number="11.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">11.8</span> Summary</h2>
@@ -3469,13 +3522,30 @@ means. In a YAML header, it describes the document.</span>
 <span id="gloss-layer">One piece of a plot or map, added with <code>+</code> and drawn on top
 of the layers before it. In GIS, a layer holds one theme of features,
 such as roads or soils.</span>
+<span id="gloss-key">The column whose values are matched to line up rows in a join, such as a
+student ID or a county FIPS code.</span>
+<span id="gloss-data-model">A formal way of representing geographic information in a computer,
+deciding which objects and properties to keep. Vector and raster are the
+two main ones.</span>
+<span id="gloss-big-data">Data too large, fast, or varied for ordinary tools, often described by
+three Vs: volume, velocity, and variety.</span>
+<span id="gloss-first-law-of-geography">Waldo Tobler’s statement that “everything is related to everything else,
+but near things are more related than distant things.” It is the idea
+behind spatial autocorrelation.</span>
+<span id="gloss-shapefile">Esri’s common format for vector data: a group of files with the same
+name (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>,
+<code>.prj</code>, and more) that must be kept together.</span>
+<span id="gloss-geojson">An open, plain-text format for vector features, written in JSON.
+Coordinates are longitude first, then latitude, in WGS84.</span>
+<span id="gloss-kml">Keyhole Markup Language: the XML-based format behind Google Earth. A
+<code>.kmz</code> file is a zipped KML file.</span>
+<span id="gloss-geotiff">The standard file format for raster data: a TIFF image with its location
+and coordinate system stored inside the file.</span>
 <span id="gloss-sample">A subset of a population that is surveyed to estimate something about
 the whole population. Smaller samples give less certain estimates.</span>
 <span id="gloss-census-tract">A small area of about 1,200 to 8,000 people (4,000 on average), drawn to
 be fairly stable over time. The workhorse unit for neighborhood
 analysis.</span>
-<span id="gloss-key">The column whose values are matched to line up rows in a join, such as a
-student ID or a county FIPS code.</span>
 <span id="gloss-fips-code">A standard numeric code for a state or county (Federal Information
 Processing Standards). North Carolina is <code>37</code>.</span>
 <span id="gloss-tidyverse">A family of R packages (including <strong>dplyr</strong>,
@@ -3491,9 +3561,6 @@ such as <code>mean(temps)</code>.</span>
 <code>where</code> clauses use it: <code>fcounty = 'Orange'</code>.</span>
 <span id="gloss-program">A set of lines and blocks of code that work together to do a whole job.
 R runs a program from top to bottom, so order matters.</span>
-<span id="gloss-data-model">A formal way of representing geographic information in a computer,
-deciding which objects and properties to keep. Vector and raster are the
-two main ones.</span>
 <span id="gloss-data-structure">How a data model is actually laid out in memory or on disk, such as
 lists of coordinates and tables.</span>
 <span id="gloss-scale">The level of detail at which you study something: addresses,
@@ -3541,9 +3608,6 @@ and longitude point to one place on the ground. NAD83 and WGS84 are
 datums.</span>
 <span id="gloss-spatial-dependence">The tendency for places near each other to influence each other and to
 have similar attributes. Spatial autocorrelation is how it is measured.</span>
-<span id="gloss-first-law-of-geography">Waldo Tobler’s statement that “everything is related to everything else,
-but near things are more related than distant things.” It is the idea
-behind spatial autocorrelation.</span>
 <span id="gloss-observation">One thing that was measured or recorded, such as a student, a county, or
 a flight. In a data frame, each row is an observation.</span>
 <span id="gloss-independence">The assumption, built into most standard statistics, that knowing one
@@ -3552,15 +3616,6 @@ break it, because nearby places tend to be alike.</span>
 <span id="gloss-spatial-autocorrelation">The tendency for things that are close together to be more alike than
 things that are far apart, such as neighboring counties having similar
 incomes.</span>
-<span id="gloss-shapefile">Esri’s common format for vector data: a group of files with the same
-name (<code>.shp</code>, <code>.shx</code>, <code>.dbf</code>,
-<code>.prj</code>, and more) that must be kept together.</span>
-<span id="gloss-geojson">An open, plain-text format for vector features, written in JSON.
-Coordinates are longitude first, then latitude, in WGS84.</span>
-<span id="gloss-kml">Keyhole Markup Language: the XML-based format behind Google Earth. A
-<code>.kmz</code> file is a zipped KML file.</span>
-<span id="gloss-geotiff">The standard file format for raster data: a TIFF image with its location
-and coordinate system stored inside the file.</span>
 <span id="gloss-json">JavaScript Object Notation: structured text that most web APIs send
 back, which R can turn into lists or data frames.</span>
 <span id="gloss-api">Application Programming Interface: a set of rules for how one program
@@ -4645,6 +4700,8 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

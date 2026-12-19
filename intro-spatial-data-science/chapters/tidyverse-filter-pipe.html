@@ -105,6 +105,8 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2714,6 +2716,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>In Chapter 4 you selected rows of a data frame with square brackets, as in <code>grades[grades$exam2 &gt; 90, ]</code>. That works, but it gets long and hard to read quickly: the data frame’s name appears again for every condition, and every step needs a new <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variable" data-term="variable">variable</span>. This chapter introduces the <strong>tidyverse</strong>, a set of <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-package" data-term="package">packages</span> designed to make that kind of work shorter and easier to read, and three tools from it that you will use in almost every assignment from here on: <code>glimpse()</code> to see what is in a data frame, <code>filter()</code> to keep the rows you need, and the pipe, <code>|&gt;</code>, to chain steps together.</p>
 <p>The examples use real data: every flight that left New York City’s three airports in 2013, from the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-nycflights13" data-term="nycflights13">nycflights13</span></strong> package. By the end of the chapter you will be able to answer questions such as “how many flights left LaGuardia in June?” in four short lines.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 6
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 6, Into the Tidyverse: glimpse, filter, and the Pipe" poster="https://geog215.org/videos/V215-014.jpg"><source src="https://geog215.org/videos/V215-014.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 6, Into the Tidyverse: glimpse, filter, and the Pipe. In this chapter, here are some key things to look for. This chapter starts a better way to work with data frames, the tidyverse.</p>
+<p>The tidyverse is a family of R packages built for data science. They share one grammar, so they fit together. We will use the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-dplyr" data-term="dplyr">dplyr</span> package, which gives each job its own <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-verb" data-term="verb">verb</span>.</p>
+<p>Our data: every flight that left New York City’s three airports in 2013. That’s 336,776 rows, from the nycflights13 package.</p>
+<p>You will learn three tools you’ll use in almost every assignment from here on. glimpse, to see what’s in a data frame. filter, to keep the rows you need. And the pipe, to chain steps together so your code reads like a sentence.</p>
+<p>And you will find out why two ways of asking the same question can give different answers, because of missing values. By the end, you will answer “how many flights left LaGuardia in June?” in four short lines. Let’s get <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-tidy-data" data-term="tidy data">tidy</span>.</p>
+</details>
+</div>
+</div>
 <section id="sec-what-is-tidyverse" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="sec-what-is-tidyverse"><span class="header-section-number">6.1</span> What is the tidyverse?</h2>
 <section id="the-data-science-workflow" class="level3" data-number="6.1.1">
@@ -3009,6 +3035,32 @@ Table&nbsp;6.3: Column types as <code>glimpse()</code> shows them.
 <p>You may also see <code>%&gt;%</code> in older code and online answers. It is the original pipe, from the magrittr <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-package" data-term="package">package</span> (named after Magritte), and does almost the same job. The native pipe <code>|&gt;</code> was added to R itself in version 4.1, and it is the one this course requires.</p>
 </div>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: The pipe, reading code as a sentence
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video on how the pipe lets you write a question’s steps in the order you would say them. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="The pipe, reading code as a sentence" poster="https://geog215.org/videos/V215-015.jpg"><source src="https://geog215.org/videos/V215-015.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Most questions take several steps. The pipe lets you write those steps in the same order you’d say them out loud.</p>
+<p>Here’s a question: how many flights left LaGuardia on time or early on January 1, 2013? Say it as steps. Take the flights. Keep January 1. Keep LaGuardia. Keep the ones with a delay of zero or less. Count them.</p>
+<p>Now the code. flights, pipe, filter month equals 1 and day equals 1, pipe, filter origin equals LGA, pipe, filter departure delay less than or equal to zero, pipe, n row. Read each pipe as “and then.” The code reads top to bottom, just like the question.</p>
+<p>Watch the data flow. 336,776 flights go in. After the first filter, 842 are left. After the second, the LaGuardia flights. After the third, 172. Each step narrows the rows.</p>
+<p>What does the pipe actually do? It takes what’s on its left and slips it in as the first argument of the function on its right. So flights, pipe, filter day equals 1, is exactly the same as filter, open bracket, flights, comma, day equals 1.</p>
+<p>That works because every dplyr verb takes a data frame first and returns a data frame. So you can chain as many as you like.</p>
+<p>You may see a different pipe, percent, greater than, percent, in older code online. It does almost the same job. This course uses the native pipe, the vertical bar and greater-than sign, built into R since version 4.1.</p>
+</details>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-filter-na" class="level2" data-number="6.5">
@@ -3148,6 +3200,32 @@ Show hint for question 7
 </button>
 <p><code>filter()</code> keeps only the rows where the condition is <code>TRUE</code>. To keep the missing ones, you have to ask for them with <code>is.na()</code>.</p>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 6 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 6 muddiest points" poster="https://geog215.org/videos/V215-016.jpg"><source src="https://geog215.org/videos/V215-016.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. These are the five things that trip students up most in Chapter 6.</p>
+<p>One: don’t repeat the data frame. With the pipe, the data frame goes in front of the pipe, not inside filter. Write flights, pipe, filter day equals 1. If you write flights, pipe, filter flights comma day equals 1, the data frame is passed in twice, and R reports an error.</p>
+<p>Two: one equals sign. filter month equals 1, with a single equals sign, is one of the most common mistakes in R. dplyr catches it and asks, did you mean month double-equals 1? Read the error message. It often tells you exactly what’s wrong.</p>
+<p>Three: quotes and numbers. Text needs quotation marks: origin equals “LGA” in quotes. Without them, R looks for a column called LGA. And month is stored as a number, so June is 6, not the word June.</p>
+<p>Four: the red startup messages aren’t errors. When you load the tidyverse, R lists the packages it loaded and says dplyr’s filter masks another filter. That just means you get dplyr’s version, which is the one you want.</p>
+<p>Five: missing values change your count. Ask the January 1 LaGuardia question with square brackets and you get 174. Ask it with filter and you get 172. Two flights were cancelled, so their delay is NA. filter quietly drops rows where the condition is NA. Brackets return a row of NAs instead. If you want those rows, say so with is dot na. And never test for NA with double equals.</p>
+<p>Check the number of rows after every filter, and you’ll catch most of these.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.8</span> Summary</h2>
@@ -3208,17 +3286,20 @@ Install it once with <code>install.packages()</code>, then load it in
 each session with <code>library()</code>.</span>
 <span id="gloss-nycflights13">An R package of data on every flight that left New York City’s three
 airports in 2013, including the <code>flights</code> data frame.</span>
-<span id="gloss-data-science-workflow">The steps of a data analysis: import, tidy, then a loop of transform,
-visualize, and model, and finally communicate.</span>
+<span id="gloss-dplyr">The tidyverse package for transforming data frames: filtering rows,
+choosing columns, adding new columns, joining tables, and summarizing.</span>
+<span id="gloss-verb">A dplyr function named for the job it does to a data frame, such as
+<code>filter()</code>, <code>select()</code>, <code>arrange()</code>,
+and <code>mutate()</code>.</span>
 <span id="gloss-tidy-data">Data arranged so that each variable is a column, each observation is a
 row, and each value has its own cell.</span>
+<span id="gloss-data-science-workflow">The steps of a data analysis: import, tidy, then a loop of transform,
+visualize, and model, and finally communicate.</span>
 <span id="gloss-observation">One thing that was measured or recorded, such as a student, a county, or
 a flight. In a data frame, each row is an observation.</span>
 <span id="gloss-r-markdown">A document format (<code>.Rmd</code>) that mixes formatted text with
 chunks of R code. Knitting it runs the code and builds a finished
 report.</span>
-<span id="gloss-dplyr">The tidyverse package for transforming data frames: filtering rows,
-choosing columns, adding new columns, joining tables, and summarizing.</span>
 <span id="gloss-ggplot2">The tidyverse package for making plots and maps by adding layers.</span>
 <span id="gloss-purrr">The tidyverse package for repeating a task over many inputs, such as
 downloading data for several years.</span>
@@ -3232,9 +3313,6 @@ loaded later hides (masks) the other. Reach the hidden one with
 <span id="gloss-join">Combining two tables by matching rows on a shared key column, such as
 attaching Census data to boundaries by <code>GEOID</code> with
 <code>left_join()</code>.</span>
-<span id="gloss-verb">A dplyr function named for the job it does to a data frame, such as
-<code>filter()</code>, <code>select()</code>, <code>arrange()</code>,
-and <code>mutate()</code>.</span>
 <span id="gloss-argument">An input to a function, written inside its parentheses.</span>
 <span id="gloss-rstudio">The integrated development environment (IDE) where you write and run R.
 R does the computing; RStudio is the workspace around it.</span>
@@ -4308,6 +4386,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

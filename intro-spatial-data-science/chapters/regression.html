@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2713,6 +2715,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>Chapter 18 asked whether groups of places differ. This chapter asks a different question: <strong>how does one <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variable" data-term="variable">variable</span> change as another changes?</strong> Do counties where more people work from home have higher house values? By how much? And how well does that explain the differences between counties?</p>
 <p>The tool is <strong>regression</strong>. We’ll start with where regression fits in turning data into knowledge, build it up on a small example you can run, and then follow a North Carolina project on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-median" data-term="median">median</span> house values from <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-research-question" data-term="research question">research question</span> to residual map.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 19
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 19, Linear Regression" poster="https://geog215.org/videos/V215-047.jpg"><source src="https://geog215.org/videos/V215-047.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 19, Linear Regression. In this chapter, here are some key things to look for. Chapter 18 asked whether groups of places differ. This chapter asks how one variable changes as another changes. Do counties where more people work from home have higher house values? By how much?</p>
+<p>You’ll tell a dependent variable from an <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-independence" data-term="independence">independent</span> one, and correlation from regression. Correlation says whether two variables move together. Regression says by how much, and draws the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-line-of-best-fit" data-term="line of best fit">line of best fit</span>.</p>
+<p>You’ll fit a model in R with lm, and read its summary: coefficients, p-values, R-squared, and adjusted R-squared.</p>
+<p>You’ll build a model with several variables for North Carolina house values, and compare it with a simpler one.</p>
+<p>And because this is spatial data, you’ll map the model’s residuals, and learn what it means when they cluster. Let’s fit a line.</p>
+</details>
+</div>
+</div>
 <section id="sec-data-to-knowledge" class="level2" data-number="19.1">
 <h2 data-number="19.1" class="anchored" data-anchor-id="sec-data-to-knowledge"><span class="header-section-number">19.1</span> From data to knowledge</h2>
 <p><strong>Data science</strong> is using data to gain information or knowledge about the world. Data become knowledge in steps, each adding context:</p>
@@ -2871,6 +2897,33 @@ Figure&nbsp;19.2: The ice cream regression. The blue line is the <span class="gl
 <li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-r-squared" data-term="R-squared">Multiple R-squared</span></strong> and <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-adjusted-r-squared" data-term="adjusted R-squared">Adjusted R-squared</span>:</strong> the share of variation explained. <strong>Adjusted R²</strong> lowers R² a little for each independent variable in the model, so that adding useless <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variable" data-term="variable">variables</span> can’t make a model look better. Use it to compare models with different numbers of variables.</li>
 <li><strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-f-statistic" data-term="F statistic">F-statistic</span>:</strong> a test of whether the model as a whole explains anything, with its p-value.</li>
 </ul>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Residuals and the line of best fit
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video on how residuals define the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-line-of-best-fit" data-term="line of best fit">line of best fit</span>, and what they tell you once the line is drawn. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Residuals and the line of best fit" poster="https://geog215.org/videos/V215-048.jpg"><source src="https://geog215.org/videos/V215-048.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>A <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-regression" data-term="regression">regression</span> line is the line that comes closest to the points. But closest in what sense? The answer is residuals.</p>
+<p>Here’s the chapter’s example. An ice cream stand records the high temperature and the number of cones sold on 12 days. Hotter days, more cones.</p>
+<p>Draw any line through the points. For each day, measure the vertical distance from the point to the line. That’s the residual: what was observed, minus what the line predicts. Points above the line have positive residuals. Points below have negative ones.</p>
+<p>Square each residual, so negatives don’t cancel positives, and add them up. Now tilt and slide the line. The line of best fit is the one that makes that sum of squared residuals as small as possible. That’s why it’s called least squares.</p>
+<p>For the ice cream stand, lm finds: cones equals minus 245.7, plus 6.77 times temperature. Each extra degree goes with about 6.8 more cones. The intercept, minus 245.7, is the prediction at zero degrees, which nobody needs. It just places the line.</p>
+<p>The residuals tell you more than the line does. The residual standard error, about 14 cones, is the typical miss. And a big residual is worth a question. On the 68-degree day, the stand sold about 25 fewer cones than predicted. Was it raining?</p>
+<p>With places, residuals have locations, so map them. If counties with big positive residuals sit next to each other, the model is missing something spatial. In the North Carolina house value model, that might be second homes in the mountains and at the beach.</p>
+<p>So the line minimizes the squared residuals, and then the residuals check the line. A regression isn’t finished until you’ve looked at them.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="sec-nc-house-values" class="level2" data-number="19.6">
 <h2 data-number="19.6" class="anchored" data-anchor-id="sec-nc-house-values"><span class="header-section-number">19.6</span> Example: house values in North Carolina</h2>
@@ -3011,6 +3064,32 @@ Figure&nbsp;19.4: Residuals from the second model, by county. Purple counties ha
 <li><p>A residual is: <select class="webex-select"><option value="blank"></option><option value="answer">The observed value minus the predicted value</option><option value="">The predicted value minus the mean</option><option value="">The slope of the line</option><option value="">The p-value of a coefficient</option></select></p></li>
 <li><p>Clusters of similar residuals on a map suggest the model is missing something spatial. <select class="webex-select"><option value="blank"></option><option value="answer">TRUE</option><option value="NA">FALSE</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 19 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 19 muddiest points" poster="https://geog215.org/videos/V215-049.jpg"><source src="https://geog215.org/videos/V215-049.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. A regression summary packs a lot onto one screen. These are the five that trip students up most.</p>
+<p>One. Read a coefficient as a rate, in the units of your variables. For North Carolina in 2020, each percentage point of people working from home went with about 36,564 dollars higher median house value. Not percent, not a score: dollars per percentage point.</p>
+<p>Two. Coefficients change when you add variables. Add income and percent white to the model, and the working-from-home coefficient shrinks to about 24,340 dollars. Part of its effect was really income. That’s why every variable needs a reason to be in the model.</p>
+<p>Three. Use adjusted R-squared to compare models. Plain R-squared never goes down when you add a variable, even a useless one. Adjusted R-squared takes a little off for each one. Here it rose from 0.74 to 0.86, so the bigger model earned its extra variables.</p>
+<p>Four. Don’t predict outside your data. The ice cream data run from 62 to 91 degrees. The model predicts 431 cones at 100 degrees, but that’s extrapolation. The straight line may not hold there.</p>
+<p>Five. Association is not causation, and the residuals aren’t optional. Working from home might raise house prices, or people with remote jobs might earn more and buy pricier houses. Say what your model can and can’t show. Then map the residuals. If they cluster, the model is missing something spatial.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="19.9">
 <h2 data-number="19.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">19.9</span> Summary</h2>
@@ -3072,15 +3151,17 @@ such as median income; each Census variable has a code.</span>
 below. Unlike counts, medians can’t be added across areas.</span>
 <span id="gloss-research-question">The specific, answerable question a project sets out to answer, usually
 with a place and a time.</span>
+<span id="gloss-independence">The assumption, built into most standard statistics, that knowing one
+observation tells you nothing about another. Data about places usually
+break it, because nearby places tend to be alike.</span>
+<span id="gloss-line-of-best-fit">The straight line that comes closest to the points in a scatterplot: a
+regression’s estimate of <em>y</em> for each <em>x</em>.</span>
 <span id="gloss-map-projection">A method for flattening the curved graticule onto a flat map. Every
 projection distorts shape, area, distance, or direction.</span>
 <span id="gloss-geocoding">Turning an address or place name into coordinates that can be mapped.</span>
 <span id="gloss-spatial-autocorrelation">The tendency for things that are close together to be more alike than
 things that are far apart, such as neighboring counties having similar
 incomes.</span>
-<span id="gloss-independence">The assumption, built into most standard statistics, that knowing one
-observation tells you nothing about another. Data about places usually
-break it, because nearby places tend to be alike.</span>
 <span id="gloss-spatial-data-science">The use of data that have a location attached to answer questions about
 the world. It combines what we study (the <em>spatial</em>), how we
 handle it (<em>data</em> skills), and how we ask and answer questions
@@ -3095,8 +3176,6 @@ Census Bureau’s server for a table.</span>
 <code>where</code> clauses use it: <code>fcounty = 'Orange'</code>.</span>
 <span id="gloss-correlation-coefficient"><em>r</em>, from −1 to 1: how closely two variables follow a straight
 line, and in which direction. <code>cor()</code> in R.</span>
-<span id="gloss-line-of-best-fit">The straight line that comes closest to the points in a scatterplot: a
-regression’s estimate of <em>y</em> for each <em>x</em>.</span>
 <span id="gloss-ordinary-least-squares">The usual way to fit a regression line: choose the line that makes the
 sum of squared residuals as small as possible.</span>
 <span id="gloss-intercept">The predicted value of <em>y</em> when every <em>x</em> is 0: where the
@@ -4204,6 +4283,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

@@ -105,6 +105,8 @@ div.csl-indent {
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -881,6 +883,30 @@ window.Quarto = {
 </div>
 <p>Most of the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-spatial-data-science" data-term="spatial data science">spatial data science</span> you will do about people in the United States starts with Census data. Population, income, housing, commuting, education: if a question involves who lives where, the Census Bureau has probably measured it, for small areas, across the whole country, for free.</p>
 <p>This chapter has two halves. The first covers <em>what</em> the data are: where they come from, how Census geography is organized, and which variables you will use most. The second covers <em>how</em> to get them: what an API is, how to make a request by hand, and how the <strong>tidycensus</strong> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-package" data-term="package">package</span> turns that request into one line of R that returns a map-ready <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-data-frame" data-term="data frame">data frame</span>.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 13
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 13, Census Data and APIs" poster="https://geog215.org/videos/V215-032.jpg"><source src="https://geog215.org/videos/V215-032.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 13, Census Data and APIs. In this chapter, here are some key things to look for. Population, income, housing, commuting, education: if a question is about who lives where in the United States, the Census Bureau has probably measured it, for small areas, across the whole country, for free.</p>
+<p>This chapter has two halves. The first is what the data are: the decennial census, a full count every ten years with few questions, and the American Community Survey, a yearly <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-sample" data-term="sample">sample</span> with many questions and a margin of error on every number. Then Census geography, from states down to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-census-block" data-term="census block">blocks</span>, and the GEOID that labels every area.</p>
+<p>The second half is how to get them, with an API. Your <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-r-script" data-term="R script">R script</span> sends a request, a web address with <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-parameter" data-term="parameter">parameters</span>, and the Census Bureau’s server sends back data. You’ll build one by hand, and then let the tidycensus package do it in one line.</p>
+<p>You’ll finish by downloading <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-census-tract" data-term="census tract">tract</span> data with the boundaries attached, and mapping the share of young children in every North Carolina tract, with the margins of error carried through.</p>
+<p>By the end, you can go from a question about your community to a map, in a script anyone can rerun. Let’s call the Census.</p>
+</details>
+</div>
+</div>
 <section id="sec-census-history" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="sec-census-history"><span class="header-section-number">13.1</span> A brief history of the US Census</h2>
 <p>Article I of the Constitution requires a count of the population every ten years so that seats in the House of Representatives can be <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-apportionment" data-term="apportionment">apportioned</span> among the states. The first census, in 1790, was carried out by U.S. marshals on horseback and counted 3.9 million people. The count has run every decade since.</p>
@@ -1928,6 +1954,32 @@ Table&nbsp;13.6: Other tidycensus functions and arguments.
 </div>
 </figure>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 13 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 13 muddiest points" poster="https://geog215.org/videos/V215-033.jpg"><source src="https://geog215.org/videos/V215-033.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Census data in R have a few traps that catch almost everyone once. These are the five.</p>
+<p>One: keep your <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-api-key" data-term="API key">API key</span> out of your <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-r-script" data-term="R script">scripts</span>. Store it once with census_api_key and install equals TRUE. That writes it to your dot Renviron file, which stays on your computer. Restart R, and it’s there every session. Paste the key into a script you push to GitHub, and anyone can use it as you.</p>
+<p>Two: variable codes. B19013 underscore 001 is table B19013, <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-median" data-term="median">median</span> household income, line 001, usually the total. And check the concept, not just the label: B01001A and B01001B have the same line labels as B01001, but they’re for single race groups. It’s easy to grab the wrong one.</p>
+<p>Three: every ACS number is an estimate. tidycensus returns a moe column beside each estimate, at 90 percent confidence. Divide the MOE by 1.645, then by the estimate, for the coefficient of variation; above about 30 percent, treat it as unreliable. And when you combine estimates, use moe_sum or moe_prop, not plain addition.</p>
+<p>Four: GEOIDs are text. Alabama’s state code is 01. Read it as a number, and it becomes 1, and your <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-join" data-term="join">joins</span> quietly fail. Set the column type when you read a file. And medians don’t add up: the median income of two tracts together isn’t the sum or the average of their medians.</p>
+<p>Five: comparing years. Tract boundaries are redrawn every ten years. Five-year periods that overlap share most of their responses. Dollars are in their own year’s value, so adjust for inflation. And a 5-year estimate labeled 2022 describes 2018 to 2022, not 2022 alone.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 </section>
 <section id="summary" class="level2" data-number="13.8">
@@ -1994,13 +2046,24 @@ Install it once with <code>install.packages()</code>, then load it in
 each session with <code>library()</code>.</span>
 <span id="gloss-data-frame">R’s table: rows are observations and columns are variables. A tibble is
 the tidyverse’s version of a data frame.</span>
+<span id="gloss-sample">A subset of a population that is surveyed to estimate something about
+the whole population. Smaller samples give less certain estimates.</span>
+<span id="gloss-census-block">The smallest Census geography, often a single city block bounded by
+streets or other visible features. Only decennial census data are
+published for blocks.</span>
+<span id="gloss-r-script">A plain file of R code, ending in <code>.R</code>. Anything that isn’t
+code must be written as a comment.</span>
+<span id="gloss-parameter">A <code>name=value</code> setting added to an API request after the
+<code>?</code>, such as <code>for=county:*</code>, that says what you
+want.</span>
+<span id="gloss-census-tract">A small area of about 1,200 to 8,000 people (4,000 on average), drawn to
+be fairly stable over time. The workhorse unit for neighborhood
+analysis.</span>
 <span id="gloss-apportionment">Dividing the seats in the House of Representatives among the states by
 population, the reason the Constitution requires a census.</span>
 <span id="gloss-tiger">The Census Bureau’s national digital map database of streets and
 boundaries, first used for the 1990 census. Census boundary files come
 from it.</span>
-<span id="gloss-sample">A subset of a population that is surveyed to estimate something about
-the whole population. Smaller samples give less certain estimates.</span>
 <span id="gloss-differential-privacy">Carefully calibrated random noise added to published 2020 census tables
 to protect respondents’ privacy. It matters most for small areas such as
 blocks.</span>
@@ -2008,15 +2071,9 @@ blocks.</span>
 resident weighed the same.</span>
 <span id="gloss-mean-center">The average x coordinate and average y coordinate of a set of features.
 Like the mean, outliers pull it.</span>
-<span id="gloss-census-block">The smallest Census geography, often a single city block bounded by
-streets or other visible features. Only decennial census data are
-published for blocks.</span>
 <span id="gloss-nesting">When every smaller area lies entirely inside exactly one larger area, as
 blocks do inside block groups, tracts, and counties. Nested areas can be
 added up without double-counting anyone.</span>
-<span id="gloss-census-tract">A small area of about 1,200 to 8,000 people (4,000 on average), drawn to
-be fairly stable over time. The workhorse unit for neighborhood
-analysis.</span>
 <span id="gloss-block-group">A group of census blocks, usually holding 600 to 3,000 people. It is the
 smallest geography with ACS 5-year estimates.</span>
 <span id="gloss-zip-code-tabulation-area-zcta">The Census Bureau’s approximation of a ZIP code’s area, built from
@@ -2045,8 +2102,6 @@ below. Unlike counts, medians can’t be added across areas.</span>
 of the same table, such as total population.</span>
 <span id="gloss-program">A set of lines and blocks of code that work together to do a whole job.
 R runs a program from top to bottom, so order matters.</span>
-<span id="gloss-r-script">A plain file of R code, ending in <code>.R</code>. Anything that isn’t
-code must be written as a comment.</span>
 <span id="gloss-rest">The most common style of web API: each dataset has its own URL, you ask
 for data with ordinary web requests, and the answer usually comes back
 as JSON.</span>
@@ -2056,9 +2111,6 @@ as JSON.</span>
 request reads data; a <code>POST</code> request sends data.</span>
 <span id="gloss-json">JavaScript Object Notation: structured text that most web APIs send
 back, which R can turn into lists or data frames.</span>
-<span id="gloss-parameter">A <code>name=value</code> setting added to an API request after the
-<code>?</code>, such as <code>for=county:*</code>, that says what you
-want.</span>
 <span id="gloss-geocoding">Turning an address or place name into coordinates that can be mapped.</span>
 <span id="gloss-reproducibility">The ability for anyone to rerun an analysis from its code and data and
 get the same result.</span>
@@ -3050,6 +3102,8 @@ window.onload = function() {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
 
 
 

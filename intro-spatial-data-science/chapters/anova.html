@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2713,6 +2715,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>Western North Carolina’s mountain counties are known as a retirement destination. The Piedmont has the big cities, universities, and their young workers. So do men in the west really tend to be older than men in the Piedmont? Or could the difference we see in the numbers be due to chance?</p>
 <p>That is the question behind this chapter: <strong>do groups of places really differ, or could the difference be chance?</strong> We’ll build up the tools in order. First, what data analysis is, and what a statistic and a p-value are. Then <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variance" data-term="variance">variance</span>, the measure of spread that the method is built on. Then <strong>analysis of variance (ANOVA)</strong>, applied to <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-median" data-term="median">median</span> male age in North Carolina’s 100 counties. We finish with what changes when the observations are places on a map.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 18
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 18, Comparing Groups: p-values and ANOVA" poster="https://geog215.org/videos/V215-044.jpg"><source src="https://geog215.org/videos/V215-044.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 18, Comparing Groups: p-values and ANOVA. In this chapter, here are some key things to look for. Western North Carolina’s mountain counties are known as a retirement destination. So do men in the west really tend to be older than men in the Piedmont? Or could the difference be chance?</p>
+<p>You’ll place testing in the cycle of data analysis: ask, collect, describe, test, and communicate.</p>
+<p>You’ll learn what a statistic, a null hypothesis, and a p-value are, how to read a test result in three steps, and how p-values get misused.</p>
+<p>Then analysis of variance, or ANOVA, which compares the variation between groups with the variation within them. You’ll run it in R with aov, and follow it with Tukey’s test to see which groups differ.</p>
+<p>And you’ll see why neighboring places, which tend to be alike, make a p-value less trustworthy. Let’s test whether groups really differ.</p>
+</details>
+</div>
+</div>
 <section id="sec-data-analysis" class="level2" data-number="18.1">
 <h2 data-number="18.1" class="anchored" data-anchor-id="sec-data-analysis"><span class="header-section-number">18.1</span> What is data analysis?</h2>
 <p>Data analysis turns raw <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-observation" data-term="observation">observations</span> into evidence. We summarize what the data show, and we test whether the patterns are real or could be due to chance. It is a cycle, not a single test:</p>
@@ -2845,6 +2871,33 @@ Table&nbsp;18.2: A century of the p-value. Sources: Ioannidis (2005), <em>PLOS M
 </figure>
 </div>
 <p>The failure of so many published findings to hold up when other researchers repeated them is called the <strong><span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-replication-crisis" data-term="replication crisis">replication crisis</span></strong>. The lesson for your own work: report the p-value <em>with</em> the size of the effect and a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-confidence-interval" data-term="confidence interval">confidence interval</span>, never on its own. And treat <em>p</em> = 0.051 and <em>p</em> = 0.049 as what they are: almost exactly the same amount of evidence.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: What a p-value means
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A three-minute video on what a p-value does and does not tell you, built up from a world where the null hypothesis is true. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="What a p-value means" poster="https://geog215.org/videos/V215-045.jpg"><source src="https://geog215.org/videos/V215-045.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>A p-value is one of the most used numbers in science, and one of the most misread. Let’s build it from the ground up, with one question from the chapter.</p>
+<p>Median male age varies across North Carolina’s counties. Group them into regions, and the West looks oldest. But any sample wobbles. If you drew the counties’ values again, the group averages would shift a little. So is the West really older, or is this just wobble?</p>
+<p>Every test starts from a null hypothesis: the boring claim that nothing is going on. Here, that the regions don’t differ.</p>
+<p>Now imagine a world where the null is true. One way to picture it: shuffle the region labels at random across the counties, and compute the difference between groups again. Do that many times. Most shuffles give small differences. A few, by luck, give big ones. That pile of shuffled results shows what chance alone produces.</p>
+<p>Then look at the real result. The p-value is the share of that chance world that’s at least as extreme as what you actually saw. For the North Carolina regions, ANOVA gives an F of 8.44, with a p-value of 0.0004. Chance alone almost never produces a difference that big.</p>
+<p>So what does a p of 0.03 mean? If the groups truly didn’t differ, a result this extreme would happen about 3 percent of the time. It does not mean there’s a 3 percent chance the null is true. And it says nothing about how big the difference is.</p>
+<p>By convention, p below 0.05 is called statistically significant. But that’s a guide, not a bright line. A p of 0.049 and 0.051 are nearly the same evidence. Report the p-value with the size of the difference and a confidence interval.</p>
+<p>One more catch for maps: neighboring counties tend to be alike, so they aren’t fully <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-independence" data-term="independence">independent</span> <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-observation" data-term="observation">observations</span>. That makes p-values look more certain than they are. Check spatial data for autocorrelation before you trust one.</p>
+</details>
+</div>
+</div>
 </section>
 </section>
 <section id="sec-variance" class="level2" data-number="18.3">
@@ -3118,6 +3171,32 @@ Figure&nbsp;18.4: The <span class="glossary-term" tabindex="0" role="button" ari
 <li><p>Which test compares every pair of groups after an ANOVA? <select class="webex-select"><option value="blank"></option><option value="">Shapiro-Wilk</option><option value="answer">Tukey’s HSD</option><option value="">Kruskal-Wallis</option><option value="">Moran’s I</option></select></p></li>
 <li><p>Neighboring counties being alike breaks ANOVA’s assumption of: <select class="webex-select"><option value="blank"></option><option value="">Normality</option><option value="">Equal variances</option><option value="answer">Independence</option><option value="">Large samples</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 18 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 18 muddiest points" poster="https://geog215.org/videos/V215-046.jpg"><source src="https://geog215.org/videos/V215-046.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. Statistical tests come with a lot of vocabulary, and small slips in wording change the meaning. These are the five that trip students up most.</p>
+<p>One. A p-value is not the chance the null is true. It’s the chance of a result at least this extreme if the null were true. Read it in that order.</p>
+<p>Two. No evidence of a difference is not evidence of no difference. If p is above 0.05, you haven’t shown the groups are the same. You just don’t have enough evidence that they differ.</p>
+<p>Three. Significant doesn’t mean big. With lots of data, a tiny difference can be significant. With little data, a large one can miss 0.05. Always report the size of the difference too.</p>
+<p>Four. ANOVA says at least one group differs, not which one. A large F and a small p tell you the groups aren’t all equal. To find which pairs differ, follow up with TukeyHSD on the fitted model.</p>
+<p>Five. Places aren’t independent. ANOVA assumes each observation is independent, but neighboring counties tend to be alike. That makes the p-value overconfident. With spatial data, test for spatial autocorrelation, which you’ll learn in Chapter 22, before you lean on a p-value.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="18.9">
 <h2 data-number="18.9" class="anchored" data-anchor-id="summary"><span class="header-section-number">18.9</span> Summary</h2>
@@ -3191,6 +3270,9 @@ up when other researchers repeat the studies.</span>
 <span id="gloss-confidence-interval">A range that is likely to contain the true value of something estimated
 from data. <code>geom_smooth()</code> shades a 95% confidence interval
 around its trend line.</span>
+<span id="gloss-independence">The assumption, built into most standard statistics, that knowing one
+observation tells you nothing about another. Data about places usually
+break it, because nearby places tend to be alike.</span>
 <span id="gloss-sum-of-squares">The squared distances of values from a mean, added up. ANOVA splits it
 into between-group and within-group parts.</span>
 <span id="gloss-degrees-of-freedom">The number of values free to vary in a calculation. In ANOVA, <em>k</em>
@@ -3217,9 +3299,6 @@ such as median income; each Census variable has a code.</span>
 Its shape depends on two degrees of freedom. <code>pf()</code> in R.</span>
 <span id="gloss-post-hoc-test">A test run after an ANOVA to find which pairs of groups differ, such as
 Tukey’s HSD.</span>
-<span id="gloss-independence">The assumption, built into most standard statistics, that knowing one
-observation tells you nothing about another. Data about places usually
-break it, because nearby places tend to be alike.</span>
 <span id="gloss-shapiro-wilk-test">A test of whether values, such as a model’s residuals, are normally
 distributed. A large p-value means no evidence against normality.</span>
 <span id="gloss-welch-s-anova">A version of ANOVA that doesn’t assume the groups have equal variances.
@@ -4308,6 +4387,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 

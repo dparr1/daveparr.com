@@ -86,6 +86,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-2fa79c836c57c4c9e2c947270b418fe1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
+<script src="../site_libs/quarto-contrib/videojs/video.min.js"></script>
+<link href="../site_libs/quarto-contrib/videojs/video-js.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -2706,6 +2708,30 @@ globalThis.qwebrCreateMonacoEditorInstance = function (cellData) {
 </div>
 <p>Chapter 16 described the <em>values</em> of a <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-variable" data-term="variable">variable</span>: where its center is and how spread out it is. This chapter does the same for <em>locations</em>. Where is the middle of a set of features? Which feature is most central? And how spread out are they?</p>
 <p>The answers are <strong>spatial descriptive statistics</strong>. In the second half of the chapter, you will also write your own functions in R, and read one that calculates a weighted mean center.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Introduction to Chapter 17
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A short introduction to this chapter: the key ideas to look for as you read. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video1" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Introduction to Chapter 17, Spatial Descriptive Statistics" poster="https://geog215.org/videos/V215-041.jpg"><source src="https://geog215.org/videos/V215-041.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Chapter 17, Spatial Descriptive Statistics. In this chapter, here are some key things to look for. Chapter 16 described the values of a variable: where its center is and how spread out it is. This chapter does the same for locations.</p>
+<p>You’ll match each spatial statistic to one you already know. The mean center is the spatial mean. The central feature is the spatial median. The standard distance is the spatial standard deviation.</p>
+<p>You’ll calculate a weighted mean center, where some places count for more than others. The best-known example is the U.S. <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mean-center-of-population" data-term="mean center of population">center of population</span>, which has moved from Maryland in 1790 to Missouri in 2020.</p>
+<p>You’ll draw the standard distance as a circle around the center.</p>
+<p>And in the second half, you’ll write your own functions in R, with inputs and a return value, then read one that finds the weighted mean center of any layer. Let’s find the middle.</p>
+</details>
+</div>
+</div>
 <section id="sec-counterparts" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="sec-counterparts"><span class="header-section-number">17.1</span> Many statistics have a spatial counterpart</h2>
 <p>Most descriptive statistics you already know have a spatial version (<a href="#tbl-counterparts" class="quarto-xref">Table&nbsp;<span>17.1</span></a>).</p>
@@ -2856,6 +2882,34 @@ Figure&nbsp;17.4: Standard distance circles for North Carolina’s counties: unw
 </figcaption>
 </figure>
 </div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Mean center and standard distance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A two-minute video on the mean center, the <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-weighted-mean-center" data-term="weighted mean center">weighted mean center</span>, and the standard distance. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video2" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Mean center and standard distance" poster="https://geog215.org/videos/V215-042.jpg"><source src="https://geog215.org/videos/V215-042.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Where is the middle of a set of points, and how spread out are they? Two statistics answer those questions: the mean center, and the standard distance.</p>
+<p>The mean center is just the average x and the average y. Add up the x coordinates and divide by the number of points. Do the same for y. That point is the mean center.</p>
+<p>Like the ordinary <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-mean" data-term="mean">mean</span>, it’s pulled by <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-outlier" data-term="outlier">outliers</span>. Add one distant point, and the center slides toward it.</p>
+<p>Often some places matter more than others. A county with a million people should count for more than one with 4,000. The weighted mean center multiplies each coordinate by its weight, adds them up, and divides by the sum of the weights. In R, that’s weighted.mean, once for x and once for y.</p>
+<p>In the chapter’s small example, one point carries half the total weight, so it pulls the center from 6.33, 5 to 5.45, 5.75, toward itself.</p>
+<p>For North Carolina’s 100 counties, the unweighted mean center sits in the middle of the state, in Chatham County. Weight each county by births, and the center shifts toward where more babies were born.</p>
+<p>Now spread. The standard distance is the typical distance from the points to their mean center. It’s the spatial version of the standard deviation, and we draw it as a circle. A small circle means the points are tightly grouped. A large one means they’re spread out.</p>
+<p>One rule for both: calculate them on <span class="glossary-term" tabindex="0" role="button" aria-describedby="gloss-map-projection" data-term="map projection">projected</span> data, so distances are in meters, not degrees.</p>
+<p>So the mean center says where, and the standard distance says how spread out. Together, they’re the first summary of any set of locations.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="sec-functions" class="level2" data-number="17.6">
 <h2 data-number="17.6" class="anchored" data-anchor-id="sec-functions"><span class="header-section-number">17.6</span> Functions in R</h2>
@@ -2939,6 +2993,32 @@ Show answer
 <li><p>A larger standard distance circle means the features are: <select class="webex-select"><option value="blank"></option><option value="answer">More spread out</option><option value="">More tightly clustered</option><option value="">Closer to the Equator</option><option value="">More heavily weighted</option></select></p></li>
 <li><p>In <code>addAny &lt;- function(numbers, amount) { numbers + amount }</code>, what does <code>addAny(c(1, 2), 5)</code> return? <select class="webex-select"><option value="blank"></option><option value="answer">6 7</option><option value="">5 5</option><option value="">8</option><option value="">1 2 5</option></select></p></li>
 </ol>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Watch: Chapter 17 muddiest points
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Now that you’ve worked through the chapter, this two-minute video goes over the things students most often find confusing in it. The video has captions, and the transcript is below it.</p>
+<div class="quarto-video"><video id="video_shortcode_videojs_video3" class="video-js vjs-default-skin vjs-big-play-centered vjs-fluid" controls="" preload="auto" data-setup="{}" title="Chapter 17 muddiest points" poster="https://geog215.org/videos/V215-043.jpg"><source src="https://geog215.org/videos/V215-043.mp4"></video></div>
+<details>
+<summary>
+Read the transcript
+</summary>
+<p>Now that you’ve worked through the chapter, here are some things that students often struggle with. These statistics are simple to calculate, which makes them easy to misread. These are the five that trip students up most.</p>
+<p>One. Weighted and unweighted centers answer different questions. The unweighted mean center of county centroids is the middle of the counties. Weight them by population or births, and it becomes the middle of the people or the births. Pick the weight that matches your question, and say which you used.</p>
+<p>Two. The mean center doesn’t have to be at a real place. It’s a calculated point, and it can fall in a lake, or outside a crescent-shaped set of points. If you need an actual feature, use the central feature: the real feature with the smallest total distance to all the others.</p>
+<p>Three. Outliers pull. One distant point can drag the mean center a long way. The central feature, like the median, is pulled much less.</p>
+<p>Four. Project first. Averaging longitude and latitude is close enough for a small area, but distances in degrees are not real distances. The standard distance in particular should be in meters or kilometers. st_transform before you calculate.</p>
+<p>Five. A function returns its last line. When you write your own function in R, the value of the last line is what comes back. If the last line is a print, or an assignment, you may not get back what you expect. Make the last line the thing you want to return.</p>
+<p>These five come from the chapter’s own warnings. Swap in anything you saw students miss this fall.</p>
+</details>
+</div>
+</div>
 </section>
 <section id="summary" class="level2" data-number="17.8">
 <h2 data-number="17.8" class="anchored" data-anchor-id="summary"><span class="header-section-number">17.8</span> Summary</h2>
@@ -2998,15 +3078,17 @@ census tract.</span>
 <span id="gloss-variable">In R, a named piece of memory that holds data, such as
 <code>months &lt;- 12</code>. In a dataset, a measured characteristic,
 such as median income; each Census variable has a code.</span>
+<span id="gloss-mean-center-of-population">The point where a flat map of the country would balance if every
+resident weighed the same.</span>
 <span id="gloss-distribution">How a variable’s values are spread out: where they are common, where
 they are rare, and the shape that makes.</span>
 <span id="gloss-outlier">A value far from all the others. It may be real or an error, so check it
 before you report it.</span>
 <span id="gloss-centroid">The geometric center of a polygon. <code>st_centroid()</code> in R.</span>
-<span id="gloss-mean-center-of-population">The point where a flat map of the country would balance if every
-resident weighed the same.</span>
 <span id="gloss-dispersion">How spread out values are around their center, measured by the range,
 interquartile range, or standard deviation.</span>
+<span id="gloss-map-projection">A method for flattening the curved graticule onto a flat map. Every
+projection distorts shape, area, distance, or direction.</span>
 <span id="gloss-argument">An input to a function, written inside its parentheses.</span>
 <span id="gloss-vector">A sequence of values that R stores together, made with <code>c()</code>,
 such as <code>c(71, 75, 68)</code>.</span>
@@ -3019,8 +3101,6 @@ in feet or meters. North Carolina’s zone is EPSG:32119.</span>
 latitude are parallels.</span>
 <span id="gloss-longitude">The angle east or west of the Prime Meridian, from 0° to 180°. Lines of
 equal longitude are meridians.</span>
-<span id="gloss-map-projection">A method for flattening the curved graticule onto a flat map. Every
-projection distorts shape, area, distance, or direction.</span>
 <span id="gloss-package">A bundle of code, written by other users, that adds new functions to R.
 Install it once with <code>install.packages()</code>, then load it in
 each session with <code>library()</code>.</span>
@@ -4087,6 +4167,9 @@ qwebrInstance.then(
   }
 );
 </script>
+<script>videojs(video_shortcode_videojs_video1);</script>
+<script>videojs(video_shortcode_videojs_video2);</script>
+<script>videojs(video_shortcode_videojs_video3);</script>
 
 
 
