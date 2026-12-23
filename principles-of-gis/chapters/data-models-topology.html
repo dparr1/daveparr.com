@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-13aba9d187162a76371405ccf6b2a1c7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-82a6b894d9d8016fbcb9abd4147ec431.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-60cd8c1e8cda801f1a559646bc8b0e5b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -268,6 +268,7 @@ ul.task-list li input[type="checkbox"] {
 <link rel="stylesheet" href="../assets/schedule.css">
 <link rel="stylesheet" href="../assets/checklist.css">
 <link rel="stylesheet" href="../assets/reader-settings.css">
+<link rel="stylesheet" href="../assets/tables.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -1729,6 +1730,48 @@ window.onload = function() {
   }
   refreshFont();
   refreshSize();
+})();
+</script>
+<!--
+  Wraps each table in a box that scrolls sideways on its own, so the page
+  itself doesn't (see assets/tables.css). A box that actually scrolls can be
+  focused, so keyboard users can scroll it with the arrow keys.
+-->
+<script>
+(function () {
+  "use strict";
+  function wrapTables() {
+    document.querySelectorAll("#quarto-document-content table").forEach(function (t) {
+      if (t.closest(".sds-table-scroll, .grade-bundles, .sds-quiz, .qwebr-output-code-area, .table-responsive")) return;
+      var box = document.createElement("div");
+      box.className = "sds-table-scroll";
+      t.parentNode.insertBefore(box, t);
+      box.appendChild(t);
+    });
+    refresh();
+  }
+  // Only boxes that really overflow get a Tab stop and a name.
+  function refresh() {
+    document.querySelectorAll(".sds-table-scroll").forEach(function (box) {
+      if (box.scrollWidth > box.clientWidth + 1) {
+        box.setAttribute("tabindex", "0");
+        box.setAttribute("role", "region");
+        var cap = box.querySelector("caption");
+        var fig = box.closest("figure");
+        var figcap = fig && fig.querySelector("figcaption");
+        var name = (cap && cap.textContent) || (figcap && figcap.textContent) || "Table";
+        box.setAttribute("aria-label", name.trim().slice(0, 120) + " (scrolls sideways)");
+      } else {
+        box.removeAttribute("tabindex");
+        box.removeAttribute("role");
+        box.removeAttribute("aria-label");
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wrapTables);
+  else wrapTables();
+  var timer = null;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(refresh, 200); });
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
