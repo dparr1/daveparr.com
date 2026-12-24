@@ -25,14 +25,6 @@ The books are built with [Quarto](https://quarto.org/), so they live on the web 
 
 Because they're web pages, I can fix mistakes and add new material during the semester, and they work on a phone, a laptop, or a screen reader.
 
-## Welcome to GEOG 215
-
-If you're taking GEOG 215 this spring, start with the welcome video. It walks through what you'll learn, how a week in the course works, and where to find everything.
-
-{% comment %} TODO: replace WELCOME_VIDEO_URL with the YouTube link to the GEOG 215 welcome video. {% endcomment %}
-
-[Watch the GEOG 215 welcome video](WELCOME_VIDEO_URL)
-
 ## What's next
 
 Three more books are on the way, for GEOG 115 (Geospatial Technologies, Maps, and Society), GEOG 455 (Cartography and Geovisualization), and GEOG 567 (Google Earth Engine). You can find all of my courses, with links to their syllabi and textbooks, on the [Courses page]({{ '/courses/' | relative_url }}).
