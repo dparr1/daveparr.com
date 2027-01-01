@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-bc599fdf03976dd4da9465763d139b05.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6047faea43b0944fd039004b93edab8e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-2323e622c387bcfd0ad7de456c7e08b0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/glossary-1.0.0/glossary.js"></script>
 <link href="../site_libs/quarto-contrib/glossary-1.0.0/glossary.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -1264,6 +1264,22 @@ window.onload = function() {
   else wrapTables();
   var timer = null;
   window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(refresh, 200); });
+})();
+</script>
+
+<!-- Give each video player its own name, so screen-reader users can tell the
+     videos apart in the landmarks list (video.js labels them all
+     "Video Player"). -->
+<script>
+(function () {
+  function nameVideos() {
+    document.querySelectorAll(".video-js").forEach(function (el) {
+      var v = el.querySelector("video");
+      var title = el.getAttribute("title") || (v && v.getAttribute("title"));
+      if (title) el.setAttribute("aria-label", "Video: " + title);
+    });
+  }
+  window.addEventListener("load", function () { nameVideos(); setTimeout(nameVideos, 1500); });
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
